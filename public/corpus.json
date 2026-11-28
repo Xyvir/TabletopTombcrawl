@@ -1927,6 +1927,37 @@
 			"at": "2026-11-24"
 		},
 		{
+			"loadout": "dcsh",
+			"boss": "hearts",
+			"seed": 1139,
+			"moves": 161,
+			"difficulty": "med",
+			"goal": "boss",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "hearts"
+				}
+			],
+			"at": "2026-11-28"
+		},
+		{
 			"loadout": "dcss",
 			"boss": "diamonds",
 			"seed": 158582,
@@ -7333,6 +7364,14 @@
 			"at": "2026-11-24"
 		},
 		{
+			"loadout": "dcsh",
+			"difficulty": "med",
+			"seed": 1139,
+			"moves": 161,
+			"goal": "boss",
+			"at": "2026-11-28"
+		},
+		{
 			"loadout": "dcss",
 			"difficulty": "med",
 			"seed": 158582,
@@ -10174,6 +10213,14 @@
 				}
 			}
 		},
+		"dcsh": {
+			"med": {
+				"boss": {
+					"seed": 1139,
+					"moves": 161
+				}
+			}
+		},
 		"shhs": {
 			"med": {
 				"clear": {
@@ -10866,13 +10913,6 @@
 				"score": null,
 				"at": "2026-11-15T02:19:01.737Z"
 			}
-		},
-		"dcsh": {
-			"med": {
-				"seed": 1139,
-				"score": null,
-				"at": "2026-11-15T02:01:12.272Z"
-			}
 		}
 	},
 	"missing": [
@@ -10895,7 +10935,6 @@
 		"dccc",
 		"dccd",
 		"dcdc",
-		"dcsh",
 		"ddhh",
 		"ddhc",
 		"ddch",
