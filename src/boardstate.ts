@@ -313,7 +313,7 @@ export function decodeBoard(text: string): TombState | null {
 		reserveHeld,
 		trueBoss: false,
 		score: null,
-		armed: null,
+		armed: [],
 		itemWindow: null,
 		pickpocket: null,
 		synthetic: null,

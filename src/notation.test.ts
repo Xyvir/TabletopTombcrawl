@@ -60,7 +60,7 @@ describe('notation', () => {
 			),
 		};
 		const armed = useAbility(state, entry.cell)!;
-		expect(armed.armed).toMatchObject({ kind: 'remedy' });
+		expect(armed.armed[0]).toMatchObject({ kind: 'remedy' });
 
 		const open = { fixture: 'cell' as const, data: [emptyCells(armed)[0]] };
 		const from = armed.game.cards.find(
@@ -68,7 +68,7 @@ describe('notation', () => {
 		);
 		expect(from).toBeDefined();
 		const parked = tombMove(armed, from!.location, open)!;
-		expect(parked.armed).toBe(null);
+		expect(parked.armed).toEqual([]);
 		expect(describeStep(armed, parked)).toMatch(/^park {2}\S+ col \d+ -> cell \d+$/);
 	});
 

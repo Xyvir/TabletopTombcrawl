@@ -516,6 +516,16 @@ carry the longer name. Nothing mechanical moved: `banditMug` is `banditBurglariz
 `mugSlot` are `burglarizePocket`/`burglarizeTarget`/`burglarizeSlot`, and the hazard flash kind is
 `burglarize`. No stored line was re-measured and the corpus is untouched.
 
+### Double-arming (adopted 2026-11-28)
+
+Two abilities can be armed at once — one per slot, at most one of them an aiming spell. A Remedy
+cover waits while a PISORF, WEYTWUT, BURNDAYRAZ, CYDSTEPP, Purity or Pickpocket aim is taken up, so a
+parked pair (or a moved king) pays no hazard; and BYSSEPS carries while CYDSTEPP buries, so an
+overfull run can be laid on the fog. The cover spends on the action it covers and the carry spends on
+the move, each leaving the other's exhaustion alone. `armed` is a list, and `abilityUsable` refuses a
+second aim or a third arm. Suite green at 2550, all 258 transcripts replay, and three pinning tests
+cover the two pairs and the gate.
+
 ## The reserve pocket (adopted)
 
 The right-most free cell — the Dwarf's extra one when he is in the party, since `reserveCell()` reads the track's own

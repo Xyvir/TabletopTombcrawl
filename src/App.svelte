@@ -1444,7 +1444,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			// Clicking the empty felt puts a two-click spell's first pick down before it puts the spell away.
 			const dropped = unpick(tomb);
 			if (dropped) commit(dropped);
-			else if (tomb.armed) commit(disarm(tomb));
+			else if (tomb.armed.length) commit(disarm(tomb));
 			return;
 		}
 		apply(game.setCursor(location).touch());
@@ -1617,7 +1617,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		// leaving the hand — a cast that resolved, a Potion or Elixir drunk, a Remedy spent on the action it
 		// covered — and it sounds in the role's own voice.
 		const armedNow = label?.startsWith('arm') ?? false;
-		const resolved = prev.armed && !next.armed && next.exhausted[prev.armed.cell] ? prev.armed : null;
+		const removed = prev.armed.filter((arm) => !next.armed.some((other) => other.kind === arm.kind && other.cell === arm.cell));
+		const resolved = removed.length === 1 && next.exhausted[removed[0].cell] ? removed[0] : null;
 		// A drop that spends nothing is the click putting the ability back, and it sounds like the arm run backwards.
 		// A glyph aimed and spent also prints as a drop, so the ability has to still be unspent to count as one.
 		const disarmed = (label?.startsWith('drop') ?? false) && !resolved;
@@ -1786,7 +1787,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	/** An empty free cell is only ever a target: for an armed PISORF it takes the whole pair. */
 	function emptyCellClick(event: MouseEvent, location: CardLocation) {
 		const state = tomb;
-		if (!state || !state.armed) return tap(location);
+		if (!state || !state.armed.length) return tap(location);
 		event.stopPropagation();
 		const next = armedClick(state, location);
 		if (next) return void commit(next);
@@ -1843,7 +1844,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			}
 		}
 
-		if (state.armed) {
+		if (state.armed.length) {
 			const armed = armedClick(state, card.location);
 			if (armed) {
 				commit(armed);
@@ -1858,7 +1859,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			// A Remedy or BYSSEPS holds no target: it waits for the action it covers, so the click still
 			// has to do its ordinary job (dig the fog, select, move) — otherwise the item in hand locks
 			// the whole board, including the dig that heals it.
-			const waits = state.armed.kind === 'remedy' || state.armed.kind === 'sack';
+			const waits = state.armed.every((arm) => arm.kind === 'remedy' || arm.kind === 'sack');
 			if (!waits) {
 				shake(el);
 				return;
@@ -2120,7 +2121,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	}
 
 	function dropTargetAt(x: number, y: number): CardLocation | null {
-		if (tomb?.armed?.kind === 'burndayraz') {
+		if (tomb?.armed.some((arm) => arm.kind === 'burndayraz')) {
 			const aimed = cardUnderPointer(x, y);
 			if (aimed) return aimed;
 		}
@@ -2975,7 +2976,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 				<button
 					class="slot"
 					class:selected={!!card && selected.has(key(location))}
-					class:aimed={!!card && !!tomb?.armed?.first && tomb.armed.first === shorthandCard(card)}
+					class:aimed={!!card && !!tomb?.armed.some((arm) => arm.first === shorthandCard(card))}
 					class:draft={!!entry}
 					class:pending={!!pending}
 					// Red is for a spent item still sitting in its slot: an empty slot is the restock window's
@@ -2990,7 +2991,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 					// lavender aspect said "this one pays the tomb" about a card that never can.
 					class:boss={!entry && !!card && !!tomb && isBoss(tomb, card)}
 					class:aura={!entry && !!card && !!tomb && carriesPower(tomb, card) && !isBoss(tomb, card) && !down}
-					class:armed={!!tomb?.armed && tomb.armed.cell === i}
+					class:armed={!!tomb?.armed.some((arm) => arm.cell === i)}
 					class:locked={!!card && !!tomb && isBoss(tomb, card) && bossProtected(tomb)}
 					class:pickpocket={!!tomb && tomb.pickpocket === i}
 					// The pocket the Hero Chip is wedged against: its ribbon has to keep clear of the token.
@@ -3020,7 +3021,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 								}${tomb ? `\n${goldNote(tomb, wounded)}` : ''}`
 						: entry
 							? `${(live ?? entry).name} — ${ROLE_LABEL[entry.role]}.\n${(live ?? entry).text}${
-									tomb?.armed && tomb.armed.cell === i ? '\nClick to disarm.' : ''
+									tomb?.armed.some((arm) => arm.cell === i) ? '\nClick to disarm.' : ''
 								}`
 							: pending
 								? itemSlotHint(tomb, pending.suit)
@@ -3248,7 +3249,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 						<button
 							class="card"
 						class:selected={selected.has(key(card.location))}
-						class:aimed={!!tomb?.armed?.first && tomb.armed.first === shorthandCard(card)}
+						class:aimed={!!tomb?.armed.some((arm) => arm.first === shorthandCard(card))}
 						class:dragging={dragIds.has(shorthandCard(card))}
 						class:boss
 						class:aura={power && !down && !boss}

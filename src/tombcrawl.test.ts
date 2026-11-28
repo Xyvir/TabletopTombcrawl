@@ -153,7 +153,7 @@ function makeTomb({
 		reserveHeld: true,
 		trueBoss: false,
 		score: null,
-		armed: null,
+		armed: [],
 		itemWindow: null,
 		pickpocket: null,
 		synthetic: null,
@@ -258,7 +258,7 @@ describe("the wizard's affinity", () => {
 
 		// the very next cast still costs its exhaustion: the window is gone
 		const cast = useAbility(refreshed, 1)!;
-		expect(cast.armed).toMatchObject({ kind: 'sack' });
+		expect(cast.armed[0]).toMatchObject({ kind: 'sack' });
 		expect(cast.exhausted[1]).toBe(true);
 	});
 });
@@ -275,12 +275,12 @@ describe('an armed spell', () => {
 
 	test('a wound puts the spell down, and putting it down gives it back', () => {
 		const armed = useAbility(board(), 2)!;
-		expect(armed.armed).toMatchObject({ kind: 'sack' });
+		expect(armed.armed[0]).toMatchObject({ kind: 'sack' });
 
 		// a 2 is one rank over a level-1 delver, so this kill costs the rightmost cell a heart
 		const struck = attackWith(armed, cascade(0, 0))!;
 		expect(struck.wounded[2]).toBe(1);
-		expect(struck.armed).toBe(null);
+		expect(struck.armed).toEqual([]);
 		// knocked out of hand reads as a misclick: the spell is unspent, exactly as a disarm leaves it
 		expect(struck.exhausted[2]).toBe(false);
 	});
@@ -290,7 +290,7 @@ describe('an armed spell', () => {
 		const armed = useAbility(board({ draft: wizard }), 2)!;
 
 		const struck = attackWith(armed, cascade(0, 0))!;
-		expect(struck.armed).toBe(null);
+		expect(struck.armed).toEqual([]);
 		// the blow that interrupted the cast still stands, and the cast is unspent
 		expect(struck.wounded[2]).toBe(1);
 		expect(struck.exhausted[2]).toBe(false);
@@ -301,7 +301,7 @@ describe('an armed spell', () => {
 
 		expect(abilityUsable(struck, 2)).toBe(false);
 		// the whole point: no armed slot pointing at a cell abilityUsable says no to
-		expect(struck.armed === null || abilityUsable(struck, struck.armed.cell)).toBe(true);
+		expect(struck.armed.every((arm) => abilityUsable(struck, arm.cell))).toBe(true);
 	});
 });
 
@@ -868,7 +868,7 @@ describe('nullify and burglarize', () => {
 		expect(next.draft).toHaveLength(2);
 		expect(shorthandCard(next.game.cells[1]!)).toBe('TS');
 		// the arm was spent covering the kill
-		expect(next.armed).toBe(null);
+		expect(next.armed).toEqual([]);
 	});
 
 	test('a converted glyph is not there to burn, so the kill costs only its damage', () => {
@@ -894,10 +894,10 @@ describe('purity', () => {
 	test('buries the three cards at the mouth, and the boss is not a card it can touch', () => {
 		const state = board();
 		const primed = useAbility(state, 0)!;
-		expect(primed.armed).toMatchObject({ kind: 'purity' });
+		expect(primed.armed[0]).toMatchObject({ kind: 'purity' });
 
 		const fogged = armedClick(primed, cascade(0))!;
-		expect(fogged.armed).toBe(null);
+		expect(fogged.armed).toEqual([]);
 		expect(fogged.hidden).toEqual(expect.arrayContaining(['5C', '4C']));
 		expect(fogged.exhausted[0]).toBe(true);
 
@@ -1103,7 +1103,7 @@ describe('the level cap', () => {
 				expect(pickpocketUsable(open, 1)).toBe(true);
 
 				const armed = useAbility(open, 1)!;
-				expect(armed.armed).toMatchObject({ kind: 'pickpocket', cell: 1 });
+				expect(armed.armed[0]).toMatchObject({ kind: 'pickpocket', cell: 1 });
 				// The pocket stays lit through the arm: the swap is the click that spends the window, so a
 				// second click on the pocket puts the arm down unspent instead of burning the level up.
 				expect(armed.pickpocket).toBe(1);
@@ -1115,7 +1115,7 @@ describe('the level cap', () => {
 				expect(pickpocketUsable(spent, 1)).toBe(true);
 
 				const putDown = armedClick(armed, cell(1))!;
-				expect(putDown.armed).toBeNull();
+				expect(putDown.armed).toEqual([]);
 				expect(putDown.pickpocket).toBe(1);
 
 				// Putting the window's arm down must not hand a spent item its ability back: the arm spent
@@ -1138,7 +1138,7 @@ describe('the level cap', () => {
 				const dropped = armedDrop(armedAgain, cascade(0), cell(1))!;
 				expect(shorthandCard(dropped.game.cells[1]!)).toBe('7H');
 				expect(shorthandCard(dropped.game.tableau[0]![0]!)).toBe('5C');
-				expect(dropped.armed).toBeNull();
+				expect(dropped.armed).toEqual([]);
 				expect(dropped.pickpocket).toBeNull();
 				expect(armedDrop(armedAgain, cascade(0), cell(0))).toBeNull();
 
@@ -1147,7 +1147,7 @@ describe('the level cap', () => {
 				const reversed = armedDrop(armedAgain, cell(1), cascade(0, 0))!;
 				expect(shorthandCard(reversed.game.cells[1]!)).toBe('7H');
 				expect(shorthandCard(reversed.game.tableau[0]![0]!)).toBe('5C');
-				expect(reversed.armed).toBeNull();
+				expect(reversed.armed).toEqual([]);
 				expect(reversed.pickpocket).toBeNull();
 				expect(armedDrop(armedAgain, cell(1), { fixture: 'foundation', data: [0] })).toBeNull();
 				expect(armedDrop(armedAgain, cell(0), cascade(0, 0))).toBeNull();
@@ -1160,7 +1160,7 @@ describe('the level cap', () => {
 				const byHand = tombDrop(bare, cascade(0), cell(1))!;
 				expect(shorthandCard(byHand.game.cells[1]!)).toBe('7H');
 				expect(shorthandCard(byHand.game.tableau[0]![0]!)).toBe('5C');
-				expect(byHand.armed).toBeNull();
+				expect(byHand.armed).toEqual([]);
 				expect(byHand.pickpocket).toBeNull();
 				const reversedBare = tombDrop(bare, cell(1), cascade(0, 0))!;
 				expect(shorthandCard(reversedBare.game.cells[1]!)).toBe('7H');
@@ -1194,7 +1194,7 @@ describe('the bysseps glyph', () => {
 			draft,
 		});
 		const armed = useAbility(state, 0)!;
-		expect(armed.armed).toMatchObject({ kind: 'sack' });
+		expect(armed.armed[0]).toMatchObject({ kind: 'sack' });
 		expect(armed.exhausted[0]).toBe(true);
 	});
 });
@@ -1216,11 +1216,11 @@ describe('the remedy', () => {
 
 	test('arming it does not spend it, and putting it away costs nothing', () => {
 		const armed = useAbility(board(), 0)!;
-		expect(armed.armed).toMatchObject({ kind: 'remedy', cell: 0 });
+		expect(armed.armed[0]).toMatchObject({ kind: 'remedy', cell: 0 });
 		expect(armed.exhausted[0]).toBe(false);
 
 		const putAway = armedClick(armed, cell(0))!;
-		expect(putAway.armed).toBe(null);
+		expect(putAway.armed).toEqual([]);
 		expect(putAway.exhausted[0]).toBe(false);
 	});
 
@@ -1228,7 +1228,7 @@ describe('the remedy', () => {
 		const armed = useAbility(board(), 0)!;
 		const next = tombMove(armed, cascade(0, 0), cell(4))!;
 
-		expect(next.armed).toBe(null);
+		expect(next.armed).toEqual([]);
 		expect(next.exhausted[0]).toBe(true);
 	});
 
@@ -1248,7 +1248,7 @@ describe('the remedy', () => {
 		expect(next.wounded[1]).toBe(0);
 		// the action it covered is what exhausts it
 		expect(next.exhausted[0]).toBe(true);
-		expect(next.armed).toBe(null);
+		expect(next.armed).toEqual([]);
 	});
 
 	test('a minion parked in a free cell is covered too', () => {
@@ -1261,7 +1261,7 @@ describe('the remedy', () => {
 		const next = tombMove(armed, cascade(0, 0), cell(4))!;
 		expect(next.wounded[1]).toBe(0);
 		// the park is the action the remedy covers, so the arm is spent and the item exhausts
-		expect(next.armed).toBe(null);
+		expect(next.armed).toEqual([]);
 		expect(next.exhausted[0]).toBe(true);
 	});
 
@@ -1308,7 +1308,7 @@ describe('the potion and the elixir', () => {
 		expect(drunk.wounded.every((wound) => wound === 0)).toBe(true);
 		expect(hp(drunk)).toBe(3);
 		expect(drunk.exhausted[1]).toBe(true);
-		expect(drunk.armed).toBe(null);
+		expect(drunk.armed).toEqual([]);
 	});
 
 	test('the potion needs no wound to be aimed at', () => {
@@ -1680,13 +1680,13 @@ describe('tombcrawl damage and free-cell HP', () => {
 			makeTomb({ columns: [['KH'], [], []], foundations: ['QH'], draft: stepper, boss: 'KH' }),
 			0
 		)!;
-		expect(primed.armed).toMatchObject({ kind: 'cydstepp' });
+		expect(primed.armed[0]).toMatchObject({ kind: 'cydstepp' });
 		// A click picks the king up and a second click names the empty hallway.
 		const picked = armedClick(primed, cascade(0))!;
-		expect(picked.armed).toMatchObject({ first: 'KH' });
+		expect(picked.armed[0]).toMatchObject({ first: 'KH' });
 		const setDown = armedClick(picked, cascade(2))!;
 		expect(setDown).not.toBe(null);
-		expect(setDown.armed).toBe(null);
+		expect(setDown.armed).toEqual([]);
 		expect(shorthandCard(setDown.game.tableau[2][0])).toBe('KH');
 	});
 
@@ -1697,13 +1697,13 @@ describe('tombcrawl damage and free-cell HP', () => {
 		TOMB_RULES.glyphMoveBoss = true;
 		try {
 			const primed = useAbility(board(), 0)!;
-			expect(primed.armed).toMatchObject({ kind: 'sack' });
+			expect(primed.armed[0]).toMatchObject({ kind: 'sack' });
 			const carried = tombMove(primed, cascade(0), cascade(1));
 			expect(carried).not.toBe(null);
 			expect(shorthandCard(carried!.game.tableau[1][0])).toBe('KH');
 			// Carrying the boss is the spell's use even though he rides alone: the arm clears and the
 			// glyph stays spent, so no click afterwards hands it back.
-			expect(carried!.armed).toBe(null);
+			expect(carried!.armed).toEqual([]);
 			expect(carried!.exhausted[0]).toBe(true);
 			// The spell lifted it out of the way; the foundation stays shut until a king is home.
 			expect(canSendHome(primed, cascade(0)).legal).toBe(false);
@@ -1965,7 +1965,7 @@ describe('tombcrawl progression rules', () => {
 			// the grabbed card is the buried one, and the drop lands on a pile
 			const home = armedDrop(primed, cascade(0, 0), { fixture: 'foundation', data: [2] })!;
 
-			expect(home.armed).toBe(null);
+			expect(home.armed).toEqual([]);
 			const burned = home.game.cards.find((card) => shorthandCard(card) === '4H')!;
 			expect(burned.location).toEqual({ fixture: 'foundation', data: [2] });
 			// the column it came from closes up behind it
@@ -2319,7 +2319,7 @@ describe('tombcrawl progression rules', () => {
 
 		const armed = useAbility(state, 0)!;
 		expect(armed.exhausted[0]).toBe(true);
-		expect(armed.armed).toMatchObject({ kind: 'cydstepp' });
+		expect(armed.armed[0]).toMatchObject({ kind: 'cydstepp' });
 
 		const kill = attackWith(armed, cascade(0))!;
 		expect(currentLevel(kill)).toBe(4);
@@ -2394,7 +2394,7 @@ describe('tombcrawl PISORF stacks', () => {
 
 	test('a proper pair goes into one open free cell and is worth two hearts', () => {
 		const state = stacked();
-		expect(state.armed).toBe(null);
+		expect(state.armed).toEqual([]);
 		expect(state.exhausted[0]).toBe(true); // the glyph is spent
 		// the card that stood on top of the column is the card the cell offers
 		expect(cellCards(state, 1).map(shorthandCard)).toEqual(['7H', '6S']);
@@ -2479,10 +2479,10 @@ describe('tombcrawl abilities', () => {
 		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'PISORF', text: '' }];
 		const state = makeTomb({ columns: [['KS', '2C'], ['3D']], cells: ['2S'], draft });
 		const armed = useAbility(state, 0)!;
-		expect(armed.armed).toMatchObject({ kind: 'pisorf', cell: 0 });
+		expect(armed.armed[0]).toMatchObject({ kind: 'pisorf', cell: 0 });
 
 		const away = armedClick(armed, cell(0))!;
-		expect(away.armed).toBe(null);
+		expect(away.armed).toEqual([]);
 		expect(away.exhausted[0]).toBe(false); // disarming puts the glyph away unspent
 		expect(away.hidden).toEqual(state.hidden);
 	});
@@ -2493,7 +2493,7 @@ describe('tombcrawl abilities', () => {
 		const armed = useAbility(state, 0)!;
 
 		const next = armedDrop(armed, cascade(0, 0), cell(1))!;
-		expect(next.armed).toBe(null);
+		expect(next.armed).toEqual([]);
 		const spot = (id: string) => next.game.cards.find((card) => shorthandCard(card) === id)!.location;
 		// the pair keeps its order: 6S stood on 7H, so 6S is the card the cell shows
 		expect(spot('7H')).toEqual({ fixture: 'cell', data: [1, 0] });
@@ -2529,14 +2529,14 @@ describe('tombcrawl levels', () => {
 		expect(tombMove(state, cell(1), cascade(1))).toBe(null);
 
 		const primed = useAbility(state, 0)!;
-		expect(primed.armed).toMatchObject({ kind: 'cydstepp', cell: 0 });
+		expect(primed.armed[0]).toMatchObject({ kind: 'cydstepp', cell: 0 });
 		const buried = tombMove(primed, cell(1), cascade(1))!;
 
 		const column = buried.game.tableau[1];
 		expect(shorthandCard(column[column.length - 1]!)).toBe('4C');
 		// the fog stays face down, now buried under the card that was paid for it
 		expect(buried.hidden).toContain('5H');
-		expect(buried.armed).toBe(null);
+		expect(buried.armed).toEqual([]);
 		expect(buried.exhausted[0]).toBe(true);
 	});
 
@@ -2546,7 +2546,7 @@ describe('tombcrawl levels', () => {
 
 		const column = built.game.tableau[2];
 		expect(shorthandCard(column[column.length - 1]!)).toBe('3S');
-		expect(built.armed).toMatchObject({ kind: 'cydstepp' });
+		expect(built.armed[0]).toMatchObject({ kind: 'cydstepp' });
 	});
 
 	test('a run the free cells can carry is buried whole', () => {
@@ -2566,7 +2566,7 @@ describe('tombcrawl levels', () => {
 		expect(buried.hidden).toContain('5H');
 		expect(column.map((card) => shorthandCard(card))).toEqual(['5H', '9D', '8S', '7D']);
 		// the play spends the spell
-		expect(buried.armed).toBe(null);
+		expect(buried.armed).toEqual([]);
 		// the arm clears without a wound, and the glyph is spent
 		expect(buried.exhausted[0]).toBe(true);
 	});
@@ -2587,12 +2587,12 @@ describe('tombcrawl levels', () => {
 	test('it can also be aimed by clicking a card and then the fog', () => {
 		const primed = useAbility(make(), 0)!;
 		const picked = armedClick(primed, cascade(0))!;
-		expect(picked.armed).toMatchObject({ kind: 'cydstepp', first: '3S' });
+		expect(picked.armed[0]).toMatchObject({ kind: 'cydstepp', first: '3S' });
 
 		const buried = armedClick(picked, cascade(1))!;
 		expect(shorthandCard(buried.game.tableau[1][2])).toBe('3S');
 		expect(buried.hidden).toContain('5H');
-		expect(buried.armed).toBe(null);
+		expect(buried.armed).toEqual([]);
 	});
 
 	test('it never turns a face-down card over', () => {
@@ -2619,11 +2619,11 @@ describe('tombcrawl the the sack', () => {
 
 	test('the sack carries the whole run, then it is spent', () => {
 		const primed = useAbility(make(), 0)!;
-		expect(primed.armed).toMatchObject({ kind: 'sack' });
+		expect(primed.armed[0]).toMatchObject({ kind: 'sack' });
 
 		const carried = tombMove(primed, cascade(0, 0), cascade(1))!;
 		expect(carried.game.tableau[1].length).toBe(7);
-		expect(carried.armed).toBe(null);
+		expect(carried.armed).toEqual([]);
 		expect(carried.exhausted[0]).toBe(true);
 	});
 
@@ -2633,7 +2633,7 @@ describe('tombcrawl the the sack', () => {
 		const built = tombMove(primed, cascade(0, 0), cascade(1))!;
 
 		expect(built.game.tableau[1].length).toBe(3);
-		expect(built.armed).toMatchObject({ kind: 'sack' });
+		expect(built.armed[0]).toMatchObject({ kind: 'sack' });
 	});
 });
 
@@ -3211,11 +3211,11 @@ describe('putting a two-click spell’s pick down', () => {
 
 	test('clears the pick and leaves the spell armed and exhausted for a fresh aim', () => {
 		const armed = armedClick(useAbility(board(), 0)!, cascade(0, 0))!;
-		expect(armed.armed).toMatchObject({ kind: 'weytwut', first: '5H' });
+		expect(armed.armed[0]).toMatchObject({ kind: 'weytwut', first: '5H' });
 
 		const put = unpick(armed)!;
-		expect(put.armed).toMatchObject({ kind: 'weytwut' });
-		expect(put.armed?.first).toBeUndefined();
+		expect(put.armed[0]).toMatchObject({ kind: 'weytwut' });
+		expect(put.armed[0]?.first).toBeUndefined();
 		expect(put.exhausted[0]).toBe(true);
 	});
 
@@ -3239,7 +3239,7 @@ describe('tombcrawl CYDSTEPP has only the one use', () => {
 		const armed = useAbility(board(), 0)!;
 		const picked = armedClick(armed, cascade(0, 1))!;
 
-		expect(picked.armed).toMatchObject({ kind: 'cydstepp', first: '4D' });
+		expect(picked.armed[0]).toMatchObject({ kind: 'cydstepp', first: '4D' });
 		expect(picked.hidden).not.toContain('4D');
 	});
 });
@@ -3555,7 +3555,7 @@ describe('the hazard preview', () => {
 		expect(afflictionTargets(state, cardIn(state, '4H'))).toEqual(['TH']);
 
 		const armed = useAbility(state, 0)!;
-		expect(armed.armed?.kind).toBe('remedy');
+		expect(armed.armed[0]?.kind).toBe('remedy');
 		expect(afflictionTargets(armed, cardIn(armed, '4H'))).toEqual([]);
 	});
 
@@ -3581,12 +3581,12 @@ describe('a stoned wizard’s dualcast turns back into an item', () => {
 		const standing = board();
 		expect(draftAbility(standing, draft[3]).name).toBe('BYSSEPS');
 		expect(hasGlyph(standing, 'BYSSEPS')).toBe(true);
-		expect(useAbility(standing, 3)!.armed).toMatchObject({ kind: 'sack' });
+		expect(useAbility(standing, 3)!.armed[0]).toMatchObject({ kind: 'sack' });
 
 		const stoned = board({ wounded: [1] });
 		expect(draftAbility(stoned, draft[3]).name).toBe('Purity');
 		expect(hasGlyph(stoned, 'BYSSEPS')).toBe(false);
-		expect(useAbility(stoned, 3)!.armed).toMatchObject({ kind: 'purity' });
+		expect(useAbility(stoned, 3)!.armed[0]).toMatchObject({ kind: 'purity' });
 	});
 
 	test('keeps the exhaustion it had, and spells again once his wound is healed', () => {
@@ -3702,3 +3702,92 @@ describe('a stoned dwarf’s constitution pocket closes', () => {
 
 
 
+
+describe('double-arming', () => {
+	test('BYSSEPS and CYDSTEPP arm together to carry an overfull run onto the fog', () => {
+		// A Wizard's item pocket holds the second glyph, so both spells stand at once.
+		const draft: DraftCard[] = [
+			{ cell: 0, role: 'kin', id: '2S', suit: 'spades', name: 'Dwarf', text: '' },
+			{ cell: 1, role: 'class', id: 'QC', suit: 'clubs', name: 'Wizard', text: '' },
+			{ cell: 2, role: 'glyph', id: '5S', suit: 'spades', name: 'BYSSEPS', text: '' },
+			{ cell: 3, role: 'consumable', id: '9H', suit: 'hearts', name: 'CYDSTEPP', text: '' },
+		];
+		const board = (overrides: Partial<Setup> = {}) =>
+			makeTomb({
+				columns: [['5C', '4H', '3C'], ['6D']],
+				cells: ['2S', 'QC', '5S', '9H', 'AD', 'KD'],
+				hidden: ['6D'],
+				draft,
+				...overrides,
+			});
+		// One free cell left: a three-run is overfull, and the fog refuses the build.
+		const state = board();
+		expect(state.armed).toEqual([]);
+		const sack = useAbility(state, 2)!;
+		expect(sack.armed).toHaveLength(1);
+		// The second arm is still allowed: the cover waits while the aim is taken up.
+		const both = useAbility(sack, 3)!;
+		expect(both.armed.map((arm) => arm.kind).sort()).toEqual(['cydstepp', 'sack']);
+		// Either spell alone refuses the carry: the sack cannot bury, and the sidestep cannot lift it.
+		expect(tombMove(useAbility(state, 3)!, cascade(0, 0), cascade(1, 0))).toBeNull();
+		expect(tombMove(useAbility(state, 2)!, cascade(0, 0), cascade(1, 0))).toBeNull();
+		// Together they lay the whole run on the fog, and both spells are spent by the move.
+		const buried = tombMove(both, cascade(0, 0), cascade(1, 0))!;
+		expect(buried.game.tableau[1]!.map(shorthandCard)).toEqual(['6D', '5C', '4H', '3C']);
+		expect(buried.armed).toEqual([]);
+		expect(buried.exhausted[2]).toBe(true);
+		expect(buried.exhausted[3]).toBe(true);
+	});
+
+	test('a pre-armed Remedy covers a PISORF park of a king', () => {
+		const draft: DraftCard[] = [
+			{ cell: 0, role: 'consumable', id: 'TD', suit: 'diamonds', name: 'Remedy', text: '' },
+			{ cell: 1, role: 'glyph', id: '7C', suit: 'clubs', name: 'PISORF', text: '' },
+		];
+		const board = (overrides: Partial<Setup> = {}) =>
+			makeTomb({
+				columns: [['KS', 'QH']],
+				cells: ['TD', '7C', '2S', '3D'],
+				draft,
+				boss: 'KD',
+				...overrides,
+			});
+		// Uncovered, the Mana Wraith drains the glyph the pair is parked with.
+		const bare = useAbility(board(), 1)!;
+		const first = armedClick(bare, cascade(0, 0))!;
+		const exposed = armedClick(first, cell(4))!;
+		expect(exposed.wounded[1]).toBe(1);
+		// Pre-arming the Remedy keeps the second arm open, and the park pays no hazard.
+		const covered = useAbility(useAbility(board(), 0)!, 1)!;
+		expect(covered.armed.map((arm) => arm.kind).sort()).toEqual(['pisorf', 'remedy']);
+		const picked = armedClick(covered, cascade(0, 0))!;
+		const parked = armedClick(picked, cell(4))!;
+		expect(cellCards(parked, 4).map(shorthandCard)).toEqual(['KS', 'QH']);
+		expect(parked.wounded[1]).toBe(0);
+		expect(parked.armed).toEqual([]);
+		expect(parked.exhausted[0]).toBe(true);
+		expect(parked.exhausted[1]).toBe(true);
+	});
+
+	test('two aiming spells never arm at once, and one slot never holds two arms', () => {
+		const draft: DraftCard[] = [
+			{ cell: 0, role: 'consumable', id: 'TD', suit: 'diamonds', name: 'Remedy', text: '' },
+			{ cell: 1, role: 'glyph', id: '7C', suit: 'clubs', name: 'PISORF', text: '' },
+			{ cell: 2, role: 'glyph', id: '8D', suit: 'diamonds', name: 'WEYTWUT', text: '' },
+		];
+		const state = makeTomb({
+			columns: [['5C', '4H'], ['6D']],
+			cells: ['TD', '7C', '8D'],
+			draft,
+			boss: 'KD',
+		});
+		const pisorf = useAbility(state, 1)!;
+		// A second aim is refused while the first is up, but the Remedy cover still arms beside it.
+		expect(useAbility(pisorf, 2)).toBeNull();
+		expect(useAbility(pisorf, 1)).toBeNull();
+		const covered = useAbility(pisorf, 0)!;
+		expect(covered.armed).toHaveLength(2);
+		// Full: no third arm anywhere.
+		expect(useAbility(covered, 2)).toBeNull();
+	});
+});

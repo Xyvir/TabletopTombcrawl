@@ -94,7 +94,7 @@ export function snapshotState(state: TombState): StateSnapshot {
 		reserveHeld: state.reserveHeld,
 		trueBoss: state.trueBoss,
 		score: state.score,
-		armed: state.armed ? { ...state.armed } : null,
+		armed: state.armed.map((arm) => ({ ...arm })),
 		itemWindow: state.itemWindow ? { ...state.itemWindow } : null,
 		pickpocket: state.pickpocket,
 		game: {
@@ -146,7 +146,7 @@ export function restoreState(snapshot: StateSnapshot): TombState {
 		reserveHeld: snapshot.reserveHeld,
 		trueBoss: snapshot.trueBoss,
 		score: snapshot.score,
-		armed: snapshot.armed ? { ...snapshot.armed } : null,
+		armed: (snapshot.armed ?? []).map((arm) => ({ ...arm })),
 		itemWindow: snapshot.itemWindow ? { ...snapshot.itemWindow } : null,
 		pickpocket: snapshot.pickpocket,
 		synthetic: null,

@@ -173,7 +173,7 @@ export function generateMoves(state: TombState): SolverMove[] {
 	}
 
 	// BURNDAYRAZ reaches under cover: a buried card it can see is one it can send home.
-	if (state.armed?.kind === 'burndayraz') {
+	if (state.armed.some((arm) => arm.kind === 'burndayraz')) {
 		for (const card of state.game.cards) {
 			if (card.location.fixture !== 'cascade' || isFaceDown(state, card)) continue;
 			const pile = state.game.tableau[card.location.data[0]] ?? [];
@@ -202,7 +202,7 @@ export function generateMoves(state: TombState): SolverMove[] {
 	}
 
 	// A run the free cells could carry, from any card that reaches the top of its column.
-	const capacity = state.armed?.kind === 'sack' ? Number.POSITIVE_INFINITY : moveCapacity(state);
+	const capacity = state.armed.some((arm) => arm.kind === 'sack') ? Number.POSITIVE_INFINITY : moveCapacity(state);
 	for (let c = 0; c < state.game.tableau.length; c++) {
 		const pile = state.game.tableau[c] ?? [];
 		for (let row = 0; row < pile.length; row++) {
@@ -745,10 +745,10 @@ function hashBoard(state: TombState, withSpent: boolean, withFog: boolean): stri
 		mix(entry.cell);
 		mixText(entry.id);
 	}
-	if (state.armed) {
-		mixText(state.armed.kind);
-		mix(state.armed.cell);
-		if (state.armed.first) mixText(state.armed.first);
+	for (const arm of [...state.armed].sort((a, b) => a.cell - b.cell)) {
+		mixText(arm.kind);
+		mix(arm.cell);
+		if (arm.first) mixText(arm.first);
 	}
 	if (state.itemWindow) {
 		const window = state.itemWindow;

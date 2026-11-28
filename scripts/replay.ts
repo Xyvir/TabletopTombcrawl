@@ -91,7 +91,7 @@ function topOf(state: TombState, index: number): CardLocation {
 }
 
 /** PISORF and WEYTWUT are aimed across two clicks; everything else covers its action in one. */
-const aiming = (state: TombState) => state.armed?.kind === 'pisorf' || state.armed?.kind === 'weytwut';
+const aiming = (state: TombState) => state.armed.some((arm) => arm.kind === 'pisorf' || arm.kind === 'weytwut');
 
 function clickPair(state: TombState, a: CardLocation, b: CardLocation): TombState | null {
 	const one = armedClick(state, a);
@@ -129,8 +129,8 @@ export function step(state: TombState, text: string): TombState | null {
 	// drop  Purity (cell 4) -> col 2 — a Purity cast names the hallway it refogs, while a bare drop
 	// puts the spell away unspent
 	if ((m = /^drop (\w+) \(cell (\d+)\) -> col (\d+)$/.exec(text))) {
-		const cast = state.armed;
-		if (cast?.kind !== 'purity' || cast.cell !== Number(m[2]) - 1) throw new Error(`no Purity armed in cell ${m[2]}`);
+		const cast = state.armed.find((arm) => arm.kind === 'purity');
+		if (!cast || cast.cell !== Number(m[2]) - 1) throw new Error(`no Purity armed in cell ${m[2]}`);
 		return armedClick(state, column(Number(m[3]) - 1));
 	}
 	// convert Remedy (cell 4) — the Hero Chip, clicked: the hero aspect beside it is spent for one wound.
@@ -140,7 +140,7 @@ export function step(state: TombState, text: string): TombState | null {
 	if ((m = /^arm (\w+) \(cell (\d+)\)$/.exec(text))) return useAbility(state, Number(m[2]) - 1);
 	// use   Potion (cell 4)   — an item whose effect lands as it is used, rather than one left armed
 	if ((m = /^use (\w+) \(cell (\d+)\)$/.exec(text))) return useAbility(state, Number(m[2]) - 1);
-	if ((m = /^drop (\w+) \(cell (\d+)\)$/.exec(text))) return disarm(state);
+	if ((m = /^drop (\w+) \(cell (\d+)\)$/.exec(text))) return disarm(state, Number(m[2]) - 1);
 
 	// swap  AS col 4 <-> 8D col 4
 	if ((m = /^swap (\w+) col (\d+) <-> (\w+) col (\d+)$/.exec(text))) {
@@ -155,7 +155,7 @@ export function step(state: TombState, text: string): TombState | null {
 		// A PISORF cast prints as the park of the card the deck lists first: the spell is still armed
 		// across the transcript's invisible aim, so the grab is the named card when it heads the pair
 		// and the card under it when the pair's top card is the one the deck lists first.
-		if (state.armed?.kind === 'pisorf') {
+		if (state.armed.some((arm) => arm.kind === 'pisorf')) {
 			const column = state.game.tableau[from.data[0]] ?? [];
 			const under = column[from.data[1] - 1];
 			for (const spot of [from, ...(under ? [under.location] : [])]) {
@@ -261,7 +261,7 @@ export function replayLine(solution: Solution, file = `${solution.seed}.json`): 
 		const line = solution.lines[index];
 		if (process.env.DEBUG) {
 			const board = state.game.tableau.map((pile, index) => `${index + 1}: ${pile.map((card) => (state.hidden.includes(shorthandCard(card)) ? `(${shorthandCard(card)})` : shorthandCard(card))).join(' ')}`);
-			console.log(`  before ${index + 1} · hp ${hp(state)}/${state.game.cells.length} · armed ${state.armed?.kind ?? '-'} · ${board.join(' | ')} · cells ${state.game.cells.map((card) => (card ? shorthandCard(card) : '.')).join(' ')}`);
+			console.log(`  before ${index + 1} · hp ${hp(state)}/${state.game.cells.length} · armed ${state.armed.map((arm) => arm.kind).join('+') || '-'} · ${board.join(' | ')} · cells ${state.game.cells.map((card) => (card ? shorthandCard(card) : '.')).join(' ')}`);
 		}
 		const next = tryStep(state, line);
 		if (!next) {

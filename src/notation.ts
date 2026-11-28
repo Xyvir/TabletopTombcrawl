@@ -8,6 +8,7 @@ import {
 	maxHp,
 	parCleared,
 	tombPar,
+	type ArmedAbility,
 	type TombState,
 } from './tombcrawl';
 
@@ -122,9 +123,9 @@ export function describeStep(before: TombState, after: TombState): string | null
 
 	// Aiming Purity at a hallway turns its mouth cards to fog: nothing moves and the spell is spent, so
 	// without its own print the cast would read as putting the spell away unspent.
-	const arm = before.armed;
+	const arm = before.armed.find((entry) => entry.kind === 'purity');
 	const fogged = after.hidden.filter((id) => !before.hidden.includes(id));
-	if (arm?.kind === 'purity' && fogged.length) {
+	if (arm && fogged.length) {
 		const landed = fogged.map((id) => (now as Map<string, Card>).get(id)).find((card) => card?.location.fixture === 'cascade');
 		const entry = before.draft.find((candidate) => candidate.cell === arm.cell);
 		if (landed?.location.fixture === 'cascade' && entry) {
@@ -135,16 +136,15 @@ export function describeStep(before: TombState, after: TombState): string | null
 	// Arming or dropping a spell: no card moves, so this is the whole of the step.
 	const beforeArm = before.armed;
 	const afterArm = after.armed;
-	const changed =
-		!!beforeArm !== !!afterArm ||
-		(!!beforeArm && !!afterArm && (beforeArm.kind !== afterArm.kind || beforeArm.cell !== afterArm.cell));
-	if (changed) {
-		const arm = afterArm ?? beforeArm;
-		const entry = arm
-			? (after.draft.find((candidate) => candidate.cell === arm.cell) ??
-				before.draft.find((candidate) => candidate.cell === arm.cell))
-			: undefined;
-		if (entry && arm) return afterArm ? armLabel(entry.name, arm.cell) : disarmLabel(entry.name, arm.cell);
+	const key = (arm: ArmedAbility) => arm.kind + ':' + arm.cell;
+	const added = afterArm.filter((arm) => !beforeArm.some((other) => key(other) === key(arm)));
+	const removed = beforeArm.filter((arm) => !afterArm.some((other) => key(other) === key(arm)));
+	if (added.length + removed.length === 1) {
+		const arm = (added[0] ?? removed[0]);
+		const entry =
+			after.draft.find((candidate) => candidate.cell === arm.cell) ??
+			before.draft.find((candidate) => candidate.cell === arm.cell);
+		if (entry) return added.length ? armLabel(entry.name, arm.cell) : disarmLabel(entry.name, arm.cell);
 	}
 
 	// An item spent without moving anything: a Potion drunk, an Elixir taken.

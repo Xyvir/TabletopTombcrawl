@@ -41,7 +41,7 @@ describe('the saved crawl', () => {
 		const spent = {
 			...dealt,
 			exhausted: dealt.exhausted.map((_, index) => index === dealt.draft[2].cell),
-			armed: { kind: 'pisorf' as const, cell: dealt.draft[2].cell, first: dealt.draft[2].id },
+			armed: [{ kind: 'pisorf' as const, cell: dealt.draft[2].cell, first: dealt.draft[2].id }],
 		};
 
 		const back = restoreState(JSON.parse(JSON.stringify(snapshotState(spent))));

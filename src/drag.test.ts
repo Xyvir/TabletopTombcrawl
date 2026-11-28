@@ -65,7 +65,7 @@ function makeState({
 		reserveHeld: true,
 		trueBoss: false,
 		score: null,
-		armed: null,
+		armed: [],
 		itemWindow: null,
 		pickpocket,
 		synthetic: null,
@@ -84,7 +84,7 @@ describe('the Pickpocket drag', () => {
 	});
 
 	test('keeps the lift while the window is armed', () => {
-		const armed = { ...makeState({ pickpocket: 3 }), armed: { kind: 'pickpocket' as const, cell: 3 } };
+		const armed = { ...makeState({ pickpocket: 3 }), armed: [{ kind: 'pickpocket' as const, cell: 3 }] };
 		expect(tombDragRun(armed, cell(3))?.cards.map(shorthandCard)).toEqual(['5C']);
 	});
 

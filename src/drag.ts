@@ -29,19 +29,19 @@ export function tombDragRun(state: TombState, location: CardLocation): CardSeque
 		const card = state.game.cells[index];
 		if (!card) return null;
 		// An armed CYDSTEPP can pick up a wounded card that would otherwise be locked.
-		const cydsteppLift = state.armed?.kind === 'cydstepp';
+		const cydsteppLift = state.armed.some((arm) => arm.kind === 'cydstepp');
 		// Pickpocket's open window picks up the pocket's own card, spent or not, and an armed one can
 		// too: the swap is draggable from either end, and the drop's own gate still decides which
 		// hallway it may land on. Other pockets stay locked.
 		const pickpocketLift =
-			state.pickpocket === index || (state.armed?.kind === 'pickpocket' && state.armed.cell === index);
+			state.pickpocket === index || state.armed.some((arm) => arm.kind === 'pickpocket' && arm.cell === index);
 		const parked = !cellCardMovable(state, index) && !cydsteppLift && !pickpocketLift;
 		if (parked && !attackPreview(state, location).legal) return null;
 		return { location, cards: [card], peekOnly: false };
 	}
 	// BURNDAYRAZ hands you a single card however deeply it lies: reaching under cover is the
 	// spell's whole point, and the spell only ever burns the one card it was given.
-	if (state.armed?.kind === 'burndayraz') {
+	if (state.armed.some((arm) => arm.kind === 'burndayraz')) {
 		const held = tombRun(state, location);
 		return held.length ? { location, cards: [held[0]], peekOnly: false } : null;
 	}
@@ -54,7 +54,7 @@ export function tombDragRun(state: TombState, location: CardLocation): CardSeque
 export function tombDragTargets(state: TombState, location: CardLocation): string[] {
 	const run = tombDragRun(state, location);
 	if (!run) return [];
-	const arm = state.armed;
+	const arm = state.armed.find((entry) => entry.kind === 'pisorf' || entry.kind === 'weytwut') ?? state.armed[0];
 	if (arm && arm.kind === 'pisorf') {
 		// the whole pair goes into one open free cell
 		return emptyCells(state).map((index) => `cell:${index}`);
@@ -70,7 +70,8 @@ export function tombDragTargets(state: TombState, location: CardLocation): strin
 	// Pickpocket's window trades from either end whether it is armed or not: the pocket's own card
 	// dragged onto a hallway top, or a hallway card dragged onto the lit pocket. The arm changes
 	// only how the click path begins the trade, so both gestures light the same targets.
-	const pocket = arm?.kind === 'pickpocket' ? arm.cell : !arm ? state.pickpocket : null;
+	const pick = state.armed.find((entry) => entry.kind === 'pickpocket');
+	const pocket = pick ? pick.cell : !arm ? state.pickpocket : null;
 	if (pocket !== null) {
 		// The trade from the other end: the pocket's own card in hand, every hallway top it may change
 		// places with. The click path's own gate answers each column, so the columns a drop may land on
@@ -96,7 +97,7 @@ export function tombDragTargets(state: TombState, location: CardLocation): strin
 	// A drafted item left of the chip, or a wounded cell, has no board targets.
 	const parked = location.fixture === 'cell' && !cellCardMovable(state, location.data[0]);
 	// A run longer than the free cells can hold only moves with the sack open.
-	const overfull = run.cards.length > moveCapacity(state) && arm?.kind !== 'sack';
+	const overfull = run.cards.length > moveCapacity(state) && !state.armed.some((entry) => entry.kind === 'sack');
 	state.game.tableau.forEach((column, index) => {
 		const target = { fixture: 'cascade' as const, data: [index, Math.max(0, column.length - 1)] };
 		if ((!parked && !overfull && canBuildOn(state, run.cards, target)) || cydsteppCanBury(state, run.cards, target))

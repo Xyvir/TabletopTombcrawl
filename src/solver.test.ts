@@ -112,7 +112,7 @@ describe('tomb solver', () => {
 		// the glyph is spent by the cast, and the pair it traded has swapped places
 		expect(home(replayed!)).toBe(home(cast!.next));
 		expect(replayed!.hidden.length).toBe(cast!.next.hidden.length);
-		expect(replayed!.armed).toBeNull();
+		expect(replayed!.armed).toEqual([]);
 	});
 
 	// The dominance clauses lean on keys that ignore exactly one field. A spent cell and a kept one have to look

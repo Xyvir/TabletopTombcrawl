@@ -360,7 +360,8 @@ export interface TombState {
 	trueBoss: boolean;
 	/** Golf total, set when the player leaves through the exit. */
 	score: number | null;
-	armed: ArmedAbility | null;
+	/** Armed abilities, one per slot: at most two, with at most one aiming spell. */
+	armed: ArmedAbility[];
 	/**
 	 * A spent slot: feed it a card on the very next action to remake the item. The suit is the one
 	 * that left, and `takes` is how wide the window is — a Thief's Pickpocket opened one that takes any
@@ -515,8 +516,8 @@ export function createTombState(seed = randomTombSeed(), freeCells = FREE_CELL_C
 		constitution,
 		stone: new Array(cellCount).fill(false),
 		chip: DRAFT_CELL_COUNT,
-					armed: null,
-			itemWindow: null,
+										armed: [],
+					itemWindow: null,
 			pickpocket: null,
 			synthetic: null,
 	};
@@ -762,7 +763,45 @@ export const TOMBS: Record<Suit, string> = {
 
 /** The aura is off while a Remedy is armed: the action it covers ignores the power, kill or park. */
 export function auraActive(state: TombState): boolean {
-	return state.armed?.kind !== 'remedy';
+	return !state.armed.some((arm) => arm.kind === 'remedy');
+}
+
+/** Whether an armed ability of this kind is waiting. */
+export function hasArm(state: TombState, kind: ArmedAbility['kind']): boolean {
+	return state.armed.some((arm) => arm.kind === kind);
+}
+
+/** The armed ability in this cell, if any. */
+export function armInCell(state: TombState, cell: number): ArmedAbility | undefined {
+	return state.armed.find((arm) => arm.cell === cell);
+}
+
+/** The armed kind an ability name casts, if it arms at all. */
+export function kindForAbilityName(name: string): ArmedAbility['kind'] | null {
+	switch (name) {
+		case 'Remedy':
+			return 'remedy';
+		case 'CYDSTEPP':
+			return 'cydstepp';
+		case 'Sack':
+		case 'BYSSEPS':
+			return 'sack';
+		case 'Purity':
+			return 'purity';
+		case 'BURNDAYRAZ':
+			return 'burndayraz';
+		case 'PISORF':
+			return 'pisorf';
+		case 'WEYTWUT':
+			return 'weytwut';
+		default:
+			return null;
+	}
+}
+
+/** Spells that need aiming clicks; remedy and sack wait for the action instead. */
+export function isAimingKind(kind: ArmedAbility['kind']): boolean {
+	return kind !== 'remedy' && kind !== 'sack';
 }
 
 /** Cards in one free cell, bottom first: a PISORF stack puts two cards in the same cell. */
@@ -923,7 +962,7 @@ const MOVING_GLYPHS = new Set(['sack', 'cydstepp', 'pisorf', 'weytwut']);
  */
 export function immobileBoss(state: TombState, card: Card): boolean {
 	if (!isBoss(state, card)) return false;
-	const kind: string | undefined = state.armed?.kind;
+	const kind: string | undefined = state.armed.find((arm) => MOVING_GLYPHS.has(arm.kind))?.kind;
 	return !(TOMB_RULES.glyphMoveBoss && kind !== undefined && MOVING_GLYPHS.has(kind));
 }
 
@@ -1127,7 +1166,7 @@ export function convertChip(state: TombState): TombState | null {
 			stone,
 			wounded,
 			chip: state.chip - 1,
-			armed: state.armed?.cell === cell ? null : state.armed,
+			armed: state.armed.filter((arm) => arm.cell !== cell),
 			itemWindow: null,
 			pickpocket: null,
 		}),
@@ -1170,8 +1209,8 @@ function foggedColumn(state: TombState, location: CardLocation): number | null {
  * normal supermove, so the free cells still have to carry it — the spell buys the fog, not a longer arm.
  */
 export function cydsteppCanBury(state: TombState, cards: Card[], to: CardLocation): boolean {
-	if (state.armed?.kind !== 'cydstepp' || to.fixture !== 'cascade' || !cards.length) return false;
-	if (cards.length > moveCapacity(state)) return false;
+	if (!hasArm(state, 'cydstepp') || to.fixture !== 'cascade' || !cards.length) return false;
+	if (cards.length > (hasArm(state, 'sack') ? Number.POSITIVE_INFINITY : moveCapacity(state))) return false;
 	if (isFaceDown(state, cards[0])) return false;
 	return foggedColumn(state, { fixture: 'cascade', data: [to.data[0], 0] }) !== null;
 }
@@ -1306,7 +1345,7 @@ export function attackPreview(state: TombState, from: CardLocation, reachThrough
 	// An Elf's shot ignores cover the way a burn does, but only down a lane his sight reaches.
 	const ignoreCover =
 		reachThroughCover ||
-		(state.armed?.kind === 'burndayraz' && from.fixture === 'cascade') ||
+		(hasArm(state, 'burndayraz') && from.fixture === 'cascade') ||
 		elfSight(state, from);
 	const check = canSendHome(state, from, ignoreCover);
 	if (!card) return { legal: false, reason: check.reason, damage: 0, locks: [], need: [], fatal: false, wounds: [] };
@@ -1807,11 +1846,11 @@ function closeItemWindow(state: TombState): TombState {
 
 /** A Remedy is spent by the action it covers: the arm clears and the item exhausts. */
 function spendArmedItem(state: TombState): TombState {
-	const armed = state.armed;
-	if (armed?.kind !== 'remedy') return state;
+	const covered = state.armed.filter((arm) => arm.kind === 'remedy');
+	if (!covered.length) return state;
 	const exhausted = [...state.exhausted];
-	exhausted[armed.cell] = true;
-	return cloneWith(state, { exhausted, armed: null });
+	for (const arm of covered) exhausted[arm.cell] = true;
+	return cloneWith(state, { exhausted, armed: state.armed.filter((arm) => arm.kind !== 'remedy') });
 }
 
 function consumeDraft(state: TombState, cell: number): DraftCard[] {
@@ -1896,7 +1935,7 @@ function burglarizeSlot(state: TombState): TombState {
 			draft: consumeDraft(state, slot),
 			exhausted,
 			stone,
-			armed: state.armed?.cell === slot ? null : state.armed,
+			armed: state.armed.filter((arm) => arm.cell !== slot),
 			itemWindow: null,
 			pickpocket: null,
 		}),
@@ -2131,11 +2170,11 @@ export function tombMove(state: TombState, from: CardLocation, to: CardLocation)
 	// The boss is the other card no hand can carry, so shifting him is a use of the spell rather than a
 	// stack move that happened to go through: otherwise he is the one card the sack moves for free.
 	const carriesBoss = cards.some((card) => isBoss(state, card));
-	const sack = state.armed?.kind === 'sack' && (overfull || carriesBoss);
+	const sack = hasArm(state, 'sack') && (overfull || carriesBoss);
 	const bury = cydsteppCanBury(state, cards, to);
 	// CYDSTEPP is the spell that sets the boss down somewhere new, and carrying him is what spends it:
 	// an empty hallway is a plain build, so no hand could ever have reached him for that move.
-	const lift = state.armed?.kind === 'cydstepp' && carriesBoss;
+	const lift = hasArm(state, 'cydstepp') && carriesBoss;
 
 	if (source >= 0 && to.fixture === 'foundation') {
 		// Home is always an option, wounded or not: the chip's conversion order only governs leaving
@@ -2172,12 +2211,15 @@ export function tombMove(state: TombState, from: CardLocation, to: CardLocation)
 	let next = cloneWith(state, {
 		game: relocate(state, moves),
 		itemWindow: null,
-		armed: sack || bury || lift ? null : state.armed,
+		armed: state.armed.filter((arm) => (sack && arm.kind === 'sack') || ((bury || lift) && arm.kind === 'cydstepp') ? false : true),
 	});
 
 	// The item left its slot the other way: it is spent, and nothing waits to remake it.
 	if (entry && source >= 0) {
-		next = cloneWith(next, { draft: consumeDraft(next, source) });
+		next = cloneWith(next, {
+			draft: consumeDraft(next, source),
+			armed: next.armed.filter((arm) => arm.cell !== source),
+		});
 	}
 
 	if (feed) {
@@ -2276,6 +2318,7 @@ export function attackWith(
 		next = cloneWith(next, {
 			exhausted,
 			draft: consumeDraft(next, cellIndex),
+			armed: next.armed.filter((arm) => arm.cell !== cellIndex),
 		});
 	}
 
@@ -2323,7 +2366,7 @@ export function tombTapTargets(state: TombState, from: CardLocation): CardLocati
 	// that price is only paid by a drag. A wounded cell is not one click away from anywhere.
 	if (from.fixture === 'cell' && (draftAt(state, from.data[0]) || !cellCardMovable(state, from.data[0]))) return [];
 	// A run the free cells cannot hold is not a single click away, sack or no sack.
-	if (cards.length > moveCapacity(state) && state.armed?.kind !== 'sack') return [];
+	if (cards.length > moveCapacity(state) && !hasArm(state, 'sack')) return [];
 	const targets: CardLocation[] = [];
 	state.game.tableau.forEach((column, index) => {
 		const location: CardLocation = { fixture: 'cascade', data: [index, Math.max(0, column.length - 1)] };
@@ -2341,14 +2384,20 @@ export function tombFirstCell(state: TombState): CardLocation | null {
 
 export function abilityUsable(state: TombState, cell: number): boolean {
 	const entry = draftAt(state, cell);
-	return (
-		!!entry &&
-		!state.exhausted[cell] &&
-		!state.wounded[cell] &&
-		(entry.role === 'glyph' || entry.role === 'consumable') &&
-		!state.armed &&
-		!state.won
-	);
+	if (
+		!entry ||
+		state.exhausted[cell] ||
+		state.wounded[cell] ||
+		(entry.role !== 'glyph' && entry.role !== 'consumable') ||
+		state.won ||
+		armInCell(state, cell) ||
+		state.armed.length >= 2
+	)
+		return false;
+	const kind = kindForAbilityName(draftAbility(state, entry).name);
+	if (!kind) return state.armed.length < 2;
+	if (!isAimingKind(kind)) return true;
+	return !state.armed.some((arm) => isAimingKind(arm.kind));
 }
 
 /** Whether Pickpocket's window is open on this pocket and can be armed right now. */
@@ -2359,7 +2408,9 @@ export function pickpocketUsable(state: TombState, cell: number): boolean {
 		!!entry &&
 		!!state.game.cells[cell] &&
 		!state.wounded[cell] &&
-		!state.armed &&
+		!armInCell(state, cell) &&
+		state.armed.length < 2 &&
+		!state.armed.some((arm) => isAimingKind(arm.kind)) &&
 		!state.won
 	);
 }
@@ -2375,17 +2426,18 @@ export function swapPickpocket(state: TombState, cell: number, target: Card): To
 	if (!entry || !held || state.wounded[cell]) return null;
 	if (isBoss(state, target) || immobileBoss(state, target)) return null;
 	const from = target.location;
-	const game = relocate(cloneWith(state, { armed: null }), [
+	const game = relocate(cloneWith(state, { armed: state.armed.filter((arm) => arm.kind !== 'pickpocket') }), [
 		{ id: cardId(target), to: { fixture: 'cell', data: [cell] } },
 		{ id: cardId(held), to: from },
 	]);
 	const exhausted = [...state.exhausted];
 	exhausted[cell] = false;
 	const ability = abilityFor(entry.role, target.suit);
-	return settle(
+	return spendArmedItem(
+		settle(
 		cloneWith(state, {
 			game,
-			armed: null,
+			armed: state.armed.filter((arm) => arm.kind !== 'pickpocket'),
 			exhausted,
 			pickpocket: null,
 			draft: [
@@ -2393,7 +2445,8 @@ export function swapPickpocket(state: TombState, cell: number, target: Card): To
 				{ cell, role: entry.role, id: cardId(target), suit: target.suit, name: ability.name, text: ability.text },
 			],
 		}),
-		currentLevel(state)
+			currentLevel(state)
+		)
 	);
 }
 
@@ -2402,7 +2455,7 @@ export function useAbility(state: TombState, cell: number): TombState | null {
 		// Arming leaves the window lit: the pocket is the button and the swap is the click that spends it,
 		// so putting the arm down again (the disarm every other ability allows) costs nothing. Anything
 		// that is not the swap closes it at that action's own door.
-		return cloneWith(state, { armed: { kind: 'pickpocket', cell } });
+		return cloneWith(state, { armed: [...state.armed, { kind: 'pickpocket', cell }] });
 	}
 	state = closePickpocket(state);
 	if (!abilityUsable(state, cell)) return null;
@@ -2424,23 +2477,23 @@ export function useAbility(state: TombState, cell: number): TombState | null {
 			next = healGlyph(next);
 			break;
 		case 'Remedy':
-			next = cloneWith(next, { armed: { kind: 'remedy', cell } });
+			next = cloneWith(next, { armed: [...next.armed, { kind: 'remedy', cell }] });
 			break;
 		case 'CYDSTEPP':
-			next = cloneWith(next, { armed: { kind: 'cydstepp', cell } });
+			next = cloneWith(next, { armed: [...next.armed, { kind: 'cydstepp', cell }] });
 			break;
 		case 'Sack':
 		case 'BYSSEPS':
-			next = cloneWith(next, { armed: { kind: 'sack', cell } });
+			next = cloneWith(next, { armed: [...next.armed, { kind: 'sack', cell }] });
 			break;
 		case 'Purity':
-			next = cloneWith(next, { armed: { kind: 'purity', cell } });
+			next = cloneWith(next, { armed: [...next.armed, { kind: 'purity', cell }] });
 			break;
 		case 'BURNDAYRAZ':
 		case 'PISORF':
 		case 'WEYTWUT': {
 			const kind = ability.name === 'BURNDAYRAZ' ? 'burndayraz' : ability.name === 'PISORF' ? 'pisorf' : 'weytwut';
-			next = cloneWith(next, { armed: { kind, cell } });
+			next = cloneWith(next, { armed: [...next.armed, { kind, cell }] });
 			break;
 		}
 		default:
@@ -2454,56 +2507,48 @@ export function useAbility(state: TombState, cell: number): TombState | null {
  * is dropped on, ignoring an earlier click, while a single-target ability just aims at the drop.
  */
 export function armedDrop(state: TombState, from: CardLocation, to: CardLocation): TombState | null {
-	if (!state.armed) return null;
-	// The sack answers the drop itself: the grabbed run is the one it carries.
-	if (state.armed.kind === 'sack') return tombMove(state, from, to);
-	// CYDSTEPP answers the drop with the grabbed card laid on the fog.
-	if (state.armed.kind === 'cydstepp') return tombMove(state, from, to);
-	// A Remedy covers whatever action comes next, so a drop is just the action it covers.
-	if (state.armed.kind === 'remedy') return tombMove(state, from, to);
-	if (state.armed.kind === 'pisorf' || state.armed.kind === 'weytwut') {
-		const cleared = state.armed.first
-			? cloneWith(state, { armed: { ...state.armed, first: undefined } })
+	if (!state.armed.length) return null;
+	const pair = state.armed.find((arm) => arm.kind === 'pisorf' || arm.kind === 'weytwut');
+	if (pair) {
+		const cleared = pair.first
+			? cloneWith(state, { armed: state.armed.map((arm) => (arm === pair ? { ...arm, first: undefined } : arm)) })
 			: state;
 		const picked = armedClick(cleared, from);
 		return picked ? armedClick(picked, to) : null;
 	}
-	if (state.armed.kind === 'pickpocket') {
+	const pocket = state.armed.find((arm) => arm.kind === 'pickpocket');
+	if (pocket) {
 		// The pocket is the target and the card is the aim, the reverse of every other armed drop: dragging
 		// an exposed hallway card onto the lit pocket is the trade, so the drop has to land on that pocket and
 		// the swap is aimed at the card in hand.
 		const grabbed = cardAt(state.game, from);
-		if (grabbed && to.fixture === 'cell' && to.data[0] === state.armed.cell) return armedClick(state, grabbed.location);
+		if (grabbed && to.fixture === 'cell' && to.data[0] === pocket.cell) return armedClick(state, grabbed.location);
 		// A swap has two ends: taking hold of the pocket's own card and dropping it on a hallway card is the
 		// same trade aimed from the other side, and the click path's own gate answers it — a buried card, a
 		// face-down one or the boss still refuses.
-		if (grabbed && from.fixture === 'cell' && from.data[0] === state.armed.cell && to.fixture === 'cascade')
+		if (grabbed && from.fixture === 'cell' && from.data[0] === pocket.cell && to.fixture === 'cascade')
 			return armedClick(state, to);
 		return null;
 	}
-	if (state.armed.kind === 'burndayraz') {
+	const burn = state.armed.find((arm) => arm.kind === 'burndayraz');
+	if (burn) {
 		// A drop onto a foundation spends the spell on the card in hand, however deeply it lay — on its own
 		// grave, because that is the pile its pip names.
 		if (to.fixture === 'foundation') {
 			const aimed = cardAt(state.game, from);
 			if (!aimed || to.data[0] !== foundationIndexOf(aimed.suit)) return null;
-			return attackWith(cloneWith(state, { armed: null }), from, true);
+			return attackWith(cloneWith(state, { armed: state.armed.filter((arm) => arm !== burn) }), from, true);
 		}
 		return armedClick(state, to);
 	}
-	return armedClick(state, to);
+	// The sack answers the drop itself: the grabbed run is the one it carries.
+	// CYDSTEPP answers the drop with the grabbed card laid on the fog.
+	// A Remedy covers whatever action comes next, so a drop is just the action it covers.
+	return tombMove(state, from, to);
 }
 
-/**
- * The drop a gesture makes. An armed ability answers it as it always has; without an arm the open
- * Pickpocket window answers the trade itself, because a drag names both ends of the swap — the lit
- * pocket's own card dropped on a hallway top, or a hallway's exposed card dropped on the lit pocket.
- *
- * A drag that names the pocket is either that trade or refused: the item must not be played out of its
- * slot because a swap missed, which is a price only the click path's own door is allowed to charge.
- */
 export function tombDrop(state: TombState, from: CardLocation, to: CardLocation): TombState | null {
-	if (state.armed) return armedDrop(state, from, to);
+	if (state.armed.length) return armedDrop(state, from, to);
 	const cell = state.pickpocket;
 	if (cell === null) return tombMove(state, from, to);
 	const pocketEnd = (location: CardLocation) => location.fixture === 'cell' && location.data[0] === cell;
@@ -2524,8 +2569,8 @@ export function tombDrop(state: TombState, from: CardLocation, to: CardLocation)
 }
 
 /** Put an armed ability away unspent: the cell it came from is released again. */
-export function disarm(state: TombState): TombState {
-	return releaseArm(state);
+export function disarm(state: TombState, cell?: number): TombState {
+	return releaseArm(state, cell);
 }
 
 /**
@@ -2539,25 +2584,36 @@ export function disarm(state: TombState): TombState {
  * already spent, and the only powers that exhaust an unspent item (Burden, Nullify) wound it too.
  */
 function dropKnockedArm(state: TombState): TombState {
-	const armed = state.armed;
-	if (!armed) return state;
+	if (!state.armed.length) return state;
+	const knocked = state.armed.filter(
+		(arm) => arm.kind !== 'remedy' && (state.wounded[arm.cell] ?? 0) > 0
+	);
+	if (!knocked.length) return state;
+	// The wound stays: the arm is released, the blow that knocked it out of hand is not undone.
 	// A Remedy is spent by the action it covers, so while that action is being resolved the item is in
 	// hand: a power that drains it does not knock it out of hand first.
-	if (armed.kind === 'remedy') return state;
-	if ((state.wounded[armed.cell] ?? 0) === 0) return state;
-	// The wound stays: the arm is released, the blow that knocked it out of hand is not undone.
-	return releaseArm(state);
+	let next = state;
+	for (const arm of knocked) next = releaseArm(next, arm.cell);
+	return next;
 }
 
 /** Putting a spell down, whether by hand or by having it knocked out of hand. */
-function releaseArm(state: TombState): TombState {
-	if (!state.armed) return state;
+function releaseArm(state: TombState, cell?: number): TombState {
+	if (!state.armed.length) return state;
+	const targets =
+		cell === undefined ? state.armed : state.armed.filter((arm) => arm.cell === cell);
+	if (!targets.length) return state;
+	const cells = new Set(targets.map((arm) => arm.cell));
 	const exhausted = [...state.exhausted];
 	// Casting spends a glyph or item as it arms it, so putting the cast down hands that one back. A
 	// Pickpocket arm spends nothing — the window may be opened on an item that is already spent — and
 	// releasing it must not un-spend that item or hand it back its ability.
-	if (state.armed.kind !== 'pickpocket') exhausted[state.armed.cell] = false;
-	return closeItemWindow(cloneWith(state, { armed: null, exhausted }));
+	for (const arm of targets) {
+		if (arm.kind !== 'pickpocket') exhausted[arm.cell] = false;
+	}
+	return closeItemWindow(
+		cloneWith(state, { armed: state.armed.filter((arm) => !cells.has(arm.cell)), exhausted })
+	);
 }
 
 /**
@@ -2565,9 +2621,16 @@ function releaseArm(state: TombState): TombState {
  * that cannot use the pick costs a click rather than the cast.
  */
 export function unpick(state: TombState): TombState | null {
-	const armed = state.armed;
-	if (!armed?.first) return null;
-	return cloneWith(state, { armed: { ...armed, first: undefined } });
+	const armed = state.armed.find((arm) => arm.first);
+	if (!armed) return null;
+	return cloneWith(state, {
+		armed: state.armed.map((arm) => (arm === armed ? { ...arm, first: undefined } : arm)),
+	});
+}
+
+/** The one armed spell asking for aim, if any: at most one aiming spell arms at a time. */
+function aimingArm(state: TombState): ArmedAbility | undefined {
+	return state.armed.find((arm) => isAimingKind(arm.kind));
 }
 
 /**
@@ -2576,17 +2639,22 @@ export function unpick(state: TombState): TombState | null {
  */
 export function armedClick(state: TombState, location: CardLocation): TombState | null {
 	state = closeItemWindow(state);
-	if (!state.armed) return null;
-	const armed = state.armed;
+	if (!state.armed.length) return null;
+	const cell = location.fixture === 'cell' ? location.data[0] : -1;
+	const own = cell >= 0 ? armInCell(state, cell) : undefined;
 
 	// Clicking the card that armed the ability puts it away unspent instead of aiming it at itself.
-	if (location.fixture === 'cell' && location.data[0] === armed.cell) return disarm(state);
+	if (own) return disarm(state, own.cell);
 
-	// A Remedy waits for the action it covers: clicks elsewhere leave it armed.
-	if (armed.kind === 'remedy') return null;
+	const armed = aimingArm(state);
+	if (!armed) return null;
 
-	// The sack is a state rather than a target: it waits for the next stack move to carry.
-	if (armed.kind === 'sack') return null;
+	const setFirst = (id: string | undefined) =>
+		cloneWith(state, {
+			armed: state.armed.map((arm) => (arm === armed ? { ...arm, first: id } : arm)),
+		});
+	const without = (kind: ArmedAbility['kind']) =>
+		state.armed.filter((arm) => arm !== armed || arm.kind !== kind);
 
 	// Purity names a hallway rather than a card: its three bottommost unfogged cards turn to fog, the boss aside.
 	if (armed.kind === 'purity') {
@@ -2605,7 +2673,7 @@ export function armedClick(state: TombState, location: CardLocation): TombState 
 			if (turned === PURITY_REFOG_CARDS) break;
 		}
 		if (!turned) return null;
-		return cloneWith(state, { hidden, armed: null });
+		return spendArmedItem(cloneWith(state, { hidden, armed: state.armed.filter((arm) => arm !== armed) }));
 	}
 
 	const held = armed.first ? state.game.cards.find((candidate) => cardId(candidate) === armed.first) : undefined;
@@ -2626,7 +2694,7 @@ export function armedClick(state: TombState, location: CardLocation): TombState 
 			return null;
 		}
 		if (location.fixture === 'cell' && draftAt(state, location.data[0])) return null;
-		return cloneWith(state, { armed: { ...armed, first: cardId(card) } });
+		return setFirst(cardId(card));
 	}
 
 	if (armed.kind === 'pisorf') {
@@ -2641,23 +2709,24 @@ export function armedClick(state: TombState, location: CardLocation): TombState 
 			// The pair lands in the order it stood: the card that was on top of the column stays on top of
 			// the cell. Laid the other way up, the slot offers the card that was *under* it — and if that
 			// card is a frozen boss, the cell is dead to the touch and the card above it can never be taken.
-			const game = relocate(cloneWith(state, { armed: null }), [
+			const rest = state.armed.filter((arm) => arm !== armed);
+			const game = relocate(cloneWith(state, { armed: rest }), [
 				{ id: cardId(pair[0]), to: { fixture: 'cell', data: [to, 0] } },
 				{ id: cardId(pair[1]), to: { fixture: 'cell', data: [to, 1] } },
 			]);
-			let landed = cloneWith(state, { game, armed: null });
+			let landed = cloneWith(state, { game, armed: rest });
 			// A stashed monster sets its power off however it reached the pocket, so the pair PISORF
 			// parks pays it as a one-card park would. The cast is one action, so it owes one trigger:
 			// a lesser king lying on a boss-suit minion is two carriers and still one park.
 			const carrier = CLAUSES.bossAuraPark ? pair.find((member) => carriesPower(landed, member)) : undefined;
 			if (carrier) landed = bossAura(landed, carrier, 'park');
-			return settle(landed, currentLevel(state));
+			return spendArmedItem(settle(landed, currentLevel(state)));
 		}
 		// First click: the head of a proper two-card stack.
 		const pair = pisorfPair(state, location);
 		const head = cardAt(state.game, location);
 		if (!pair || !head) return null;
-		return cloneWith(state, { armed: { ...armed, first: cardId(head) } });
+		return setFirst(cardId(head));
 	}
 
 	if (armed.kind === 'pickpocket') {
@@ -2676,21 +2745,21 @@ export function armedClick(state: TombState, location: CardLocation): TombState 
 		const card = cardAt(state.game, location);
 		// Buried is fine, hidden is not: the spell has to see the card it burns.
 		if (!card || isFaceDown(state, card) || location.fixture !== 'cascade') return null;
-		return attackWith(cloneWith(state, { armed: null }), location, true);
+		return attackWith(cloneWith(state, { armed: state.armed.filter((arm) => arm !== armed) }), location, true);
 	}
 
 	// WEYTWUT: two exposed cards trade physical places.
 	const card = cardAt(state.game, location);
 	if (!card) return null;
-	if (!armed.first) return cloneWith(state, { armed: { ...armed, first: cardId(card) } });
-	if (armed.first === cardId(card)) return cloneWith(state, { armed: { ...armed, first: undefined } });
+	if (!armed.first) return setFirst(cardId(card));
+	if (armed.first === cardId(card)) return setFirst(undefined);
 	const first = state.game.cards.find((candidate) => cardId(candidate) === armed.first);
 	if (!first || isFaceDown(state, first) || isFaceDown(state, card)) return null;
 	if (immobileBoss(state, first) || immobileBoss(state, card)) return null;
-	const game = relocate(cloneWith(state, { armed: null }), [
+	const rest = state.armed.filter((arm) => arm !== armed);
+	const game = relocate(cloneWith(state, { armed: rest }), [
 		{ id: armed.first, to: card.location },
 		{ id: cardId(card), to: first.location },
 	]);
-	return settle(cloneWith(state, { game, armed: null }), currentLevel(state));
+	return spendArmedItem(settle(cloneWith(state, { game, armed: rest }), currentLevel(state)));
 }
-
