@@ -3067,6 +3067,16 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 									<img class="held peek" class:deep={deeper} src={img(stacked)} alt="" draggable="false" />
 								{/if}
 							{/if}
+							<!-- The hazard mark hangs on the card it is aimed at, not on the pocket: in a
+							     PISORF stack only the card the power would take wears the bang, the way the
+							     red wound preview already lights one card at a time. It stays mounted so it
+							     can fade in and out the way the swords do. -->
+							<span
+								class="afflict held"
+								class:deep={deeper}
+								class:on={afflictionIds.has(shorthandCard(stacked))}
+								aria-hidden="true">!</span
+							>
 						{/each}
 					{:else}
 						<img class="blank" src={`${BASE}images/blank.png`} alt="" draggable="false" />
@@ -3093,13 +3103,6 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 						<!-- The bill, drawn on the pocket it would take rather than over the whole track. -->
 						<span class="doom" aria-hidden="true">{@render skull()}</span>
 					{/if}
-					<!-- The pocket an hazard is aimed at: a warning on the card, not a state of it. It stays
-					     mounted so it can fade in and out the way the swords do. -->
-					<span
-						class="afflict"
-						class:on={stack.some((stacked) => afflictionIds.has(shorthandCard(stacked)))}
-						aria-hidden="true">!</span
-					>
 					<span
 						class="slay"
 						class:on={slaying || passiveSlay}
