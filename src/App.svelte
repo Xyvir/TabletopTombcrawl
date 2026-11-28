@@ -1630,6 +1630,11 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		 * use, and the same pocket answers as an item again the moment the Wizard is stoned or wounded out.
 		 */
 		const usedIsGlyph = !!usedEntry && (usedEntry.role === 'glyph' || isDualcastItem(prev, usedEntry));
+		// Nullify spends the glyph itself: a slay or stash of a carrier exhausts the slot as the hazard,
+		// not as a cast, so the spent-fallback cell must not sound as a glyph use. A genuine armed cast
+		// that also sets the hazard off keeps its sound — `resolved` marks the hand leaving, not the drain.
+		const fired = afflictionFired(prev, next);
+		const nullifyDrain = !resolved && prev.bossSuit === 'diamonds' && fired;
 		// Take_damage counts the kill's clean bill only, read back off the board it was previewed on:
 		// wounds the aura deals — Nullify on the glyph, a stashed Gorgon's gaze on the first passive
 		// class — sound as hazard and nothing else, even when they land mid-slash.
@@ -1656,7 +1661,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			stepped: (label?.startsWith('move') ?? false) || (label?.startsWith('swap') ?? false),
 			armed: armedNow,
 			disarmed,
-			usedGlyph: usedIsGlyph,
+			usedGlyph: usedIsGlyph && !nullifyDrain,
 			usedItem: !!usedEntry && !usedIsGlyph,
 			// A conversion the chip makes is a sound of its own; a bandit forcing the step is the hazard and
 			// nothing else. Burglarize empties the slot without mending anything, so convert.ogg must not layer over it.
@@ -1670,7 +1675,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			mended: healing.length > 0,
 			// Sound wants every power the aura priced, not just the ones worth a flash:
 			// a Gorgon kill doubles up with the slash, and a stash sets its power off too.
-			afflicted: afflictionFired(tomb, next),
+			afflicted: fired,
 		});
 		void recordRun(next);
 		tombHistory = [...tombHistory, tomb];
