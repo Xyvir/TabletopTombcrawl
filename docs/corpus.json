@@ -1772,6 +1772,39 @@
 			"at": "2026-11-24"
 		},
 		{
+			"loadout": "dcdc",
+			"boss": "spades",
+			"seed": 1571,
+			"moves": 136,
+			"difficulty": "med",
+			"goal": "clear",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "PISORF",
+					"suit": "clubs"
+				}
+			],
+			"at": "2026-11-28",
+			"source": "human",
+			"note": "hand-played clear to a bare tomb: KD stays fogged until move 126 and the last four kings are homed off three burglarize-stone converts"
+		},
+		{
 			"loadout": "dcdd",
 			"boss": null,
 			"seed": 1020250,
@@ -7324,6 +7357,14 @@
 			"at": "2026-11-24"
 		},
 		{
+			"loadout": "dcdc",
+			"difficulty": "med",
+			"seed": 1571,
+			"moves": 136,
+			"goal": "clear",
+			"at": "2026-11-28"
+		},
+		{
 			"loadout": "dcdd",
 			"difficulty": "med",
 			"seed": 1020250,
@@ -10397,6 +10438,14 @@
 				}
 			}
 		},
+		"dcdc": {
+			"med": {
+				"clear": {
+					"seed": 1571,
+					"moves": 136
+				}
+			}
+		},
 		"dcsc": {
 			"med": {
 				"boss": {
@@ -10809,13 +10858,6 @@
 				"at": "2026-11-13T05:43:09.890Z"
 			}
 		},
-		"dcdc": {
-			"med": {
-				"seed": 1571,
-				"score": 88,
-				"at": "2026-11-13T18:44:16.289Z"
-			}
-		},
 		"dhcd": {
 			"med": {
 				"seed": 737,
@@ -10934,7 +10976,6 @@
 		"dcch",
 		"dccc",
 		"dccd",
-		"dcdc",
 		"ddhh",
 		"ddhc",
 		"ddch",
