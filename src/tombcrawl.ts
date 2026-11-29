@@ -320,6 +320,12 @@ export interface TombState {
 	bossId: string | null;
 	bossSuit: Suit | null;
 	/**
+	 * The Darkest Depths: the deal opened with all four kings in the party, so there is no boss and
+	 * every suit's hazard is live. The order is the drafted suits in draw order (kin, class, glyph,
+	 * flask) — both what the trellis tab dealt and what a replay needs to re-deal the same tomb.
+	 */
+	depthsOrder: [Suit, Suit, Suit, Suit] | null;
+	/**
 	 * The deal opened the Dwarf's extra pocket: the right-most free cell. It stands only while the Dwarf is
 	 * face up, so a wound on him turns it to stone (see `stoneCell`) and healing him opens it again — the one
 	 * pocket an hazard can take off the track.
@@ -440,18 +446,69 @@ function firstRevealedKing(cards: Card[], hidden: string[]): Card | null {
 	);
 }
 
+/** Whether the deal opened in the Darkest Depths: four kings drafted, no boss, every hazard live. */
+export function isDarkestDepths(state: TombState): boolean {
+	return state.depthsOrder !== null;
+}
+
+/**
+ * Read the Depths order back off a draft of four kings, in draw order. A conversion empties a slot
+ * for good, so this only answers while the party is whole — it is the backfill for records written
+ * before the deal carried the flag, not the flag itself.
+ */
+export function depthsOrderOfDraft(draft: DraftCard[]): [Suit, Suit, Suit, Suit] | null {
+	if (draft.length !== DRAFT_CELL_COUNT) return null;
+	const sorted = [...draft].sort((a, b) => a.cell - b.cell);
+	if (!sorted.every((entry) => entry.id[0] === 'K')) return null;
+	return sorted.map((entry) => entry.suit) as [Suit, Suit, Suit, Suit];
+}
+
+/**
+ * Deal the Darkest Depths on purpose: the four kings open the party in the chosen draw order and
+ * everything else is a fresh shuffle, so each descent is its own tomb.
+ */
+export function dealDarkestDepths(
+	order: [Suit, Suit, Suit, Suit],
+	freeCells = FREE_CELL_COUNT.med,
+	seed = randomTombSeed()
+): TombState {
+	return createTombState(seed, freeCells, order);
+}
+
 /**
  * A deal whose party is drafted into the first four cells and leaves `freeCells` cells open. The
- * seed alone decides the cards, so the same seed deals the same board at any difficulty.
+ * seed alone decides the cards, so the same seed deals the same board at any difficulty — with an
+ * order given, the four kings open the party in that order instead, wherever the shuffle put them.
  */
-export function createTombState(seed = randomTombSeed(), freeCells = FREE_CELL_COUNT.med): TombState {
-	const deck = seededShuffle(initializeDeckOfCards(), seed).map((card) => ({ ...card }));
+export function createTombState(
+	seed = randomTombSeed(),
+	freeCells = FREE_CELL_COUNT.med,
+	depthsOrder?: [Suit, Suit, Suit, Suit]
+): TombState {
+	let deck = seededShuffle(initializeDeckOfCards(), seed).map((card) => ({ ...card }));
+
+	// The Depths, forced: lift the four kings out of the shuffle in the chosen order and deal them first.
+	if (depthsOrder) {
+		const royals: typeof deck = [];
+		for (const suit of depthsOrder) {
+			const at = deck.findIndex((card) => card.rank === 'king' && card.suit === suit);
+			royals.push(...deck.splice(at, 1));
+		}
+		deck = [...royals, ...deck];
+	}
 
 	// Draft: the top four cards of the shuffled deck, in draw order. The roles are independent, so
 	// suits may repeat — all 256 suit assignments are legal parties, and a physical deal is simply the
 	// first four cards off the deck.
 	const picks = deck.slice(0, DRAFT_CELL_COUNT);
 	const rest = deck.slice(DRAFT_CELL_COUNT);
+
+	// Four kings on top is the Darkest Depths, forced or dealt: no boss, and every hazard is live.
+	const dealOrder =
+		depthsOrder ??
+		(picks.every((card) => card.rank === 'king')
+			? (picks.map((card) => card.suit) as [Suit, Suit, Suit, Suit])
+			: null);
 
 	// The rest of the deck fills eight columns, row by row.
 	const columns: Card[][] = Array.from({ length: TOMB_CASCADE_COUNT }, () => []);
@@ -503,6 +560,7 @@ export function createTombState(seed = randomTombSeed(), freeCells = FREE_CELL_C
 		game,
 		seed,
 		hidden,
+		depthsOrder: dealOrder,
 		draft,
 		bossId: bossCard ? cardId(bossCard) : null,
 		bossSuit: bossCard ? bossCard.suit : null,
@@ -694,11 +752,14 @@ export function isBoss(state: TombState, card: Card): boolean {
 	return !!state.bossId && cardId(card) === state.bossId;
 }
 
-/** Boss minions: the boss suit, ace through queen, excluding the boss king itself. */
+/**
+ * Boss minions: the boss suit, ace through queen, excluding the boss king itself. In the Darkest
+ * Depths there is no boss, so every ace through queen is a minion of its own suit instead.
+ */
 export function isBossMinion(state: TombState, card: Card): boolean {
 	return (
-		!!state.bossSuit &&
-		card.suit === state.bossSuit &&
+		!!(state.bossSuit || state.depthsOrder) &&
+		(state.depthsOrder ? true : card.suit === state.bossSuit) &&
 		!isBoss(state, card) &&
 		getRankForCompare(card.rank) <= getRankForCompare('queen')
 	);
@@ -712,6 +773,15 @@ export function isBossMinion(state: TombState, card: Card): boolean {
 export function carriesPower(state: TombState, card: Card): boolean {
 	if (isBossMinion(state, card)) return true;
 	return CLAUSES.kingPowers && card.rank === 'king';
+}
+
+/**
+ * The suit whose hazard a card carries: its own in the Darkest Depths, the boss's everywhere else.
+ * Null when the card carries no power at all.
+ */
+export function hazardSuit(state: TombState, card: Card): Suit | null {
+	if (!carriesPower(state, card)) return null;
+	return state.depthsOrder ? card.suit : state.bossSuit;
 }
 
 /**
@@ -1316,9 +1386,7 @@ export function canSendHome(state: TombState, from: CardLocation, ignoreCover = 
  * warning both read rather than a number the bill adds.
  */
 export function stoneGazeApplies(state: TombState, card: Card): boolean {
-	return (
-		CLAUSES.stoneGaze && carriesPower(state, card) && state.bossSuit === 'clubs' && auraActive(state)
-	);
+	return CLAUSES.stoneGaze && hazardSuit(state, card) === 'clubs' && auraActive(state);
 }
 
 export interface AttackPreview {
@@ -1641,7 +1709,8 @@ function settle(state: TombState, levelBefore: number): TombState {
 		})
 	);
 
-	if (!next.bossId) {
+	// The Depths never crown a boss: every king in the tomb is already in the party.
+	if (!next.bossId && !next.depthsOrder) {
 		const boss = firstRevealedKing(next.game.cards, next.hidden);
 		if (boss) {
 			next = cloneWith(next, {
@@ -1805,7 +1874,8 @@ export function revealFaceDown(state: TombState, location: CardLocation): TombSt
 	const result = heal(state, perFlip);
 	let next = cloneWith(state, { hidden, wounded: result.wounded });
 
-	if (!next.bossId) {
+	// The Depths never crown a boss: every king in the tomb is already in the party.
+	if (!next.bossId && !next.depthsOrder) {
 		const boss = firstRevealedKing(next.game.cards, hidden);
 		if (boss) {
 			next = cloneWith(next, {
@@ -1867,7 +1937,7 @@ function consumeDraft(state: TombState, cell: number): DraftCard[] {
  	 * the Mana Wraith's alone. The glyphs are its own, and a Wizard's Dualcast makes the item slot one of them.
  */
 function auraCells(state: TombState): number[] {
-	if (state.bossSuit !== 'diamonds') return [];
+	if (!state.depthsOrder && state.bossSuit !== 'diamonds') return [];
 	// The Mana Wraith on the slot clause drains the place rather than the item, so a converted one still bites.
 	if (CLAUSES.wraithSlot) {
 		const slot = ROLES_BY_DRAW_ORDER.indexOf('glyph');
@@ -1885,7 +1955,7 @@ function auraItem(state: TombState): number | null {
 
 /** The item cell a card's power would drain, for the interface to point at. */
 export function auraItemOf(state: TombState, card: Card): number | null {
-	return carriesPower(state, card) ? auraItem(state) : null;
+	return hazardSuit(state, card) === 'diamonds' ? auraItem(state) : null;
 }
 
 /** Turn one card of an item cell face-down, if it still has a face-up card to give. */
@@ -1901,7 +1971,7 @@ function woundCell(state: TombState, cell: number): TombState {
  * The aura exhausts that item (one already spent simply stays spent) and wounds it.
  */
 export function auraItemWound(state: TombState, card: Card, from: CardLocation): number[] {
-	if (!carriesPower(state, card) || !auraActive(state)) return [];
+	if (hazardSuit(state, card) !== 'diamonds' || !auraActive(state)) return [];
 	return auraCells(state).filter((cell) => {
 		// a card leaving that very cell takes the item with it: there is nothing left behind to drain
 		if (from.fixture === 'cell' && from.data[0] === cell) return false;
@@ -1950,7 +2020,7 @@ function burglarizeSlot(state: TombState): TombState {
  * delver. `level` is the level the fight opened on, so the preview and the blow read the same number.
  */
 export function terrifyApplies(state: TombState, card: Card, level = currentLevel(state)): boolean {
-	return state.bossSuit === 'hearts' && carriesPower(state, card) && auraActive(state) && rankOf(card.rank) > level;
+	return hazardSuit(state, card) === 'hearts' && auraActive(state) && rankOf(card.rank) > level;
 }
 
 /**
@@ -2005,7 +2075,7 @@ function stoneGaze(state: TombState, card: Card): TombState {
  */
 export function afflictionTargets(state: TombState, card: Card): string[] {
 	if (!carriesPower(state, card) || !auraActive(state)) return [];
-	switch (state.bossSuit) {
+	switch (hazardSuit(state, card)) {
 		case 'hearts': {
 			// Terrify marks the card it would turn face down, the same one a blow's own damage points at. A
 			// delver at or above the carrier's level pays nothing extra, so nothing is marked.
@@ -2052,7 +2122,7 @@ function bossAura(
 	level = currentLevel(state)
 ): TombState {
 	if (!carriesPower(state, card) || !auraActive(state)) return state;
-	switch (state.bossSuit) {
+	switch (hazardSuit(state, card)) {
 		case 'hearts':
 			// Terrify lands on the party rather than on the carrier: a stash has no blow to price, so the wound
 			// is taken here, and a kill pays its own wounds after it (see `attackWith`).
@@ -2091,38 +2161,49 @@ function bossAura(
  * foundation to see. Sound wants every slay or stash of a carrier the aura actually priced —
  * including a Gorgon kill, which should double up with the slash.
  */
-export function afflictionFired(before: TombState, after: TombState): boolean {
-	if (!before.bossSuit || !auraActive(before)) return false;
+/**
+ * The hazard a move set off, by the suit that dealt it: the carrier's own in the Darkest Depths,
+ * the boss's everywhere else. Null when the move set nothing off.
+ */
+export function afflictionSuit(before: TombState, after: TombState): Suit | null {
+	if ((!before.bossSuit && !before.depthsOrder) || !auraActive(before)) return null;
 	const wasLoc = new Map(before.game.cards.map((card) => [cardId(card), card.location]));
 	const inDraft = new Set(after.draft.map((entry) => entry.id));
 	const moved = after.game.cards.find((card) => {
 		const id = cardId(card);
 		const was = wasLoc.get(id);
-		if (!was || was.fixture !== 'cascade') return false;
+		if (!was || was.fixture !== 'cascade') return null;
 		const now = card.location.fixture;
-		if (now !== 'foundation' && now !== 'cell') return false;
+		if (now !== 'foundation' && now !== 'cell') return null;
 		// A card fed into a spent item slot becomes that item, which the aura skips.
-		if (inDraft.has(id)) return false;
+		if (inDraft.has(id)) return null;
 		const prior = before.game.cards.find((other) => cardId(other) === id);
 		return !!prior && carriesPower(before, prior);
 	});
-	if (!moved) return false;
+	if (!moved) return null;
 	const prior = before.game.cards.find((other) => cardId(other) === cardId(moved));
-	switch (before.bossSuit) {
+	const suit = prior ? hazardSuit(before, prior) : null;
+	if (!suit) return null;
+	switch (suit) {
 		// Terrify and Burglarize leave evidence: a wound on top of the blow's own bill, or a slot turned to stone.
 		case 'hearts':
-			return !!prior && terrifyApplies(before, prior) && newlyWounded(before, after).length > 0;
+			return terrifyApplies(before, prior!) && newlyWounded(before, after).length > 0 ? suit : null;
 		case 'spades':
-			return after.draft.length < before.draft.length;
+			return after.draft.length < before.draft.length ? suit : null;
 		// Petrify leaves a passive face down when it has one left to stone.
 		case 'clubs':
-			return gazeCell(before) !== null;
+			return gazeCell(before) !== null ? suit : null;
 		// Nullify needs a glyph standing to drain.
 		case 'diamonds':
-			return !!prior && auraItemOf(before, prior) !== null;
+			return auraItemOf(before, prior!) !== null ? suit : null;
 		default:
-			return false;
+			return null;
 	}
+}
+
+/** Whether a move set any hazard off at all, whatever the suit that dealt it. */
+export function afflictionFired(before: TombState, after: TombState): boolean {
+	return afflictionSuit(before, after) !== null;
 }
 
 /* --------------------------------------------------------------- actions */

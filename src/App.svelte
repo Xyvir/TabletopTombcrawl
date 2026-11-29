@@ -43,6 +43,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		abilityUsable,
 		pickpocketUsable,
 		afflictionFired,
+		afflictionSuit,
 		afflictionTargets,
 		armedClick,
 		tombDrop,
@@ -330,6 +331,12 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			clearProbe();
 			return;
 		}
+		// The Depths are dealt off-seed: the worker only reads a seed, so it would answer about a
+		// different tomb. No probe runs down there.
+		if (deal.depthsOrder) {
+			clearProbe();
+			return;
+		}
 		const key = `${deal.seed}:${difficulty}`;
 		if (key !== clearedKey) {
 			// A new deal retires the old answer straight away, before anyone has moved: the board that
@@ -407,6 +414,28 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	const SUITS = ['hearts', 'clubs', 'diamonds', 'spades'] as const;
 	const SUIT_GLYPH: Record<string, string> = { hearts: '♥', clubs: '♣', diamonds: '♦', spades: '♠' };
 	let layoutOpen = $state(false);
+	/** Which sheet is open: the 256 proven loadouts, or the Depths and its 24 king orders. */
+	let sheetTab = $state<'loadouts' | 'depths'>('loadouts');
+	/** The Depths order under the pointer, so the readout names its party. */
+	let depthsHover = $state<string | null>(null);
+	/** The 24 king orders the Depths can open with: kin, class, glyph, flask, one king each. */
+	const DEPTHS_ORDERS: [SuitName, SuitName, SuitName, SuitName][] = (() => {
+		const orders: [SuitName, SuitName, SuitName, SuitName][] = [];
+		for (const a of SUITS)
+			for (const b of SUITS)
+				if (b !== a)
+					for (const c of SUITS)
+						if (c !== a && c !== b) {
+							const d = SUITS.find((suit) => suit !== a && suit !== b && suit !== c)!;
+							orders.push([a, b, c, d]);
+						}
+		return orders;
+	})();
+	/** The Depths party being read out: the hovered order, or the first one. */
+	const depthsSuits = $derived.by(() => {
+		const key = depthsHover ?? DEPTHS_ORDERS[0].map((suit) => suit[0]).join('');
+		return ROLE_ORDER.map((_, index) => SUIT_BY_LETTER[key[index] ?? 'h'] ?? 'hearts');
+	});
 	let sheetEl = $state<HTMLElement>();
 	let corpus = $state<CorpusFile | null>(null);
 	// Opening the sheet moves the focus onto it, so Escape and the arrow-free grid work from the keyboard.
@@ -571,6 +600,27 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		void tick().then(() => startDeal());
 	}
 
+	/**
+	 * Descend into the Darkest Depths with a chosen king order: four kings open the party in that
+	 * order and the rest of the tomb is a fresh shuffle, so every descent is its own deal. The mark
+	 * is `!`-prefixed, so a Depths crawl never lands on a corpus square it shares letters with.
+	 */
+	function startDepths(order: [SuitName, SuitName, SuitName, SuitName]) {
+		layoutOpen = false;
+		seedInput = '';
+		clearClickMemory();
+		forgetSavedCrawl();
+		tombHistory = [];
+		tombSelected = null;
+		tombLast = null;
+		tomb = createTombState(undefined, FREE_CELL_COUNT[layoutDifficulty], order);
+		const party = loadoutOf(tomb);
+		dealLayout = `!${party}`;
+		dealParty = `!${party}`;
+		game = tomb.game;
+		void tick().then(() => startDeal());
+	}
+
 	/** Start the corpus deal for a party: the same rules the corpus was solved under. */
 	function startLayout(entry: CorpusEntry) {
 		layoutOpen = false;
@@ -593,6 +643,9 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	 * nothing.
 	 */
 	async function recordRun(state: TombState) {
+		// A Depths crawl is marked under its own `!`-prefixed order (set when it was dealt), never on
+		// a corpus square it happens to share letters with: four kings are a different deal than the
+		// party those suits name.
 		const key = dealParty || loadoutOf(state);
 		const status: LayoutRecord['status'] | null = tombPar(state) === 0 ? 'clear' : bossSlain(state) ? 'boss' : null;
 		if (!status) return;
@@ -1458,6 +1511,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	 * so the tomb's own king is the same rank of title one step up rather than a king among generals.
 	 */
 	function bossTitle(state: TombState): string {
+		if (state.depthsOrder) return 'No boss. Every hazard is live.';
 		const suit = state.bossSuit;
 		if (!suit) return 'not revealed';
 		const monster = MONSTERS[suit];
@@ -1466,6 +1520,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 
 	/** The tomb's full name, for a status line with the room for it: "Ziggurat of Zombies (♥)". */
 	function tombFullTitle(state: TombState): string {
+		if (state.depthsOrder) return 'The Darkest Depths (!)';
 		const suit = state.bossSuit;
 		if (!suit) return 'Dungeon (?)';
 		return `${TOMBS[suit]} (${SUIT_GLYPH[suit]})`;
@@ -1477,6 +1532,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	 * own title in the tooltip.
 	 */
 	function tombTitle(state: TombState): string {
+		if (state.depthsOrder) return 'Depths (!)';
 		const suit = state.bossSuit;
 		if (!suit) return 'Dungeon (?)';
 		return `${MONSTERS[suit].name} (${SUIT_GLYPH[suit]})`;
@@ -1499,10 +1555,12 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	 * and a king of any other suit is the boss's General. None of it changes a rule.
 	 */
 	function carrierName(state: TombState, card: Card) {
-		if (!state.bossSuit) return '';
-		const monster = MONSTERS[state.bossSuit].name;
+		// In the Depths every suit answers to its own monster rather than to one boss.
+		const suit = state.depthsOrder ? card.suit : state.bossSuit;
+		if (!suit) return '';
+		const monster = MONSTERS[suit].name;
 		if (card.rank === 'king')
-			return `${MONSTERS[state.bossSuit].boss}'s General of ${card.suit[0].toUpperCase()}${card.suit.slice(1)}`;
+			return `${MONSTERS[suit].boss}'s General of ${card.suit[0].toUpperCase()}${card.suit.slice(1)}`;
 		const rank = getRankForCompare(card.rank);
 		if (rank <= 4) return `Lesser ${monster}`;
 		if (rank >= 9) return `Greater ${monster}`;
@@ -1528,8 +1586,9 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	 * set lowercase where it follows the label, because the line is a reading of the card rather than a title.
 	 */
 	function auraTitle(state: TombState, card: Card | null, withName = true) {
-		if (!state.bossSuit) return '';
-		const monster = MONSTERS[state.bossSuit];
+		const suit = state.depthsOrder ? (card?.suit ?? null) : state.bossSuit;
+		if (!suit) return '';
+		const monster = MONSTERS[suit];
 		const line = `Hazard: ${monster.power.toLowerCase()} — ${monster.text}`;
 		if (!withName) return line;
 		const name = card ? carrierName(state, card) : monster.name;
@@ -1547,7 +1606,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 
 	/** The monster power this move set off, if it killed a card that carries one. */
 	function powerFlash(before: TombState, after: TombState): FlashKind | null {
-		if (!after.bossSuit || !auraActive(before)) return null;
+		if ((!after.bossSuit && !after.depthsOrder) || !auraActive(before)) return null;
 		const slain = after.game.cards.find((card) => {
 			if (card.location.fixture !== 'foundation' || !carriesPower(after, card)) return false;
 			const was = before.game.cards.find((other) => shorthandCard(other) === shorthandCard(card));
@@ -1634,7 +1693,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		// not as a cast, so the spent-fallback cell must not sound as a glyph use. A genuine armed cast
 		// that also sets the hazard off keeps its sound — `resolved` marks the hand leaving, not the drain.
 		const fired = afflictionFired(prev, next);
-		const nullifyDrain = !resolved && prev.bossSuit === 'diamonds' && fired;
+		const nullifyDrain = !resolved && afflictionSuit(prev, next) === 'diamonds';
 		// Take_damage counts the kill's clean bill only, read back off the board it was previewed on:
 		// wounds the aura deals — Nullify on the glyph, a stashed Gorgon's gaze on the first passive
 		// class — sound as hazard and nothing else, even when they land mid-slash.
@@ -2687,7 +2746,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			tombHistory = [];
 			tombSelected = null;
 			// The same deal again, so the square it belongs to is unchanged.
-			tomb = createTombState(tomb.seed, FREE_CELL_COUNT[difficulty]);
+							tomb = createTombState(tomb.seed, FREE_CELL_COUNT[difficulty], tomb.depthsOrder ?? undefined);
 			dealParty = loadoutOf(tomb);
 			game = tomb.game;
 			const redealt = game;
@@ -3399,9 +3458,90 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		>
 			<div class="layout-card">
 				<header>
-					<h2>Choose a loadout</h2>
+					<h2>{sheetTab === 'depths' ? 'The Darkest Depths (!)' : 'Choose a loadout'}</h2>
 				</header>
-				<div class="layout-body" role="group" aria-label="The 256 loadouts" onmouseleave={() => (hovered = null)}>
+				<div class="tiers" role="tablist" aria-label="Sheet">
+					<button
+						type="button"
+						class="btn"
+						role="tab"
+						aria-selected={sheetTab === 'loadouts'}
+						onclick={() => (sheetTab = 'loadouts')}
+					>
+						256 loadouts
+					</button>
+					<button
+						type="button"
+						class="btn"
+						role="tab"
+						aria-selected={sheetTab === 'depths'}
+						onclick={() => (sheetTab = 'depths')}
+					>
+						Darkest Depths (!)
+					</button>
+				</div>
+				{#if sheetTab === 'depths'}
+					<div
+						class="depths-body"
+						role="tabpanel"
+						tabindex="0"
+						aria-label="The Darkest Depths"
+						onmouseleave={() => (depthsHover = null)}
+					>
+						<p class="depths-intro">
+							Four kings open the party, so there is no boss — and every hazard is live. Pick the
+							kings' order; the rest of the tomb is a fresh shuffle, a new descent every time.
+						</p>
+						<div class="depths-orders">
+							{#each DEPTHS_ORDERS as order (order.join(''))}
+								{@const key = order.map((suit) => suit[0]).join('')}
+								{@const names = order.map((suit, i) =>
+									abilityFor(ROLE_ORDER[i] === 'consumable' && order[1] === 'clubs' ? 'glyph' : ROLE_ORDER[i], suit).name
+								)}
+								<button
+									type="button"
+									class="depths-order"
+									class:hovered={depthsHover === key}
+									onmouseenter={() => (depthsHover = key)}
+									onfocus={() => (depthsHover = key)}
+									onclick={() => startDepths(order)}
+									title={`kin ${names[0]} · class ${names[1]} · glyph ${names[2]} · flask ${names[3]}`}
+									aria-label={`Descend with kings ${names[0]}, ${names[1]}, ${names[2]}, ${names[3]}`}
+								>
+									{#each order as suit (suit)}
+										<span class="dglyph" data-suit={suit}>{SUIT_GLYPH[suit]}</span>
+									{/each}
+									<span class="dkey">{key.toUpperCase()}</span>
+								</button>
+							{/each}
+						</div>
+						<aside class="layout-preview depths-readout" aria-live="polite">
+							<h3>{(depthsHover ?? DEPTHS_ORDERS[0].map((suit) => suit[0]).join('')).toUpperCase()}</h3>
+							<ul>
+								{#each ROLE_ORDER as role, i (role)}
+									{@const suit = depthsSuits[i]}
+									{@const shown = abilityFor(role === 'consumable' && depthsSuits[1] === 'clubs' ? 'glyph' : role, suit)}
+									<li>
+										<span class="role">{ROLE_WORD[role]}</span>
+										<span class="glyph" data-suit={suit}>{SUIT_GLYPH[suit]}</span>
+										<span class="ability">{shown.name}</span>
+									</li>
+								{/each}
+							</ul>
+							<p class="preview-goals">
+								<span class="goal">
+									<span class="label">the tomb</span>
+									<span>fresh shuffle, every descent</span>
+								</span>
+								<span class="goal">
+									<span class="label">the prize</span>
+									<span>all four hazards, no boss</span>
+								</span>
+							</p>
+						</aside>
+					</div>
+				{:else}
+					<div class="layout-body" role="group" aria-label="The 256 loadouts" onmouseleave={() => (hovered = null)}>
 					<div class="trellis">
 						<span class="corner" style="grid-area: 1 / 1"></span>
 						{#each SUITS as suit, suitIndex (suit)}
@@ -3579,6 +3719,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 					<span><i class="placeholder"></i>seed, no win yet</span>
 					<span><i class="missing"></i>no seed yet</span>
 				</div>
+				{/if}
 			</div>
 		</div>
 	{/if}

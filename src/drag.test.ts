@@ -55,6 +55,7 @@ function makeState({
 		draft: PARTY,
 		bossId: boss ?? null,
 		bossSuit: boss ? 'hearts' : null,
+		depthsOrder: null,
 		constitution: false,
 		stone: Array.from({ length: 7 }, () => false),
 		chip: Math.max(...PARTY.map((entry) => entry.cell)) + 1,

@@ -14,7 +14,7 @@
 import { FreeCell } from './game/game';
 import type { PreviousAction } from './game/move/history';
 import type { Card } from './game/card/card';
-import { type Difficulty, type DraftCard, type RestockTakes, type TombState } from './tombcrawl';
+import { depthsOrderOfDraft, type Difficulty, type DraftCard, type RestockTakes, type TombState } from './tombcrawl';
 import { CRAWL_STORE, openTombcrawlDb } from './db';
 
 const STORE = CRAWL_STORE;
@@ -37,6 +37,8 @@ export interface StateSnapshot {
 	draft: DraftCard[];
 	bossId: string | null;
 	bossSuit: TombState['bossSuit'];
+	/** The Depths order, absent on records written before the flag existed. */
+	depthsOrder?: TombState['depthsOrder'];
 	constitution: boolean;
 	/** Absent on a record written before a bandit could shut a pocket. */
 	stone?: boolean[];
@@ -84,6 +86,7 @@ export function snapshotState(state: TombState): StateSnapshot {
 		draft: state.draft.map((entry) => ({ ...entry })),
 		bossId: state.bossId,
 		bossSuit: state.bossSuit,
+		depthsOrder: state.depthsOrder,
 		constitution: state.constitution,
 		stone: [...state.stone],
 		chip: state.chip,
@@ -133,6 +136,7 @@ export function restoreState(snapshot: StateSnapshot): TombState {
 		draft: snapshot.draft.map((entry) => ({ ...entry })),
 		bossId: snapshot.bossId,
 		bossSuit: snapshot.bossSuit,
+		depthsOrder: snapshot.depthsOrder ?? depthsOrderOfDraft(snapshot.draft),
 		constitution: snapshot.constitution,
 		stone: snapshot.stone ? [...snapshot.stone] : new Array<boolean>(saved.cellCount).fill(false),
 		chip:

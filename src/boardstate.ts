@@ -13,6 +13,7 @@ import {
 	bossSlain,
 	CLAUSES,
 	cellCards,
+	depthsOrderOfDraft,
 	DRAFT_CELL_COUNT,
 	FREE_CELL_COUNT,
 	ROLES_BY_DRAW_ORDER,
@@ -303,6 +304,9 @@ export function decodeBoard(text: string): TombState | null {
 		draft,
 		bossId: boss ? shorthandCard(boss) : null,
 		bossSuit: boss ? boss.suit : null,
+		// A pasted Depths board still reads its order off four drafted kings, while a converted
+		// slot has spent the party it names — same bargain as the roles the string implies.
+		depthsOrder: depthsOrderOfDraft(draft),
 		constitution,
 		stone,
 		chip,

@@ -87,6 +87,92 @@ button.titlecard:focus-visible {
 	color: #fff;
 }
 
+/* the Depths tab: 24 king orders, each its own descent */
+.depths-body {
+	display: grid;
+	grid-template-columns: auto 15rem;
+	gap: 1.15rem;
+	align-items: start;
+}
+
+.depths-intro {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: 0.78rem;
+	color: rgba(241, 232, 212, 0.78);
+}
+
+.depths-orders {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 0.35rem;
+}
+
+.depths-order {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 0.1rem;
+	justify-items: center;
+	padding: 0.4rem 0.3rem 0.3rem;
+	border: 1px solid rgba(241, 232, 212, 0.16);
+	border-radius: 0.4rem;
+	background: rgba(255, 255, 255, 0.04);
+	cursor: pointer;
+	color: #f1e8d4;
+}
+
+.depths-order:hover,
+.depths-order.hovered,
+.depths-order:focus-visible {
+	border-color: rgba(241, 232, 212, 0.55);
+	background: rgba(255, 255, 255, 0.1);
+	outline: none;
+}
+
+.depths-order .dglyph {
+	font-size: 1rem;
+	line-height: 1.2;
+}
+
+.depths-order .dglyph[data-suit='spades'] {
+	color: #fff;
+}
+
+.depths-order .dglyph[data-suit='clubs'] {
+	color: var(--suit-clubs-ink);
+}
+
+.depths-order .dglyph[data-suit='hearts'] {
+	color: var(--suit-hearts-ink);
+}
+
+.depths-order .dglyph[data-suit='diamonds'] {
+	color: var(--suit-diamonds-ink);
+}
+
+.depths-order .dkey {
+	grid-column: 1 / -1;
+	font-size: 0.58rem;
+	letter-spacing: 0.14em;
+	color: rgba(241, 232, 212, 0.6);
+}
+
+.depths-readout .glyph[data-suit='spades'] {
+	color: #fff;
+}
+
+.depths-readout .glyph[data-suit='clubs'] {
+	color: var(--suit-clubs-ink);
+}
+
+.depths-readout .glyph[data-suit='hearts'] {
+	color: var(--suit-hearts-ink);
+}
+
+.depths-readout .glyph[data-suit='diamonds'] {
+	color: var(--suit-diamonds-ink);
+}
+
 /* the trellis and the panel that reads out the square under the pointer */
 .layout-body {
 	display: grid;
@@ -351,9 +437,14 @@ button.titlecard:focus-visible {
 		overflow-x: hidden;
 	}
 
-	.layout-body {
+	.layout-body,
+	.depths-body {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.85rem;
+	}
+
+	.depths-orders {
+		grid-template-columns: repeat(3, 1fr);
 	}
 
 	.layout-preview {

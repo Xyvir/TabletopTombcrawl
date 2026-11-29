@@ -179,7 +179,7 @@ export function transcript(start: TombState, steps: RecordedStep[]): string {
 	const free = start.game.cells.length - DRAFT_CELL_COUNT;
 	const lines = [
 		`seed ${start.seed}  ·  ${free} free cells  ·  level up heals ${TOMB_RULES.levelUpHeal}`,
-		`boss  ${start.bossSuit ? `${start.bossSuit} king` : 'not yet revealed'}  ·  party  ${party(start) || '(none)'}`,
+		`boss  ${start.depthsOrder ? 'darkest depths, every hazard live' : start.bossSuit ? `${start.bossSuit} king` : 'not yet revealed'}  ·  party  ${party(start) || '(none)'}`,
 		`fog ${start.hidden.length} cards face down · starting ${boardSummary(start)}`,
 		'',
 		'  #  action                                            fog  hp     lvl  par   cleared',

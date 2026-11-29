@@ -8,6 +8,7 @@ import {
 	parseShorthandCard,
 	shorthandCard,
 	type Card,
+	type Suit,
 } from './game/card/card';
 import { FreeCell } from './game/game';
 import {
@@ -20,6 +21,14 @@ import {
 	FREE_CELL_COUNT,
 	abilityUsable,
 	afflictionTargets,
+	afflictionSuit,
+	hazardSuit,
+	isBossMinion,
+	isDarkestDepths,
+	dealDarkestDepths,
+	depthsOrderOfDraft,
+	terrifyApplies,
+	stoneGazeApplies,
 	armedClick,
 		armedDrop,
 
@@ -142,6 +151,7 @@ function makeTomb({
 		draft,
 		bossId: boss ?? null,
 		bossSuit: boss ? byId.get(boss)!.suit : null,
+		depthsOrder: null,
 		exhausted: Array.from({ length: cellCount }, (_, i) => exhausted.includes(i)),
 		wounded: Array.from({ length: cellCount }, (_, i) => (wounded.includes(i) ? 1 : 0)),
 		won: false,
@@ -3789,5 +3799,100 @@ describe('double-arming', () => {
 		expect(covered.armed).toHaveLength(2);
 		// Full: no third arm anywhere.
 		expect(useAbility(covered, 2)).toBeNull();
+	});
+});
+
+describe('the Darkest Depths', () => {
+	const kings: DraftCard[] = [
+		{ cell: 0, role: 'kin', id: 'KS', suit: 'spades', name: 'Dwarf', text: '' },
+		{ cell: 1, role: 'class', id: 'KH', suit: 'hearts', name: 'Priest', text: '' },
+		{ cell: 2, role: 'glyph', id: 'KC', suit: 'clubs', name: 'PISORF', text: '' },
+		{ cell: 3, role: 'consumable', id: 'KD', suit: 'diamonds', name: 'Remedy', text: '' },
+	];
+	const order: [Suit, Suit, Suit, Suit] = ['spades', 'hearts', 'clubs', 'diamonds'];
+	const depths = (overrides: Partial<Setup> = {}): TombState => ({
+		...makeTomb({
+			columns: [['4D']],
+			cells: ['KS', 'KH', 'KC', 'KD', null, null, null],
+			draft: kings,
+			...overrides,
+		}),
+		depthsOrder: [...order] as [Suit, Suit, Suit, Suit],
+	});
+	const cardNamed = (state: TombState, id: string) => state.game.cards.find((card) => shorthandCard(card) === id)!;
+
+	test('a forced deal opens with four kings, no boss, and the order it was given', () => {
+		const state = dealDarkestDepths(order);
+		expect(isDarkestDepths(state)).toBe(true);
+		expect(state.depthsOrder).toEqual(order);
+		expect(state.bossId).toBeNull();
+		expect(state.bossSuit).toBeNull();
+		expect(state.draft.map((entry) => entry.id)).toEqual(['KS', 'KH', 'KC', 'KD']);
+		// An ordinary deal is not the Depths, even on the same seed.
+		expect(isDarkestDepths(createTombState(42))).toBe(false);
+	});
+
+	test('the forced rest is still a shuffle: one seed, one tomb', () => {
+		const first = dealDarkestDepths(order, FREE_CELL_COUNT.med, 42);
+		const second = dealDarkestDepths(order, FREE_CELL_COUNT.med, 42);
+		const placing = (state: TombState) =>
+			state.game.cards.map((card) => `${shorthandCard(card)}@${card.location.fixture}${card.location.data.join('-')}`);
+		expect(placing(first)).toEqual(placing(second));
+	});
+
+	test('every suit carries its own hazard', () => {
+		const state = depths({ columns: [['4S'], ['4H'], ['4C'], ['4D']] });
+		expect(hazardSuit(state, cardNamed(state, '4S'))).toBe('spades');
+		expect(hazardSuit(state, cardNamed(state, '4H'))).toBe('hearts');
+		expect(hazardSuit(state, cardNamed(state, '4C'))).toBe('clubs');
+		expect(hazardSuit(state, cardNamed(state, '4D'))).toBe('diamonds');
+		for (const id of ['4S', '4H', '4C', '4D']) expect(isBossMinion(state, cardNamed(state, id))).toBe(true);
+	});
+
+	test('hearts terrify and clubs petrify only on their own suits', () => {
+		const hearts = depths({ columns: [['9H']] });
+		const nineHearts = cardNamed(hearts, '9H');
+		expect(currentLevel(hearts)).toBe(1);
+		expect(terrifyApplies(hearts, nineHearts)).toBe(true);
+		expect(stoneGazeApplies(hearts, nineHearts)).toBe(false);
+
+		const clubs = depths({ columns: [['9C']] });
+		const nineClubs = cardNamed(clubs, '9C');
+		expect(stoneGazeApplies(clubs, nineClubs)).toBe(true);
+		expect(terrifyApplies(clubs, nineClubs)).toBe(false);
+	});
+
+	test('parking a bandit shoves the nearest aspect and names the spades hazard', () => {
+		const state = depths({ columns: [['4S']] });
+		const next = tombMove(state, cascade(0, 0), cell(4))!;
+		expect(shorthandCard(next.game.cells[4]!)).toBe('4S');
+		// The KD beside the chip is shoved past the parked bandit into cell 5, and its slot turns to stone.
+		expect(next.draft).toHaveLength(3);
+		expect(next.stone[3]).toBe(true);
+		expect(shorthandCard(next.game.cells[5]!)).toBe('KD');
+		expect(afflictionSuit(state, next)).toBe('spades');
+	});
+
+	test('slaying a Mana Wraith drains the glyph and names the diamonds hazard', () => {
+		const state = depths({ columns: [['3D']], foundations: ['2D'] });
+		const next = attackWith(state, cascade(0, 0))!;
+		expect(next.exhausted[2]).toBe(true);
+		expect(next.wounded[2]).toBe(1);
+		expect(afflictionSuit(state, next)).toBe('diamonds');
+	});
+
+	test('digging out a king in the Depths crowns no boss', () => {
+		const state = depths({ columns: [['KS', '2H']], hidden: ['2H'] });
+		const next = revealFaceDown(state, cascade(0, 1))!;
+		expect(next.bossId).toBeNull();
+		expect(next.bossSuit).toBeNull();
+		expect(next.depthsOrder).toEqual(order);
+	});
+
+	test('the order reads back off a whole party of kings, and nothing else', () => {
+		expect(depthsOrderOfDraft(kings)).toEqual(order);
+		expect(depthsOrderOfDraft(kings.slice(0, 3))).toBeNull();
+		const notKings = kings.map((entry, index) => (index === 0 ? { ...entry, id: 'AS' } : entry));
+		expect(depthsOrderOfDraft(notKings)).toBeNull();
 	});
 });
