@@ -3685,12 +3685,16 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 										<span class="none">not found</span>
 									{/if}
 								</span>
-								{#if !inspectedEntry && inspectedPlaceholder}
-									<span class="goal placeholder-note">
-										<span class="label">no win yet</span>
+								<!-- Always rendered, so the pane keeps its height as the pointer moves: squares with
+								     a win read N/A, placeholder squares name their furthest crawl. -->
+								<span class="goal placeholder-note">
+									<span class="label">no win yet</span>
+									{#if !inspectedEntry && inspectedPlaceholder}
 										{#if inspectedPlaceholder.score === null}seed {inspectedPlaceholder.seed}{:else}{inspectedPlaceholder.score}/500 reached on seed {inspectedPlaceholder.seed}{/if}
-									</span>
-								{/if}
+									{:else}
+										<span class="none">N/A</span>
+									{/if}
+								</span>
 							</p>
 						{/if}
 					</aside>
