@@ -3655,6 +3655,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 									<span class="label">seed number</span>
 									{#if inspectedEntry}
 										{inspectedEntry.seed}
+									{:else if inspectedPlaceholder}
+										{inspectedPlaceholder.seed}{#if inspectedPlaceholder.score !== null}<span class="aside">{inspectedPlaceholder.score}/500</span>{/if}
 									{:else}
 										<span class="none">no seed yet</span>
 									{/if}
@@ -3665,6 +3667,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 										{inspectedEntry.at.slice(0, 10)}
 									{:else if inspectedEntry}
 										<span class="none">before dates were kept</span>
+									{:else if inspectedPlaceholder}
+										<span class="none">N/A</span>
 									{:else}
 										<span class="none">no seed yet</span>
 									{/if}
@@ -3683,16 +3687,6 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 										{inspectedProof.clear.moves} turns{#if inspectedEntry && inspectedProof.clear.seed !== inspectedEntry.seed}<span class="aside">seed {inspectedProof.clear.seed}</span>{/if}
 									{:else}
 										<span class="none">not found</span>
-									{/if}
-								</span>
-								<!-- Always rendered, so the pane keeps its height as the pointer moves: squares with
-								     a win read N/A, placeholder squares name their furthest crawl. -->
-								<span class="goal placeholder-note">
-									<span class="label">no win yet</span>
-									{#if !inspectedEntry && inspectedPlaceholder}
-										{#if inspectedPlaceholder.score === null}seed {inspectedPlaceholder.seed}{:else}{inspectedPlaceholder.score}/500 reached on seed {inspectedPlaceholder.seed}{/if}
-									{:else}
-										<span class="none">N/A</span>
 									{/if}
 								</span>
 							</p>
