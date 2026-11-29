@@ -77,13 +77,7 @@ import {
 		tombDrop,
 		tombTapTargets,
 	GOLD_TOTAL,
-	goldMultiplier,
-	goldScore,
 	goldValue,
-	reserveCell,
-	reserveHeld,
-	trueBossKill,
-	trueClear,
 	tombGold,
 	parCleared,
 	tombPar,
@@ -160,8 +154,6 @@ function makeTomb({
 		stone: Array.from({ length: cellCount }, (_, i) => stone.includes(i)),
 		// The chip is implied by the party: one past the furthest slot that is still an aspect or a stone.
 		chip: Math.max(-1, ...draft.map((entry) => entry.cell), ...stone) + 1,
-		reserveHeld: true,
-		trueBoss: false,
 		score: null,
 		armed: [],
 		itemWindow: null,
@@ -3332,105 +3324,6 @@ describe('the dwarf’s constitution', () => {
 		expect(dwarf.game.cells.length).toBe(other.game.cells.length + 1);
 		// the party is still four cards in the first four cells
 		expect(dwarf.draft).toHaveLength(4);
-	});
-});
-
-describe('the reserve pocket', () => {
-	test('the star is held until the right-most cell is used, and not given back', () => {
-		const state = makeTomb({ columns: [['2C'], ['3D']], cells: ['5C', '5D', '5H'] });
-		expect(reserveCell(state)).toBe(6);
-		expect(reserveHeld(state)).toBe(true);
-
-		// a card parked a pocket short of it costs nothing
-		const beside = tombMove(state, cascade(0), cell(5))!;
-		expect(reserveHeld(beside)).toBe(true);
-
-		const used = tombMove(state, cascade(0), cell(6))!;
-		expect(reserveHeld(used)).toBe(false);
-
-		// taking the card out again does not hand the star back: the pocket was borrowed from
-		const away = tombMove(used, cell(6), cascade(1))!;
-		expect(reserveHeld(away)).toBe(false);
-	});
-
-	test('a dwarf slides the star out with the extra pocket', () => {
-		const state = makeTomb({ columns: [['2C']], cells: ['5C'], cellCount: 8 });
-		expect(reserveCell(state)).toBe(7);
-	});
-
-	test('the true wins are the ordinary wins with the star still up', () => {
-		const deck = initializeDeckOfCards().map((card) => shorthandCard(card));
-		const bared = makeTomb({ columns: [], foundations: deck, boss: 'KS' });
-		expect(trueClear(bared)).toBe(true);
-
-		const borrowed = { ...bared, reserveHeld: false };
-		expect(trueClear(borrowed)).toBe(false);
-	});
-
-	test('a clean boss kill is earned at the kill and kept through a borrowed pocket', () => {
-		const draft: DraftCard[] = [{ cell: 0, role: 'kin', id: '8C', suit: 'clubs', name: 'Elf', text: '' }];
-		const state = makeTomb({
-			columns: [['KH'], ['5D']],
-			cells: ['8C', '9C', '7C'],
-			foundations: ['QH', 'KS', 'KD', 'JC'],
-			// the boss kill wants a heart and Terrify's; the third pocket is the spare the rules hold back
-			draft,
-			boss: 'KH',
-		});
-		expect(trueBossKill(state)).toBe(false);
-
-		const slain = attackWith(state, cascade(0))!;
-		expect(bossSlain(slain)).toBe(true);
-		expect(trueBossKill(slain)).toBe(true);
-
-		// spending the pocket after the kill cannot un-earn it: it only costs the third step
-		const spent = tombMove(slain, cascade(1), cell(6))!;
-		expect(reserveHeld(spent)).toBe(false);
-		expect(trueBossKill(spent)).toBe(true);
-	});
-
-	test('a boss killed with the pocket already spent earns nothing', () => {
-		const draft: DraftCard[] = [{ cell: 0, role: 'kin', id: '8C', suit: 'clubs', name: 'Elf', text: '' }];
-		const state = makeTomb({
-			columns: [['KH'], ['5D']],
-			cells: ['8C', '9C'],
-			foundations: ['QH', 'KS', 'KD', 'JC'],
-			draft,
-			boss: 'KH',
-		});
-		const parked = tombMove(state, cascade(1), cell(6))!;
-		const slain = attackWith(parked, cascade(0))!;
-
-		expect(bossSlain(slain)).toBe(true);
-		expect(trueBossKill(slain)).toBe(false);
-	});
-
-	test('gold pays one, two or three, and the score reads past a hundred', () => {
-		const gold = (state: TombState) => tombGold(state);
-		// a fresh deal pays face value
-		const opening = makeTomb({ columns: [], cells: ['2C'], boss: 'KS' });
-		expect(goldMultiplier(opening)).toBe(1);
-		expect(goldScore(opening)).toBe(gold(opening));
-
-		// a true boss kill doubles whatever the tomb still owes
-		const killed: TombState = { ...opening, trueBoss: true };
-		expect(goldMultiplier(killed)).toBe(2);
-		expect(goldScore(killed)).toBe(gold(opening) * 2);
-
-		// a bare tomb with the pocket intact pays three, and reads three hundred of a hundred
-		const deck = initializeDeckOfCards().map((card) => shorthandCard(card));
-		const clean = makeTomb({ columns: [], foundations: deck, boss: 'KS' });
-		expect(goldMultiplier(clean)).toBe(3);
-		expect(goldScore(clean)).toBe(GOLD_TOTAL * 3);
-
-		// the same tomb with the pocket spent after a clean kill stops at two hundred, not three
-		const borrowed: TombState = { ...clean, reserveHeld: false, trueBoss: true };
-		expect(goldMultiplier(borrowed)).toBe(2);
-		expect(goldScore(borrowed)).toBe(GOLD_TOTAL * 2);
-
-		// and spent before the kill it is an ordinary score
-		const plain: TombState = { ...clean, reserveHeld: false };
-		expect(goldMultiplier(plain)).toBe(1);
 	});
 });
 

@@ -63,8 +63,6 @@ function makeState({
 		wounded: Array.from({ length: 7 }, () => 0),
 		won: false,
 		died: false,
-		reserveHeld: true,
-		trueBoss: false,
 		score: null,
 		armed: [],
 		itemWindow: null,

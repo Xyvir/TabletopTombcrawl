@@ -48,8 +48,6 @@ export interface StateSnapshot {
 	wounded: number[];
 	won: boolean;
 	died: boolean;
-	reserveHeld: boolean;
-	trueBoss: boolean;
 	score: number | null;
 	armed: TombState['armed'];
 	itemWindow: { cell: number; role: DraftCard['role']; suit: Card['suit']; takes: RestockTakes } | null;
@@ -94,8 +92,6 @@ export function snapshotState(state: TombState): StateSnapshot {
 		wounded: [...state.wounded],
 		won: state.won,
 		died: state.died,
-		reserveHeld: state.reserveHeld,
-		trueBoss: state.trueBoss,
 		score: state.score,
 		armed: state.armed.map((arm) => ({ ...arm })),
 		itemWindow: state.itemWindow ? { ...state.itemWindow } : null,
@@ -147,8 +143,6 @@ export function restoreState(snapshot: StateSnapshot): TombState {
 		wounded: [...snapshot.wounded],
 		won: snapshot.won,
 		died: snapshot.died,
-		reserveHeld: snapshot.reserveHeld,
-		trueBoss: snapshot.trueBoss,
 		score: snapshot.score,
 		armed: (snapshot.armed ?? []).map((arm) => ({ ...arm })),
 		itemWindow: snapshot.itemWindow ? { ...snapshot.itemWindow } : null,

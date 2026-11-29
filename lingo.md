@@ -81,19 +81,6 @@ Gorgon (clubs, petrify), Mana Wraith (diamonds, nullify). The four hazards are p
 that name a rule are written as the verb it performs: a zombie terrifies, a gorgon petrifies, a bandit burglarizes and a
 mana wraith nullifies. Where one is named on its own — a status line, a heading — it keeps its capital.
 
-The right-most free cell is the **reserve pocket**, marked with a gold star: it takes cards like any other, but the
-star goes out for the rest of the deal the first time anything sits in it. Finishing with it up is the optional
-third win — a **true boss kill**, or a **true clear tomb** — and the end of a crawl says so in those words. It is
-never required, and it changes no rule.
-
-Its own tooltip is a riddle rather than a rule — *Keep this pocket empty, and the tomb tells the truth.* — because the
-star is the only place the word "true" is not already on screen; the answer is the end-of-crawl line, which says it.
-
-It does pay: a true boss kill is **×2** gold for the rest of the crawl, a true clear tomb **×3**, and since a bare
-tomb is a hundred, the score reads past a hundred — 200% for the boss's way and 300% for the whole tomb. A clean kill
-and then the pocket spent only ever caps at 200%: what the kill earned is kept, the third step is not. An ordinary
-win is still a plain 100%.
-
 The tomb you are in is named for its type and its monster, never for its boss: Barrow of Bandits (spades),
 Ziggurat of Zombies (hearts), Grotto of Gorgons (clubs), Warren of Wraiths (diamonds), and Dungeon of Darkness (?) for a
 deal whose suit is not known yet. The status bar carries that name; the boss keeps its own name in the tooltip

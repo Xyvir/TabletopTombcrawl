@@ -579,27 +579,6 @@ img {
 }
 
 /*
- * The reserve pocket's star: the optional third win, tucked into the right-most free cell's own upper corner. It can
- * sit inside the cell because it only ever shows while the cell is empty — the first card in spends the star for the
- * rest of the deal — so there is nothing there to obscure it. It is not a rule: the cell takes cards like any other.
- *
- * It is drawn rather than typed. A font's ★ carries its own weight, its own outline and its own floor on size,
- * and at this size that read as a fuzzy character rather than a star; a five-point polygon is solid fill at any
- * scale and drops with the rest of the marks when the pocket is spent.
- */
-.slot .reserve {
-	position: absolute;
-	right: calc(var(--col-w) * 0.1);
-	top: calc(var(--col-w) * 0.1);
-	width: calc(var(--col-w) * 0.16);
-	aspect-ratio: 1;
-	background: #ffd95e;
-	clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-	pointer-events: none;
-	z-index: 4;
-}
-
-/*
  * The Hero Chip: a poker chip wedged in the gap between the last hero aspect and the first
  * plain pocket. Its track is the boundary between them, so it walks one slot left each time an
  * aspect converts. The last conversion leaves it at index 0 — the left edge of the party's first
@@ -2079,15 +2058,6 @@ body:has(.card.dragging) .cells.tomb .chip {
 	white-space: nowrap;
 }
 
-/* The multiplier is a badge beside the number, not part of it: the gold stays the gold, ×2 says what it pays. */
-.tombhud .score .mult {
-	margin-left: 0.25em;
-	padding: 0 0.26em;
-	border-radius: 3px;
-	background: rgba(255, 217, 94, 0.2);
-	font-size: 0.88em;
-}
-
 /*
  * A phone's status line is one row, never two.
  *
@@ -2117,15 +2087,14 @@ body:has(.card.dragging) .cells.tomb .chip {
 		white-space: nowrap;
 	}
 
-	/* Gold is the one reading that grows as the crawl pays out, so it keeps its own width and its badge
-	   on one line. The /100 and the percentage repeat the same figure — a desktop convenience — and give
-	   way here so the number itself never has to. */
+	/* Gold is the one reading that grows as the crawl pays out, so it keeps its own width on one line.
+	   The /100 repeats the same figure — a desktop convenience — and gives way here so the number
+	   itself never has to. */
 	.tombhud .score {
 		flex: 0 0 auto;
 	}
 
-	.tombhud .score .out-of,
-	.tombhud .score .pct {
+	.tombhud .score .out-of {
 		display: none;
 	}
 }
@@ -2332,34 +2301,6 @@ body:has(.card.dragging) .cells.tomb .chip {
 	margin-top: 0.35rem;
 	font-size: 0.78rem;
 	opacity: 0.75;
-}
-
-/* The delver's own reckoning: the number reads first, the word under it says what it counts. */
-.win .win-figures {
-	display: flex;
-	gap: 2.6rem;
-	margin-top: 0.3rem;
-}
-
-.win .win-figures .fig {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 0.1rem;
-}
-
-.win .win-figures .n {
-	font-size: 2.6rem;
-	font-weight: 700;
-	line-height: 1;
-	font-variant-numeric: tabular-nums;
-}
-
-.win .win-figures .k {
-	font-size: 0.62rem;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	opacity: 0.6;
 }
 
 /* What the machines managed on the same party, set under the delver's own line. */

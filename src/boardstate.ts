@@ -291,7 +291,6 @@ export function decodeBoard(text: string): TombState | null {
 		CLAUSES.dwarfConstitution &&
 		kin?.name === 'Dwarf' &&
 		game.cells.length >= DRAFT_CELL_COUNT + FREE_CELL_COUNT.med;
-	const reserveHeld = !game.cells[game.cells.length - 1];
 	// The chip's mark is implied: the deal set it right of the party, and only a conversion moves it, so it is
 	// one past the furthest slot that is still an aspect or a bandit's stone.
 	const shut = stone.flatMap((shut, cell) => (shut ? [cell] : []));
@@ -314,13 +313,11 @@ export function decodeBoard(text: string): TombState | null {
 		wounded,
 		won: false,
 		died: false,
-		reserveHeld,
-		trueBoss: false,
 		score: null,
 		armed: [],
 		itemWindow: null,
 		pickpocket: null,
 		synthetic: null,
 	};
-	return { ...state, trueBoss: reserveHeld && bossSlain(state) };
+	return state;
 }

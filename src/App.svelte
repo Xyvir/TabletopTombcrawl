@@ -73,16 +73,11 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		FREE_CELL_COUNT,
 		TOMB_RULES,
 		GOLD_TOTAL,
-		goldMultiplier,
-		goldScore,
 		goldValue,
 		tombGold,
-		reserveCell,
 		draftAbility,
 		isDualcastItem,
 		stoneCell,
-		trueBossKill,
-		trueClear,
 		disarm,
 		hp,
 		draftAt,
@@ -922,10 +917,6 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	 * price and the count is a guess — the bar owns up to that and reads ? of a hundred.
 	 */
 	const tombGoldShown = $derived(tomb && !tomb.bossId ? '?' : `${tombGoldNow}`);
-	/** What gold pays here: twice after a true boss kill, three times for a bare tomb with the pocket intact. */
-	const tombMult = $derived(tomb ? goldMultiplier(tomb) : 1);
-	/** The scored reading, so a clean crawl can read past a hundred. */
-	const tombScoreNow = $derived(tomb ? goldScore(tomb) : 0);
 	const dragIds = $derived(new Set(drag?.cards ?? []));
 	/**
 	 * The end-of-crawl reckoning. A finished crawl is read back as four numbers (moves, gold, and whether the
@@ -934,14 +925,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	 */
 	const endMoves = $derived(recordedSteps.length);
 	const endGold = $derived(tomb ? tombGoldNow : 0);
-	const endMult = $derived(tomb ? tombMult : 1);
-	/** Out of a hundred, so the multiplier is what carries a win past a hundred percent. */
-	const endPercent = $derived(Math.round((tomb ? tombScoreNow : 0)));
 	const endCleared = $derived(tomb ? tombPar(tomb) === 0 : false);
 	const endBoss = $derived(tomb ? bossSlain(tomb) : false);
-	/** The optional third win: the same result with the reserve pocket never used. */
-	const endTrueClear = $derived(tomb ? trueClear(tomb) : false);
-	const endTrueBoss = $derived(tomb ? trueBossKill(tomb) : false);
 	/** The crawl ended on a blow the party could not afford: the reckoning says how the delver went. */
 	const endDied = $derived(tomb ? tomb.died : false);
 	// The crawl only deals one track: reading it off the board miskeys Dwarf crawls the same way the
@@ -3076,10 +3061,6 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 						? `Stone pocket — Constitution is off while the Dwarf is face down.${
 								card ? ' The card in it still plays out, but nothing can move into the pocket.' : ''
 							}`
-						: tomb && !card && i === reserveCell(tomb) && tomb.reserveHeld
-						// The starred pocket says nothing about gold or multipliers: it is a riddle, and the answer is
-						// the word "true" in the end-of-crawl line.
-						? 'Keep this pocket empty, and the tomb tells the truth.'
 						: wounded
 							? `Wounded ${wounded.rank} of ${wounded.suit} — face down. ${
 									tomb && woundedCanGoHome(tomb)
@@ -3178,11 +3159,6 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 					>
 						{#if slaying && shotAt(tomb, location)}{@render bolt()}{:else}{@render swords()}{/if}
 					</span>
-					{#if tomb && i === reserveCell(tomb) && tomb.reserveHeld && !stone}
-						<!-- The reserve pocket: the optional third win, and nothing more. It goes out the moment a card
-						     sits here, and it never comes back. -->
-						<span class="reserve" aria-hidden="true"></span>
-					{/if}
 					{#if entry}
 						<!--
 							A spent aspect leaves the way it arrived, in reverse: the label fades and the ribbon
@@ -3266,8 +3242,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			</button>
 			<span
 									class="score"
-					title={`Gold: every card that goes home pays a flat price — a rat one, a boss-suit minion two, a General five, and the boss twenty-five whether or not it has been uncovered. A bare tomb is exactly a hundred, so the gold is also the percentage cleared.${tomb && !tomb.bossId ? ' The boss king is still under the fog, so the tomb\'s suit is unknown and no card is priced yet: the count reads ? until it is uncovered.' : ''}${tombMult > 1 ? ` A true boss kill pays ×${tombMult === 3 ? 3 : 2}, kept for the rest of the crawl; this one scores ${tombScoreNow}%.` : ' Leave the reserve pocket — the starred cell — untouched all deal to earn a true boss kill at ×2, and a true clear of the tomb at ×3.'}`}
-				>Gold {tombGoldShown}<span class="out-of">/{GOLD_TOTAL}</span>{#if tombMult > 1}<span class="mult">×{tombMult}</span><span class="pct"> {tombScoreNow}%</span>{/if}</span
+					title={`Gold: every card that goes home pays a flat price — a rat one, a boss-suit minion two, a General five, and the boss twenty-five whether or not it has been uncovered. A bare tomb is exactly a hundred, so the gold is also the percentage cleared.${tomb && !tomb.bossId ? ' The boss king is still under the fog, so the tomb\'s suit is unknown and no card is priced yet: the count reads ? until it is uncovered.' : ''}`}
+				>Gold {tombGoldShown}<span class="out-of">/{GOLD_TOTAL}</span></span
 				>
 			{#if probe}
 				<span
@@ -3785,24 +3761,9 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 					<span class="said">in</span>
 					<span class="fig steps"><span class="n">{endMoves}</span><span class="k">moves</span></span>
 				</div>
-				{#if endMult > 1}
-					<div class="win-figures">
-						<div class="fig"><span class="n">×{endMult}</span><span class="k">{endPercent}% score</span></div>
-					</div>
-				{/if}
 				{#if !endDied}
 					<!-- A death has no result to label and no line to compare: the numbers above are the reckoning. -->
-					<p class="win-note">
-						{endCleared
-							? endTrueClear
-								? 'true clear tomb'
-								: 'tomb cleared'
-							: endBoss
-								? endTrueBoss
-									? 'true boss kill'
-									: 'boss slain'
-								: 'no boss kill'}
-					</p>
+					<p class="win-note">{endCleared ? 'tomb cleared' : endBoss ? 'boss slain' : 'no boss kill'}</p>
 					{#if endCorpus || endProbe}
 						<!-- One benchmark line only: a recorded crawl outranks the live search, which is not even run
 						     when the seed sheet already holds an answer. -->

@@ -352,18 +352,6 @@ export interface TombState {
 	won: boolean;
 	/** The crawl ended on a blow the party could not afford: the card still went home, the delver did not. */
 	died: boolean;
-	/**
-	 * The reserve pocket — the right-most free cell — has never been occupied this deal. Set false the first time
-	 * any card sits in it and never set true again. It changes no rule: it is the optional third win, read off the
-	 * board when the crawl ends.
-	 */
-	reserveHeld: boolean;
-	/**
-	 * A true boss kill has been earned: the boss king fell while the reserve pocket was untouched. Sticky on its own,
-	 * separately from `reserveHeld`, because spending the pocket after the kill cannot un-earn a blow that was already
-	 * clean — it only costs the step from two to three. This is what the gold multiplier reads.
-	 */
-	trueBoss: boolean;
 	/** Golf total, set when the player leaves through the exit. */
 	score: number | null;
 	/** Armed abilities, one per slot: at most two, with at most one aiming spell. */
@@ -568,8 +556,6 @@ export function createTombState(
 		wounded: new Array(cellCount).fill(0),
 		won: false,
 		died: false,
-		reserveHeld: true,
-		trueBoss: false,
 		score: null,
 		constitution,
 		stone: new Array(cellCount).fill(false),
@@ -1458,8 +1444,8 @@ export function attackPreview(state: TombState, from: CardLocation, reachThrough
 	const free = hp(state);
 	// One heart has to be left standing, so a kill can spend every heart but the last. An empty free
 	// cell is not a heart until a card sits in it: it is where the track grows by one to absorb more.
-	// The reserve wants a heart held back, but only a bill can spend one: a kill that costs nothing
-	// spends nothing, so it never owes the spare heart.
+	// Only a bill can spend a heart: a kill that costs nothing spends nothing, so it never owes the
+	// spare heart.
 	const short = Math.max(0, total - free + (total > 0 ? 1 : 0));
 	const legal = short === 0;
 	const need = short ? emptyCells(state).slice(0, short) : [];
@@ -1740,18 +1726,13 @@ function settle(state: TombState, levelBefore: number): TombState {
 
 	// Nothing ends a run on its own any more: once the boss king is down the exit is on offer,
 	// and the dungeon is only left when the player takes it.
-	return noteReserve(noteTrueBoss(next));
-}
-
-/** The right-most free cell: the reserve pocket the star sits over, and where the Dwarf's extra cell lands. */
-export function reserveCell(state: TombState): number {
-	return state.game.cells.length - 1;
+	return next;
 }
 
 /**
  * A pocket Constitution opened and a wound has closed: stone for as long as the Dwarf is face down. It is the
- * right-most cell of a deal that opened one wider than the track, so it is also the reserve pocket, and
- * the crawl is the track's own size again while he is stoned. Nothing else in the game can close a
+ * right-most cell of a deal that opened one wider than the track, so the crawl is the track's own size again
+ * while he is stoned. Nothing else in the game can close a
  * pocket, which is what makes this the Dwarf's whole off-switch.
  *
  * The stone only shuts the pocket: nothing is ever moved out of it. A card already lying there stays, is
@@ -1775,58 +1756,6 @@ export function banditStone(state: TombState, cell: number): boolean {
 /** Any shut pocket: the Dwarf's while he is face down, or a bandit's for good. Nothing moves into either. */
 export function stonePocket(state: TombState, cell: number): boolean {
 	return stoneCell(state, cell) || banditStone(state, cell);
-}
-
-/**
- * Give up the reserve the moment anything sits in it. It is sticky on purpose: a card put in and taken out again
- * still ends the true win, or the pocket would be free to borrow from all deal and only be guarded at the end.
- */
-function noteReserve(state: TombState): TombState {
-	if (!state.reserveHeld || !state.game.cells[reserveCell(state)]) return state;
-	return cloneWith(state, { reserveHeld: false });
-}
-
-/** Whether the reserve pocket has never been used this deal. */
-export function reserveHeld(state: TombState): boolean {
-	return state.reserveHeld;
-}
-
-/**
- * Earn the true boss kill the first time the boss is home with the pocket still untouched. Sticky, like the reserve it
- * is named after: the kill happened when it happened.
- */
-function noteTrueBoss(state: TombState): TombState {
-	if (state.trueBoss || !state.reserveHeld || !bossSlain(state)) return state;
-	return cloneWith(state, { trueBoss: true });
-}
-
-/**
- * The optional third win, one step past the boss: he fell without anything ever sitting in the reserve pocket.
- * It changes no rule and is never required — the crawl is won either way; this records that it was done the hard
- * way, and it is what doubles the pay.
- */
-export function trueBossKill(state: TombState): boolean {
-	return state.trueBoss;
-}
-
-/** The optional third win, all the way: a bare tomb with the reserve pocket untouched. */
-export function trueClear(state: TombState): boolean {
-	return state.reserveHeld && tombPar(state) === 0;
-}
-
-/**
- * What gold pays on this board: one ordinarily, two after a true boss kill — kept for the rest of the crawl, so using
- * the pocket afterwards only costs the third step rather than the second — and three for a bare tomb with the pocket
- * untouched. That makes the score read past a hundred: the boss's way is 200%, the whole tomb the hard way 300%.
- */
-export function goldMultiplier(state: TombState): number {
-	if (trueClear(state)) return 3;
-	return state.trueBoss ? 2 : 1;
-}
-
-/** The scored gold: what has gone home, times the multiplier. A clean tomb reads three hundred of a hundred. */
-export function goldScore(state: TombState): number {
-	return tombGold(state) * goldMultiplier(state);
 }
 
 /** A court card: the face cards, which a ranged shot cannot see past. */
@@ -1885,7 +1814,7 @@ export function revealFaceDown(state: TombState, location: CardLocation): TombSt
 		}
 	}
 
-	return spendArmedItem(closeItemWindow(noteReserve(noteTrueBoss(next))));
+	return spendArmedItem(closeItemWindow(next));
 }
 
 /**

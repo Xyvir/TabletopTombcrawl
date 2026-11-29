@@ -526,26 +526,6 @@ the move, each leaving the other's exhaustion alone. `armed` is a list, and `abi
 second aim or a third arm. Suite green at 2550, all 258 transcripts replay, and three pinning tests
 cover the two pairs and the gate.
 
-## The reserve pocket (adopted)
-
-The right-most free cell — the Dwarf's extra one when he is in the party, since `reserveCell()` reads the track's own
-length — is the **reserve pocket**, marked with a small gold star. It is not a rule: any card can go in it. What it
-buys is an optional third win. If nothing has ever sat there, a boss kill reads **true boss kill** and a bare tomb
-reads **true clear tomb** in the end-of-crawl panel; the ordinary win is unaffected, and the star is the only thing
-that tells the player a rule they agreed to is still live.
-
-The flag is sticky and lives on `TombState.reserveHeld`, set false by `noteReserve()` inside `settle()` and
-`revealFaceDown()` — the two funnels every move passes through. Sticky matters: a card put into the pocket and taken
-out again still ends the true win, or the pocket could be borrowed from all deal and only be guarded at the end. It
-changes no legality, so no stored line moved, and `reserveHeld` is deliberately not part of any solver key — two
-positions that differ only in the star are the same position to the search.
-
-The star pays. A **true boss kill** multiplies gold by ×2 for the rest of the crawl and a **true clear tomb** by ×3, so
-the bar reads past a hundred — 200% and 300% on the same hundred-gold table. `goldMultiplier`/`goldScore` are the
-scored reading; `TombState.trueBoss` is the earned flag, set by `noteTrueBoss()` inside the same two funnels. It is
-sticky and separate from `reserveHeld` on purpose: spending the pocket after a clean kill costs the third step, not
-the second, so a clean kill followed by a bare tomb reads 200% and never 300%.
-
 ## Gold is a flat table (adopted)
 
 The bar counts gold, and gold is arithmetic a player can do in their head: **a rat one, a boss-suit minion two, a

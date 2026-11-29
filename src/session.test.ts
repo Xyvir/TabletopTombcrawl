@@ -21,8 +21,6 @@ describe('the saved crawl', () => {
 		expect(back.exhausted).toEqual(dealt.exhausted);
 		expect(back.draft).toEqual(dealt.draft);
 		expect(back.bossId).toBe(dealt.bossId);
-		expect(back.reserveHeld).toBe(dealt.reserveHeld);
-		expect(back.trueBoss).toBe(dealt.trueBoss);
 		// The board itself, drawn the same way: columns, pockets and the graves are all read off the game.
 		expect(encodeBoard(back)).toBe(encodeBoard(dealt));
 		expect(back.game.tableau.map((pile) => pile.map((card) => shorthandCard(card)))).toEqual(
