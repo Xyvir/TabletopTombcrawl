@@ -8,11 +8,11 @@ import { LAYOUT_STORE, openTombcrawlDb } from './db';
 export type LayoutStatus = 'boss' | 'clear';
 
 export interface LayoutRecord {
-	/** `difficulty:loadout`, because one party has a different result at each track size. */
+	/** `difficulty:loadout`, so a mark read back still names the track and party it was earned on. */
 	id: string;
 	/** The four drafted suits in role order, e.g. `hcds` — the same key the corpus uses. */
 	loadout: string;
-	/** The track the result was earned on: a hard clear is a different claim from a med one. */
+	/** The track the result was earned on: always med, kept so an old mark still reads. */
 	difficulty: string;
 	status: LayoutStatus;
 	seed: number;

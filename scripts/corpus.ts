@@ -39,7 +39,7 @@ interface Entry {
 }
 
 const mode = process.env.MODE ?? 'plan';
-const difficulty = (process.env.DIFFICULTY ?? 'med') as Difficulty;
+const difficulty: Difficulty = 'med';
 /** A boss kill is the bar for the first corpus; a full clear is a bonus it may turn up on the way. */
 const goal = (process.env.GOAL ?? 'boss') as 'boss' | 'clear';
 /**
@@ -488,7 +488,7 @@ if (mode === 'merge') {
 	// another fifty moves, which is the harder board and the one worth putting in front of a player. The solver's
 	// own best line per goal still lives in `found`, so nothing is lost by showing the longer seed on the square.
 	const rank = (entry: Entry) => (entry.goal === 'clear' ? 0 : 1);
-	// A party is one key per track: its med seed says nothing about its hard one, so the two sit side by side.
+	// One entry per party: a single claim per loadout.
 	const keyOf = (entry: Entry) => `${entry.difficulty ?? 'med'}|${entry.loadout}`;
 	/**
 	 * Rows a rule change has retired. A sweep that cannot re-prove a win has not proved it lost, so the seed
@@ -510,45 +510,21 @@ if (mode === 'merge') {
 			.filter((row) => (row.difficulty ?? 'med') === difficulty)
 			.map((row) => [`${row.difficulty ?? 'med'}|${row.loadout}`, row])
 	);
-	// Only the shipped track is published as a square. A hard row would sit in the trellis as a second
-	// seed for the same party, so the squares stay med whatever a shard left on disk says — but the hard
-	// rows are not thrown away: they are a proof of the deal, they name a second goal on a seed, and the
-	// merge keeps every one of them in `proved` below.
+	// Only rows on the only track count: a shard written under retired rules may name another cell
+	// count, so the squares stay med whatever a shard left on disk says.
 	// Only the demoted seed goes: a win on any other seed of that party is fresh evidence and stays live.
 	const liveAny = all.filter((entry) => !demotedSeeds.has(demotedSeed(entry)) && proved(entry));
 	const live = liveAny.filter((entry) => (entry.difficulty ?? 'med') === difficulty);
-	/**
-	 * Which seeds also fall on another track, and how well. A seed that wins at hard is the seed worth putting
-	 * on the square: the deal is probably the gentler one, and it carries two goals instead of one. Kept by party
-	 * and seed, because a hard win proves the party it was played with and not every party the seed can deal.
-	 *
-	 * It is a tiebreak, not an override: a med clear still beats a med boss kill on a hard-winnable seed, since
-	 * the square makes a claim about this track first.
-	 */
-	const elsewhere = new Map<string, number>();
-	for (const entry of liveAny) {
-		if ((entry.difficulty ?? 'med') === difficulty) continue;
-		const key = `${entry.loadout}|${entry.seed}`;
-		const held = elsewhere.get(key) ?? 9;
-		if (rank(entry) < held) elsewhere.set(key, rank(entry));
-	}
 	// A demoted square keeps the seed it was demoted on, so the placeholder is the same deal with no claim.
 	const retiredSeeds = new Map<string, Entry>();
 	for (const entry of all)
 		if ((entry.difficulty ?? 'med') === difficulty && (!proved(entry) || demotedSeeds.has(demotedSeed(entry))))
 			retiredSeeds.set(keyOf(entry), entry);
-	/** Where a party has a win on another track, this is how good it was: a clear ahead of a boss kill, then nothing. */
-	const otherTrack = (entry: Entry) => elsewhere.get(`${entry.loadout}|${entry.seed}`) ?? 9;
 	const unique = new Map<string, Entry>();
 	for (const entry of live) {
 		const key = keyOf(entry);
 		const held = unique.get(key);
-		if (
-			!held ||
-			rank(entry) < rank(held) ||
-			(rank(entry) === rank(held) && otherTrack(entry) < otherTrack(held)) ||
-			(rank(entry) === rank(held) && otherTrack(entry) === otherTrack(held) && entry.moves > held.moves)
-		) {
+		if (!held || rank(entry) < rank(held) || (rank(entry) === rank(held) && entry.moves > held.moves)) {
 			unique.set(key, entry);
 		}
 	}
@@ -556,7 +532,7 @@ if (mode === 'merge') {
 	// kill and a bare tomb are different claims, so the trellis keeps both rather than one per party.
 	type Proofs = Partial<Record<'boss' | 'clear', { seed: number; moves: number }>>;
 	const found: Record<string, Partial<Record<string, Proofs>>> = {};
-	for (const entry of liveAny) {
+	for (const entry of live) {
 		const level = entry.difficulty ?? 'med';
 		const achieved = entry.goal === 'clear' ? 'clear' : 'boss';
 		const held = found[entry.loadout]?.[level]?.[achieved];
@@ -567,13 +543,12 @@ if (mode === 'merge') {
 		};
 	}
 	/**
-	 * Every win on disk, at whichever track it was found, so nothing solvable is dropped. The trellis shows one
-	 * square per party and the sweeps only search the shipped track, but a hard seed is still a deal with a line
-	 * and a date behind it: that record is what makes a preference for another seed reviewable later.
+	 * Every win on disk, so nothing solvable is dropped: a seed whose shard row is gone is still a
+	 * solvable deal worth keeping.
 	 */
 	const provedRows = (() => {
 		const best = new Map<string, Entry>();
-		for (const entry of liveAny) {
+		for (const entry of live) {
 			const key = `${entry.difficulty ?? 'med'}|${entry.seed}`;
 			const held = best.get(key);
 			if (!held || rank(entry) < rank(held) || (rank(entry) === rank(held) && entry.moves < held.moves)) {

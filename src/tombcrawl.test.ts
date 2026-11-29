@@ -97,7 +97,7 @@ interface Setup {
 	exhausted?: number[];
 	wounded?: number[];
 	boss?: string;
-	/** Size of the deal: 7 pockets on the baseline, 6 on a legacy hard deal. */
+	/** Size of the deal: 7 pockets on the only track. */
 	cellCount?: number;
 	/** The extra pocket Constitution opened: the deal was dealt one wider than the track. */
 	constitution?: boolean;
@@ -420,12 +420,9 @@ describe('conversion order', () => {
 	beforeEach(() => Object.assign(CLAUSES, LEGACY_CLAUSES));
 
 	test('the chip starts between the party and the plain free cells', () => {
-		const med = createTombState(4242, FREE_CELL_COUNT.med);
-		const hard = createTombState(4242, FREE_CELL_COUNT.hard);
-		[med, hard].forEach((state) => {
-			expect(chipBoundary(state)).toBe(4);
-			expect(convertibleCell(state)).toBe(3);
-		});
+		const state = createTombState(4242, FREE_CELL_COUNT.med);
+		expect(chipBoundary(state)).toBe(4);
+		expect(convertibleCell(state)).toBe(3);
 	});
 
 	test('only the item beside the chip may leave its slot', () => {
@@ -1358,28 +1355,19 @@ describe('tombcrawl deal and draft', () => {
 		});
 	});
 
-	test('fewer free cells never touch the deal', () => {
-		const med = createTombState(1234, FREE_CELL_COUNT.med);
-		const hard = createTombState(1234, FREE_CELL_COUNT.hard);
+	test('the deal is the seed alone', () => {
+		const state = createTombState(1234, FREE_CELL_COUNT.med);
 
-		// four drafted items plus 3 / 2 free cells, and the HP pool is the whole track
-		expect([med, hard].map((state) => state.game.cells.length)).toEqual([7, 6]);
-		expect([med, hard].map(maxHp)).toEqual([7, 6]);
-		expect(hard.exhausted).toHaveLength(6);
-		expect(hard.wounded).toHaveLength(6);
+		// four drafted items plus 3 free cells, and the HP pool is the whole track
+		expect(state.game.cells.length).toBe(7);
+		expect(maxHp(state)).toBe(7);
+		expect(state.exhausted).toHaveLength(7);
+		expect(state.wounded).toHaveLength(7);
 
-		// the seed alone decides the cards, so every difficulty shows the same deal and fog
-		const layout = (state: TombState) =>
-			state.game.tableau.map((column) => column.map(shorthandCard).join(' '));
-		expect(layout(hard)).toEqual(layout(med));
-
-		[med, hard].forEach((state) => {
-			expect(state.draft.map((entry) => entry.cell)).toEqual([0, 1, 2, 3]);
-			expect(emptyCells(state)).toEqual(
-				Array.from({ length: state.game.cells.length - 4 }, (_, i) => 4 + i)
-			);
-			expect(hp(state)).toBe(4);
-		});
+		// the seed alone decides the cards and the fog
+		expect(state.draft.map((entry) => entry.cell)).toEqual([0, 1, 2, 3]);
+		expect(emptyCells(state)).toEqual([4, 5, 6]);
+		expect(hp(state)).toBe(4);
 	});
 
 	test('the boss is the first king the table reveals, not the first king dealt', () => {
@@ -1718,7 +1706,7 @@ describe('tombcrawl damage and free-cell HP', () => {
 });
 
 describe('tombcrawl a wounded card', () => {
-	// Seven slots on the baseline, six on a legacy hard deal.
+	// Seven slots on the only track.
 	const board = (cellCount: number) =>
 		makeTomb({
 			cellCount,
@@ -2116,22 +2104,15 @@ describe('tombcrawl progression rules', () => {
 				cellCount,
 			});
 		const med = board(DRAFT_CELL_COUNT + FREE_CELL_COUNT.med);
-		const hard = board(DRAFT_CELL_COUNT + FREE_CELL_COUNT.hard);
 		expect(currentLevel(med)).toBe(2);
 		expect(attackPreview(med, cascade(0)).damage).toBe(8);
-		expect(attackPreview(hard, cascade(0)).damage).toBe(8);
 	});
 
-	test('a Dwarf’s extra pocket is the easy mode, not another track', () => {
-		// seed 3 drafts a Dwarf: eight pockets on the baseline, seven on a legacy hard deal
+	test('a Dwarf’s Constitution opens an extra pocket', () => {
+		// seed 3 drafts a Dwarf: eight pockets on the only track
 		const med = createTombState(3, FREE_CELL_COUNT.med);
-		const hard = createTombState(3, FREE_CELL_COUNT.hard);
 		expect(med.draft[0].name).toBe('Dwarf');
 		expect(difficultyOf(med)).toBe('med');
-		// hard and med run the same rules, so the smaller Dwarf board reads med too
-		expect(difficultyOf(hard)).toBe('med');
-		// while a non-Dwarf legacy hard deal still reads hard
-		expect(difficultyOf(createTombState(1, FREE_CELL_COUNT.hard))).toBe('hard');
 	});
 
 	test('an off-suit king carries the club tomb’s gaze', () => {

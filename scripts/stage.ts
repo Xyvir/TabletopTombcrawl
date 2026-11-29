@@ -50,7 +50,7 @@ const only = (process.env.ONLY ?? '')
 	.map((key) => key.trim())
 	.filter(Boolean);
 
-const difficulty = (process.env.DIFFICULTY ?? 'med') as Difficulty;
+const difficulty: Difficulty = 'med';
 
 const loadoutOf = (state: TombState) =>
 	[...state.draft]

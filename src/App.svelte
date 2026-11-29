@@ -385,9 +385,9 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		keys: number;
 		entries: CorpusEntry[];
 		/**
-		 * The shortest line the solver found for each goal a party has been solved for, kept per track:
-		 * `found[key].hard.clear` is a hard clear, which a med one says nothing about. Artifacts written
-		 * before tracks were kept hold one flat record per party, read as med.
+		 * The shortest line the solver found for each goal a party has been solved for, on the only
+		 * track there is. Artifacts written before proofs were split by goal hold one flat record per
+		 * party, read as med.
 		 */
 		found?: Record<
 			string,
@@ -398,7 +398,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		>;
 		/**
 		 * Parties whose best crawl has no win yet: the furthest a search got on a seed that does match
-		 * the loadout. Kept per track, and dropped the moment a win lands on that square.
+		 * the loadout. Dropped the moment a win lands on that square.
 		 */
 		placeholders?: Record<
 			string,
@@ -463,9 +463,9 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 				.map((entry) => [entry.loadout, entry])
 		)
 	);
-	/** The square's best no-win crawl, on the track the sheet is showing. */
+	/** The square's best no-win crawl. */
 	const placeholderFor = (key: string) => corpus?.placeholders?.[key]?.[layoutDifficulty];
-	// A typed seed belongs to a square only at the track it was solved on, which is the track on screen.
+	// A typed seed belongs to a square only on the seed it was solved on.
 	const entriesBySeed = $derived(
 		new Map(
 			(corpus?.entries ?? [])
@@ -520,8 +520,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	/** What the solver has proved for the square being read out, per goal, with its shortest line. */
 	const inspectedProof = $derived.by(() => {
 		const entry = entriesByLayout.get(inspectedKey);
-		// Proofs are kept per track. Artifacts written before that was true hold the med ones flat, so a
-		// flat record is read as med rather than as a party with no proofs at all.
+		// Proofs are kept per party. Artifacts written before that was true hold one flat record, so it
+		// is read as med rather than as a party with no proofs at all.
 		const proofs = corpus?.found?.[inspectedKey] as
 			| (Partial<Record<'boss' | 'clear', { seed: number; moves: number }>> & Record<string, unknown>)
 			| undefined;
@@ -549,7 +549,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	/**
 	 * A square is cleared, boss-killed, playable (a win is known), a placeholder (a seed matches but no
 	 * win yet), or missing entirely. The placeholder is the light grey: the party is dealt, the crawl is
-	 * real, and nobody has beaten it at this track.
+	 * real, and nobody has beaten it.
 	 */
 	function layoutStatus(key: string): 'cleared' | 'boss' | 'playable' | 'placeholder' | 'missing' {
 		const held = progress.get(`${layoutDifficulty}:${key}`)?.status;
@@ -645,8 +645,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		const key = dealParty || loadoutOf(state);
 		const status: LayoutRecord['status'] | null = tombPar(state) === 0 ? 'clear' : bossSlain(state) ? 'boss' : null;
 		if (!status) return;
-		// The crawl only deals one track, so the mark is keyed by it directly: reading the track off the
-		// board miskeys Dwarf crawls, whose extra pocket looks like a whole easier track.
+		// There is only one track, so the mark is keyed by it directly: reading the size off the
+		// board miskeys Dwarf crawls, whose extra pocket looks like a wider deal.
 		const level: Difficulty = layoutDifficulty;
 		const id = `${level}:${key}`;
 		const held = progress.get(id)?.status;
@@ -933,8 +933,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	const endBoss = $derived(tomb ? bossSlain(tomb) : false);
 	/** The crawl ended on a blow the party could not afford: the reckoning says how the delver went. */
 	const endDied = $derived(tomb ? tomb.died : false);
-	// The crawl only deals one track: reading it off the board miskeys Dwarf crawls the same way the
-	// progress mark did, and the end panel would compare against the wrong tier.
+	// There is only one track: reading it off the board miskeys Dwarf crawls the same way the
+	// progress mark did, and the end panel would compare against the wrong square.
 	const endTrack: Difficulty = layoutDifficulty;
 	/** The corpus row for this party on this track, if the seed sheet has one. */
 	const endCorpus = $derived(

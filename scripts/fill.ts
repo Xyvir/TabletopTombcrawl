@@ -8,7 +8,7 @@
  *               whose crawl is this worker's are searched.
  * SHARD/SHARDS  split the range between workers, so six workers do not search the same deals.
  * BUDGET        states per search, the same gate the corpus uses so the scores read the same anywhere.
- * DIFFICULTY    med by default; a hard placeholder is a separate claim.
+ * DIFFICULTY    the track to fill (default med; the only track).
  * PER_KEY       seeds to try per party before leaving it alone (default 3).
  * OUT           corpus/fill-<shard>.json
  *
@@ -41,7 +41,7 @@ const shard = Number(process.env.SHARD ?? 0);
 const shards = Number(process.env.SHARDS ?? 1);
 const budget = Number(process.env.BUDGET ?? 150_000);
 const perKey = Number(process.env.PER_KEY ?? 3);
-const difficulty = (process.env.DIFFICULTY ?? 'med') as Difficulty;
+const difficulty: Difficulty = 'med';
 const strategy = (process.env.STRATEGY ?? 'hybrid') as 'best' | 'beam' | 'dfs' | 'hybrid';
 // Which driver fills the shard. The default is the flat one every existing shard was built with; `ENGINE=two-phase`
 // fills the same seeds with the organizing-then-cashing-in driver instead, which is how the two are compared over the

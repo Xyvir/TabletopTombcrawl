@@ -84,7 +84,7 @@ CommonJS, which plain `node` cannot load by named export.
 npm run solve -- --seed 4242                # one deal, printed move by move
 npm run solve -- --seeds 1-50               # a range, one summary line each
 npm run solve -- --seed 4242 --goal boss    # stop at the boss kill instead of 100%
-npm run solve -- --seed 4242 --time 300 --nodes 2000000   # look harder
+npm run solve -- --seed 4242 --time 300 --nodes 2000000   # look deeper
 ```
 
 Each line of a printed solution is one move: what it did, then the fog, hearts, level, par and

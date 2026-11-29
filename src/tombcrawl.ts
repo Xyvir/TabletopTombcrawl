@@ -21,11 +21,10 @@ import { FreeCell } from './game/game';
 
 /** The drafted party always fills the first four cells, one per role. */
 export const DRAFT_CELL_COUNT = 4;
-/** Free cells past the party: the difficulty knob, and the size of the HP track. */
-/** Free pockets beside the four drafted ones: three on the baseline, two on a legacy hard deal. */
-export const FREE_CELL_COUNT: Record<Difficulty, number> = { med: 3, hard: 2 };
-/** The baseline and its legacy harder deal. Easy is retired; the Dwarf's extra pocket is the easy mode. */
-export type Difficulty = 'med' | 'hard';
+/** Free pockets beside the four drafted ones: three on the only track, and the size of the HP track. */
+export const FREE_CELL_COUNT: Record<Difficulty, number> = { med: 3 };
+/** The only track; the Dwarf's Constitution opens the crawl one pocket wider. */
+export type Difficulty = 'med';
 /** The default track: four drafted items and three free cells. */
 export const TOMB_CELL_COUNT = DRAFT_CELL_COUNT + FREE_CELL_COUNT.med;
 export const TOMB_CASCADE_COUNT = 8;
@@ -49,8 +48,7 @@ export const TOMB_RULES = {
 	 *
 	 * Zero on the baseline: a card over a lagging level costs its whole rank, so a king you cannot
 	 * afford is a wall rather than a bill, and some crawls may simply be unsolvable. Experiments may
-	 * set a cap; the retired easy track used two, which was the whole of the arithmetic its table
-	 * had to do.
+	 * set a cap for a gentler table.
 	 */
 	levelDamageCap: 0,
 	/**
@@ -465,7 +463,7 @@ export function dealDarkestDepths(
 
 /**
  * A deal whose party is drafted into the first four cells and leaves `freeCells` cells open. The
- * seed alone decides the cards, so the same seed deals the same board at any difficulty — with an
+ * seed alone decides the cards, so the same seed always deals the same board — with an
  * order given, the four kings open the party in that order instead, wherever the shuffle put them.
  */
 export function createTombState(
@@ -974,8 +972,7 @@ export function bossSlain(state: TombState): boolean {
 
 
 /**
- * The difficulty a state was dealt at. The track is the whole difference between the three — four
- * free cells, three or two — so its size is the rule, rather than something every state has to carry.
+ * The track a state was dealt on: med, always, whatever cell count an old board was dealt with.
  */
 /**
  * The ceiling on one blow: whatever the table is set to, which is nothing on the baseline. A capped
@@ -985,15 +982,14 @@ export function damageCapOf(state: TombState): number {
 	return TOMB_RULES.levelDamageCap;
 }
 
-export function difficultyOf(state: TombState): Difficulty {
-	// One baseline and its legacy harder deal: six pockets is hard, anything else is med. The Dwarf's
-	// extra pocket is the easy mode, not another track, so an eight-pocket Dwarf crawl reads med.
-	return state.game.cells.length === DRAFT_CELL_COUNT + FREE_CELL_COUNT.hard ? 'hard' : 'med';
+export function difficultyOf(_state: TombState): Difficulty {
+	// One track: anything dealt reads med, whatever its cell count.
+	return 'med';
 }
 
 /**
- * Whether a wounded card may still be slain straight to its foundation. Never on the baseline: the
- * wound has to be healed face up first. (Easy's one-way-out lesson is retired with the track.)
+ 	 * Whether a wounded card may still be slain straight to its foundation. Never: the wound has to be
+	 * healed face up first.
  */
 export function woundedCanGoHome(state: TombState): boolean {
 	return false;

@@ -34,7 +34,7 @@ export interface FoundLine {
 	note: string;
 }
 
-/** One file per track and seed: a party is dealt per track, so the two never collide. */
+/** One file per seed: `med-<seed>.json`, so one party's proof never collides with another's. */
 export function writeSolution(found: FoundLine) {
 	const body = {
 		seed: found.seed,

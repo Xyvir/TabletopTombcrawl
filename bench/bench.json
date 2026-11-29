@@ -12,7 +12,7 @@
 			"loadout": "hsds",
 			"goal": "boss",
 			"difficulty": "med",
-			"status": "hard",
+			"status": "stuck",
 			"moves": null,
 			"nodes": 301378,
 			"ms": 20707,

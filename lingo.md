@@ -216,6 +216,6 @@ Copy that still uses the standard name, each a one-line change:
 
 ### Kept as is
 
-- LEVEL, HP and GOLD in the HUD, and Med / Hard.
+- LEVEL, HP and GOLD in the HUD.
 - Kin, Class, Glyph, Item, and their passive / active labels.
 - The reference board's "FreeCell" name. It is an homage to the game this one is built from, not a leak.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Run the corpus sweep under a hard memory lid.
+# Run the corpus sweep under a strict memory lid.
 #
 # A sweep is the one job here that will happily take the whole machine: every worker runs a Vite module
 # runner around a solver whose frontier holds thousands of boards, and four of them at once is enough to

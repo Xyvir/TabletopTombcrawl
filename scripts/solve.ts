@@ -49,10 +49,6 @@ function parse(argv: string[]): Options {
 				i++;
 				break;
 			}
-			case '--difficulty':
-				options.difficulty = value === 'hard' ? 'hard' : 'med';
-				i++;
-				break;
 			case '--goal':
 				options.goal = value === 'boss' ? 'boss' : 'clear';
 				i++;
@@ -241,7 +237,6 @@ function usage(): void {
   npm run solve -- --seed 4242 --goal boss    stop at the boss kill instead of 100%
 
 options
-  --difficulty med|hard   free cells to begin with (default med)
   --nodes N                    states to examine (default 2000000)
   --beam N                     keep N boards per ply (default 300; 0 for best-first)
   --strategy hybrid|best|beam|dfs   search order (default hybrid: beam, then best-first)

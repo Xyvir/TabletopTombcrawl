@@ -17,7 +17,7 @@ const seeds = (process.env.SEEDS ?? '154116,2769,12,4')
 	.filter((seed) => Number.isFinite(seed));
 const budget = Number(process.env.BUDGET ?? 150_000);
 const goal = (process.env.GOAL ?? 'clear') as Goal;
-const difficulty = (process.env.DIFFICULTY ?? 'med') as Difficulty;
+const difficulty: Difficulty = 'med';
 const split = process.env.SPLIT ? Number(process.env.SPLIT) : undefined;
 const engines = (process.env.ENGINES ?? 'flat,two-phase,fallback').split(',') as SolverEngine[];
 // The organizing pass's two prices are what a two-phase run is really being asked about, so they can be swept here.

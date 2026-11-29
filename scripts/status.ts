@@ -82,8 +82,8 @@ const linedProofs = (): Set<string> => {
 	const proofs = new Set<string>();
 	if (!existsSync(LINES)) return proofs;
 	for (const name of readdirSync(LINES)) {
-		const found = /^(med|hard)-(\d+)\.json$/.exec(name);
-		if (found) proofs.add(`${found[1]}|${found[2]}`);
+		const found = /^med-(\d+)\.json$/.exec(name);
+		if (found) proofs.add(`med|${found[1]}`);
 	}
 	return proofs;
 };

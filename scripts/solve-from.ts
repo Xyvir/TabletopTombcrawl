@@ -14,7 +14,6 @@
  * does not replay, this walks the legal moves that lift exactly that card and match the row's numbers,
  * so the board is recovered and proved against every row rather than guessed.
  *
- *   DIFFICULTY  med|hard (default med)
  *   GOAL        clear|boss (default clear)
  *   ENGINE      flat|two-phase|fallback|plan|modes (default flat)
  *   BUDGET      states to examine (default 200000)
@@ -53,7 +52,7 @@ if (!file) {
 }
 
 const seed = Number(process.env.SEED ?? 1);
-const difficulty = process.env.DIFFICULTY === 'hard' ? 'hard' : 'med';
+const difficulty = 'med';
 const goal: Goal = process.env.GOAL === 'boss' ? 'boss' : 'clear';
 const engine = (process.env.ENGINE ?? 'flat') as SolverEngine;
 const nodes = Number(process.env.BUDGET ?? 200_000);

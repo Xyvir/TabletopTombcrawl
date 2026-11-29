@@ -39,9 +39,8 @@ export function openTombcrawlDb(): Promise<IDBDatabase> {
 				return;
 			}
 			if (event.oldVersion >= 2) return;
-			// Version 1 keyed a result by its party alone, which cannot tell a med win from a hard one.
-			// The store is rebuilt around `id` and every old row is carried over as a med result, since that
-			// is the track the app played before this existed.
+			// Version 1 keyed a result by its party alone. The store is rebuilt around `id` and every
+			// old row is carried over as a med result, since that is the only track the app has played.
 			//
 			// The rows are read first and written back only once the old store is gone: a handle to a
 			// deleted store throws on `openCursor`, and an exception in here aborts the whole upgrade —

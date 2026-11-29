@@ -39,7 +39,7 @@ terminal, and do not leave a chat-owned PTY copy of it running.
 
 ## Sweeps run under three quarters of the machine
 
-`scripts/sweep.sh` puts a hard lid on a batch: `MEM_MB` defaults to **three quarters (75%) of physical RAM**,
+`scripts/sweep.sh` puts a memory lid on a batch: `MEM_MB` defaults to **three quarters (75%) of physical RAM**,
 split evenly between `WORKERS` as `--max-old-space-size`, so four workers on an 8GB machine take 1.5GB apiece and a
 worker that overruns its share dies with an out-of-memory error instead of dragging the desktop down. The lid is per
 batch, so two sweeps running at once have to split the budget by hand (`MEM_MB=3012` each on an 8GB box) rather than
@@ -54,15 +54,15 @@ has not produced, which makes it a baseline to refine the solver against, not ju
    `par 0 100.0% · 136 moves`), and the party from the `draft`/party line — the loadout is one letter per
    role in draw order (kin, class, glyph, consumable).
 2. Check the seed really deals that party before recording anything:
-   `createTombState(seed, FREE_CELL_COUNT[track])` and read the four drafted suits. A log played under
+   `createTombState(seed, FREE_CELL_COUNT.med)` and read the four drafted suits. A log played under
    older rules may deal a different board now, and the corpus is keyed by what the seed deals today.
    The header's `free cells` is `cells.length - DRAFT_CELL_COUNT`, and a **Dwarf kin** opens the crawl one
    pocket wider than the track allows (Constitution), so a med Dwarf log prints **4 free cells over 8
    pockets** instead of 3 over 7. That is the deal being right, not a rule mismatch: `createTombState(seed,
-   FREE_CELL_COUNT[track])` adds the pocket itself, so replay at the track's own count and expect the wider
-   board. Hard stays the six-pocket deal, so any wider board still reads med. Seed 519's Dwarf clear is the
-   case that raised it — a 4-free-cell header, 8 pockets in the deal, every move replayed at
-   `FREE_CELL_COUNT.med` — and reading the count as the track's 3 would have called a correct line broken.
+   FREE_CELL_COUNT.med)` adds the pocket itself, so replay at 3 and expect the wider
+   board. Seed 519's Dwarf clear is the case that raised it — a 4-free-cell header, 8 pockets in the deal,
+   every move replayed at `FREE_CELL_COUNT.med` — and reading the count as 3 would have called a correct
+   line broken.
 3. Add the row to `corpus/shard-human.json` — the merge reads every `scan-*`/`shard-*` file in `corpus/`,
    so one array holds every hand-played win. Give it the full row (`loadout`, `boss`, `seed`, `moves`,
    `difficulty`, `goal`, `party`, `at`) plus `"source": "human"`.
@@ -262,7 +262,7 @@ excluding wound-locked needs (Potion/dig/Elixir-for-glyph heal check) plus par-a
 wins move-identical but moved 3054 par 226 to 246 with 150250 and 150309 unchanged, and pricing room at 6/cell under
 a cover deficit lost 1518 and 2769 outright. The stalls are true deadlocks — no heal left anywhere in the tomb — not
 targeting errors, so there is nothing for the planner to aim at instead. A 1M plan sweep over all 66 placeholders' own seeds
-won nothing — these deals are hard, not under-searched. The engine's test replays its line
+won nothing — these deals are difficult, not under-searched. The engine's test replays its line
 move by move without asserting a win, so the arm can change the line without changing the test.
 
 The heal gate stays wound-only: a need leaves `actionable` only while its pocket is wounded, so a phase
@@ -278,7 +278,7 @@ unconditional (123-move win unreachable in 22k states with the check, found in 1
 ban at full hearts (kills 822 outright and quits 2769 at ply 30 — the clogged board's only path goes
 through the chip, so a ban just moves the quit earlier); a re-sweep of the 165 still-missing keys with the
 restored gate at boss/200k (four workers, fixed code throughout) adds exactly one win — the remainder is
-hard for the plan arm, not under-searched (1200155 burns 200k on plan/two-phase/fallback and 852k of 1M
+difficult for the plan arm, not under-searched (1200155 burns 200k on plan/two-phase/fallback and 852k of 1M
 plan without solving); a full-pocket cliff in `planScore` (−25 wins
 2769 in 115 but breaks 822/12/154116 — the cap endgame legitimately fills pockets with wound banks, so
 a room price cannot tell gridlock from banking); and broadening the due past wound-locked needs (bleeds
@@ -440,7 +440,7 @@ when the preview called the blow fatal. The cap's endgame tightens to match: fou
 and the pinned Dwarf clear no longer clears on a board with no fog — each parked carrier pays a heart on the way into
 the pocket, so the fourth pocket is a flat bank rather than the four hearts the old line counted on. The four tests
 under "the level cap" state the new arithmetic instead of the old one, and a clear now has to carry fog into the
-finish, which is the shape the rule was adopted for: the boss kill stays the road out, and the bare tomb is the hard
+finish, which is the shape the rule was adopted for: the boss kill stays the road out, and the bare tomb is the difficult
 second win.
 
 Measured on the stored lines the first time the rule went in: 95 of 150 transcripts still replay, and every one of
@@ -542,21 +542,17 @@ to gold. A deal that opens with no boss cannot reach 100 either way — four
 kings at five and forty-eight rats at one is 68 — and that was already true of par, which opened every tomb on 500
 and could only ever be paid 420 before a boss was revealed.
 
-## A seed is never thrown away, and a two-track seed is preferred
+## A seed is never thrown away
 
-The squares publish the shipped track only, but the merge keeps **every** proved seed in the artifact's `proved`
-array: one row per `track|seed`, with its party, goal, length and date. A hard win is a proof of a real deal even
-though it cannot be the square, a solution file whose shard row is gone is still a solvable seed, and a retired seed
-keeps its line in `solutions/` regardless. Nothing that is solvable gets deleted to tidy the sheet — a row that is
-not on a square today is what lets a preference be reviewed, or reversed, later.
+The merge keeps **every** proved seed in the artifact's `proved` array: one row per `track|seed`, with its
+party, goal, length and date. A solution file whose shard row is gone is still a solvable seed, and a retired
+seed keeps its line in `solutions/` regardless. Nothing that is solvable gets deleted to tidy the sheet — a row
+that is not on a square today is what lets a preference be reviewed, or reversed, later.
 
-Because the merge now reads hard rows, `found` carries them per track as well (`found[key].hard.boss`), which is
-where the trellis pane finds a party's second goal when the sheet is showing the hard tier.
+`found` carries every party's proof per goal (`found[key].med.clear`), which is where the trellis pane finds
+a party's second goal.
 
-Seed choice: a party's med row is picked by goal (a clear beats a boss kill), then by whether the **same party is also
-proved on another track** on that seed, then by the **longest** line. A seed that falls at both med and hard is likely
-the gentler deal and carries two goals, so it is the seed worth putting on the square — but the goal still leads the
-ordering, because the square is making a claim about this track first.
+Seed choice: a party's row is picked by goal (a clear beats a boss kill), then by the **longest** line.
 
 Longest, not shortest, is the whole point of the square: a short line says the solver happened to find the cheap
 route, while a long one says the deal kept paying out for another fifty moves. That is the harder board and the more
