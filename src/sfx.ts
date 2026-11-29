@@ -16,6 +16,7 @@ import disarmUrl from '../audio/disarm.ogg?url';
 import exitUrl from '../audio/exit_crawl.ogg?url';
 import kingDiesUrl from '../audio/king_dies.ogg?url';
 import levelUrl from '../audio/level_up.ogg?url';
+import lookUrl from '../audio/look.ogg?url';
 import mendUrl from '../audio/mend2.ogg?url';
 import slash1Url from '../audio/slash1.ogg?url';
 import slash2Url from '../audio/slash2.ogg?url';
@@ -38,6 +39,7 @@ export type SfxName =
 	| 'exit'
 	| 'kingDies'
 	| 'level'
+	| 'look'
 	| 'mend'
 	| 'stash'
 	| 'step'
@@ -57,6 +59,7 @@ const URLS: Record<SfxName, string> = {
 	exit: exitUrl,
 	kingDies: kingDiesUrl,
 	level: levelUrl,
+	look: lookUrl,
 	mend: mendUrl,
 	stash: stashUrl,
 	step: stepUrl,
@@ -168,8 +171,10 @@ export function playSlash() {
 export interface MoveSfx {
 	/** A card went home. */
 	homed: boolean;
-	/** Elf range used, on a buried kill or a buried dig: the bow plays over the slash or the step. */
+	/** Elf range used on a buried kill: the bow plays over the slash. Mouth kills are in reach, so they keep the plain slash. */
 	ranged: boolean;
+	/** Elf range used on a buried dig: look plays over the step. Mouth digs keep the plain step. */
+	elfDig: boolean;
 	/** A king went home, general or boss: king_dies plays over the slash. */
 	kingKilled: boolean;
 	/** The kill's clean bill: take_damage replays once per point, staggered. Aura wounds — including Petrify's extra point — sound only as hazard. */
@@ -212,6 +217,7 @@ export function playMoveSfx(f: MoveSfx) {
 	if (f.bossFound) playSfx('bossReveal');
 	if (f.leveled) playSfx('level');
 	if (f.ranged) playSfx('arrow');
+	if (f.elfDig) playSfx('look');
 	if (f.homed) playSlash();
 	if (f.kingKilled) playSfx('kingDies');
 	if (f.damage > 0) playTakeDamage(f.damage);

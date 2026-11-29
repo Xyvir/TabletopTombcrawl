@@ -1702,8 +1702,10 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			if (!at) return n;
 			return n + attackPreview(prev, at).damage;
 		}, 0);
-		// Elf range sounds on every use: a buried kill, or a buried dig. Digging is the only thing that
-		// lifts fog, so a dig under the bolt is always his shot.
+		// Elf range sounds only off the mouth: a buried kill is his bow, a buried dig is his look.
+		// Digging is the only thing that lifts fog, so a dig under the bolt is always his shot.
+		// Mouth kills and digs are in reach, so they keep the plain slash and step. shotAt already
+		// refuses the mouth, which is what keeps both defaults quiet there.
 		const rangedDig =
 			(label?.startsWith('dig') ?? false) &&
 			revealed.some((id) => {
@@ -1714,7 +1716,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			homed: homedPrev.length > 0,
 			// Generals are kings too: every king home, not just the boss, dies out loud.
 			kingKilled: homedPrev.some((card) => card.rank === 'king'),
-			ranged: homedPrev.some((card) => shotAt(prev, wasLoc.get(shorthandCard(card)) ?? null)) || rangedDig,
+			ranged: homedPrev.some((card) => shotAt(prev, wasLoc.get(shorthandCard(card)) ?? null)),
+			elfDig: rangedDig,
 			dug: label?.startsWith('dig') ?? false,
 			parked: label?.startsWith('park') ?? false,
 			stepped: (label?.startsWith('move') ?? false) || (label?.startsWith('swap') ?? false),
