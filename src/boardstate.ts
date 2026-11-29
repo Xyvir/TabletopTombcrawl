@@ -36,8 +36,8 @@ import {
  *
  * - `columns` is eight pile tokens, bottom card first; `cells` is one token per pocket, left to right.
  * - `*` before a card turns it face down: fog in a column, a wound in a pocket. `!` after a pocket's
- *   cards marks an ability already spent, and `@` alone is a pocket a bandit has shut: a stone slot holds
- *   nothing, and an empty token could not say so.
+ *   cards marks an ability already spent, and `@` alone is a pocket that is locked: the deal opens with one
+ *   shut and a bandit shuts more, and a locked slot holds nothing an empty token could say.
  * - `^` before a card marks the boss king. It is the one thing a board cannot imply: the dungeon's
  *   boss is whichever king the deal revealed first, and nothing about where the kings now stand
  *   remembers which one it was.
@@ -102,7 +102,7 @@ export function encodeBoard(state: TombState, withSeed = true): string {
 		pileText(pile.map((card) => mark(card, state.hidden.includes(shorthandCard(card)))))
 	);
 	const cells = state.game.cells.map((_, index) => {
-		// A bandit's stone: emptied and shut, and the one board fact no card can imply.
+		// A locked pocket: emptied and shut, and the one board fact no card can imply.
 		if (state.stone[index]) return STONE;
 		const stack = cellCards(state, index);
 		const wounded = state.wounded[index] ?? 0;

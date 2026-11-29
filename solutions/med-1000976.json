@@ -2,7 +2,7 @@
 	"seed": 1000976,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 83,
+	"moves": 84,
 	"loadout": "dssh",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1000001-1005000, hybrid, 25,967 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AD -> diamonds foundation",
 		"home 2S -> spades foundation",
 		"dig AH col 7 row 5",
@@ -99,6 +100,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

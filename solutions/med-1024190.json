@@ -2,7 +2,7 @@
 	"seed": 1024190,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 117,
+	"moves": 118,
 	"loadout": "sccc",
 	"party": [
 		"Dwarf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1022501-1025000, plan, 5,474 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"park 2D col 4 -> cell 8",
 		"park QH col 6 -> cell 6",
 		"dig 3S col 6 row 5",
@@ -133,6 +134,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

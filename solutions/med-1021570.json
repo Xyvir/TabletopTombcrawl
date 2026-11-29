@@ -2,7 +2,7 @@
 	"seed": 1021570,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 114,
+	"moves": 115,
 	"loadout": "dhdh",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1020001-1022500, plan, 16,619 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"park 6C col 2 -> cell 5",
 		"dig 4D col 2 row 5",
 		"park 4D col 2 -> cell 6",
@@ -130,6 +131,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

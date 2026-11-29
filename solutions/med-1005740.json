@@ -2,7 +2,7 @@
 	"seed": 1005740,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 107,
+	"moves": 108,
 	"loadout": "dddc",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 3,179 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"home AC -> clubs foundation",
 		"move 3D col 4 -> col 5",
@@ -48,14 +49,14 @@
 		"home 5C -> clubs foundation",
 		"dig 3H col 8 row 3",
 		"range 3S col 8 row 2",
-		"convert stone pocket (cell 4)",
+		"convert locked pocket (cell 4)",
 		"range 4S col 1 row 7",
-		"convert stone pocket (cell 3)",
+		"convert locked pocket (cell 3)",
 		"move TC 9D col 8 -> col 2",
 		"move 6D col 8 -> col 5",
 		"move 5S 4D col 4 -> col 5",
 		"move 5D col 6 -> col 4",
-		"convert stone pocket (cell 2)",
+		"convert locked pocket (cell 2)",
 		"home AD -> diamonds foundation",
 		"dig KC col 8 row 1",
 		"move JC cell 5 -> col 3",
@@ -119,10 +120,11 @@
 		"home QH -> hearts foundation",
 		"home KD -> diamonds foundation",
 		"park KC col 8 -> cell 2",
-		"convert stone pocket (cell 1)",
+		"convert locked pocket (cell 1)",
 		"home KS -> spades foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

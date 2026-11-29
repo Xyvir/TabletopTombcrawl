@@ -2,7 +2,7 @@
 	"seed": 1571,
 	"difficulty": "med",
 	"goal": "clear",
-	"moves": 136,
+	"moves": 137,
 	"loadout": "dcdc",
 	"party": [
 		{
@@ -31,6 +31,7 @@
 	"source": "human",
 	"note": "hand-played full clear to a bare tomb: KD stays fogged until move 126 and the last four kings are homed off three burglarize-stone converts, ending par 0 hp 0",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"park 4C col 3 -> cell 5",
 		"dig TH col 3 row 5",
 		"park TH col 3 -> cell 6",
@@ -158,12 +159,12 @@
 		"home KH -> hearts foundation",
 		"dig KD col 2 row 1",
 		"home KS -> spades foundation",
-		"convert stone pocket (cell 4)",
+		"convert locked pocket (cell 4)",
 		"home KC -> clubs foundation",
-		"convert stone pocket (cell 3)",
+		"convert locked pocket (cell 3)",
 		"home QD -> diamonds foundation",
 		"home KD -> diamonds foundation",
-		"convert stone pocket (cell 2)",
+		"convert locked pocket (cell 2)",
 		"home JC -> clubs foundation",
 		"home 8C -> clubs foundation",
 		"home 7D -> diamonds foundation"

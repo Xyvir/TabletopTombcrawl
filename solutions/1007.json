@@ -2,7 +2,7 @@
 	"seed": 1007,
 	"difficulty": "med",
 	"goal": "clear",
-	"moves": 147,
+	"moves": 148,
 	"loadout": "shhs",
 	"party": [
 		"Dwarf",
@@ -15,6 +15,7 @@
 	"source": "human",
 	"note": "hand-played full clear: a Purity drop refogs col 8 at move 125 to fund the last digs, the boss falls at move 136, and the last four converts pay the level-12 kings before the bare tomb closes",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"dig 8S col 3 row 5",
 		"move 7H col 1 -> col 3",

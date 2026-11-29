@@ -2,7 +2,7 @@
 	"seed": 3500015,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 79,
+	"moves": 80,
 	"loadout": "hscc",
 	"party": [
 		"Human",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 3,132 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home 3C -> clubs foundation",
 		"move 4S col 8 -> col 4",
 		"dig JC col 8 row 5",
@@ -95,6 +96,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

@@ -2,7 +2,7 @@
 	"seed": 800079,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 112,
+	"moves": 113,
 	"loadout": "chdd",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 28,527 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"dig 2H col 1 row 5",
 		"home 2H -> hearts foundation",
@@ -128,6 +129,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

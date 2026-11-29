@@ -2,7 +2,7 @@
 	"seed": 1005443,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 109,
+	"moves": 110,
 	"loadout": "dhhd",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1005001-1010000, hybrid, 36,130 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"move 6S col 5 -> col 3",
 		"dig JC col 5 row 5",
 		"park JC col 5 -> cell 5",
@@ -125,6 +126,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

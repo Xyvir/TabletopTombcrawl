@@ -2,7 +2,7 @@
 	"seed": 4000181,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 132,
+	"moves": 133,
 	"loadout": "sdsd",
 	"party": [
 		"Dwarf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 13,719 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"move 2H col 6 -> col 2",
 		"dig 6H col 6 row 5",
 		"park 6H col 6 -> cell 5",
@@ -148,6 +149,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

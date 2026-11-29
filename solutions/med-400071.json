@@ -2,7 +2,7 @@
 	"seed": 400071,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 128,
+	"moves": 129,
 	"loadout": "dcdh",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 26,302 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"move 4H col 4 -> col 6",
 		"move 4S col 7 -> col 3",
@@ -144,6 +145,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

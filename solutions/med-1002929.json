@@ -2,7 +2,7 @@
 	"seed": 1002929,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 129,
+	"moves": 130,
 	"loadout": "chss",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 21,974 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"park 5H col 1 -> cell 5",
 		"dig 3D col 1 row 5",
 		"park JC col 4 -> cell 6",
@@ -141,10 +142,11 @@
 		"home QH -> hearts foundation",
 		"home KC -> clubs foundation",
 		"park KD col 2 -> cell 2",
-		"convert stone pocket (cell 1)",
+		"convert locked pocket (cell 1)",
 		"home KS -> spades foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

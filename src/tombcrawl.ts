@@ -37,9 +37,9 @@ export const TOMB_RULES = {
 	/** Hearts a level up mends. The card game this borrows from healed fully. */
 	levelUpHeal: 1,
 	/**
-	 * Wounds one conversion mends. One is the whole of the endgame's supply: four hero aspects, four kings,
-	 * four hearts of bill, and no slack at all — and convert-first spends the opener on a healthy board,
-	 * so the spare has to come from fog the crawl held on purpose.
+	 * Wounds one conversion mends. One is the whole of the endgame's supply: four hero aspects and the deal's
+	 * locked pocket, against the four kings' four hearts of bill. The locked pocket can be opened on any turn,
+	 * so the spare is a heal the player chooses when to take rather than one the opening throws away.
 	 */
 	conversionHeal: 1,
 	/**
@@ -100,13 +100,20 @@ export const CLAUSES = {
 	/** Petrify: a boss-suit minion wounds the party's kin and class instead of adding a rank. */
 	stoneGaze: true,
 	/**
-	 * Burglarize: a bandit shoves the aspect nearest the chip into the first free pocket to its right and shuts the slot
-	 * it leaves — a stone pocket, closed to everything but the chip. The card is not spent and the chip does not
+	 * Burglarize: a bandit shoves the aspect nearest the chip into the first free pocket to its right and locks the slot
+	 * it leaves, closed to everything but the chip. The card is not spent and the chip does not
 	 * move, so the price is the ability, not the heart. Two things call it off: the aspect itself wounded, and a
 	 * track with no pocket to shove it into. There is no level-up exception: the level up arrives with the kill,
 	 * but the bandit reaches the slot on the same blow.
 	 */
 	banditBurglarize: true,
+	/**
+	 * The deal opens with the first free pocket locked: the chip stands one step right of the party, beside a
+	 * shut slot, and its first spend opens that slot for the mend alone. It costs one of the track's free
+	 * pockets until it is opened and buys a fifth conversion — the one spare mend the cap's endgame is short
+	 * by, banked rather than spent. Nothing moves into a locked pocket, exactly as with a bandit's stone.
+	 */
+	lockedPocket: true,
 	/**
 	 * Every king is a lesser king of the boss: it carries the boss suit's power, whatever its own suit is,
 	 * the way a euchre bower answers to the trump. That keeps one aura per deal to learn, felt by the
@@ -325,19 +332,20 @@ export interface TombState {
 	depthsOrder: [Suit, Suit, Suit, Suit] | null;
 	/**
 	 * The deal opened the Dwarf's extra pocket: the right-most free cell. It stands only while the Dwarf is
-	 * face up, so a wound on him turns it to stone (see `stoneCell`) and healing him opens it again — the one
+	 * face up, so a wound on him shuts it (see `stoneCell`) and healing him opens it again — the one
 	 * pocket an hazard can take off the track.
 	 */
 	constitution: boolean;
 	/**
-	 * A bandit's stone: an aspect slot the bandit emptied, shut for the rest of the deal. The card it held was
-	 * shoved into a pocket rather than spent, so the slot is not a wound and not a conversion — nothing moves
-	 * into it, and the chip still spends the slot itself for its mend.
+	 * A locked pocket: a slot the deal opened shut, or one a bandit emptied, shut for the rest of the deal.
+	 * The card the bandit took was shoved into a pocket rather than spent, so the slot is not a wound and not
+	 * a conversion — nothing moves into it, and the chip still spends the slot itself for its mend.
 	 */
 	stone: boolean[];
 	/**
 	 * Where the Hero Chip stands: hero aspects lie to its left, plain pockets to its right. The deal sets it
-	 * just right of the party, and only a conversion moves it — a bandit never does.
+	 * just right of the party, or one step further when the deal's own pocket is locked, and only a conversion
+	 * moves it — a bandit never does.
 	 */
 	chip: number;
 	/** An exhausted cell: its ability is spent and the card lies on its side. Still counts as HP. */
@@ -513,6 +521,12 @@ export function createTombState(
 	const cellCount = DRAFT_CELL_COUNT + freeCells + (constitution ? 1 : 0);
 	const game = new FreeCell({ cellCount, cascadeCount: TOMB_CASCADE_COUNT, cards });
 
+	// The deal's own locked pocket: the first free cell, shut until the chip spends it. The chip stands one
+	// step right of the party so that pocket is the one beside it, which is where a conversion reaches.
+	const stone = new Array<boolean>(cellCount).fill(false);
+	if (CLAUSES.lockedPocket && cellCount > DRAFT_CELL_COUNT) stone[DRAFT_CELL_COUNT] = true;
+	const chip = DRAFT_CELL_COUNT + (stone[DRAFT_CELL_COUNT] ? 1 : 0);
+
 	// Fog of war: row 1 (the bottom of each column, the row you can actually touch) is face up.
 	const hidden: string[] = [];
 	columns.forEach((column) => {
@@ -556,8 +570,8 @@ export function createTombState(
 		died: false,
 		score: null,
 		constitution,
-		stone: new Array(cellCount).fill(false),
-		chip: DRAFT_CELL_COUNT,
+		stone,
+		chip,
 										armed: [],
 					itemWindow: null,
 			pickpocket: null,
@@ -778,7 +792,7 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
 		boss: 'Tomithy Longdall',
 		blurb: 'A scallywag looking to loot the tomb.',
 		power: 'Burglarize',
-		text: 'slaying or stashing this shoves the hero aspect nearest the chip into the first free pocket to its right, and turns the slot it leaves to stone. Whiffed by a wound over that aspect, or by a track with no free pocket to its right.',
+		text: 'slaying or stashing this shoves the hero aspect nearest the chip into the first free pocket to its right, and locks the slot it leaves. Whiffed by a wound over that aspect, or by a track with no free pocket to its right.',
 	},
 	hearts: {
 		name: 'Zombie',
@@ -941,7 +955,7 @@ export function maxHp(state: TombState): number {
 export function emptyCells(state: TombState): number[] {
 	return state.game.cells
 		.map((card, index) => (card ? -1 : index))
-		.filter((index) => index >= 0 && !stonePocket(state, index));
+		.filter((index) => index >= 0 && !shutPocket(state, index));
 }
 
 export function hp(state: TombState): number {
@@ -1115,9 +1129,10 @@ function runReachesBottom(state: TombState, from: CardLocation, run: Card[]): bo
 
 /**
  * The Hero Chip's boundary: hero aspects sit to its left, plain pockets to its right. Under the explicit
- * conversion the chip keeps its own mark and only a conversion moves it — a bandit that empties a slot
- * leaves the chip where it stands. The legacy path derives it from the draft, since nothing else moved it.
- */
+	 * conversion the chip keeps its own mark and only a conversion moves it — the deal sets it beside the party
+	 * (one step further when the first free pocket opens locked), and a bandit that empties a slot leaves it
+	 * where it stands. The legacy path derives it from the draft, since nothing else moved it.
+	 */
 export function chipBoundary(state: TombState): number {
 	if (CLAUSES.explicitConversion) return state.chip;
 	const drafted = state.draft.reduce((highest, entry) => Math.max(highest, entry.cell), -1) + 1;
@@ -1125,10 +1140,11 @@ export function chipBoundary(state: TombState): number {
 	return Math.max(drafted, pending);
 }
 
-/**
- * The one slot that may leave play: the one the chip has reached. It holds an aspect, or a stone pocket a
- * bandit left behind — the chip spends either. Under the legacy rules it is simply the furthest aspect left.
- */
+	/**
+	 * The one slot that may leave play: the one the chip has reached. It holds an aspect, or a locked pocket the
+	 * deal or a bandit left behind — the chip spends either. Under the legacy rules it is simply the furthest
+	 * aspect left.
+	 */
 export function convertibleCell(state: TombState): number {
 	if (CLAUSES.explicitConversion) return chipBoundary(state) - 1;
 	return state.draft.reduce((highest, entry) => Math.max(highest, entry.cell), -1);
@@ -1140,13 +1156,13 @@ export function conversionTarget(state: TombState): DraftCard | undefined {
 	return cell >= 0 ? draftAt(state, cell) : undefined;
 }
 
-/**
- * The first pocket a bandit could shove an aspect into: the nearest empty one to its right. A stone pocket
- * takes nothing in, the same as the Dwarf's, so the search walks past one.
- */
+	/**
+	 * The first pocket a bandit could shove an aspect into: the nearest empty one to its right. A locked pocket
+	 * takes nothing in, the same as the Dwarf's, so the search walks past one.
+	 */
 export function burglarizePocket(state: TombState, slot: number): number | null {
 	for (let cell = slot + 1; cell < state.game.cells.length; cell++) {
-		if (!state.game.cells[cell] && !stonePocket(state, cell)) return cell;
+		if (!state.game.cells[cell] && !shutPocket(state, cell)) return cell;
 	}
 	return null;
 }
@@ -1171,9 +1187,9 @@ export function canConvert(state: TombState): boolean {
 	if (!CLAUSES.explicitConversion || state.won || state.itemWindow) return false;
 	const cell = convertibleCell(state);
 	if (cell < 0) return false;
-	// A stone pocket the bandit left has no aspect in it to lock: the chip still spends the slot, for the
-	// mend alone. A wound is the one thing that locks a conversion.
-	if (banditStone(state, cell)) return true;
+	// A locked pocket has no aspect in it to lock: the chip still spends the slot, for the mend alone. A wound
+	// is the one thing that locks a conversion.
+	if (lockedCell(state, cell)) return true;
 	if (!state.game.cells[cell]) return false;
 	return !cellTopWounded(state, cell);
 }
@@ -1205,7 +1221,7 @@ export function convertChip(state: TombState): TombState | null {
 	const entry = draftAt(state, cell);
 	const exhausted = [...state.exhausted];
 	exhausted[cell] = false;
-	// A stone pocket the bandit left is spent with the slot: the pocket is plain from here on.
+	// A locked pocket is spent with the slot: it is plain from here on, whether the deal or a bandit shut it.
 	const stone = [...state.stone];
 	stone[cell] = false;
 	const { wounded } = heal(state, TOMB_RULES.conversionHeal);
@@ -1285,17 +1301,17 @@ export function pisorfPair(state: TombState, from: CardLocation): Card[] | null 
 	return run;
 }
 
-/** PISORF needs a proper pair and an open free cell to put it in — a stone pocket is not an open cell. */
+/** PISORF needs a proper pair and an open free cell to put it in — a locked pocket is not an open cell. */
 export function pisorfCanStack(state: TombState, from: CardLocation, cell: number): boolean {
-	return !!pisorfPair(state, from) && !state.game.cells[cell] && !stonePocket(state, cell);
+	return !!pisorfPair(state, from) && !state.game.cells[cell] && !shutPocket(state, cell);
 }
 
 export function canBuildOn(state: TombState, cards: Card[], to: CardLocation): boolean {
 	if (!cards.length) return false;
 	if (to.fixture === 'cell') {
-		// A stone pocket takes nothing in: it is not a free cell while the Dwarf is face down, nor ever
+		// A locked pocket takes nothing in: it is not a free cell while the Dwarf is face down, nor ever
 		// once a bandit has shut it.
-		return cards.length === 1 && !state.game.cells[to.data[0]] && !stonePocket(state, to.data[0]);
+		return cards.length === 1 && !state.game.cells[to.data[0]] && !shutPocket(state, to.data[0]);
 	}
 	if (to.fixture !== 'cascade') return false;
 	const column = state.game.tableau[to.data[0]] ?? [];
@@ -1736,12 +1752,12 @@ function settle(state: TombState, levelBefore: number): TombState {
 	return next;
 }
 
-/**
- * A pocket Constitution opened and a wound has closed: stone for as long as the Dwarf is face down. It is the
- * right-most cell of a deal that opened one wider than the track, so the crawl is the track's own size again
- * while he is stoned. Nothing else in the game can close a
- * pocket, which is what makes this the Dwarf's whole off-switch.
- *
+	/**
+	 * A pocket Constitution opened and a wound has closed: locked for as long as the Dwarf is face down. It is
+	 * the right-most cell of a deal that opened one wider than the track, so the crawl is the track's own size
+	 * again while he is down. Nothing else reopens his pocket — a bandit's lock never opens at all — which is
+	 * what makes this the Dwarf's whole off-switch.
+	 *
  * The stone only shuts the pocket: nothing is ever moved out of it. A card already lying there stays, is
  * still a heart and is still played out like any other, and the pocket stands empty and shut only once the
  * player has moved that card on by hand — nothing can enter it again until his wound heals.
@@ -1751,18 +1767,27 @@ export function stoneCell(state: TombState, cell: number): boolean {
 }
 
 /**
- * A bandit's stone: the slot an eviction emptied, shut for the rest of the deal. It is the Dwarf's pocket's
- * cousin — nothing moves in, and a card left lying in it would still be a heart — but the two arrive from
- * opposite ends: Constitution's opens again when the Dwarf's wound heals, and this one never opens at all.
- * The chip can still spend it (see `canConvert`), which is what keeps an eviction from costing a mend too.
+ * A locked pocket: the slot the deal opened shut, or one an eviction emptied, shut for the rest of the deal.
+ * It is the Dwarf's pocket's cousin — nothing moves in, and a card left lying in it would still be a heart —
+ * but the two arrive from opposite ends: Constitution's opens again when the Dwarf's wound heals, and this one
+ * never opens at all. The chip can still spend it (see `canConvert`), which is what keeps a locked slot from
+ * costing a mend too.
  */
-export function banditStone(state: TombState, cell: number): boolean {
-	return CLAUSES.banditBurglarize && (state.stone[cell] ?? false);
+export function lockedCell(state: TombState, cell: number): boolean {
+	return state.stone[cell] ?? false;
 }
 
-/** Any shut pocket: the Dwarf's while he is face down, or a bandit's for good. Nothing moves into either. */
-export function stonePocket(state: TombState, cell: number): boolean {
-	return stoneCell(state, cell) || banditStone(state, cell);
+/**
+ * The deal's own locked pocket: the first free cell, shut by the deal rather than by a bandit. A shove always
+ * leaves a drafted slot (0-3), so the index tells the two apart for the copy: only cell 4 is the deal's.
+ */
+export function dealLock(state: TombState, cell: number): boolean {
+	return CLAUSES.lockedPocket && cell === DRAFT_CELL_COUNT && lockedCell(state, cell);
+}
+
+/** Any shut pocket: the Dwarf's while he is face down, or a locked one for good. Nothing moves into either. */
+export function shutPocket(state: TombState, cell: number): boolean {
+	return stoneCell(state, cell) || lockedCell(state, cell);
 }
 
 /** A court card: the face cards, which a ranged shot cannot see past. */
@@ -1917,7 +1942,7 @@ export function auraItemWound(state: TombState, card: Card, from: CardLocation):
 
 /**
  	 * Burglarize: the bandit shoves the aspect nearest the chip into the first free pocket to its right, and the slot it
- * leaves turns to stone. The card is not spent — it is a plain card in a pocket now, a heart that can go home
+ * leaves turns locked. The card is not spent — it is a plain card in a pocket now, a heart that can go home
  * like any other — so the price is the ability, and the chip does not move. A wound over the aspect locks it,
  * and a track with nowhere to shove it takes nothing either: those are the two whiffs. Once the slot is stone
  * the chip can still spend it for the mend (`canConvert`), which is what keeps an eviction from costing two.
@@ -1933,8 +1958,7 @@ function burglarizeSlot(state: TombState): TombState {
 	const stone = [...state.stone];
 	stone[slot] = true;
 	// Settle still runs, because it is where the party's own state is read once the slot is gone — a
-	// converted Dwarf closes the pocket his Constitution opened, and a card shoved into the reserve pocket
-	// spends the star like any other card arriving there.
+	// converted Dwarf closes the pocket his Constitution opened.
 	const next = settle(
 		cloneWith(state, {
 			game: relocate(state, [{ id: entry.id, to: { fixture: 'cell' as const, data: [to] } }]),
@@ -2121,7 +2145,7 @@ export function afflictionSuit(before: TombState, after: TombState): Suit | null
 	const suit = prior ? hazardSuit(before, prior) : null;
 	if (!suit) return null;
 	switch (suit) {
-		// Terrify and Burglarize leave evidence: a wound on top of the blow's own bill, or a slot turned to stone.
+		// Terrify and Burglarize leave evidence: a wound on top of the blow's own bill, or a slot turned locked.
 		case 'hearts':
 			return terrifyApplies(before, prior!) && newlyWounded(before, after).length > 0 ? suit : null;
 		case 'spades':

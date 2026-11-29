@@ -2,7 +2,7 @@
 	"seed": 1023958,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 119,
+	"moves": 120,
 	"loadout": "ccsh",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1022501-1025000, plan, 7,231 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AS -> spades foundation",
 		"dig 3S col 8 row 5",
 		"park 3S col 8 -> cell 5",
@@ -135,6 +136,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

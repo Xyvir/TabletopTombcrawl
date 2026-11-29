@@ -2,7 +2,7 @@
 	"seed": 1008476,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 123,
+	"moves": 124,
 	"loadout": "cdcc",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 28,703 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AD -> diamonds foundation",
 		"park 5H col 1 -> cell 6",
 		"park 2H col 8 -> cell 7",
@@ -134,11 +135,12 @@
 		"park KC col 1 -> cell 3",
 		"park KD col 3 -> cell 4",
 		"home KD -> diamonds foundation",
-		"convert stone pocket (cell 2)",
+		"convert locked pocket (cell 2)",
 		"park KH col 5 -> cell 2",
 		"home KS -> spades foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

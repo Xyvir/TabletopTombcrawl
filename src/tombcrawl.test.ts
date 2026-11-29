@@ -41,8 +41,11 @@ import {
 	canSendHome,
 	carriesPower,
 	cellCardMovable,		cellTopWounded,
-	banditStone,
+	dealLock,
+	lockedCell,
+	shutPocket,
 	chipBoundary,
+	conversionTarget,
 	canConvert,
 	convertChip,
 	burglarizeTarget,
@@ -762,7 +765,7 @@ describe('nullify and burglarize', () => {
 		expect(next.draft).toHaveLength(0);
 		expect(next.game.cells[0]).toBe(null);
 		expect(shorthandCard(next.game.cells[5]!)).toBe('TC');
-		expect(banditStone(next, 0)).toBe(true);
+		expect(lockedCell(next, 0)).toBe(true);
 		// the chip does not move: nothing was converted, and the slot it now sits beside still pays a mend
 		expect(chipBoundary(next)).toBe(1);
 		expect(canConvert(next)).toBe(true);
@@ -784,7 +787,7 @@ describe('nullify and burglarize', () => {
 		// every pocket is full, so the bandit takes nothing at all and the aspect keeps its ability
 		expect(next.draft).toHaveLength(1);
 		expect(shorthandCard(next.game.cells[0]!)).toBe('TC');
-		expect(banditStone(next, 0)).toBe(false);
+		expect(lockedCell(next, 0)).toBe(false);
 		// the kill's own wounds still landed: 5S at level 1 deals four, all still showing
 		expect(next.wounded.reduce((total, count) => total + count, 0)).toBe(4);
 		expect(hp(next)).toBe(3);
@@ -808,20 +811,20 @@ describe('nullify and burglarize', () => {
 		expect(currentLevel(next)).toBe(6);
 		// the level up arrives with the kill, but the bandit reaches the slot on the same blow
 		expect(next.draft).toHaveLength(0);
-		expect(banditStone(next, 0)).toBe(true);
+		expect(lockedCell(next, 0)).toBe(true);
 		expect(shorthandCard(next.game.cells[5]!)).toBe('TC');
 	});
 
 	test('a stone pocket still converts, for the mend alone', () => {
 		// the bandit has already emptied the slot: nothing is left but the shut pocket and the chip beside it
 		const state = makeTomb({ columns: [], cells: [null, '2C'], wounded: [1], stone: [0] });
-		expect(banditStone(state, 0)).toBe(true);
+		expect(lockedCell(state, 0)).toBe(true);
 		expect(canConvert(state)).toBe(true);
 		expect(hp(state)).toBe(0);
 
 		const next = convertChip(state)!;
 		// the slot turns plain, the chip steps past it, and the mend is paid even though no ability was spent
-		expect(banditStone(next, 0)).toBe(false);
+		expect(lockedCell(next, 0)).toBe(false);
 		expect(chipBoundary(next)).toBe(0);
 		expect(hp(next)).toBe(1);
 	});
@@ -846,7 +849,7 @@ describe('nullify and burglarize', () => {
 		expect(next.draft.map((entry) => entry.role)).toEqual(['class']);
 		expect(next.game.cells[2]).toBe(null);
 		expect(shorthandCard(next.game.cells[3]!)).toBe('TC');
-		expect(banditStone(next, 2)).toBe(true);
+		expect(lockedCell(next, 2)).toBe(true);
 	});
 
 	test('an armed Remedy covers a burglary, so the item keeps its slot', () => {
@@ -1034,6 +1037,29 @@ describe('the level cap', () => {
 				Object.assign(CLAUSES, shipped);
 			}
 		};
+
+		test('the deal opens with a locked pocket beside the chip, and the first convert opens it', () => {
+			variant(() => {
+				const state = createTombState(4242, FREE_CELL_COUNT.med);
+				expect(chipBoundary(state)).toBe(5);
+				expect(convertibleCell(state)).toBe(4);
+				expect(lockedCell(state, 4)).toBe(true);
+				expect(dealLock(state, 4)).toBe(true);
+				expect(shutPocket(state, 4)).toBe(true);
+				// a locked slot is not open storage: the track starts one pocket short
+				expect(emptyCells(state)).toHaveLength(state.game.cells.length - DRAFT_CELL_COUNT - 1);
+				expect(hp(state)).toBe(4);
+				// the chip spends it for the mend alone: no aspect leaves, the slot opens, the chip steps left
+				const opened = convertChip(state)!;
+				expect(opened.draft.map((entry) => entry.cell)).toEqual([0, 1, 2, 3]);
+				expect(lockedCell(opened, 4)).toBe(false);
+				expect(emptyCells(opened)).toHaveLength(state.game.cells.length - DRAFT_CELL_COUNT);
+				expect(chipBoundary(opened)).toBe(4);
+				expect(convertibleCell(opened)).toBe(3);
+				// and the four aspects are still the four conversions after it
+				expect(conversionTarget(opened)!.name).toBe(state.draft[3].name);
+			});
+		});
 
 		test('the chip spends the card beside it, mends one wound, and leaves the card plain', () => {
 			variant(() => {
@@ -1366,7 +1392,10 @@ describe('tombcrawl deal and draft', () => {
 
 		// the seed alone decides the cards and the fog
 		expect(state.draft.map((entry) => entry.cell)).toEqual([0, 1, 2, 3]);
-		expect(emptyCells(state)).toEqual([4, 5, 6]);
+		// the first free cell opens locked, so the track starts with two pockets to stash into
+		expect(state.stone[4]).toBe(true);
+		expect(state.chip).toBe(5);
+		expect(emptyCells(state)).toEqual([5, 6]);
 		expect(hp(state)).toBe(4);
 	});
 
@@ -1483,7 +1512,7 @@ describe('tombcrawl damage and free-cell HP', () => {
 		// the bandit shoves the flask into the one free pocket and the slot it leaves turns to stone
 		expect(parked.draft).toHaveLength(0);
 		expect(parked.game.cells[0]).toBe(null);
-		expect(banditStone(parked, 0)).toBe(true);
+		expect(lockedCell(parked, 0)).toBe(true);
 		expect(shorthandCard(parked.game.cells[6]!)).toBe('2C');
 		expect(shorthandCard(parked.game.cells[5]!)).toBe('5S');
 		expect(parked.itemWindow).toBe(null);
@@ -2148,7 +2177,7 @@ describe('tombcrawl progression rules', () => {
 		// the bandit shoves the flask into the one free pocket and stones the slot it leaves
 		expect(burglarized.draft).toHaveLength(0);
 		expect(burglarized.game.cells[0]).toBe(null);
-		expect(banditStone(burglarized, 0)).toBe(true);
+		expect(lockedCell(burglarized, 0)).toBe(true);
 		expect(shorthandCard(burglarized.game.cells[6]!)).toBe('7C');
 		expect(burglarized.exhausted[0]).toBe(false);
 	});

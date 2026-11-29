@@ -2,7 +2,7 @@
 	"seed": 1000925,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 118,
+	"moves": 119,
 	"loadout": "ccds",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1000001-1005000, hybrid, 8,560 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AS -> spades foundation",
 		"arm WEYTWUT (cell 3) · col 4 with col 5",
 		"move 3D col 1 -> col 4",
@@ -134,6 +135,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

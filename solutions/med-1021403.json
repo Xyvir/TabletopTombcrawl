@@ -2,7 +2,7 @@
 	"seed": 1021403,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 105,
+	"moves": 106,
 	"loadout": "cdcd",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1020001-1022500, plan, 12,663 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"home AD -> diamonds foundation",
 		"park 9D col 8 -> cell 5",
@@ -121,6 +122,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

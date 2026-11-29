@@ -2,7 +2,7 @@
 	"seed": 1001066,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 86,
+	"moves": 87,
 	"loadout": "dssd",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, two-phase, 200,538 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"dig QC col 1 row 5",
 		"dig 3H col 2 row 5",
 		"dig KD col 3 row 5",
@@ -102,6 +103,7 @@
 		"home KS -> spades foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "dig",
 			"at": {

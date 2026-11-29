@@ -74,6 +74,15 @@ describe('boardstring', () => {
 		expect(tombPar(back!)).toBe(tombPar(dealt));
 	});
 
+	test('writes the deal’s locked pocket, and reads the chip back beside it', () => {
+		const dealt = createTombState(1803, FREE_CELL_COUNT.med);
+		const text = encodeBoard(dealt);
+		expect(text).toContain('@');
+		const back = decodeBoard(text)!;
+		expect(back.chip).toBe(5);
+		expect(back.stone[4]).toBe(true);
+	});
+
 	test('a played board keeps its fog, its homes, its wounds and its level', () => {
 		const dealt = createTombState(4, FREE_CELL_COUNT.med);
 		const homePlay = homeFromCascade(dealt);

@@ -2,7 +2,7 @@
 	"seed": 1001731,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 125,
+	"moves": 126,
 	"loadout": "ccdc",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1000001-1005000, hybrid, 14,702 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"arm WEYTWUT (cell 3) · col 1 with col 7",
 		"move 4H col 7 -> col 1",
 		"dig AD col 7 row 5",
@@ -141,6 +142,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "weytwut",
 			"cell": 2,

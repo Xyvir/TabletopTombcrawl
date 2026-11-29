@@ -2,7 +2,7 @@
 	"seed": 205255,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 64,
+	"moves": 65,
 	"loadout": "cshh",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "re-proved best-first by scripts/verify.ts, 156,150 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"park JS col 3 -> cell 6",
 		"dig AC col 3 row 5",
 		"home AC -> clubs foundation",
@@ -80,6 +81,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

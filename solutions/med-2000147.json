@@ -2,7 +2,7 @@
 	"seed": 2000147,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 114,
+	"moves": 115,
 	"loadout": "hcsd",
 	"party": [
 		"Human",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 8,697 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home 2S -> spades foundation",
 		"home AD -> diamonds foundation",
 		"move 8H col 3 -> col 5",
@@ -130,6 +131,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

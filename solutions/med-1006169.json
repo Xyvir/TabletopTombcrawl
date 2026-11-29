@@ -2,7 +2,7 @@
 	"seed": 1006169,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 96,
+	"moves": 97,
 	"loadout": "hsch",
 	"party": [
 		"Human",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1005001-1010000, hybrid, 29,345 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AS -> spades foundation",
 		"dig 6D col 1 row 5",
 		"park 6D col 1 -> cell 5",
@@ -112,6 +113,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

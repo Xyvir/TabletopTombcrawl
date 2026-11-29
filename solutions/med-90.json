@@ -2,7 +2,7 @@
 	"seed": 90,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 88,
+	"moves": 89,
 	"loadout": "hsdh",
 	"party": [
 		"Human",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "branched at step 33, where the old line spends a party card the conversion now refuses, 870 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AC -> clubs foundation",
 		"home AH -> hearts foundation",
 		"home 3H -> hearts foundation",
@@ -104,6 +105,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

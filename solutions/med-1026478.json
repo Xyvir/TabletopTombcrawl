@@ -2,7 +2,7 @@
 	"seed": 1026478,
 	"difficulty": "med",
 	"goal": "clear",
-	"moves": 112,
+	"moves": 113,
 	"loadout": "dsch",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1025001-1027500, plan, 24,788 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"move 9C col 1 -> col 5",
 		"move 8H col 2 -> col 5",
 		"park JH col 4 -> cell 6",
@@ -128,6 +129,7 @@
 		"home AD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

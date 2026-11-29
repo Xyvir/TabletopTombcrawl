@@ -102,7 +102,7 @@ Four verbs cover every way a card moves, and copy uses only these.
 | **Slay** | Send a card to its grave. Every route is a slay: the attack that pays HP, the plain play straight to the graveyard, and a glyph that carries a card there. | send home / auto-foundation | `attackWith`, `canSendHome` |
 | **Stash** | Send a card from the tomb into a pocket, to wait there. | move to a free cell | `tombMove` to a cell, "park" |
 | **Restock** | Claim a waiting party pocket: the card played in becomes the party thing that lives there, or remakes the one that owned the pocket before. | refill the item | `itemWindow` |
-| **Convert** | Give up a party pocket's claim through the chip: the ability is spent, the card stays lying in the pocket as a plain card, the chip walks one step left and the track mends one wound. A stone pocket a bandit left has no ability to spend and still pays the mend. A wounded card cannot be converted. | lose the drafted card | `convertibleCell`, consumed draft |
+| **Convert** | Give up a party pocket's claim through the chip: the ability is spent, the card stays lying in the pocket as a plain card, the chip walks one step left and the track mends one wound. A **locked** pocket has no ability to spend and still pays the mend, and the deal opens with one beside the chip, so the first conversion opens it. A wounded card cannot be converted. | lose the drafted card | `convertibleCell`, consumed draft |
 
 Notes that follow from those:
 
@@ -112,7 +112,7 @@ Notes that follow from those:
 - **A slain party card converts its own pocket.** The thing that lived there is dead, so the pocket is
   plain from then on — slay and convert can both happen on one move.
 - **A wound locks the pocket it lies on.** A wounded card cannot be converted, and a bandit shoves a
-  wounded aspect nowhere — arriving wounded is the counterplay, the same bargain a wraith offers. A stone
+  wounded aspect nowhere — arriving wounded is the counterplay, the same bargain a wraith offers. A locked
   pocket is not a wound: it locks nothing, and the chip still mends when it is spent.
 - **Stash is the code's "park".** The hazard still fires on it: a stashed carrier sets off its power where it
   lies. Copy says stash; nothing in copy says park.

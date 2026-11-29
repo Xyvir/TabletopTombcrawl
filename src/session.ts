@@ -40,7 +40,7 @@ export interface StateSnapshot {
 	/** The Depths order, absent on records written before the flag existed. */
 	depthsOrder?: TombState['depthsOrder'];
 	constitution: boolean;
-	/** Absent on a record written before a bandit could shut a pocket. */
+	/** Absent on a record written before a pocket could be locked. */
 	stone?: boolean[];
 	/** Absent for the same reason: it is restored from the party when there is no mark to read. */
 	chip?: number;

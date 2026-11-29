@@ -2,7 +2,7 @@
 	"seed": 1024331,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 101,
+	"moves": 102,
 	"loadout": "dhhh",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1022501-1025000, plan, 47,439 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"dig AD col 1 row 5",
 		"range AD col 1 row 5",
 		"home 2D -> diamonds foundation",
@@ -117,6 +118,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "dig",
 			"at": {

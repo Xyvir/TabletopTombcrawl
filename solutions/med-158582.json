@@ -2,7 +2,7 @@
 	"seed": 158582,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 84,
+	"moves": 85,
 	"loadout": "dcss",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, 307,717 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AS -> spades foundation",
 		"convert BYSSEPS (cell 4)",
 		"home 2S -> spades foundation",
@@ -100,6 +101,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

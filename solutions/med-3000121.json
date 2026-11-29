@@ -2,7 +2,7 @@
 	"seed": 3000121,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 147,
+	"moves": 148,
 	"loadout": "cchd",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 77,346 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AS -> spades foundation",
 		"park 3S col 1 -> cell 5",
 		"dig AH col 1 row 5",
@@ -163,6 +164,7 @@
 		"home KS -> spades foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

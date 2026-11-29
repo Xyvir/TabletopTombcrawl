@@ -2,7 +2,7 @@
 	"seed": 1020195,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 102,
+	"moves": 103,
 	"loadout": "sdcc",
 	"party": [
 		"Dwarf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 3,550 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"move 6S col 2 -> col 8",
 		"dig AS col 2 row 5",
 		"home AS -> spades foundation",
@@ -35,7 +36,7 @@
 		"move 9S 8H col 6 -> col 2",
 		"dig 2D col 4 row 5",
 		"home 2D -> diamonds foundation",
-		"convert stone pocket (cell 4)",
+		"convert locked pocket (cell 4)",
 		"move JS TH 9S 8H col 2 -> col 4",
 		"dig 3H col 2 row 3",
 		"home 3H -> hearts foundation",
@@ -55,7 +56,7 @@
 		"home 2S -> spades foundation",
 		"move 4D col 1 -> col 3",
 		"move 5S col 1 -> col 5",
-		"convert stone pocket (cell 3)",
+		"convert locked pocket (cell 3)",
 		"dig 8S col 1 row 5",
 		"home 6H -> hearts foundation",
 		"dig 9D col 6 row 1",
@@ -118,6 +119,7 @@
 		"home KS -> spades foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

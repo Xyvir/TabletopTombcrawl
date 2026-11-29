@@ -2,7 +2,7 @@
 	"seed": 1013673,
 	"difficulty": "med",
 	"goal": "clear",
-	"moves": 100,
+	"moves": 101,
 	"loadout": "shsd",
 	"party": [
 		"Dwarf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1010001-1015000, hybrid, 1,009 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home 2H -> hearts foundation",
 		"home AS -> spades foundation",
 		"home 3S -> spades foundation",
@@ -116,6 +117,7 @@
 		"home JS -> spades foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

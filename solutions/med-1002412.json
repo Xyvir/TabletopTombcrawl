@@ -2,7 +2,7 @@
 	"seed": 1002412,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 117,
+	"moves": 118,
 	"loadout": "ccsd",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1000001-1005000, hybrid, 3,257 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"park QD col 7 -> cell 5",
 		"dig 4C col 7 row 5",
 		"park 4C col 7 -> cell 6",
@@ -133,6 +134,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

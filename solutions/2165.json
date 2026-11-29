@@ -2,7 +2,7 @@
 	"seed": 2165,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 141,
+	"moves": 142,
 	"loadout": "chcc",
 	"party": [
 		"Orc",
@@ -15,6 +15,7 @@
 	"source": "human",
 	"note": "hand-played boss kill: parks KH itself in a cell at move 73, then banks the level-12 kings on the four converts (Elixir, PISORF, Priest, Orc) before homing KH at move 134",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home 2C -> clubs foundation",
 		"home AH -> hearts foundation",
 		"move 3D col 4 -> col 5",

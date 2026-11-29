@@ -2,7 +2,7 @@
 	"seed": 151020,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 138,
+	"moves": 139,
 	"loadout": "dhdd",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, two-phase, 580,313 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"dig 5D col 2 row 5",
 		"dig 7H col 2 row 3",
 		"dig 8S col 2 row 1",
@@ -154,6 +155,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "dig",
 			"at": {

@@ -68,12 +68,15 @@ describe('tomb solver', () => {
 	// The fallback driver is the flat search with the phases behind it, so a deal the flat search cracks has to come
 	// back from it unchanged — same board, same line, same price — rather than re-solved by the phases.
 	test('the fallback driver keeps the flat win when the flat search finds one', () => {
-		const flat = solveTomb({ seed: 12, difficulty: 'med', goal: 'clear', nodes: 40_000, timeBudgetMs: 20_000 });
+		// The deal's locked pocket costs the flat arm a few thousand states before it spends it, and the fallback
+		// pass only gets four tenths of the budget: the bar is set high enough that the flat win is inside the
+		// pass the fallback actually runs, which is the contract being pinned.
+		const flat = solveTomb({ seed: 12, difficulty: 'med', goal: 'clear', nodes: 100_000, timeBudgetMs: 20_000 });
 		const fallback = solveTomb({
 			seed: 12,
 			difficulty: 'med',
 			goal: 'clear',
-			nodes: 40_000,
+			nodes: 100_000,
 			timeBudgetMs: 20_000,
 			engine: 'fallback',
 		});

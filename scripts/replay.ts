@@ -134,7 +134,7 @@ export function step(state: TombState, text: string): TombState | null {
 		return armedClick(state, column(Number(m[3]) - 1));
 	}
 	// convert Remedy (cell 4) — the Hero Chip, clicked: the hero aspect beside it is spent for one wound.
-	// A stone pocket a bandit left prints as "convert stone pocket (cell 3)", so the name may be two words.
+	// A locked pocket prints as "convert locked pocket (cell 3)", so the name may be two words.
 	if ((m = /^convert (.+?) \(cell (\d+)\)$/.exec(text))) return convertChip(state);
 	// arm   PISORF (cell 3)   /   drop  PISORF (cell 3)
 	if ((m = /^arm (\w+) \(cell (\d+)\)$/.exec(text))) return useAbility(state, Number(m[2]) - 1);

@@ -2,7 +2,7 @@
 	"seed": 1000982,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 107,
+	"moves": 108,
 	"loadout": "cdsd",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 2,918 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"move 9D col 7 -> col 8",
 		"dig 4S col 7 row 5",
 		"park 4S col 7 -> cell 5",
@@ -123,6 +124,7 @@
 		"home KS -> spades foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

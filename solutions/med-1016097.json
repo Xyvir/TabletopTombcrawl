@@ -2,7 +2,7 @@
 	"seed": 1016097,
 	"difficulty": "med",
 	"goal": "clear",
-	"moves": 123,
+	"moves": 124,
 	"loadout": "hsdd",
 	"party": [
 		"Human",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1015001-1020000, hybrid, 5,228 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AD -> diamonds foundation",
 		"move 7S col 8 -> col 1",
 		"arm WEYTWUT (cell 3) · col 2 with col 7",
@@ -139,6 +140,7 @@
 		"home 2H -> hearts foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

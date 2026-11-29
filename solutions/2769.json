@@ -2,7 +2,7 @@
 	"seed": 2769,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 132,
+	"moves": 133,
 	"loadout": "hhhh",
 	"party": [
 		"Human",
@@ -14,6 +14,7 @@
 	"source": "human",
 	"note": "played by hand in the app; the first line in the corpus that sets the boss king down with CYDSTEPP. The disarm logged after that carry is gone from the transcript: the carry spends the spell now, so the click was a no-op · cut to the boss kill (current rules)",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AC -> clubs foundation",
 		"home 2C -> clubs foundation",
 		"dig 8D col 3 row 5",

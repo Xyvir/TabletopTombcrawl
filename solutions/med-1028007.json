@@ -2,7 +2,7 @@
 	"seed": 1028007,
 	"difficulty": "med",
 	"goal": "clear",
-	"moves": 115,
+	"moves": 116,
 	"loadout": "hccc",
 	"party": [
 		"Human",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1027501-1030000, plan, 20,921 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"park QC col 7 -> cell 5",
 		"dig AC col 7 row 5",
 		"home AC -> clubs foundation",
@@ -131,6 +132,7 @@
 		"home 6C -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

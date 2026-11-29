@@ -2,7 +2,7 @@
 	"seed": 205243,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 99,
+	"moves": 100,
 	"loadout": "dshc",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 48,310 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"dig AD col 8 row 5",
 		"range AD col 8 row 5",
 		"arm Elixir (cell 4)",
@@ -115,6 +116,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "dig",
 			"at": {

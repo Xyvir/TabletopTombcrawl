@@ -2,7 +2,7 @@
 	"seed": 1008865,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 71,
+	"moves": 72,
 	"loadout": "dsss",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1005001-1010000, hybrid, 1,311 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home 2C -> clubs foundation",
 		"dig 3D col 1 row 5",
 		"range AD col 1 row 4",
@@ -87,6 +88,7 @@
 		"range KC col 3 row 2"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

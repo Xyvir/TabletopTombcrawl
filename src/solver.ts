@@ -258,7 +258,7 @@ export function generateMoves(state: TombState): SolverMove[] {
 		const entry = draftAt(state, cell);
 		add(
 			{ kind: 'convert' },
-			entry ? convertLabel(entry.name, entry.cell) : `convert stone pocket (cell ${cell + 1})`,
+			entry ? convertLabel(entry.name, entry.cell) : `convert locked pocket (cell ${cell + 1})`,
 			convertChip(state)
 		);
 	}
@@ -745,6 +745,11 @@ function hashBoard(state: TombState, withSpent: boolean, withFog: boolean): stri
 		mix(entry.cell);
 		mixText(entry.id);
 	}
+	// A locked pocket and the chip's mark are board facts no card implies: two positions that differ only in
+	// whether a slot is shut, or where the chip stands, are different positions — and the deal's own lock
+	// changes nothing else, so without this the burn hashes as the board it burns from.
+	for (const shut of state.stone) mix(shut ? 1 : 0);
+	mix(state.chip);
 	for (const arm of [...state.armed].sort((a, b) => a.cell - b.cell)) {
 		mixText(arm.kind);
 		mix(arm.cell);

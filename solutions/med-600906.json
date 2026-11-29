@@ -2,7 +2,7 @@
 	"seed": 600906,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 90,
+	"moves": 91,
 	"loadout": "ssss",
 	"party": [
 		"Dwarf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 3,477 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home 3S -> spades foundation",
 		"move 8C col 2 -> col 5",
 		"dig AC col 2 row 5",
@@ -106,6 +107,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

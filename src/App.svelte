@@ -52,7 +52,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		healPreview,
 		auraActive,
 		auraItemOf,
-		banditStone,
+		dealLock,
+		lockedCell,
 		carriesPower,
 		canRevealFaceDown,
 		cellCardMovable,
@@ -1570,7 +1571,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 
 	/**
 	 * The deal's one monster hazard, e.g. "Hazard: burglarize — slaying or stashing this shoves the aspect nearest the
-	 * chip into the first free pocket, and turns its slot to stone." The court and every other king wear it, so it is always read from the boss suit. A court card
+	 * chip into the first free pocket, and locks the slot it leaves." The court and every other king wear it, so it is always read from the boss suit. A court card
 	 * also carries the monster's one-line description; a General and the boss speak for themselves. The verb is
 	 * set lowercase where it follows the label, because the line is a reading of the card rather than a title.
 	 */
@@ -3018,8 +3019,9 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			{#each game.cells as card, i}
 				{@const location = { fixture: 'cell' as const, data: [i] }}
 				{@const entry = tomb ? draftAt(tomb, i) : undefined}
-				{@const bandit = !!tomb && banditStone(tomb, i)}
-				{@const stone = !!tomb && (bandit || stoneCell(tomb, i))}
+				{@const bandit = !!tomb && lockedCell(tomb, i) && !dealLock(tomb, i)}
+				{@const opening = !!tomb && dealLock(tomb, i)}
+				{@const shut = !!tomb && (bandit || opening || stoneCell(tomb, i))}
 				{@const live = tomb && entry ? draftAbility(tomb, entry) : undefined}
 				{@const pending = tomb?.itemWindow && tomb.itemWindow.cell === i ? tomb.itemWindow : undefined}
 				{@const stack = tomb ? cellCards(tomb, i) : card ? [card] : []}
@@ -3039,7 +3041,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 					// gold, and once that window closes the chip stepping down says the item is gone.
 					class:exhausted={!!tomb && tomb.exhausted[i] && !!entry}
 								class:stacked={stack.length > 1}
-					class:stone={stone}
+					class:shut={shut}
 					class:wounded={!!wounded}
 					// The stain marks what a blow can reach: it follows a boss-suit card into a free cell as well as
 					// down its column. A hero aspect is none of that — it cannot be slain, and the chip is the only
@@ -3057,12 +3059,14 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 					class:empty={!card}
 					data-drop={`cell:${i}`}
 					data-card={card ? shorthandCard(card) : undefined}
-					data-role={entry ? entry.role : undefined}						title={bandit
-							? `Stone pocket — a bandit shoved this aspect into the pocket to its right and shut the slot. Nothing can move in, and the chip still spends it for a mend.`
-							: stone
+					data-role={entry ? entry.role : undefined}						title={opening
+							? `Locked pocket — the crawl opens with the first free pocket shut. Nothing can move in; the Hero Chip opens it, and that spend mends one wound as usual.`
+							: bandit
+							? `Locked pocket — a bandit shoved this aspect into the pocket to its right and shut the slot. Nothing can move in, and the chip still spends it for a mend.`
+							: shut
 						// Constitution is off, so the pocket is shut for as long as he is face down. A card in it is still a
 						// heart and still plays out; nothing new moves in until the wound heals.
-						? `Stone pocket — Constitution is off while the Dwarf is face down.${
+						? `Locked pocket — Constitution is off while the Dwarf is face down.${
 								card ? ' The card in it still plays out, but nothing can move into the pocket.' : ''
 							}`
 						: wounded
@@ -3078,7 +3082,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 							: pending
 								? itemSlotHint(tomb, pending.suit)
 								: undefined}
-					aria-label={`pocket ${i + 1}${card ? `, ${card.rank} of ${card.suit}` : ', empty'}${entry ? `, ${ROLE_WORD[entry.role]}: ${(live ?? entry).name}` : ''}${stone ? ', stone' : ''}`}
+					aria-label={`pocket ${i + 1}${card ? `, ${card.rank} of ${card.suit}` : ', empty'}${entry ? `, ${ROLE_WORD[entry.role]}: ${(live ?? entry).name}` : ''}${shut ? ', locked' : ''}`}
 					onclick={(event) => (card ? tapCard(event, card) : emptyCellClick(event, location))}
 					onpointerdown={(event) => card && onCardPointerDown(event, card)}
 					onpointerenter={() => {
@@ -3193,15 +3197,17 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			{#if tomb}
 				{@const ready = canConvert(tomb)}
 				{@const chipCard = conversionTarget(tomb)}
-				{@const chipStone = !!tomb && convertibleCell(tomb) >= 0 && banditStone(tomb, convertibleCell(tomb))}
+				{@const chipLocked = !!tomb && convertibleCell(tomb) >= 0 && lockedCell(tomb, convertibleCell(tomb))}
 				<button
 					type="button"
 					class="chip"
 					class:ready
 					style={`--chip-index:${chipAt}`}
 					disabled={!ready}
-					title={chipStone
-						? 'Hero Chip: the slot beside it is a stone pocket a bandit left — click to spend it for a mend. Its aspect is gone, but the slot still pays.'
+					title={chipLocked
+						? dealLock(tomb, convertibleCell(tomb))
+							? 'Hero Chip: the pocket beside it is locked — click to open it. Nothing can move in until then, and the spend mends one wound as usual.'
+							: 'Hero Chip: the slot beside it is a locked pocket a bandit left — click to spend it for a mend. Its aspect is gone, but the slot still pays.'
 						: !chipCard
 						? 'Hero Chip: no hero aspects are left. Every slot on the track is a plain pocket now, so there is nothing left to convert — the chip rests at the left edge where the party started.'
 						: ready

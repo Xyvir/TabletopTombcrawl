@@ -2,7 +2,7 @@
 	"seed": 1024103,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 91,
+	"moves": 92,
 	"loadout": "ddsh",
 	"party": [
 		"Elf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1022501-1025000, plan, 1,013 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"move 7C col 1 -> col 3",
 		"move 8H 7C col 3 -> col 8",
@@ -107,6 +108,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

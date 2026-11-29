@@ -516,6 +516,30 @@ carry the longer name. Nothing mechanical moved: `banditMug` is `banditBurglariz
 `mugSlot` are `burglarizePocket`/`burglarizeTarget`/`burglarizeSlot`, and the hazard flash kind is
 `burglarize`. No stored line was re-measured and the corpus is untouched.
 
+### The crawl opens with a locked pocket (adopted 2026-11-29)
+
+The deal opens its first free pocket **locked**: `CLAUSES.lockedPocket` sets `stone[DRAFT_CELL_COUNT]` and puts the
+chip one step right of the party, so the slot beside the chip is shut rather than an aspect. Nothing can be stashed in
+it, it is not a heart, and only the chip opens it — `lockedCell` reads the permanent shut, `dealLock` names the deal's
+own pocket (cell 4, the one a burglarize can never leave), and `shutPocket` is the union with Constitution's. The
+price is the track's third stow pocket, and the HUD's `+N` while it stands.
+
+What it buys is the **fifth conversion**: four aspects plus the lock, one more mend than the cap's endgame arithmetic
+is short by (see “The cap's endgame arithmetic”). It can be spent on any turn, so the mend is banked at the player's
+discretion rather than burned by the opening.
+
+The stored lines were not re-solved. Every file in `solutions/` got a **turn-one convert burn** — `convert locked
+pocket (cell 5)`, and `{ kind: 'convert' }` in `actions` where a line keeps them — which spends the lock on the healthy
+opening board and leaves exactly the old starting position (chip 4, four aspects intact, stone clear). All 260
+transcripts replay (`scripts/replay.ts`), and the merge re-published 220/256 keys with the same squares.
+
+The solver needed one fix to see the new position at all: `hashBoard` never mixed `stone` or `chip`, so the burned
+board hashed as its parent and the search pruned it as already seen. Both are in the key now, and the burn is a real
+branch the flat search takes for itself.
+
+Copy calls the slot a **locked pocket** everywhere: `@` in a boardstring, a padlock drawn on the slot instead of the old
+thatching, and the transcript prints `convert locked pocket (cell N)`.
+
 ### Double-arming (adopted 2026-11-28)
 
 Two abilities can be armed at once — one per slot, at most one of them an aiming spell. A Remedy

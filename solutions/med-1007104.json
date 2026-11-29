@@ -2,7 +2,7 @@
 	"seed": 1007104,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 115,
+	"moves": 116,
 	"loadout": "shdh",
 	"party": [
 		"Dwarf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1005001-1010000, hybrid, 20,422 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AC -> clubs foundation",
 		"park 4D col 3 -> cell 5",
 		"dig 9S col 3 row 5",
@@ -131,6 +132,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

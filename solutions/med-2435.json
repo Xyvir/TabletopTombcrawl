@@ -2,7 +2,7 @@
 	"seed": 2435,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 111,
+	"moves": 112,
 	"loadout": "hdcd",
 	"party": [
 		"Human",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 3,322 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"park 4S col 2 -> cell 7",
 		"dig 6S col 2 row 5",
 		"park QS col 5 -> cell 6",
@@ -127,6 +128,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

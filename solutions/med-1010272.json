@@ -2,7 +2,7 @@
 	"seed": 1010272,
 	"difficulty": "med",
 	"goal": "clear",
-	"moves": 101,
+	"moves": 102,
 	"loadout": "hsdd",
 	"party": [
 		"Human",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1010001-1015000, hybrid, 61,837 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AC -> clubs foundation",
 		"home AH -> hearts foundation",
 		"home AD -> diamonds foundation",
@@ -117,6 +118,7 @@
 		"home JH -> hearts foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

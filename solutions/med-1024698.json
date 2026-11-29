@@ -2,7 +2,7 @@
 	"seed": 1024698,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 151,
+	"moves": 152,
 	"loadout": "shcs",
 	"party": [
 		"Dwarf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 45,597 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"park 7S col 1 -> cell 5",
 		"dig 9H col 1 row 5",
 		"park 9H col 1 -> cell 6",
@@ -99,7 +100,7 @@
 		"move QH col 7 -> col 3",
 		"move 5C col 2 -> col 7",
 		"move 4D col 1 -> col 7",
-		"convert stone pocket (cell 3)",
+		"convert locked pocket (cell 3)",
 		"move 6D cell 5 -> col 1",
 		"move 5C 4D col 7 -> col 1",
 		"move TH 9S 8D col 5 -> col 7",
@@ -167,6 +168,7 @@
 		"home KS -> spades foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

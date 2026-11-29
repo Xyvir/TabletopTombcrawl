@@ -2,7 +2,7 @@
 	"seed": 1139,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 161,
+	"moves": 162,
 	"loadout": "dcsh",
 	"party": [
 		"Elf",
@@ -15,6 +15,7 @@
 	"source": "human",
 	"note": "hand-played boss kill: KH parked at move 39, set on fog at move 80, boss falls at move 157, ending par 35 hp 0; player notes a clear may be possible but the end sequencing was not found",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AD -> diamonds foundation",
 		"move 7D col 7 -> col 1",
 		"home 2C -> clubs foundation",

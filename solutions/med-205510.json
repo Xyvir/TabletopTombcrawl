@@ -2,7 +2,7 @@
 	"seed": 205510,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 123,
+	"moves": 124,
 	"loadout": "cchc",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 9,395 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"move 3H col 4 -> col 6",
 		"dig AH col 4 row 5",
 		"home AH -> hearts foundation",
@@ -139,6 +140,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

@@ -2,7 +2,7 @@
 	"seed": 2261,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 97,
+	"moves": 98,
 	"loadout": "hchd",
 	"party": [
 		"Human",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "branched at step 33, where the old line spends a party card the conversion now refuses, 777 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AS -> spades foundation",
 		"park 5D col 2 -> cell 5",
 		"arm CYDSTEPP (cell 3)",
@@ -113,6 +114,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

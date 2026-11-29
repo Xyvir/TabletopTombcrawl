@@ -2,7 +2,7 @@
 	"seed": 1000483,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 87,
+	"moves": 88,
 	"loadout": "hshc",
 	"party": [
 		"Human",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, 186,599 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"park QD col 1 -> cell 5",
 		"park 7H col 6 -> cell 6",
 		"park TS col 2 -> cell 7",
@@ -103,6 +104,7 @@
 		"home KS -> spades foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {

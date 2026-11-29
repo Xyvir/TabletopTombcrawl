@@ -2,7 +2,7 @@
 	"seed": 12000794,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 130,
+	"moves": 131,
 	"loadout": "sccd",
 	"party": [
 		"Dwarf",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 27,091 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"home AC -> clubs foundation",
 		"park TS col 1 -> cell 5",
 		"dig 8C col 1 row 5",
@@ -146,6 +147,7 @@
 		"home KC -> clubs foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "home",
 			"at": {

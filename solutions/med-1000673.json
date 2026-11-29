@@ -2,7 +2,7 @@
 	"seed": 1000673,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 118,
+	"moves": 119,
 	"loadout": "cddh",
 	"party": [
 		"Orc",
@@ -14,6 +14,7 @@
 	"source": "solver",
 	"note": "scan 1000001-1005000, hybrid, 23,696 states",
 	"lines": [
+		"convert locked pocket (cell 5)",
 		"move 8C col 5 -> col 4",
 		"dig 8D col 5 row 5",
 		"park 8D col 5 -> cell 5",
@@ -134,6 +135,7 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
+		{"kind": "convert"},
 		{
 			"kind": "move",
 			"from": {
