@@ -78,6 +78,7 @@ import {
 		tombTapTargets,
 	GOLD_TOTAL,
 	goldValue,
+	goldTotal,
 	tombGold,
 	parCleared,
 	tombPar,
@@ -3333,6 +3334,15 @@ describe('gold', () => {
 
 	test('the flat table comes to exactly a hundred on a dealt tomb', () => {
 		expect(wholeTomb(makeTomb({ columns: [], boss: 'KD' }))).toBe(GOLD_TOTAL);
+	});
+
+	test('the Depths price every card at two, since every suit carries a hazard', () => {
+		const state = createTombState(1, FREE_CELL_COUNT.med, ['spades', 'hearts', 'clubs', 'diamonds']);
+		// nothing in the tomb is a plain rat, and the party's kings are monsters rather than Generals
+		expect(state.game.cards).toHaveLength(52);
+		expect(goldTotal(state)).toBe(2 * 52);
+		expect(state.game.cards.reduce((sum, card) => sum + goldValue(state, card), 0)).toBe(goldTotal(state));
+		expect(goldValue(state, state.game.cards.find((card) => card.rank === 'king')!)).toBe(2);
 	});
 
 	test('a deal with no boss cannot reach the hundred: four kings and forty-eight rats', () => {

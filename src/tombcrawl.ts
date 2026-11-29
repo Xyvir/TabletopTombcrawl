@@ -1622,11 +1622,22 @@ export const GOLD_TOTAL = 100;
 /**
  * What one card pays when it is slain: a rat one, a boss-suit minion two, a General five, and the boss king
  * twenty-five. The deal decides the last three — the boss's suit is the tomb's, and the kings off it answer to him.
+ * The Depths are the exception: every suit's hazard is live there, so every card in play is a monster and pays two.
  */
 export function goldValue(state: TombState, card: Card): number {
+	if (isDarkestDepths(state)) return 2;
 	if (state.bossId && cardId(card) === state.bossId) return 25;
 	if (card.rank === 'king') return 5;
 	return state.bossSuit && card.suit === state.bossSuit ? 2 : 1;
+}
+
+/**
+ * The whole of this deal in gold: a hundred in a normal tomb, and two a card in the Depths — their hazards are all
+ * live, so nothing there is a plain rat.
+ */
+export function goldTotal(state: TombState): number {
+	if (isDarkestDepths(state)) return 2 * state.game.cards.length;
+	return GOLD_TOTAL;
 }
 
 /** The gold a crawl has banked: every card that has gone home, at its own price. */

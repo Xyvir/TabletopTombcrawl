@@ -74,6 +74,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		TOMB_RULES,
 		GOLD_TOTAL,
 		goldValue,
+		goldTotal,
 		tombGold,
 		draftAbility,
 		isDualcastItem,
@@ -912,11 +913,14 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	const tombLevel = $derived(tomb ? currentLevel(tomb) : 0);
 	/** What the dungeon has yielded, out of the hundred a bare tomb pays. */
 	const tombGoldNow = $derived(tomb ? tombGold(tomb) : 0);
+	/** What this deal can pay: a hundred, or two a card in the Depths, where every card carries a hazard. */
+	const tombGoldCap = $derived(tomb ? goldTotal(tomb) : GOLD_TOTAL);
 	/**
 	 * The gold on the bar. While the boss king is still under the fog the tomb's suit is unknown, so no card has a fixed
-	 * price and the count is a guess — the bar owns up to that and reads ? of a hundred.
+	 * price and the count is a guess — the bar owns up to that and reads ? of the deal's total. The Depths know every
+	 * price from the deal, so they never guess.
 	 */
-	const tombGoldShown = $derived(tomb && !tomb.bossId ? '?' : `${tombGoldNow}`);
+	const tombGoldShown = $derived(tomb && !tomb.bossId && !tomb.depthsOrder ? '?' : `${tombGoldNow}`);
 	const dragIds = $derived(new Set(drag?.cards ?? []));
 	/**
 	 * The end-of-crawl reckoning. A finished crawl is read back as four numbers (moves, gold, and whether the
@@ -3242,8 +3246,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			</button>
 			<span
 									class="score"
-					title={`Gold: every card that goes home pays a flat price — a rat one, a boss-suit minion two, a General five, and the boss twenty-five whether or not it has been uncovered. A bare tomb is exactly a hundred, so the gold is also the percentage cleared.${tomb && !tomb.bossId ? ' The boss king is still under the fog, so the tomb\'s suit is unknown and no card is priced yet: the count reads ? until it is uncovered.' : ''}`}
-				>Gold {tombGoldShown}<span class="out-of">/{GOLD_TOTAL}</span></span
+					title={`Gold: every card that goes home pays a flat price — a rat one, a boss-suit minion two, a General five, and the boss twenty-five whether or not it has been uncovered.${tomb?.depthsOrder ? ' In the Darkest Depths every suit\'s hazard is live, so every card is a monster and pays two: a bare tomb is 104.' : ' A bare tomb is exactly a hundred, so the gold is also the percentage cleared.'}${tomb && !tomb.bossId && !tomb.depthsOrder ? ' The boss king is still under the fog, so the tomb\'s suit is unknown and no card is priced yet: the count reads ? until it is uncovered.' : ''}`}
+				>Gold {tombGoldShown}<span class="out-of">/{tombGoldCap}</span></span
 				>
 			{#if probe}
 				<span
