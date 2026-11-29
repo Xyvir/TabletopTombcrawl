@@ -365,8 +365,8 @@
 			{\sffamily\bfseries\scriptsize\color{rust} FLASK} {\scriptsize\color{faint}(exhaust; spent once used)} \\
 			\midrule
 			{\large\color{ink!65}$\spadesuit$} &
-			\textbf{Bandit} \emph{(Burglarize)}: Slaying or stashing this shoves the hero aspect nearest the chip into the first free pocket to its right (assuming the aspect is not wounded and there is a free pocket). &
-			\textbf{Dwarf} \emph{(Constitution)}: Unlocks 8th track pocket (takes nothing in while the Dwarf is wounded; nothing is evicted). &
+			\textbf{Bandit} \emph{(Burglarize)}: Slaying or stashing this shoves the hero aspect nearest the chip into the first free pocket to its right (if the aspect is not wounded and there is a free pocket). &
+			\textbf{Dwarf} \emph{(Constitution)}: Unlocks 8th track pocket. &
 			\textbf{Fighter} \emph{(Powerstrike)}: Slay a card skipping 1 missing rank above a grave's top card. &
 			\textbf{BYSSEPS}: Move any valid run regardless of empty pocket limits. &
 			\textbf{Purity}: Flip up to 3 face-up cards in a hallway face down into fog, bottom up (skipping already-fogged cards; excludes the Boss). \\
@@ -381,14 +381,14 @@
 			{\large\color{ink!65}$\clubsuit$} &
 			\textbf{Gorgon} \emph{(Petrify)}: Slaying or stashing this wounds your Kin and Class, one card each from the left, and stops at the Class. &
 			\textbf{Orc} \emph{(Aggression)}: Slaying into your fullest grave costs 0 wounds. &
-			\textbf{Wizard} \emph{(Dualcast)}: Your Flask pocket holds a second Glyph instead. &
+			\textbf{Wizard} \emph{(Dualcast)}: Your Flask aspect holds a second Glyph instead. &
 			\textbf{PISORF}: Stack a 2-card run into 1 empty pocket (counts as 2 cards and 2 Hearts). &
 			\textbf{Elixir}: Refresh and heal your Glyph (affects only the Glyph itself). \\
 			\midrule
 			{\large\color{ink!65}$\diamondsuit$} &
 			\textbf{Mana Wraith} \emph{(Nullify)}: Slaying this nullifies your spell slot: the Glyph is exhausted and wounded (both Glyphs under Wizard's Dualcast). &
 			\textbf{Elf} \emph{(Perception)}: Slay or dig any buried card covered only by face-up number cards (A--10). &
-			\textbf{Thief} \emph{(Pickpocket)}: A level up opens a one-action window: swap your Flask pocket's card with any exposed hallway card. &
+			\textbf{Thief} \emph{(Pickpocket)}: Hero aspects stay put until the chip converts them---a level up opens a one-action window to swap your Flask aspect with any exposed hallway card. &
 			\textbf{WEYTWUT}: Swap any two face-up cards. &
 			\textbf{Remedy}: Ignore any Monster hazard on your next slay or stash. \\
 			\bottomrule
@@ -400,8 +400,8 @@
 		
 		\rh{Objective \& scoring}
 		Build your hero, explore the tomb, and survive long enough to slay the \kw{Boss} or empty all eight
-		hallways (\kw{Clear Tomb}). When either goal is met—or whenever you choose to flee—take the \kw{exit}
-		to end the run and bank your \kw{gold}:
+		hallways (\kw{Clear Tomb}). When either goal is met—or when no legal move remains—tally
+		your \kw{gold} to close the run:
 		\begin{itemize}[leftmargin=8pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt,label=\suit{$\bullet$}]
 			\item \kw{1 gold} per \kw{Rat} (Ace--Queen of the three non-boss suits; 36 cards).
 			\item \kw{2 gold} per \kw{Monster} (Ace--Queen of the Boss's suit; 12 cards).
@@ -458,9 +458,9 @@
 			can leave their pocket). Whenever your Level increases, \kw{heal 1 wound} (2 with a Priest) and turn
 			all exhausted Glyphs upright (\kw{refreshed}).
 			\item \kw{Converting (Hero Chip):} A Hero aspect leaves play only by conversion, and only through the
-			chip: click the chip and the face-up aspect immediately to its \emph{left} is spent for
+			chip: the face-up aspect immediately to its \emph{left} is spent for
 			good---its ability is gone. The card stays lying in its pocket as plain storage (free to be
-			moved, stashed or sent home like any other card), the chip steps one space left, and you
+			moved, stashed or sent home like any other card); move the chip one space left along the track, following the arrows, to mark the spend, and you
 			\kw{heal 1 wound}. A wounded aspect cannot be converted, and the chip never steps back.
 		\end{itemize}
 		
@@ -483,7 +483,7 @@
 			underneath, keeping skipped ranks playable later. Ranks your own Hero cards hold count as home, so a
 			drafted 3 and 4 let that suit's grave take a 5 straight off the 2. Slaying is the only way cards leave
 			play.
-			\item \kw{Convert:} Click the Hero Chip to spend the aspect beside it: its pocket becomes plain
+			\item \kw{Convert:} Spend the aspect beside the Hero Chip: its pocket becomes plain
 			storage, it stays there as an ordinary card, the chip steps one space left and you heal 1 wound. A
 			wounded aspect locks this, as does a wounded neighbour.
 			\item \kw{Action Order:} When multiple effects trigger together, resolve in order: \textbf{(1)} exhaust
