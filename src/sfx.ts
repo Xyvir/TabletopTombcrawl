@@ -80,8 +80,9 @@ export function setSfxEnabled(on: boolean) {
 	if (on && !warmed) {
 		warmed = true;
 		// Fetch and decode while the toggle click is still the gesture, so the
-		// first real move never waits on the network.
-		for (const url of Object.values(URLS)) {
+		// first real move never waits on the network. The slash cycle lives
+		// outside URLS, so it is warmed here too — every kill plays one.
+		for (const url of [...Object.values(URLS), ...SLASH_URLS]) {
 			try {
 				const el = new Audio();
 				el.src = url;

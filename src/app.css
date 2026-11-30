@@ -1690,6 +1690,24 @@ body:has(.card.dragging) .cells.tomb .chip {
  * and the wrapper owns the card's box (5:7, the shape of the artwork): if the box came from the
  * face image, the first frames of the turn would draw nothing while that image was still decoding.
  */
+/*
+ * The deck's faces, decoded up front and kept decoded: laid out at a pixel but never visible, so
+ * every face has a live bitmap before the first flip needs it. display:none would skip the decode.
+ */
+.deck-preload {
+	position: fixed;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.deck-preload img {
+	width: 1px;
+	height: 1px;
+}
+
 .card .flip {
 	display: block;
 	position: relative;

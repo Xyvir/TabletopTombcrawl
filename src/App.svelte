@@ -3056,6 +3056,21 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	onpointerdown={onBoardPointerDown}
 >
 	<!--
+		The deck's faces, painted once and kept. A flip mounts its face image mid-animation, and a
+		face whose bitmap is not already live in the document paints a frame late — the first-flip
+		blink. The strip is laid out but never visible, so every face decodes on page load and stays
+		decoded; display:none would skip the decode entirely.
+	-->
+	<div class="deck-preload" aria-hidden="true">
+		{#each CARD_IMAGES as name (name)}
+			<img
+				src={name === 'back' ? `${BASE}images/back.svg` : `${BASE}images/${name}.png`}
+				alt=""
+				draggable="false"
+			/>
+		{/each}
+	</div>
+	<!--
 		Boss and minion cards are tinted with a colour matrix applied to their own face image, not with
 		a translucent layer stacked over the card. Both define the same blend the old overlay drew
 		(alpha x purple), so the artwork carries the stain through flips, leans and any motion to come.
