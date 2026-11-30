@@ -799,7 +799,7 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
 		boss: 'Frank',
 		blurb: 'A walking corpse that feeds on the living.',
 		power: 'Terrify',
-		text: 'slaying or stashing this deals 1 extra wound while its rank is higher than your level.',
+		text: 'until a General has been slain, slaying or stashing this deals 1 extra wound when its rank is higher than your level.',
 	},
 	clubs: {
 		name: 'Gorgon',
@@ -1976,11 +1976,27 @@ function burglarizeSlot(state: TombState): TombState {
 
 /**
  * Terrify: the carrier is a higher level than the delver, so the blow it dies to lands one wound more. A card's
- * rank is the monster's level, so a king out-levels the cap's twelve while a minion only bites beneath the
- * delver. `level` is the level the fight opened on, so the preview and the blow read the same number.
+ * rank is the monster's level, so a minion goes quiet the moment the delver climbs past it — and the fear breaks
+ * when the tomb loses its first General: the blow that takes it pays, and every king after is a plain kill. (The
+ * Boss is Invulnerable until a General falls, so in a deal with a boss the first king home is always a General.)
+ * That is the window the other three hazards have in their own currencies — a target with nothing left to take, here
+ * the tomb's nerve — and it is the one out that costs a heart. Under the cap it is also the only one a player can
+ * answer, because a king is always a rank above twelve. `level` is the level the fight opened on, so the preview
+ * and the blow read the same number.
  */
-export function terrifyApplies(state: TombState, card: Card, level = currentLevel(state)): boolean {
-	return hazardSuit(state, card) === 'hearts' && auraActive(state) && rankOf(card.rank) > level;
+export function terrifyApplies(
+	state: TombState,
+	card: Card,
+	level = currentLevel(state),
+	/** Generals already home as the blow opens: a kill hands its own card to the grave before the aura is paid. */
+	generalsHome = kingsHome(state)
+): boolean {
+	if (hazardSuit(state, card) !== 'hearts' || !auraActive(state)) return false;
+	if (rankOf(card.rank) <= level) return false;
+	// The first General home breaks the tomb's fear for good — the blow that takes it still pays. An Orc gets the
+	// cleanest out in the game: Aggression can make that first General free, so the fear costs him one heart and
+	// the rest of the kings come free. The Depths has no Boss, so there every king counts as a General here.
+	return generalsHome === 0;
 }
 
 /**
@@ -2083,10 +2099,13 @@ function bossAura(
 ): TombState {
 	if (!carriesPower(state, card) || !auraActive(state)) return state;
 	switch (hazardSuit(state, card)) {
-		case 'hearts':
+		case 'hearts': {
 			// Terrify lands on the party rather than on the carrier: a stash has no blow to price, so the wound
-			// is taken here, and a kill pays its own wounds after it (see `attackWith`).
-			return terrifyApplies(state, card, level) ? cloneWith(state, { wounded: wound(state, 1).wounded }) : state;
+			// is taken here, and a kill pays its own wounds after it (see `attackWith`). A kill has already sent
+			// the carrier home, so a king must not count as the king that broke its own tomb's fear.
+			const home = kingsHome(state) - (by === 'kill' && card.rank === 'king' && !isBoss(state, card) ? 1 : 0);
+			return terrifyApplies(state, card, level, home) ? cloneWith(state, { wounded: wound(state, 1).wounded }) : state;
+		}
 		case 'spades':
 			// Burglarize shoves the aspect nearest the chip a pocket to the right and shuts the slot it leaves, whether
 			// the bandit went down to a blade or was only stashed. Nothing is priced into the kill for this, so

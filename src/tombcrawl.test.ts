@@ -988,22 +988,24 @@ describe('the level cap', () => {
 	/** Human · Fighter · BYSSEPS · Remedy: no heal of any kind, which is the point here. */
 	const NO_HEAL = ['3H', '3S', '3C', '3D'];
 
-	test('a dry hearts tomb charges a heart for every carrier, so four kings are out of reach', () => {
+	test('the first king pays the fear on a dry board, and the third is one heart short', () => {
 		const state = endgame(spread(KINGS), NO_HEAL);
 		expect(currentLevel(state)).toBe(12);
 		// the four party cards are the only hearts on the track: empty pockets are not hearts
 		expect(hp(state)).toBe(4);
-		// the blow's own heart, and the one Terrify adds for a king a rank above the cap
-		expect(attackPreview(state, cascade(0))).toMatchObject({ legal: true, damage: 1 });
 
-		// two hearts a king, against a track that has four: two kings is the whole of it
-		const board = attackWith(state, cascade(0))!;
+		// no king is home, so the first one costs the blow's heart and Terrify's
+		expect(attackPreview(state, cascade(0))).toMatchObject({ legal: true, damage: 1 });
+		let board = attackWith(state, cascade(0))!;
 		expect(hp(board)).toBe(2);
-		// and the second king cannot pay two and leave the one heart the rules hold back
-		expect(attackPreview(board, cascade(1))).toMatchObject({ legal: false, damage: 1, fatal: true });
+
+		// the fear is spent: the next king costs its own heart only, and the third wants two it has not got
+		board = attackWith(board, cascade(1))!;
+		expect(hp(board)).toBe(1);
+		expect(attackPreview(board, cascade(2))).toMatchObject({ legal: false, fatal: true });
 	});
 
-	test("a Dwarf's fourth pocket no longer carries a dry hearts endgame", () => {
+	test("a Dwarf's fourth pocket carries a dry hearts endgame once the tomb is read", () => {
 		// The old line plays cards out of the party to bank its wounds; the conversion is priced below.
 		Object.assign(CLAUSES, LEGACY_CLAUSES);
 		// Dwarf · Fighter · BYSSEPS · Potion, and the queens still out: the Fighter skips a king past its
@@ -1011,20 +1013,18 @@ describe('the level cap', () => {
 		const state = endgame([...KINGS, ...QUEENS], ['3S', '4S', '3C', 'AH'], 8);
 		expect(currentLevel(state)).toBe(12);
 		expect(emptyCells(state)).toHaveLength(4);
-		// the shipped track has three, which is one wound fewer than the four kings cost
+		// the shipped track has three, which is one wound fewer than a read tomb's four kings cost
 		expect(emptyCells(endgame(spread(KINGS), NO_HEAL))).toHaveLength(3);
 
 		// the queens park as a flat bank — at the cap a queen is not above the delver, so Terrify adds
-		// nothing — while every king still wants two
+		// nothing — and the first king pays the fear, so the fourth pocket is enough for all four
 		let board = state;
 		for (const column of [4, 5, 6, 7]) board = applyAction(board, { kind: 'move', from: cascade(column), to: cell(column) })!;
 		expect(hp(board)).toBe(8);
 
-		// three kings fall for two hearts each, and the boss wants two it does not have
-		for (const column of [0, 1, 2]) board = applyAction(board, { kind: 'home', at: cascade(column) })!;
-		expect(hp(board)).toBe(2);
-		expect(attackPreview(board, cascade(3)).legal).toBe(false);
-		expect(attackWith(board, cascade(3))).toBeNull();
+		for (const column of [0, 1, 2, 3]) board = applyAction(board, { kind: 'home', at: cascade(column) })!;
+		expect(bossSlain(board)).toBe(true);
+		expect(hp(board)).toBe(3);
 	});
 
 	describe('the explicit conversion', () => {
@@ -1072,9 +1072,9 @@ describe('the level cap', () => {
 				// the card never left its pocket: it is a plain card now, and it can be sent home
 				expect(shorthandCard(converted.game.cells[3]!)).toBe('3D');
 				expect(cellCardMovable(converted, 3)).toBe(true);
-				// a king next: the blow's heart lands on the plain card at the right edge and Terrify's extra
-				// heart lands on the aspect beside the chip, so the conversion is locked until a heal lifts
-				// it — the tax is what the old one-wound line never had to pay
+				// a king next, with no king home yet: the blow's heart lands on the plain card at the right edge and
+				// Terrify's on the aspect beside the chip, so the conversion is locked until a heal lifts it — the
+				// tax the first king leaves on the chain, and the ordering puzzle the wound gate makes
 				const hurt = applyAction(converted, { kind: 'home', at: cascade(0) })!;
 				expect(hp(hurt)).toBe(2);
 				expect(hurt.wounded[3]).toBe(1);
@@ -1102,18 +1102,18 @@ describe('the level cap', () => {
 			});
 		});
 
-		test('convert-first cannot outrun a dry board: the second conversion is already locked', () => {
+		test('convert-first cannot outrun the first king: the second conversion is already locked', () => {
 			variant(() => {
-				// convert-before-every-home: a wound always lands on the rightmost pocket, so the chip's
-				// slot must be spent before the blow locks it. A king now costs two hearts, and the
-				// second one lands on the aspect beside the chip, so the loop dies on its second turn.
+				// convert-before-every-home: a wound always lands on the rightmost pocket, so the chip's slot must
+				// be spent before the blow locks it. The first king still terrifies, and its second heart lands on
+				// the aspect beside the chip, so the loop dies on its second turn.
 				let board = endgame(spread(KINGS), NO_HEAL);
 				board = convertChip(board)!;
 				board = applyAction(board, { kind: 'home', at: cascade(0) })!;
 				expect(canConvert(board)).toBe(false);
 				expect(convertChip(board)).toBeNull();
-				// the plain card under the blow's own wound cannot go home either: the spare heal the
-				// endgame needs has to come from fog held on purpose, a flask, or a level-up
+				// the plain card under the blow's own wound cannot go home either: the spare heal the endgame
+				// needs has to come from fog held on purpose, a flask, or the deal's locked pocket
 				expect(attackWith(board, cell(3))).toBeNull();
 			});
 		});
@@ -2059,7 +2059,8 @@ describe('tombcrawl progression rules', () => {
 	});
 
 	test('terrify adds a wound while the carrier out-levels the delver, on a kill and on a stash', () => {
-		// the five of hearts is a minion four levels above a level-1 delver: stashing it costs a heart
+		// the five of hearts is a minion four levels above a level-1 delver, and no king is home: stashing it
+		// costs a heart
 		const state = makeTomb({ columns: [['5H'], ['3D']], cells: ['6S', '2D', '7C'], boss: 'KH' });
 		expect(currentLevel(state)).toBe(1);
 		expect(hp(state)).toBe(3);
@@ -2086,7 +2087,8 @@ describe('tombcrawl progression rules', () => {
 	});
 
 	test('terrify is on the bill the preview reads out, before the blow lands', () => {
-		// all four queens home read the cap's twelve, so a king is a rank above and pays a heart more
+		// all four queens home read the cap's twelve, so a king is a rank above and pays a heart more — and no
+		// king is home yet, so the fear is live
 		const state = makeTomb({
 			columns: [['KS'], ['2C']],
 			cells: ['6S', '2D', '3C', '4C', '5C', '8C'],
@@ -2101,6 +2103,26 @@ describe('tombcrawl progression rules', () => {
 
 		const next = attackWith(state, cascade(0, 0))!;
 		expect(hp(next)).toBe(4);
+	});
+
+	test('the first king breaks the fear: two hearts before it, one after', () => {
+		const state = makeTomb({
+			columns: [['KS'], ['KD']],
+			cells: ['6S', '2D', '3C', '4C', '5C', '8C'],
+			foundations: ['QS', 'QD', 'JH', 'JC'],
+			boss: 'KH',
+		});
+		expect(currentLevel(state)).toBe(12);
+		expect(hp(state)).toBe(6);
+		const second = state.game.cards.find((card) => shorthandCard(card) === 'KD')!;
+		expect(terrifyApplies(state, second)).toBe(true);
+		// the king's own heart and Terrify's
+		const afterFirst = applyAction(state, { kind: 'home', at: cascade(0) })!;
+		expect(hp(afterFirst)).toBe(4);
+		expect(kingsHome(afterFirst)).toBe(1);
+		expect(terrifyApplies(afterFirst, second)).toBe(false);
+		// and the next king costs its own heart only
+		expect(hp(applyAction(afterFirst, { kind: 'home', at: cascade(1) })!)).toBe(3);
 	});
 
 	test('an off-suit king wears the boss suit power: a spade king terrifies in a heart tomb', () => {

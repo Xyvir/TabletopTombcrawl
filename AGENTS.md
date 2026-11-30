@@ -656,3 +656,39 @@ Measured over custom boards (`corpus/state-probe.ts`, gitignored — one card pe
 Neither engine finds any of these lines (`flat` and `plan`, 200k–400k states, including the trivially winnable
 uncapped board): they cannot see "clear the queens first to lift the level" or "park as a wound bank". The clear
 above is a hand-built line the rules verified, which is the same blind spot the two human lines show.
+
+### Terrify breaks at the first General (adopted 2026-11-29)
+
+**Terrify stops once a General is home.** The carrier with a rank above the delver deals its extra wound only while
+`kingsHome(state) === 0`, so the *first* General of a run pays the fear and every king after it is a plain kill. The
+Boss is Invulnerable until a General falls, so in a deal with a boss the first king home is always a General; the
+Depths has no Boss, so there every king home breaks it. That is the window the other three hazards have in their own currencies: a target with
+nothing left to take. Here the target is the tomb's nerve, and the first General takes it, which is also the only out
+in the set that costs a heart.
+
+Fog was tried in this slot first and dropped. It is thematic — the fear lives in the unread dark — but a *clear*
+must dig every card, so the read tomb faced four kings at one heart each: exactly the base clear's bill, no tax at
+all on the tomb that is meant to be the hardest. Keeping both is softer still, because fog shuts the fear off
+before any king and the king gate never bites for a careful party. The king gate is the harder version: the first
+king still bites whether the tomb is read or not.
+
+The arithmetic. Boss kill: the first General 2, the other three 1 each = **5** against the four conversions and the deal's
+lock — payable, with heals to spare, but not free. Clear: 5 + the four party cards leaving their pockets (4) − the
+track's four hearts = **9 damage against 4 hearts and 4 mends**, one heart more than the four conversions hold.
+That is the band this was asked for: all four converts plus the deal's locked pocket (opened on a wound rather
+than burned on turn one) or a fog dug for its mend. The wound gate is untouched and is still the ordering puzzle —
+the first General's second heart lands on the aspect beside the chip, so a conversion made after it is locked until a
+heal lifts the card.
+
+An Orc gets the cleanest out in the game: Aggression prices a kill into the leading grave at nothing, so the first
+General costs him one heart (the fear) and the rest of the kings come free. No other hazard can be deleted by a
+class.
+
+Copy names the window in the game's own words: *until a General has been slain, slaying or stashing this deals 1
+extra wound when its rank is higher than your level.*
+
+Both ends are pinned in `src/tombcrawl.test.ts` under "the level cap": the first General costing two hearts and the
+next one costing one, and the Dwarf's fourth pocket carrying a dry hearts endgame once the fear is spent. No stored
+line was lost — the rule adds no wound to a line that the fog version did not already charge, and every line gets
+fewer after the first General, so all 260 transcripts replay and the merge publishes the same 220 keys. The corpus
+still shows why the tomb needed a window: four hearts rows of 220, none of them a clear.
