@@ -28,30 +28,35 @@ import {
  * in the deck's own order (`A` is the ace of clubs, `z` the king of spades). No digits, no `+` or `/`,
  * so a boardstring survives a URL, a chat message and a paste box unchanged.
  *
- *     [seed:]<columns>/<cells>
+ *     [seed:]<columns>/<cells>~<chip>
  *
  * The seed is provenance and nothing else: it names the crawl the board came from, so the layout sheet
  * and the solver probe have something to read. A puzzle is just a board with no crawl behind it, so
  * the prefix is optional — a string without one decodes to `seed 0`, and encodes back the same way.
  *
  * - `columns` is eight pile tokens, bottom card first; `cells` is one token per pocket, left to right.
- * - `*` before a card turns it face down: fog in a column, a wound in a pocket. `!` after a pocket's
- *   cards marks an ability already spent, and `@` alone is a pocket that is locked: the deal opens with one
- *   shut and a bandit shuts more, and a locked slot holds nothing an empty token could say.
+ * - `*` before a card turns it face down: fog in a column, a wound in a pocket. `!` closes a pocket token
+ *   and says the ability there is spent — a pocket with no cards may be `!` alone, a spent slot whose card
+ *   has already gone home. `@` alone is a pocket that is locked: the deal opens with one shut and a
+ *   bandit shuts more, and a locked slot holds nothing an empty token could say.
  * - `^` before a card marks the boss king. It is the one thing a board cannot imply: the dungeon's
  *   boss is whichever king the deal revealed first, and nothing about where the kings now stand
  *   remembers which one it was.
+ * - `~` closes the string with the Hero Chip's mark — every cell left of it is still a hero aspect, every
+ *   cell to its right is a plain pocket. It has to be written: a conversion moves the chip without moving a
+ *   card, so nothing on the board remembers where the boundary fell. `~-1` is the chip off the left edge.
  *
  * Everything else is implied. A card that is not written down has gone home, so the home row is the
- * rest of the deck; the party is read off the four drafted pockets, one role per pocket in draw order
- * with the ability its suit brings. That leaves the interesting cards — the ones still in the tomb —
- * and nothing else, which is what keeps a mid-crawl board around a hundred characters:
+ * rest of the deck; the party is read off the pockets left of the chip, one role per pocket in draw
+ * order with the ability its suit brings. That leaves the interesting cards — the ones still in the tomb
+ * — and nothing else, which is what keeps a mid-crawl board around a hundred characters:
  *
- *     1803:.Qa.zuomjdb.^yvpkifZURM.wtrlgeYWT.N.X.xsqnh/P.V.L.c!...*S.
+ *     1803:.Qa.zuomjdb.^yvpkifZURM.wtrlgeYWT.N.X.xsqnh/P.V.L.c!...*S.~5
  *
- * A pocket whose card has converted to a plain pocket reads as that role again if a card is parked
- * there, because a string has no way to say "this pocket no longer holds an item" — leave the pocket
- * empty and the role is gone.
+ * A pocket whose card has converted is behind the chip, so it is read as a plain pocket and the role is
+ * gone for good; a party card parked back into a converted slot stays plain, which is the fact that used
+ * to be lost. A string written before the chip was carried has no `~` and is read the old way: the chip is
+ * one past the furthest aspect or stone, and every card it finds there is drafted.
  */
 
 /** One card per letter, in the order `initializeDeckOfCards` lays the deck out. */
@@ -61,6 +66,7 @@ const DOWN = '*';
 const BOSS = '^';
 const SPENT = '!';
 const STONE = '@';
+const CHIP = '~';
 const PILE_SEPARATOR = '.';
 const SECTION_SEPARATOR = '/';
 
@@ -110,7 +116,8 @@ export function encodeBoard(state: TombState, withSeed = true): string {
 		return state.exhausted[index] ? text + SPENT : text;
 	});
 	const head = withSeed && state.seed ? `${state.seed}:` : '';
-	return `${head}${columns.join(PILE_SEPARATOR)}${SECTION_SEPARATOR}${cells.join(PILE_SEPARATOR)}`;
+	// The chip's mark is the one boundary no card can imply: a conversion moves it without moving a card.
+	return `${head}${columns.join(PILE_SEPARATOR)}${SECTION_SEPARATOR}${cells.join(PILE_SEPARATOR)}${CHIP}${state.chip}`;
 }
 
 /** One pile's cards and flags, before they are placed on a board. */
@@ -151,7 +158,8 @@ function readPile(text: string, pocket: boolean): ReadPile | null {
 		}
 		cards.push({ card, down, boss });
 	}
-	if (pocket && exhausted && !cards.length) return null;
+	// A lone `!` is a spent slot whose card has already gone home: the ability is spent even though there is
+	// nothing left lying on its side to show it.
 	return { cards, exhausted };
 }
 
@@ -177,9 +185,20 @@ export function decodeBoard(text: string): TombState | null {
 	const parts = boardText.split(SECTION_SEPARATOR);
 	if (parts.length !== 2) return null;
 	const columnTexts = parts[0].split(PILE_SEPARATOR);
-	const cellTexts = parts[1].split(PILE_SEPARATOR);
+	// The chip closes the string. A board written before it was carried has no mark and is read the old way.
+	let cellsText = parts[1];
+	let chipMark: number | null = null;
+	const mark = cellsText.lastIndexOf(CHIP);
+	if (mark >= 0) {
+		const tail = cellsText.slice(mark + 1);
+		if (!/^-?\d{1,2}$/.test(tail)) return null;
+		chipMark = Number(tail);
+		cellsText = cellsText.slice(0, mark);
+	}
+	const cellTexts = cellsText.split(PILE_SEPARATOR);
 	if (columnTexts.length !== TOMB_CASCADE_COUNT) return null;
 	if (cellTexts.length < DRAFT_CELL_COUNT || cellTexts.length > 9) return null;
+	if (chipMark !== null && (chipMark < -1 || chipMark > cellTexts.length)) return null;
 
 	const cards: Card[] = [];
 	const seen = new Set<string>();
@@ -258,10 +277,12 @@ export function decodeBoard(text: string): TombState | null {
 		game.cells[cell] = top;
 	}
 
-	// The party is the four drafted pockets: a role per pocket in draw order, its ability from the
-	// suit of the card still sitting there. An empty pocket has converted, so its role is gone.
+	// The party is the pockets left of the chip: a role per pocket in draw order, its ability from the
+	// suit of the card still sitting there. A pocket behind the chip has converted, so its role is gone —
+	// and a plain card parked there stays plain rather than reading as the item again.
 	const draft: DraftCard[] = [];
-	pocketTops.slice(0, DRAFT_CELL_COUNT).forEach((card, cell) => {
+	const aspects = chipMark === null ? DRAFT_CELL_COUNT : Math.min(chipMark, DRAFT_CELL_COUNT);
+	pocketTops.slice(0, aspects).forEach((card, cell) => {
 		if (!card) return;
 		const role = ROLES_BY_DRAW_ORDER[cell];
 		const ability = abilityFor(role, card.suit);
@@ -284,17 +305,13 @@ export function decodeBoard(text: string): TombState | null {
 		}
 	}
 
-	const kin = draft.find((entry) => entry.role === 'kin');
-	// Constitution is a property of the deal, and the pocket it opened is the one thing the deal is missing:
-	// a Dwarf on a track's own row is a Dwarf whose extra pocket was dealt.
-	const constitution =
-		CLAUSES.dwarfConstitution &&
-		kin?.name === 'Dwarf' &&
-		game.cells.length >= DRAFT_CELL_COUNT + FREE_CELL_COUNT.med;
-	// The chip's mark is implied: the deal set it right of the party, and only a conversion moves it, so it is
-	// one past the furthest slot that is still an aspect or a bandit's stone.
+	// Constitution is a property of the deal, and the pocket it opened is one thing a board does not lose: a
+	// track's own row is the med cell count, so a wider board is a Dwarf's even after his card has converted.
+	const constitution = CLAUSES.dwarfConstitution && game.cells.length > DRAFT_CELL_COUNT + FREE_CELL_COUNT.med;
+	// A board written without a chip mark is read the old way: the deal set the chip right of the party, and
+	// only a conversion moves it, so it is one past the furthest slot that is still an aspect or a stone.
 	const shut = stone.flatMap((shut, cell) => (shut ? [cell] : []));
-	const chip = Math.max(-1, ...draft.map((entry) => entry.cell), ...shut) + 1;
+	const chip = chipMark ?? Math.max(-1, ...draft.map((entry) => entry.cell), ...shut) + 1;
 
 	const state: TombState = {
 		game,

@@ -2433,3 +2433,8 @@ body:has(.card.dragging) .cells.tomb .chip {
 	appearance: none;
 	cursor: pointer;
 }
+
+/* Past the collapse the clock is negative: the number turns, so overtime is never mistaken for time. */
+.tombhud .moves.overtime {
+	color: #ff6b5e;
+}

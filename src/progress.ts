@@ -2,8 +2,11 @@
  * What the player has done with a layout, kept in IndexedDB so the trellis still knows it after a
  * reload. Two results matter: the boss died, or the whole tomb came home. A layout keeps its best
  * result, so a later worse attempt never takes the mark away.
+ *
+ * Puzzle marks are the same idea on a pinned board: the tomb cleared inside the time a solver's own
+ * line needed, or it collapsed first. There is no boss result — a puzzle is always a clear.
  */
-import { LAYOUT_STORE, openTombcrawlDb } from './db';
+import { LAYOUT_STORE, PUZZLE_STORE, openTombcrawlDb } from './db';
 
 export type LayoutStatus = 'boss' | 'clear';
 
@@ -23,11 +26,15 @@ export interface LayoutRecord {
  * Run one request and answer when its transaction has actually committed: a write resolved on its
  * own success event can still be lost if the database is closed before the transaction settles.
  */
-const withStore = async <T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest): Promise<T> => {
+const withStore = async <T>(
+	name: string,
+	mode: IDBTransactionMode,
+	run: (store: IDBObjectStore) => IDBRequest
+): Promise<T> => {
 	const db = await openTombcrawlDb();
 	return new Promise<T>((resolve, reject) => {
-		const transaction = db.transaction(LAYOUT_STORE, mode);
-		const request = run(transaction.objectStore(LAYOUT_STORE));
+		const transaction = db.transaction(name, mode);
+		const request = run(transaction.objectStore(name));
 		let result: T;
 		request.onsuccess = () => {
 			result = request.result as T;
@@ -51,7 +58,7 @@ const withStore = async <T>(mode: IDBTransactionMode, run: (store: IDBObjectStor
 /** Every layout the player has a result on. Storage being unavailable simply reads as no results. */
 export async function readLayouts(): Promise<Map<string, LayoutRecord>> {
 	try {
-		const rows = await withStore<LayoutRecord[]>('readonly', (store) => store.getAll());
+		const rows = await withStore<LayoutRecord[]>(LAYOUT_STORE, 'readonly', (store) => store.getAll());
 		return new Map(rows.map((row) => [row.id, row]));
 	} catch (error) {
 		// Storage being unavailable is not an error the player can act on, but a silent one is a bug report
@@ -61,10 +68,45 @@ export async function readLayouts(): Promise<Map<string, LayoutRecord>> {
 	}
 }
 
+/**
+ * How a pinned puzzle went. `solved` means the tomb came bare inside the moves a proved line needed;
+ * `collapsed` means the time ran out first, and staying on past the collapse never upgrades it.
+ */
+export type PuzzleStatus = 'solved' | 'collapsed';
+
+export interface PuzzleRecord {
+	/** The puzzle's own id, e.g. `2165-first-king-fogged`. */
+	id: string;
+	status: PuzzleStatus;
+	/** Moves spent when the tomb cleared (solved) or when the clock ran out (collapsed). */
+	time: number;
+	at: number;
+}
+
+/** Every puzzle the player has a result on. Storage being unavailable simply reads as no results. */
+export async function readPuzzles(): Promise<Map<string, PuzzleRecord>> {
+	try {
+		const rows = await withStore<PuzzleRecord[]>(PUZZLE_STORE, 'readonly', (store) => store.getAll());
+		return new Map(rows.map((row) => [row.id, row]));
+	} catch (error) {
+		console.warn('tombcrawl: saved puzzle results could not be read', error);
+		return new Map();
+	}
+}
+
+/** Remember a puzzle's result. Private browsing and switched-off storage are not an error. */
+export async function markPuzzle(record: PuzzleRecord): Promise<void> {
+	try {
+		await withStore(PUZZLE_STORE, 'readwrite', (store) => store.put(record));
+	} catch (error) {
+		console.warn('tombcrawl: a puzzle result could not be saved', error);
+	}
+}
+
 /** Remember a layout's best result. Private browsing and switched-off storage are not an error. */
 export async function markLayout(record: LayoutRecord): Promise<void> {
 	try {
-		await withStore('readwrite', (store) => store.put(record));
+		await withStore(LAYOUT_STORE, 'readwrite', (store) => store.put(record));
 	} catch (error) {
 		// the trellis still shows this session's marks; they just do not survive a reload
 		console.warn('tombcrawl: a result could not be saved', error);

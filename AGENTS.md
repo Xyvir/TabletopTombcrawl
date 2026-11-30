@@ -692,3 +692,53 @@ next one costing one, and the Dwarf's fourth pocket carrying a dry hearts endgam
 line was lost — the rule adds no wound to a line that the fog version did not already charge, and every line gets
 fewer after the first General, so all 260 transcripts replay and the merge publishes the same 220 keys. The corpus
 still shows why the tomb needed a window: four hearts rows of 220, none of them a clear.
+
+### Boardstrings carry the chip and the status track (adopted 2026-11-30)
+
+    [seed:]<columns>/<cells>~<chip>
+
+The Hero Chip is written now, because it is the one boundary no card can imply: a conversion moves the chip
+without moving a card, so nothing on the board remembers where the aspect/pocket line fell. `~` closes the
+string with the chip's index (`~-1` is the chip off the left edge), and everything left of it is still a hero
+aspect. That is what the loadout is read from: one role per pocket left of the chip, in draw order, so a
+converted pocket behind the chip is plain for good — a card parked back into it no longer reads as the item
+again, which was the one fidelity hole a pinned board had.
+
+The rest of the status track was already there and is now complete: `*` before a card is fog in a column or a
+wound in a pocket, `@` alone is a locked pocket, and `!` closes a pocket token as spent — including a `!`
+alone, a slot whose button card has already gone home. Constitution is read off the cell count rather than the
+drafted kin, so a Dwarf who has converted still carries the pocket he opened.
+
+Old strings have no `~` and decode the old way (chip inferred one past the furthest aspect or stone), so
+nothing written down before this broke. Cut against the 18 stored clear lines, every first-king and
+first-queen board now round-trips with nothing lost and the rest of its own line replays to par 0 — 35 of 36
+cuts; the one that still diverges (seed 1010359, its first-queen cut) loses something not carried at all, most
+likely an armed ability. `armed`, `itemWindow` and `pickpocket` are still transient state a boardstring does not
+hold.
+
+### Puzzles are cut from the proved clears (adopted 2026-11-30)
+
+`node scripts/run.mjs scripts/puzzle-cuts.ts` walks every `goal: clear` line in `solutions/`, takes the board the
+move before its first queen goes home and again before its first king, decodes each cut and replays the rest of
+that line to a bare tomb, then writes `src/puzzles.ts` with the survivors — tightest endgame first. A party card
+sent home is a conversion walking out, so it never counts as the cut. 43 of 44 cuts verify across 22 clears; the
+miss is seed 1010359's first-queen cut, which lands with an ability in hand and an `armed` mark a boardstring does
+not carry. The module is generated: edit the cutter, not the layouts.
+
+A puzzle is played on a clock, not a move count: the status line reads `Time: N`, starting at the moves the
+proved line needed from that board and counting down one per move. Spend the last of it with cards still buried
+and the tomb collapses — "The tomb collapsed; you are out of time" with **Undo**, **Restart** and **Continue
+anyway**. Undo hands the move back to the clock, restart puts the same board back with a fresh clock (never a
+redeal), and continuing runs the clock into the negatives in red: the board can still be studied and even cleared,
+but a clear past the limit never takes the puzzle's mark. Marks live in their own IndexedDB store, one per puzzle
+id: `solved` (the tomb came bare inside the clock, with the moves it took) or `collapsed`, and a collapse never
+overwrites a solve. The sheet shows the player's own result under the pinned line's time.
+
+Every puzzle is a **clear**; a board that cannot be cleared does not go in. The hearts tomb has no proved clear to
+cut, so its boards come from `puzzles/extras.json` instead: the hearts boss lines' queen and king cuts with one of
+their own court cards fogged. A dig pays a mend, and the endgame was short by exactly that — fog one court card
+and all six hearts cut boards clear at 150k inside a tenth of a second (a second fog is needed where one is not
+enough, e.g. seed 1000999's king cut). The extras carry the search's own action list and the generator replays it
+to a bare tomb, so they are pinned on the same proof as a cut. The softer terrify alone did not do it: uncut, all
+four hearts boss lines' queen and king boards fail at 200k flat and 2M plan, because they arrive with the chip spent
+and no fog.

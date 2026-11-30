@@ -30,7 +30,14 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	import { playMoveSfx, playSfx, setSfxEnabled } from './sfx';
 	import { readPreference, writePreference } from './prefs';
 	import type { SolverReply } from './solver.worker';
-	import { markLayout, readLayouts, type LayoutRecord } from './progress';
+	import {
+		markLayout,
+		markPuzzle,
+		readLayouts,
+		readPuzzles,
+		type LayoutRecord,
+		type PuzzleRecord
+	} from './progress';
 	import { clearSession, loadSession, restoreState, saveSession, snapshotState, type SavedSession } from './session';
 	import './trellis.css';
 	import titleMark from './assets/title.svg?raw';
@@ -108,6 +115,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		type TombState,
 	} from './tombcrawl';
 	import { decodeBoard } from './boardstate';
+	import { PUZZLES, type Puzzle } from './puzzles';
 	import { tombDragRun, tombDragTargets } from './drag';
 
 	const CELL_COUNT = 4;
@@ -411,8 +419,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	const SUITS = ['hearts', 'clubs', 'diamonds', 'spades'] as const;
 	const SUIT_GLYPH: Record<string, string> = { hearts: '♥', clubs: '♣', diamonds: '♦', spades: '♠' };
 	let layoutOpen = $state(false);
-	/** Which sheet is open: the 256 proven loadouts, or the Depths and its 24 king orders. */
-	let sheetTab = $state<'loadouts' | 'depths'>('loadouts');
+	/** Which sheet is open: the recommended crawls, the pinned puzzles, or the Depths and its 24 king orders. */
+	let sheetTab = $state<'loadouts' | 'puzzles' | 'depths'>('loadouts');
 	/** The Depths order under the pointer, so the readout names its party. */
 	let depthsHover = $state<string | null>(null);
 	/** The 24 king orders the Depths can open with: kin, class, glyph, flask, one king each. */
@@ -428,6 +436,10 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 						}
 		return orders;
 	})();
+	/** The boardstring being pasted into the Puzzles panel. */
+	let puzzleDraft = $state('');
+	/** The position that pasted layout names, or null while it is not one yet. */
+	const puzzleBoard = $derived(puzzleDraft.trim() ? decodeBoard(puzzleDraft.trim()) : null);
 	/** The Depths party being read out: the hovered order, or the first one. */
 	const depthsSuits = $derived.by(() => {
 		const key = depthsHover ?? DEPTHS_ORDERS[0].map((suit) => suit[0]).join('');
@@ -441,6 +453,26 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		void tick().then(() => sheetEl?.focus());
 	});
 	let progress = $state<Map<string, LayoutRecord>>(new Map());
+	/** Puzzle results, kept the same way and read back into the sheet beside their boards. */
+	let puzzleMarks = $state<Map<string, PuzzleRecord>>(new Map());
+	/**
+	 * The puzzle on the board, when the crawl is one. Its clock is the length of the line that clears it —
+	 * `limit` moves — and `used` counts the moves spent. `collapsed` is the moment the clock ran out with
+	 * cards still buried; `overtime` is the player choosing to stay on into the negatives, which is allowed
+	 * and never counts as a clear.
+	 */
+	let puzzleRun = $state<{
+		id: string;
+		layout: string;
+		limit: number;
+		used: number;
+		collapsed: boolean;
+		overtime: boolean;
+	} | null>(null);
+	/** Moves left on a puzzle's clock; null on a plain crawl, which counts moves up instead. */
+	const puzzleTime = $derived(puzzleRun ? puzzleRun.limit - puzzleRun.used : null);
+	/** Cards still in the tomb, for the collapse screen's sentence. */
+	const buriedCount = $derived(tomb ? tomb.game.cards.filter((card) => card.location.fixture !== 'foundation').length : 0);
 	/**
 	 * The trellis square this deal belongs to, when the sheet holds its seed: a random deal of the same
 	 * party is not the corpus deal, so a rolled or typed seed the corpus does not hold names no square.
@@ -586,6 +618,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		layoutOpen = false;
 		seedInput = String(filler.seed);
 		clearClickMemory();
+		puzzleRun = null;
 		forgetSavedCrawl();
 		tombHistory = [];
 		tombSelected = null;
@@ -606,6 +639,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		layoutOpen = false;
 		seedInput = '';
 		clearClickMemory();
+		puzzleRun = null;
 		forgetSavedCrawl();
 		tombHistory = [];
 		tombSelected = null;
@@ -618,11 +652,87 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		void tick().then(() => startDeal());
 	}
 
+	/**
+	 * Start a pinned puzzle from its boardstring. It is a position rather than a deal — somebody set the
+	 * board up — so the crawl lands on no square of the sheet and no seed is claimed for it.
+	 */
+	function startPuzzle(puzzle: Pick<Puzzle, 'id' | 'layout' | 'time'>) {
+		const board = variant === 'tomb' ? decodeBoard(puzzle.layout.trim()) : null;
+		if (!board) return;
+		layoutOpen = false;
+		puzzleDraft = '';
+		seedInput = '';
+		clearClickMemory();
+		forgetSavedCrawl();
+		pendingDeath = null;
+		pendingExit = false;
+		endMendFlight();
+		healingIds = [];
+		clearProbe();
+		tombHistory = [];
+		tombSelected = null;
+		tombLast = null;
+		tomb = board;
+		dealLayout = '';
+		dealParty = '';
+		game = board.game;
+		// A pasted position has no proved line behind it, so it plays without a clock.
+		puzzleRun =
+			puzzle.time > 0
+				? { id: puzzle.id, layout: puzzle.layout, limit: puzzle.time, used: 0, collapsed: false, overtime: false }
+				: null;
+	}
+
+	/**
+	 * Put a pinned puzzle back on its own board with a fresh clock: a restart is the same position, not a
+	 * redeal, so it can only come from the layout the run carries.
+	 */
+	function restartPuzzle() {
+		const run = puzzleRun;
+		if (run) startPuzzle({ id: run.id, layout: run.layout, time: run.limit });
+	}
+
+	/**
+	 * Stay on past the collapse. The clock keeps running into the negatives and turns red; the tomb is
+	 * still there to be studied, but a clear past the limit never takes the puzzle's mark.
+	 */
+	function continueAnyway() {
+		if (puzzleRun) puzzleRun = { ...puzzleRun, collapsed: false, overtime: true };
+	}
+
+	/**
+	 * One move spent against the puzzle's clock. The proved line is the budget: spend all of it with cards
+	 * still buried and the tomb collapses. Clearing inside it is a solve; clearing past it is not.
+	 */
+	function spendPuzzleTime(state: TombState) {
+		const run = puzzleRun;
+		if (!run || run.collapsed) return;
+		const used = run.used + 1;
+		const bare = state.game.cards.every((card) => card.location.fixture === 'foundation');
+		if (bare) {
+			puzzleRun = { ...run, used };
+			void recordPuzzle(run.id, used <= run.limit && !run.overtime ? 'solved' : 'collapsed', used);
+			return;
+		}
+		puzzleRun = { ...run, used, collapsed: !run.overtime && used >= run.limit };
+		if (!run.overtime && used >= run.limit) void recordPuzzle(run.id, 'collapsed', used);
+	}
+
+	/** A clear inside the clock outranks a collapse, and a faster clear outranks a slower one. */
+	async function recordPuzzle(id: string, status: PuzzleRecord['status'], time: number) {
+		const held = puzzleMarks.get(id);
+		if (held?.status === 'solved' && (status !== 'solved' || held.time <= time)) return;
+		const record: PuzzleRecord = { id, status, time, at: Date.now() };
+		puzzleMarks = new Map(puzzleMarks).set(id, record);
+		await markPuzzle(record);
+	}
+
 	/** Start the corpus deal for a party: the same rules the corpus was solved under. */
 	function startLayout(entry: CorpusEntry) {
 		layoutOpen = false;
 		seedInput = '';
 		clearClickMemory();
+		puzzleRun = null;
 		forgetSavedCrawl();
 		tombHistory = [];
 		tombSelected = null;
@@ -640,6 +750,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	 * nothing.
 	 */
 	async function recordRun(state: TombState) {
+		// A puzzle is a position, not a deal: clearing it says nothing about the square its seed names.
+		if (puzzleRun) return;
 		// A Depths crawl is marked under its own `!`-prefixed order (set when it was dealt), never on
 		// a corpus square it happens to share letters with: four kings are a different deal than the
 		// party those suits name.
@@ -704,6 +816,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	function resumeCrawl(saved: SavedSession) {
 		const held = restoreState(saved.current);
 		variant = 'tomb';
+		// A kept crawl is a board, not a clock: a puzzle resumed after a reload plays on untimed.
+		puzzleRun = null;
 		tomb = held;
 		game = held.game;
 		tombHistory = saved.history.map(restoreState);
@@ -759,6 +873,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			}
 			const saved = await readLayouts();
 			if (alive) progress = saved;
+			const marks = await readPuzzles();
+			if (alive) puzzleMarks = marks;
 			// A crawl resumed before the sheet arrived has no square to name yet: with the seeds in hand,
 			// the board can say which party it belongs to. A pasted board keeps its empty square.
 			if (alive && tomb && !dealLayout) dealLayout = layoutForSeed(tomb.seed);
@@ -1730,6 +1846,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			afflicted: fired,
 		});
 		void recordRun(next);
+		if (puzzleRun) spendPuzzleTime(next);
 		tombHistory = [...tombHistory, tomb];
 		tomb = next;
 		game = next.game;
@@ -2340,6 +2457,9 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			tombHistory = tombHistory.slice(0, -1);
 			tomb = previous;
 			game = previous.game;
+			// Undo gives the move back to the clock, and takes back a collapse with it: the collapse is the
+			// clock running out, so a move returned is time returned.
+			if (puzzleRun) puzzleRun = { ...puzzleRun, used: Math.max(0, puzzleRun.used - 1), collapsed: false };
 			queueSave();
 			tombSelected = null;
 			void tick().then(() => animateFrom(before, previous.game, null));
@@ -2657,6 +2777,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 
 			function newDeal() {
 		clearClickMemory();
+		puzzleRun = null;
 		forgetSavedCrawl();
 		pendingDeath = null;
 		pendingExit = false;
@@ -2726,6 +2847,11 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 
 			function replay() {
 		flushPending();
+		// A puzzle restarts from its own boardstring with a fresh clock; its seed is only a label.
+		if (puzzleRun) {
+			restartPuzzle();
+			return;
+		}
 		forgetSavedCrawl();
 		pendingDeath = null;
 		pendingExit = false;
@@ -2894,8 +3020,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 					type="button"
 					class="titlecard"
 					onclick={openLayout}
-					title="Choose a loadout: every arrangement the four roles can make, and how far you have got with it"
-					aria-label="Tabletop Tombcrawl — choose a loadout"
+					title="Choose a crawl: every arrangement the four roles can make, how far you have got with it, and the pinned puzzles"
+					aria-label="Tabletop Tombcrawl — choose a crawl"
 				>
 					<span class="titlemark">{@html titleMark}</span>
 				</button>
@@ -3241,14 +3367,18 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 				>{tombTitle(tomb)}</span
 				></span
 			>
-			<!-- Status in dress, a button in fact: the move count is still the copy shortcut. -->
+			<!-- Status in dress, a button in fact: the count is still the copy shortcut. A puzzle swaps the
+			     count for its clock, which turns red once the tomb has collapsed and the clock is negative. -->
 			<button
 				class="moves"
+				class:overtime={puzzleTime !== null && puzzleTime < 0}
 				type="button"
-				title="Copy this session to the clipboard, to paste beside a solver run on the same seed"
+				title={puzzleRun
+					? `This board gives ${puzzleRun.limit} ${puzzleRun.limit === 1 ? 'move' : 'moves'}: the length of the line that clears it. A clear past them is a clear, but never the puzzle's mark. Click to copy this session.`
+					: 'Copy this session to the clipboard, to paste beside a solver run on the same seed'}
 				onclick={copyRecording}
 			>
-				Moves ({recordedSteps.length})
+				{#if puzzleTime !== null}Time: {puzzleTime}{:else}Moves ({recordedSteps.length}){/if}
 			</button>
 			<span
 									class="score"
@@ -3435,8 +3565,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			class="layout-sheet"
 			role="dialog"
 			aria-modal="true"
-			aria-label="Choose a loadout"
-			tabindex="-1"
+								aria-label="Choose a crawl"
+					tabindex="-1"
 			bind:this={sheetEl}
 			onkeydown={(event) => {
 				if (event.key === 'Escape') closeLayout();
@@ -3447,7 +3577,13 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		>
 			<div class="layout-card">
 				<header>
-					<h2>{sheetTab === 'depths' ? 'The Darkest Depths (!)' : 'Choose a loadout'}</h2>
+					<h2>
+						{sheetTab === 'depths'
+							? 'The Darkest Depths (!)'
+							: sheetTab === 'puzzles'
+								? 'Puzzles'
+								: 'Choose a crawl'}
+					</h2>
 				</header>
 				<div class="tiers" role="tablist" aria-label="Sheet">
 					<button
@@ -3457,7 +3593,16 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 						aria-selected={sheetTab === 'loadouts'}
 						onclick={() => (sheetTab = 'loadouts')}
 					>
-						256 loadouts
+						Recommended Crawls
+					</button>
+					<button
+						type="button"
+						class="btn"
+						role="tab"
+						aria-selected={sheetTab === 'puzzles'}
+						onclick={() => (sheetTab = 'puzzles')}
+					>
+						Puzzles
 					</button>
 					<button
 						type="button"
@@ -3529,8 +3674,81 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 							</p>
 						</aside>
 					</div>
+				{:else if sheetTab === 'puzzles'}
+					<!--
+						Pinned layouts: the board is the puzzle, so a start drops the crawl onto the exact position
+						the boardstring names. Nothing in the sheet picks a seed here.
+					-->
+					<div class="puzzles-body" role="tabpanel" tabindex="0" aria-label="Puzzles">
+						<p class="puzzles-intro">
+							Fixed layouts rather than deals. A puzzle opens straight onto the board it names — an
+							endgame to study with no crawl in front of it — and every layout is a boardstring. {PUZZLES.length} are pinned, each deal's queen and king cuts together.
+						</p>
+						{#if PUZZLES.length}
+							<table class="puzzle-table">
+								<thead>
+									<tr>
+										<th scope="col">Puzzle</th>
+										<th scope="col">Board</th>
+										<th scope="col">Play</th>
+									</tr>
+								</thead>
+								<tbody>
+									{#each PUZZLES as puzzle (puzzle.id)}
+										{@const mark = puzzleMarks.get(puzzle.id)}
+										<tr>
+											<th scope="row">
+												<span class="pname">{puzzle.name}</span>
+												<span class="pnote">{puzzle.note}</span>
+												{#if mark}
+													<span class="presult" data-status={mark.status}>
+														{mark.status === 'solved' ? `you: cleared in ${mark.time}` : `you: collapsed at ${mark.time}`}
+													</span>
+												{/if}
+											</th>
+												<td><code>{puzzle.layout.slice(0, 12)}…</code></td>
+											<td class="pstart">
+												<button class="btn" type="button" onclick={() => startPuzzle(puzzle)}>Start</button>
+											</td>
+										</tr>
+									{/each}
+								</tbody>
+							</table>
+						{:else}
+							<p class="puzzle-empty">
+								No layouts pinned yet — the builder is the next leg. Any position can be played now by
+								pasting its boardstring below.
+							</p>
+						{/if}
+						<form
+							class="puzzle-load"
+							onsubmit={(event) => {
+								event.preventDefault();
+								if (puzzleBoard) {
+									// A pasted position has no proved line behind it, so it carries no clock.
+									puzzleRun = null;
+									startPuzzle({ id: '', layout: puzzleDraft, time: 0 });
+								}
+							}}
+						>
+							<label>
+								<span>Boardstring</span>
+								<input
+									type="text"
+									bind:value={puzzleDraft}
+									placeholder="paste a position"
+									autocapitalize="off"
+									spellcheck="false"
+								/>
+							</label>
+							<button class="btn primary" type="submit" disabled={!puzzleBoard}>Start</button>
+						</form>
+						{#if puzzleDraft.trim() && !puzzleBoard}
+							<p class="puzzle-error" role="alert">That is not a boardstring.</p>
+						{/if}
+					</div>
 				{:else}
-					<div class="layout-body" role="group" aria-label="The 256 loadouts" onmouseleave={() => (hovered = null)}>
+					<div class="layout-body" role="group" aria-label="The recommended crawls" onmouseleave={() => (hovered = null)}>
 					<div class="trellis">
 						<span class="corner" style="grid-area: 1 / 1"></span>
 						{#each SUITS as suit, suitIndex (suit)}
@@ -3753,6 +3971,26 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			<div class="confirm-row">
 				<button class="btn primary" onclick={takeExit}>Yes</button>
 				<button class="btn" onclick={() => (pendingExit = false)}>No</button>
+			</div>
+		</div>
+	{/if}
+
+	{#if puzzleRun?.collapsed}
+		<!--
+			Out of time with cards still buried. Nothing is lost yet: undo gives the last move back, restart puts
+			the board back, and staying on is allowed — the clock runs into the negatives in red and the clear
+			that follows is never the puzzle's mark.
+		-->
+		<div class="win confirm collapsed" role="dialog" aria-modal="true" aria-labelledby="collapse-say">
+			<p id="collapse-say">The tomb collapsed; you are out of time</p>
+			<p class="confirm-note">
+				This board gives {puzzleRun.limit} {puzzleRun.limit === 1 ? 'move' : 'moves'} — the length of the
+				line that clears it — and all of them are spent with {buriedCount} still in the tomb.
+			</p>
+			<div class="confirm-row">
+				<button class="btn primary" type="button" onclick={undoMove}>Undo</button>
+				<button class="btn" type="button" onclick={restartPuzzle}>Restart</button>
+				<button class="btn" type="button" onclick={continueAnyway}>Continue anyway</button>
 			</div>
 		</div>
 	{/if}

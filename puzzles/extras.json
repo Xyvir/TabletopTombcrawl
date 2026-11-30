@@ -1,0 +1,1056 @@
+[
+	{
+		"id": "1000999-first-queen-fogged",
+		"name": "1000999 · first queen (fogged)",
+		"note": "hearts tomb · QH fogged for the mend",
+		"layout": "1000999:q.w*u...i.W../n.f.M.H!.zt.xs.^yv.Q~4",
+		"actions": [
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						0,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						1,
+						1
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						1,
+						1
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						6,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						3,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						6,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						2,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						0,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						7,
+						0
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": "1000999-first-king-fogged",
+		"name": "1000999 · first king (fogged)",
+		"note": "hearts tomb · KC 9H fogged for the mend",
+		"layout": "1000999:.*w...*i.W../n.f.M.H!.z.x.^y.*Q~4",
+		"actions": [
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						6,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						3,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						2,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						0,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						7,
+						0
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": "1139-first-king-fogged",
+		"name": "1139 · first king (fogged)",
+		"note": "hearts tomb · QC fogged for the mend",
+		"layout": "1139:..x*s..p...z/t.A.v.u..^y.w~4",
+		"actions": [
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						7,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						2,
+						1
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						2,
+						1
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						2,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						3,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						2,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						6,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						0,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						1,
+						0
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": "2165-first-queen-fogged",
+		"name": "2165 · first queen (fogged)",
+		"note": "hearts tomb · KD fogged for the mend",
+		"layout": "2165:.*x..u.z..w./U.q.c!.A.^ys.tr.v~4",
+		"actions": [
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						3,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						6,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"kind": "move",
+				"from": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						0
+					]
+				},
+				"to": {
+					"fixture": "cell",
+					"data": [
+						5
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						3,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						6,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						5
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						2,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						0,
+						0
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": "2165-first-king-fogged",
+		"name": "2165 · first king (fogged)",
+		"note": "hearts tomb · KD fogged for the mend",
+		"layout": "2165:.*x...z..w./U.q.c.A.^ys.t.~4",
+		"actions": [
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						6,
+						0
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						3,
+						0
+					]
+				}
+			},
+			{
+				"kind": "move",
+				"from": {
+					"fixture": "cascade",
+					"data": [
+						1,
+						0
+					]
+				},
+				"to": {
+					"fixture": "cell",
+					"data": [
+						3
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						3
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						2,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						0,
+						0
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": "5000405-first-king-fogged",
+		"name": "5000405 · first king (fogged)",
+		"note": "hearts tomb · KH QS fogged for the mend",
+		"layout": "5000405:t.n.x..*Ga*kI*^y..*H*v*fA./X.z..w.s.*l.*u.*d~2",
+		"actions": [
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						2,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						0,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						6,
+						3
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						4
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						4
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						3
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						2
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						3,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						2
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						1
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						6,
+						2
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						4,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						6,
+						2
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						6,
+						1
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						6,
+						1
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						5,
+						0
+					]
+				}
+			},
+			{
+				"kind": "dig",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						6,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						6,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cascade",
+					"data": [
+						6,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						1,
+						0
+					]
+				}
+			},
+			{
+				"kind": "convert"
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						7,
+						0
+					]
+				}
+			},
+			{
+				"kind": "home",
+				"at": {
+					"fixture": "cell",
+					"data": [
+						0,
+						0
+					]
+				}
+			}
+		]
+	}
+]

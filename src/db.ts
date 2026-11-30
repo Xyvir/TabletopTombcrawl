@@ -1,6 +1,6 @@
 /**
- * One database for the two things the app keeps across a reload: the crawl in progress and the marks on
- * the trellis.
+ * One database for the things the app keeps across a reload: the crawl in progress, the marks on the
+ * trellis, and what the player has done with each pinned puzzle.
  *
  * IndexedDB versions a whole database, not a store, so both stores have to be opened at the same version
  * and created by the same upgrade. They were not: `session.ts` opened `tombcrawl` at version 1 and
@@ -14,11 +14,13 @@ const DB_NAME = 'tombcrawl';
  * 1: the layouts store keyed by loadout, plus the crawl.
  * 2: layouts keyed by `difficulty:loadout`.
  * 3: one upgrade that owns both stores, so either module can open first.
+ * 4: the puzzles store, keyed by puzzle id.
  */
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 
 export const CRAWL_STORE = 'session';
 export const LAYOUT_STORE = 'layouts';
+export const PUZZLE_STORE = 'puzzles';
 
 export function openTombcrawlDb(): Promise<IDBDatabase> {
 	return new Promise((resolve, reject) => {
@@ -34,6 +36,9 @@ export function openTombcrawlDb(): Promise<IDBDatabase> {
 			const transaction = request.transaction as IDBTransaction;
 			// The crawl is one record under a fixed key, so its store has none of its own.
 			if (!db.objectStoreNames.contains(CRAWL_STORE)) db.createObjectStore(CRAWL_STORE);
+			// A puzzle result is keyed by the puzzle's own id, and created before the layouts branch below
+			// returns: an upgrade that skipped it would leave every puzzle mark unwritable.
+			if (!db.objectStoreNames.contains(PUZZLE_STORE)) db.createObjectStore(PUZZLE_STORE, { keyPath: 'id' });
 			if (!db.objectStoreNames.contains(LAYOUT_STORE)) {
 				db.createObjectStore(LAYOUT_STORE, { keyPath: 'id' });
 				return;

@@ -3,6 +3,7 @@ import {
 	attackPreview,
 	attackWith,
 	cellCards,
+	convertChip,
 	createTombState,
 	currentLevel,
 	FREE_CELL_COUNT,
@@ -120,6 +121,46 @@ describe('boardstring', () => {
 		expect(back.wounded[0]).toBe(1);
 		expect(cellCards(back, 0)).toHaveLength(1);
 		expect(hp(back)).toBe(hp(marked));
+	});
+
+	test('carries the chip, so a converted pocket stays plain', () => {
+		const dealt = createTombState(1803, FREE_CELL_COUNT.med);
+		// The deal's own locked pocket goes first, then the flask's aspect: the chip walks left each time.
+		const once = convertChip(dealt)!;
+		const twice = convertChip(once)!;
+		expect(twice.chip).toBe(3);
+		expect(twice.draft).toHaveLength(3);
+
+		const text = encodeBoard(twice);
+		expect(text.endsWith('~3')).toBe(true);
+		const back = decodeBoard(text)!;
+		expect(back.chip).toBe(3);
+		// Three aspects, not four: the card still lying in the converted pocket is a plain card now.
+		expect(back.draft.map((entry) => entry.cell)).toEqual([0, 1, 2]);
+		expect(back.draft.map((entry) => entry.id)).toEqual(twice.draft.map((entry) => entry.id));
+		expect(board(back)).toEqual(board(twice));
+		expect(encodeBoard(back)).toBe(text);
+	});
+
+	test('a spent pocket with no card left in it still says so', () => {
+		const dealt = createTombState(1803, FREE_CELL_COUNT.med);
+		const spent: TombState = { ...dealt, exhausted: dealt.exhausted.map((_, cell) => cell === 5) };
+		const text = encodeBoard(spent);
+		const back = decodeBoard(text)!;
+		expect(back.exhausted[5]).toBe(true);
+		expect(cellCards(back, 5)).toHaveLength(0);
+		expect(encodeBoard(back)).toBe(text);
+	});
+
+	test('a board written before the chip was carried is read by inference', () => {
+		const dealt = createTombState(1803, FREE_CELL_COUNT.med);
+		const legacy = encodeBoard(dealt).replace(/~-?\d+$/, '');
+		expect(legacy).not.toContain('~');
+		const back = decodeBoard(legacy)!;
+		expect(back.chip).toBe(dealt.chip);
+		expect(back.draft.map((entry) => entry.cell)).toEqual(dealt.draft.map((entry) => entry.cell));
+		// The old text is not what the board prints now: it gains its mark on the way out.
+		expect(encodeBoard(back)).not.toBe(legacy);
 	});
 
 	test('marks the boss king where it stands', () => {
