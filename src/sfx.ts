@@ -18,6 +18,7 @@ import kingDiesUrl from '../audio/king_dies.ogg?url';
 import levelUrl from '../audio/level_up.ogg?url';
 import lookUrl from '../audio/look.ogg?url';
 import mendUrl from '../audio/mend2.ogg?url';
+import miasmaUrl from '../audio/miasma.ogg?url';
 import slash1Url from '../audio/slash1.ogg?url';
 import slash2Url from '../audio/slash2.ogg?url';
 import slash3Url from '../audio/slash3.ogg?url';
@@ -41,6 +42,7 @@ export type SfxName =
 	| 'level'
 	| 'look'
 	| 'mend'
+	| 'miasma'
 	| 'stash'
 	| 'step'
 	| 'takeDamage'
@@ -61,6 +63,7 @@ const URLS: Record<SfxName, string> = {
 	level: levelUrl,
 	look: lookUrl,
 	mend: mendUrl,
+	miasma: miasmaUrl,
 	stash: stashUrl,
 	step: stepUrl,
 	takeDamage: takeDamageUrl,
@@ -194,6 +197,8 @@ export interface MoveSfx {
 	usedGlyph: boolean;
 	/** The same moment, for everything the party carries that is not a glyph. */
 	usedItem: boolean;
+	/** The item going off is Miasma: it answers in its own voice, not the item's. */
+	usedMiasma: boolean;
 	/** A drafted pocket converted to plain storage. */
 	converted: boolean;
 	leveled: boolean;
@@ -228,7 +233,7 @@ export function playMoveSfx(f: MoveSfx) {
 	if (f.armed) playSfx('arm');
 	if (f.disarmed) playSfx('disarm');
 	if (f.usedGlyph) playSfx('useGlyph');
-	if (f.usedItem) playSfx('useItem');
+	if (f.usedItem) playSfx(f.usedMiasma ? 'miasma' : 'useItem');
 	if (f.parked) playSfx('stash');
 	if (f.stepped || f.dug) playStepSfx();
 }
