@@ -145,11 +145,20 @@ export function step(state: TombState, text: string): TombState | null {
 	if ((m = /^drop (\w+) \(cell (\d+)\)$/.exec(text))) return disarm(state, Number(m[2]) - 1);
 
 	// cache  7H col 3 -> cell 5 — the Thief's stash: an exposed hallway card into the deal's
-	// still-locked pocket, where it becomes a second flask of its own suit.
+	// still-locked pocket, where it becomes a second flask of its own suit. A pocket feeds it
+	// the same way: cache 7H cell 6 -> cell 5 names the parked card, not the hallway.
 	if ((m = /^cache (\w+) col (\d+) -> cell (\d+)$/.exec(text))) {
 		const [, id, col, slot] = m;
 		const from = locOf(state, id);
 		if (from.fixture !== 'cascade' || from.data[0] !== Number(col) - 1) throw new Error(`${id} is not in col ${col}`);
+		if (!dealLock(state, Number(slot) - 1)) throw new Error(`cell ${slot} is not the deal's lock`);
+		return cachePickpocket(state, from);
+	}
+	if ((m = /^cache (\w+) cell (\d+) -> cell (\d+)$/.exec(text))) {
+		const [, id, pocket, slot] = m;
+		const from = locOf(state, id);
+		if (from.fixture !== 'cell' || from.data[0] !== Number(pocket) - 1)
+			throw new Error(`${id} is not in cell ${pocket}`);
 		if (!dealLock(state, Number(slot) - 1)) throw new Error(`cell ${slot} is not the deal's lock`);
 		return cachePickpocket(state, from);
 	}

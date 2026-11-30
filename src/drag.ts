@@ -8,6 +8,7 @@ import {
 	attackPreview,
 	canBuildOn,
 	cardAt,
+	cellCards,
 	cellCardMovable,
 	cydsteppCanBury,
 	emptyCells,
@@ -61,16 +62,25 @@ export function tombDragTargets(state: TombState, location: CardLocation): strin
 			.filter((index) => index !== fromColumn && (state.game.tableau[index]?.length ?? 0) > 0)
 			.map((index) => `cascade:${index}`);
 	}
-	// Pickpocket: the deal's lock takes one exposed hallway card, which becomes a second flask. The lock
-	// lights beside the ordinary targets whenever the stash is legal — aimed or not, since a hand already
-	// holding the card skips the aim — and asking `cachePickpocket` itself is what keeps the lit target
-	// and the rule that answers it in step: a king, a face-down top or a buried card simply lights nothing.
+	// Pickpocket: the deal's lock takes one exposed card — a hallway top or a pocket top — which
+	// becomes a second flask. The lock lights beside the ordinary targets whenever the stash is legal
+	// — aimed or not, since a hand already holding the card skips the aim — and asking
+	// `cachePickpocket` itself is what keeps the lit target and the rule that answers it in step:
+	// a king, a face-down or covered card, or a drafted aspect simply lights nothing.
 	const cache: string[] = [];
-	if (location.fixture === 'cascade' && run.cards.length === 1 && pickpocketCacheable(state)) {
-		const pile = state.game.tableau[location.data[0]] ?? [];
-		const top = pile[pile.length - 1];
-		if (top && cardAt(state.game, location) === top && cachePickpocket(state, location)) {
-			cache.push(`cell:${DRAFT_CELL_COUNT}`);
+	if (run.cards.length === 1 && pickpocketCacheable(state)) {
+		if (location.fixture === 'cascade') {
+			const pile = state.game.tableau[location.data[0]] ?? [];
+			const top = pile[pile.length - 1];
+			if (top && cardAt(state.game, location) === top && cachePickpocket(state, location)) {
+				cache.push(`cell:${DRAFT_CELL_COUNT}`);
+			}
+		} else if (location.fixture === 'cell') {
+			const stack = cellCards(state, location.data[0]);
+			const top = stack[stack.length - 1];
+			if (top && cardAt(state.game, location) === top && cachePickpocket(state, location)) {
+				cache.push(`cell:${DRAFT_CELL_COUNT}`);
+			}
 		}
 	}
 	const keys: string[] = [];

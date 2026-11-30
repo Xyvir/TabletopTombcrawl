@@ -1019,15 +1019,15 @@ describe('the level cap', () => {
 		// the shipped track has three, which is one wound fewer than a read tomb's four kings cost
 		expect(emptyCells(endgame(spread(KINGS), NO_HEAL))).toHaveLength(3);
 
-		// the queens park as a flat bank — at the cap a queen is not above the delver, so Terrify adds
-		// nothing — and the first king pays the fear, so the fourth pocket is enough for all four
+		// the queens park as a flat bank — only the hearts queen pays the fear, every carrier pays it —
+		// and the first king pays the fear, so the fourth pocket is enough for all four
 		let board = state;
 		for (const column of [4, 5, 6, 7]) board = applyAction(board, { kind: 'move', from: cascade(column), to: cell(column) })!;
-		expect(hp(board)).toBe(8);
+		expect(hp(board)).toBe(7);
 
 		for (const column of [0, 1, 2, 3]) board = applyAction(board, { kind: 'home', at: cascade(column) })!;
 		expect(bossSlain(board)).toBe(true);
-		expect(hp(board)).toBe(3);
+		expect(hp(board)).toBe(2);
 	});
 
 	describe('the explicit conversion', () => {
@@ -1171,6 +1171,25 @@ describe('the level cap', () => {
 				const byHand = tombDrop(state, cascade(0), cell(4))!;
 				expect(shorthandCard(byHand.game.cells[4]!)).toBe('7H');
 				expect(byHand.draft.find((entry) => entry.cell === 4)).toMatchObject({ name: 'Potion' });
+
+				// a pocket feeds the lock too: a parked card stashes like a hallway top, and the
+				// pocket it left is just empty — the click, the aim and the hand all answer it
+				const pocketed = makeTomb({ columns: [['7H']], cells: ['TD', '5C', null, null, null, '8H'], draft, stone: [4] });
+				const fromPocket = cachePickpocket(pocketed, cell(5))!;
+				expect(shorthandCard(fromPocket.game.cells[4]!)).toBe('8H');
+				expect(cellCards(fromPocket, 5)).toHaveLength(0);
+				expect(describeStep(pocketed, fromPocket)).toBe('cache 8H cell 6 -> cell 5');
+				expect(armedClick(useAbility(pocketed, 4)!, cell(5))).toBeTruthy();
+				expect(tombDrop(pocketed, cell(5), cell(4))).toBeTruthy();
+
+				// but the party itself is not loot: a drafted pocket, aspect or flask, refuses
+				expect(cachePickpocket(pocketed, cell(0))).toBeNull();
+				expect(cachePickpocket(pocketed, cell(1))).toBeNull();
+				// a parked king is still a king, and a face-down pocket card is not exposed either
+				const royal = makeTomb({ columns: [['7H']], cells: ['TD', '5C', null, null, null, 'KS'], draft, stone: [4] });
+				expect(cachePickpocket(royal, cell(5))).toBeNull();
+				const dark = makeTomb({ columns: [['7H']], cells: ['TD', '5C', null, null, null, '8H'], draft, stone: [4], hidden: ['8H'] });
+				expect(cachePickpocket(dark, cell(5))).toBeNull();
 
 				// a buried card, a face-down one and a king all refuse
 				const buried = makeTomb({ columns: [['8C', '7H']], cells: ['TD', '5C'], draft, stone: [4] });
@@ -2074,9 +2093,8 @@ describe('tombcrawl progression rules', () => {
 		expect(attackWith(state, cascade(0, 0))).toBe(null);
 	});
 
-	test('terrify adds a wound while the carrier out-levels the delver, on a kill and on a stash', () => {
-		// the five of hearts is a minion four levels above a level-1 delver, and no king is home: stashing it
-		// costs a heart
+	test('terrify adds a wound on a kill and on a stash, whatever the level', () => {
+		// the five of hearts is a minion and no king is home: stashing it costs a heart
 		const state = makeTomb({ columns: [['5H'], ['3D']], cells: ['6S', '2D', '7C'], boss: 'KH' });
 		expect(currentLevel(state)).toBe(1);
 		expect(hp(state)).toBe(3);
@@ -2087,8 +2105,8 @@ describe('tombcrawl progression rules', () => {
 		expect(hp(parked)).toBe(3);
 	});
 
-	test('a carrier the delver has out-levelled adds nothing', () => {
-		// sixes home read level seven, and the five of hearts is below it: the same stash is free
+	test('a carrier the delver has out-levelled still adds its wound', () => {
+		// sixes home read level seven, and the five of hearts is below it: the same stash still costs a heart
 		const state = makeTomb({
 			columns: [['5H'], ['3D']],
 			cells: ['7S', '2D', '8C'],
@@ -2098,8 +2116,8 @@ describe('tombcrawl progression rules', () => {
 		expect(currentLevel(state)).toBe(7);
 
 		const parked = tombMove(state, cascade(0, 0), cell(3))!;
-		expect(parked.wounded[3]).toBe(0);
-		expect(hp(parked)).toBe(4);
+		expect(parked.wounded[3]).toBe(1);
+		expect(hp(parked)).toBe(3);
 	});
 
 	test('terrify is on the bill the preview reads out, before the blow lands', () => {
@@ -3118,7 +3136,7 @@ describe('tombcrawl endgame', () => {
 			columns: [['KH'], ['5H']],
 			cells: ['8C', '5D', '2D'],
 			foundations: ['QH', 'KS', 'KD', 'JC'],
-			// the boss is a king a rank above the delver, so it costs a heart and Terrify's, and the third
+			// the boss costs a heart and Terrify's, and the third
 			// pocket is the spare the rules hold back
 			hidden: ['5H'],
 			draft,
@@ -3472,7 +3490,7 @@ describe('the hazard preview', () => {
 		expect(afflictionTargets(state, cardIn(state, '5H'))).toEqual(['2D']);
 	});
 
-	test('a carrier the delver has out-levelled warns on nothing', () => {
+	test('a carrier the delver has out-levelled still warns on its wound', () => {
 		const state = makeTomb({
 			columns: [['5H']],
 			cells: ['7S', '2D'],
@@ -3480,7 +3498,7 @@ describe('the hazard preview', () => {
 			boss: 'KH',
 		});
 		expect(currentLevel(state)).toBe(7);
-		expect(afflictionTargets(state, cardIn(state, '5H'))).toEqual([]);
+		expect(afflictionTargets(state, cardIn(state, '5H'))).toEqual(['2D']);
 	});
 
 	test('a wraith warns on the glyph it would spend, and stops once the slot is face down', () => {

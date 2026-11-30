@@ -160,8 +160,9 @@ export const CLAUSES = {
 	 */
 	explicitConversion: true,
 	/**
-	 * Pickpocket, retooled for the locked pocket: once per game the Thief stashes an exposed hallway
-	 * card in the deal's locked pocket, where it becomes a second flask of its own suit. The lock
+	 * Pickpocket, retooled for the locked pocket: once per game the Thief stashes an exposed card —
+	 * hallway or pocket, never the party itself — in the deal's locked pocket, where it becomes a
+	 * second flask of its own suit. The lock
 	 * itself is the once-per-game record — spending it, by stash or by conversion, ends the offer —
 	 * so no new state tracks it. It replaces the level-up swap, so the two are switched together.
 	 */
@@ -845,7 +846,7 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
 		boss: 'Frank',
 		blurb: 'A walking corpse that feeds on the living.',
 		power: 'Terrify',
-		text: 'until a General has been slain, slaying or stashing this deals 1 extra wound when its rank is higher than your level.',
+		text: 'until a General has been slain, slaying or stashing this deals 1 extra wound.',
 	},
 	clubs: {
 		name: 'Gorgon',
@@ -1476,9 +1477,9 @@ export function attackPreview(state: TombState, from: CardLocation, reachThrough
 	// The power spends the item's card before the kill's own wounds, so that wound is owed on top.
 	const itemCells = auraItemWound(state, card, from);
 	const afterItem = itemCells.reduce((next, cell) => woundCell(next, cell), state);
-	// Terrify: a carrier whose rank is above the delver's level lands one wound more, and that one lands
-	// before the blow's own. It is a heart the kill costs, so it belongs on the bill the preview reads out.
-	const afterTerrify = terrifyApplies(state, card, level)
+	// Terrify: a carrier lands one wound more, and that one lands before the blow's own. It is a heart
+	// the kill costs, so it belongs on the bill the preview reads out.
+	const afterTerrify = terrifyApplies(state, card)
 		? cloneWith(afterItem, { wounded: wound(afterItem, 1).wounded })
 		: afterItem;
 	const terrifyLocks = afterTerrify.wounded.flatMap((count, cell) =>
@@ -2006,24 +2007,19 @@ function burglarizeSlot(state: TombState): TombState {
 }
 
 /**
- * Terrify: the carrier is a higher level than the delver, so the blow it dies to lands one wound more. A card's
- * rank is the monster's level, so a minion goes quiet the moment the delver climbs past it — and the fear breaks
- * when the tomb loses its first General: the blow that takes it pays, and every king after is a plain kill. (The
- * Boss is Invulnerable until a General falls, so in a deal with a boss the first king home is always a General.)
- * That is the window the other three hazards have in their own currencies — a target with nothing left to take, here
- * the tomb's nerve — and it is the one out that costs a heart. Under the cap it is also the only one a player can
- * answer, because a king is always a rank above twelve. `level` is the level the fight opened on, so the preview
- * and the blow read the same number.
+ * Terrify: the blow a carrier dies to lands one wound more. The fear breaks when the tomb loses its
+ * first General: the blow that takes it pays, and every king after is a plain kill. (The Boss is
+ * Invulnerable until a General falls, so in a deal with a boss the first king home is always a
+ * General.) That is the window the other three hazards have in their own currencies — a target with
+ * nothing left to take, here the tomb's nerve — and it is the one out that costs a heart.
  */
 export function terrifyApplies(
 	state: TombState,
 	card: Card,
-	level = currentLevel(state),
 	/** Generals already home as the blow opens: a kill hands its own card to the grave before the aura is paid. */
 	generalsHome = kingsHome(state)
 ): boolean {
 	if (hazardSuit(state, card) !== 'hearts' || !auraActive(state)) return false;
-	if (rankOf(card.rank) <= level) return false;
 	// The first General home breaks the tomb's fear for good — the blow that takes it still pays. An Orc gets the
 	// cleanest out in the game: Aggression can make that first General free, so the fear costs him one heart and
 	// the rest of the kings come free. The Depths has no Boss, so there every king counts as a General here.
@@ -2084,8 +2080,7 @@ export function afflictionTargets(state: TombState, card: Card): string[] {
 	if (!carriesPower(state, card) || !auraActive(state)) return [];
 	switch (hazardSuit(state, card)) {
 		case 'hearts': {
-			// Terrify marks the card it would turn face down, the same one a blow's own damage points at. A
-			// delver at or above the carrier's level pays nothing extra, so nothing is marked.
+			// Terrify marks the card it would turn face down, the same one a blow's own damage points at.
 			const hit = terrifyApplies(state, card) ? woundTarget(state) : null;
 			return hit ? [cardId(hit)] : [];
 		}
@@ -2120,13 +2115,11 @@ export function afflictionTargets(state: TombState, card: Card): string[] {
  * A boss-suit minion carries its power wherever it leaves the board: sending one home kills it,
  * and parking one in a free cell sets the power off just the same. An armed Remedy covers either.
   * `by` says which of the two it was, because Petrify is the one power already priced into the kill.
- * `level` is the level the fight opened on, passed in by a kill so Terrify reads the same number the preview did.
  */
 function bossAura(
 	state: TombState,
 	card: Card,
-	by: 'kill' | 'park',
-	level = currentLevel(state)
+	by: 'kill' | 'park'
 ): TombState {
 	if (!carriesPower(state, card) || !auraActive(state)) return state;
 	switch (hazardSuit(state, card)) {
@@ -2135,7 +2128,7 @@ function bossAura(
 			// is taken here, and a kill pays its own wounds after it (see `attackWith`). A kill has already sent
 			// the carrier home, so a king must not count as the king that broke its own tomb's fear.
 			const home = kingsHome(state) - (by === 'kill' && card.rank === 'king' && !isBoss(state, card) ? 1 : 0);
-			return terrifyApplies(state, card, level, home) ? cloneWith(state, { wounded: wound(state, 1).wounded }) : state;
+			return terrifyApplies(state, card, home) ? cloneWith(state, { wounded: wound(state, 1).wounded }) : state;
 		}
 		case 'spades':
 			// Burglarize shoves the aspect nearest the chip a pocket to the right and shuts the slot it leaves, whether
@@ -2413,7 +2406,7 @@ export function attackWith(
 
 	// A power card that was itself the item is already converting its own slot on the way home, so there is no
 	// aspect left to force: the bandit takes the slot as it stands, not the next pocket's worth after one.
-	next = itemCard ? next : bossAura(next, card, 'kill', levelBefore);
+	next = itemCard ? next : bossAura(next, card, 'kill');
 
 	// The kill's own wounds are paid last, so a drained item is already face-down when they land.
 	next = cloneWith(next, { wounded: wound(next, preview.damage).wounded });
@@ -2511,18 +2504,28 @@ export function pickpocketUsable(state: TombState, cell: number): boolean {
 }
 
 /**
- * The stash itself: an exposed hallway card moves into the deal's locked pocket, which opens as a
- * second flask of the card's own suit. The card becomes the item the way a fed restock does, so it
+ * The stash itself: an exposed card — a hallway top or a pocket top — moves into the deal's locked
+ * pocket, which opens as a second flask of the card's own suit. The card becomes the item the way a fed restock does, so it
  * is no longer a monster and sets no aura off; the slot opens with no mend, because the mend is the
  * conversion's bonus and this is the spend that replaces it. The new flask starts fresh, and nothing
  * refreshes it — the one extra item is the whole of the ability, not a refill every level.
  */
 export function cachePickpocket(state: TombState, at: CardLocation): TombState | null {
 	if (!pickpocketCacheable(state)) return null;
-	if (at.fixture !== 'cascade') return null;
-	const pile = state.game.tableau[at.data[0]] ?? [];
+	if (at.fixture !== 'cascade' && at.fixture !== 'cell') return null;
 	const card = cardAt(state.game, at);
-	if (!card || isFaceDown(state, card) || pile[pile.length - 1] !== card) return null;
+	if (!card || isFaceDown(state, card)) return null;
+	if (at.fixture === 'cascade') {
+		const pile = state.game.tableau[at.data[0]] ?? [];
+		if (pile[pile.length - 1] !== card) return null;
+	} else {
+		// A pocket offers its exposed top card only — the hand takes what is uncovered — and never
+		// the party itself: a drafted aspect is a heart, not loot.
+		const stack = cellCards(state, at.data[0]);
+		const top = stack[stack.length - 1];
+		if (!top || stack[at.data[1] ?? stack.length - 1] !== top) return null;
+		if (draftAt(state, at.data[0])) return null;
+	}
 	// No king goes in: the boss the way the fog rule names him, and the generals with him — a king
 	// is never item material, and the stash must not lift one off the board past Indomitable either.
 	if (card.rank === 'king') return null;
@@ -2618,10 +2621,10 @@ export function armedDrop(state: TombState, from: CardLocation, to: CardLocation
 	const pocket = state.armed.find((arm) => arm.kind === 'pickpocket');
 	if (pocket) {
 		// The lock is the target and the card is the aim, the reverse of every other armed drop: dragging
-		// an exposed hallway card onto the lit lock is the stash, so the drop has to land on that slot and
+		// an exposed card onto the lit lock is the stash, so the drop has to land on that slot and
 		// the fill is aimed at the card in hand. The lock holds nothing to take hold of, so the trade has
-		// only the one end — the click path's own gate answers it: a buried card, a face-down one or a
-		// king still refuses.
+		// only the one end — the click path's own gate answers it: a covered or face-down card, a
+		// drafted aspect or a king still refuses.
 		const grabbed = cardAt(state.game, from);
 		if (grabbed && to.fixture === 'cell' && to.data[0] === pocket.cell) return armedClick(state, grabbed.location);
 		return null;
@@ -2645,12 +2648,12 @@ export function armedDrop(state: TombState, from: CardLocation, to: CardLocation
 
 export function tombDrop(state: TombState, from: CardLocation, to: CardLocation): TombState | null {
 	if (state.armed.length) return armedDrop(state, from, to);
-	// A hallway card dropped straight onto the deal's lock is the stash with no arming first: the
+	// An exposed card dropped straight onto the deal's lock is the stash with no arming first: the
 	// click path arms the lock and then aims, while a hand already holding the card skips the aim.
 	if (
 		to.fixture === 'cell' &&
 		to.data[0] === DRAFT_CELL_COUNT &&
-		from.fixture === 'cascade' &&
+		(from.fixture === 'cascade' || from.fixture === 'cell') &&
 		pickpocketCacheable(state)
 	) {
 		return cachePickpocket(state, from);
@@ -2820,8 +2823,9 @@ export function armedClick(state: TombState, location: CardLocation): TombState 
 	}
 
 	if (armed.kind === 'pickpocket') {
-		// The one target a stashed card can be: the exposed bottom of a hallway. The boss is no hand's to take.
-		if (location.fixture !== 'cascade') return null;
+		// The two targets a stashed card can be: a hallway top or a pocket top, never the party
+		// itself. The boss is no hand's to take.
+		if (location.fixture !== 'cascade' && location.fixture !== 'cell') return null;
 		return cachePickpocket(state, location);
 	}
 

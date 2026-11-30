@@ -25,6 +25,8 @@ interface Setup {
 	/** Slots shut: the deal's lock at 4 unless the test names another. */
 	stone?: number[];
 	wounded?: number[];
+	/** Parked cards: [cell, id] pairs lying in free pockets. */
+	cells?: [number, string][];
 }
 
 function makeState({
@@ -33,6 +35,7 @@ function makeState({
 	boss,
 	stone = [4],
 	wounded = [],
+	cells = [],
 }: Setup = {}): TombState {
 	const cards: Card[] = initializeDeckOfCards();
 	const byId = new Map<string, Card>(cards.map((card) => [shorthandCard(card), card]));
@@ -45,6 +48,7 @@ function makeState({
 	};
 	columns.forEach((column, c) => column.forEach((id, i) => place(id, cascade(c, i))));
 	PARTY.forEach((entry) => place(entry.id, cell(entry.cell)));
+	cells.forEach(([at, id]) => place(id, cell(at)));
 	let deck = 0;
 	for (const card of cards) if (!used.has(shorthandCard(card))) card.location = { fixture: 'deck', data: [deck++] };
 
@@ -98,6 +102,22 @@ describe('the Pickpocket drag', () => {
 		const fogged = makeState({ columns: [['7H'], ['8H']], hidden: ['7H'] });
 		expect(tombDragTargets(fogged, cascade(0))).not.toContain('cell:4');
 		expect(tombDragTargets(fogged, cascade(1))).toContain('cell:4');
+	});
+
+	test('lights the deal lock for a parked pocket card', () => {
+		const state = makeState({ cells: [[5, '9C']] });
+		expect(tombDragRun(state, cell(5))?.cards.map(shorthandCard)).toEqual(['9C']);
+		expect(tombDragTargets(state, cell(5))).toContain('cell:4');
+	});
+
+	test('leaves a parked king and the party itself out of the stash', () => {
+		const royal = makeState({ cells: [[5, 'KS']] });
+		expect(tombDragTargets(royal, cell(5))).not.toContain('cell:4');
+
+		// a drafted pocket is not a hand at all: the drag never starts, lock or no lock
+		const state = makeState({ cells: [[5, '9C']] });
+		expect(tombDragRun(state, cell(1))).toBeNull();
+		expect(tombDragTargets(state, cell(1))).toEqual([]);
 	});
 
 	test('offers no lock once the stash is spent or the Thief is down', () => {

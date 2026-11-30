@@ -3,6 +3,7 @@ import {
 	CLAUSES,
 	FREE_CELL_COUNT,
 	abilityUsable,
+	cellCards,
 	cellTopWounded,
 	armedClick,
 	attackWith,
@@ -86,7 +87,7 @@ export type SolverAction =
 	| { kind: 'purity'; cell: number; column: number }
 	/** The Hero Chip, clicked: one hero aspect spent for one wound. */
 	| { kind: 'convert' }
-	/** Pickpocket, stashing an exposed hallway card in the deal's locked pocket as a second flask. */
+	/** Pickpocket, stashing an exposed card in the deal's locked pocket as a second flask. */
 	| { kind: 'pickpocket'; at: CardLocation };
 
 export interface SolverMove {
@@ -261,9 +262,10 @@ export function generateMoves(state: TombState): SolverMove[] {
 		);
 	}
 
-	// Pickpocket: the Thief stashes an exposed hallway card in the deal's locked pocket, where it
-	// becomes a second flask of its own suit. The lock is the once-per-game record, so the gate —
-	// the lock still standing and the Thief still standing — is the only window there is.
+	// Pickpocket: the Thief stashes an exposed card — a hallway top or a pocket top, never the
+	// party itself — in the deal's locked pocket, where it becomes a second flask of its own suit.
+	// The lock is the once-per-game record, so the gate — the lock still standing and the Thief
+	// still standing — is the only window there is.
 	if (pickpocketCacheable(state)) {
 		for (let c = 0; c < state.game.tableau.length; c++) {
 			const pile = state.game.tableau[c] ?? [];
@@ -271,6 +273,16 @@ export function generateMoves(state: TombState): SolverMove[] {
 			if (!top || isFaceDown(state, top)) continue;
 			if (top.rank === 'king') continue;
 			const at = column(c, pile.length - 1);
+			const action = { kind: 'pickpocket' as const, at };
+			add(action, pickpocketLabel(top, at), applyAction(state, action));
+		}
+		for (let s = 0; s < state.game.cells.length; s++) {
+			const stack = cellCards(state, s);
+			const top = stack[stack.length - 1];
+			if (!top || isFaceDown(state, top)) continue;
+			if (top.rank === 'king') continue;
+			if (draftAt(state, s)) continue;
+			const at = cell(s);
 			const action = { kind: 'pickpocket' as const, at };
 			add(action, pickpocketLabel(top, at), applyAction(state, action));
 		}

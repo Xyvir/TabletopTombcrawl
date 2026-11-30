@@ -1898,37 +1898,6 @@
 			"at": "2026-11-24"
 		},
 		{
-			"loadout": "dcsh",
-			"boss": "hearts",
-			"seed": 1139,
-			"moves": 162,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Elf",
-					"suit": "diamonds"
-				},
-				{
-					"role": "class",
-					"name": "Wizard",
-					"suit": "clubs"
-				},
-				{
-					"role": "glyph",
-					"name": "BYSSEPS",
-					"suit": "spades"
-				},
-				{
-					"role": "consumable",
-					"name": "CYDSTEPP",
-					"suit": "hearts"
-				}
-			],
-			"at": "2026-11-28"
-		},
-		{
 			"loadout": "dcss",
 			"boss": "diamonds",
 			"seed": 158582,
@@ -6270,9 +6239,9 @@
 		},
 		{
 			"loadout": "sscs",
-			"boss": "hearts",
-			"seed": 1000999,
-			"moves": 141,
+			"boss": "clubs",
+			"seed": 4000058,
+			"moves": 114,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -6546,37 +6515,6 @@
 				}
 			],
 			"at": "2026-11-25"
-		},
-		{
-			"loadout": "sssc",
-			"boss": null,
-			"seed": 5000405,
-			"moves": 70,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Dwarf",
-					"suit": "spades"
-				},
-				{
-					"role": "class",
-					"name": "Fighter",
-					"suit": "spades"
-				},
-				{
-					"role": "glyph",
-					"name": "BYSSEPS",
-					"suit": "spades"
-				},
-				{
-					"role": "consumable",
-					"name": "Elixir",
-					"suit": "clubs"
-				}
-			],
-			"at": "2026-11-27"
 		},
 		{
 			"loadout": "sssd",
@@ -7232,14 +7170,6 @@
 			"moves": 77,
 			"goal": "boss",
 			"at": "2026-11-24"
-		},
-		{
-			"loadout": "dcsh",
-			"difficulty": "med",
-			"seed": 1139,
-			"moves": 162,
-			"goal": "boss",
-			"at": "2026-11-28"
 		},
 		{
 			"loadout": "dcss",
@@ -8572,14 +8502,6 @@
 		{
 			"loadout": "sscs",
 			"difficulty": "med",
-			"seed": 1000999,
-			"moves": 141,
-			"goal": "boss",
-			"at": "2026-11-27"
-		},
-		{
-			"loadout": "sscs",
-			"difficulty": "med",
 			"seed": 4000058,
 			"moves": 114,
 			"goal": "boss",
@@ -8648,14 +8570,6 @@
 			"moves": 121,
 			"goal": "boss",
 			"at": "2026-11-25"
-		},
-		{
-			"loadout": "sssc",
-			"difficulty": "med",
-			"seed": 5000405,
-			"moves": 70,
-			"goal": "boss",
-			"at": "2026-11-27"
 		},
 		{
 			"loadout": "sssd",
@@ -8916,14 +8830,6 @@
 				"boss": {
 					"seed": 1000982,
 					"moves": 108
-				}
-			}
-		},
-		"sscs": {
-			"med": {
-				"boss": {
-					"seed": 4000058,
-					"moves": 114
 				}
 			}
 		},
@@ -10019,14 +9925,6 @@
 				}
 			}
 		},
-		"dcsh": {
-			"med": {
-				"boss": {
-					"seed": 1139,
-					"moves": 162
-				}
-			}
-		},
 		"shhs": {
 			"med": {
 				"clear": {
@@ -10131,6 +10029,14 @@
 				}
 			}
 		},
+		"sscs": {
+			"med": {
+				"boss": {
+					"seed": 4000058,
+					"moves": 114
+				}
+			}
+		},
 		"ddcs": {
 			"med": {
 				"boss": {
@@ -10144,14 +10050,6 @@
 				"boss": {
 					"seed": 12000794,
 					"moves": 131
-				}
-			}
-		},
-		"sssc": {
-			"med": {
-				"boss": {
-					"seed": 5000405,
-					"moves": 70
 				}
 			}
 		},
@@ -10755,6 +10653,20 @@
 				"score": null,
 				"at": "2026-11-24"
 			}
+		},
+		"sssc": {
+			"med": {
+				"seed": 5000405,
+				"score": null,
+				"at": "2026-11-27"
+			}
+		},
+		"dcsh": {
+			"med": {
+				"seed": 1139,
+				"score": null,
+				"at": "2026-11-28"
+			}
 		}
 	},
 	"missing": [
@@ -10781,6 +10693,7 @@
 		"dcch",
 		"dccc",
 		"dccd",
+		"dcsh",
 		"ddhh",
 		"ddhc",
 		"ddch",
@@ -10798,6 +10711,7 @@
 		"sdch",
 		"sdcd",
 		"sdcs",
-		"sdsc"
+		"sdsc",
+		"sssc"
 	]
 }

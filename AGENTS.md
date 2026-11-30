@@ -557,8 +557,8 @@ cover the two pairs and the gate.
 
 ### Pickpocket stashes a second flask (adopted 2026-11-30)
 
-The level-up swap is gone: once per game the Thief stashes an exposed hallway card in the deal's locked
-pocket, where it becomes a second flask of its own suit. The lock itself is the once-per-game record —
+The level-up swap is gone: once per game the Thief stashes an exposed card — hallway or pocket, never
+the party itself — in the deal's locked pocket, where it becomes a second flask of its own suit. The lock itself is the once-per-game record —
 spending it by stash or by conversion ends the offer — so no new state tracks it, and the boardstring
 carries nothing extra: a pocket left of the chip past the four draw roles reads as a consumable on decode.
 The stash opens with no mend (the mend is the conversion's bonus), sets no aura off (the card becomes the
@@ -684,10 +684,11 @@ Neither engine finds any of these lines (`flat` and `plan`, 200k–400k states, 
 uncapped board): they cannot see "clear the queens first to lift the level" or "park as a wound bank". The clear
 above is a hand-built line the rules verified, which is the same blind spot the two human lines show.
 
-### Terrify breaks at the first General (adopted 2026-11-29)
+### Terrify breaks at the first General (adopted 2026-11-29, simplified 2026-11-30)
 
-**Terrify stops once a General is home.** The carrier with a rank above the delver deals its extra wound only while
-`kingsHome(state) === 0`, so the *first* General of a run pays the fear and every king after it is a plain kill. The
+**Terrify stops once a General is home.** Every carrier deals its extra wound while `kingsHome(state) === 0`, so the
+*first* General of a run pays the fear and every king after it is a plain kill. The rank read is gone: a low carrier
+frightens as much as a high one, so the rule is one clause and the zombie endgame is never ignorable. The
 Boss is Invulnerable until a General falls, so in a deal with a boss the first king home is always a General; the
 Depths has no Boss, so there every king home breaks it. That is the window the other three hazards have in their own currencies: a target with
 nothing left to take. Here the target is the tomb's nerve, and the first General takes it, which is also the only out
@@ -712,7 +713,10 @@ General costs him one heart (the fear) and the rest of the kings come free. No o
 class.
 
 Copy names the window in the game's own words: *until a General has been slain, slaying or stashing this deals 1
-extra wound when its rank is higher than your level.*
+extra wound.*
+
+The simplification demoted three lines (`1000999` step 105, `1139` step 43, `med-5000405` action 45), archived with a
+`-terrify` suffix; their squares keep their seeds as placeholders until a sweep or a hand-played line wins them back.
 
 Both ends are pinned in `src/tombcrawl.test.ts` under "the level cap": the first General costing two hearts and the
 next one costing one, and the Dwarf's fourth pocket carrying a dry hearts endgame once the fear is spent. No stored

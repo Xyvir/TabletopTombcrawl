@@ -2032,7 +2032,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 
 	/**
 	 * An empty free cell is only ever a target: for an armed PISORF it takes the whole pair — and the
-	 * deal's lock is the Thief's button: clicking it arms the stash, then a hallway card fills it.
+	 * deal's lock is the Thief's button: clicking it arms the stash, then an exposed card fills it.
 	 */
 	function emptyCellClick(event: MouseEvent, location: CardLocation) {
 		const state = tomb;
@@ -3257,7 +3257,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					data-drop={`cell:${i}`}
 					data-card={card ? shorthandCard(card) : undefined}
 					data-role={entry ? entry.role : undefined}						title={opening
-							? `Locked pocket — the crawl opens with the first free pocket shut. Nothing can move in; the Hero Chip opens it, and that spend mends one wound as usual.${tomb && pickpocketCacheable(tomb) ? '\nOr the Thief claims it first: click to arm the stash, then click an exposed hallway card — no king goes in — it becomes a second flask of its own suit.' : ''}`
+							? `Locked pocket — the crawl opens with the first free pocket shut. Nothing can move in; the Hero Chip opens it, and that spend mends one wound as usual.${tomb && pickpocketCacheable(tomb) ? '\nOr the Thief claims it first: click to arm the stash, then click an exposed card, hallway or pocket — no king goes in — it becomes a second flask of its own suit.' : ''}`
 							: bandit
 							? `Locked pocket — a bandit shoved this aspect into the pocket to its right and shut the slot. Nothing can move in, and the chip still spends it for a mend.`
 							: shut
