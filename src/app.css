@@ -970,16 +970,16 @@ body:has(.card.dragging) .cells.tomb .chip {
 /*
  * The Thief's open lock: the deal's locked pocket is a button while the stash is still on offer, so
  * the padlock comes off and the slot wears the blue the interface keeps for a card that can still be
- * somewhere it is not. The wound track's red cross stays on — it is drawn under the blue, so the
- * pocket reads as a heart to fill rather than a door. The pocket is shut and `.cells.tomb .slot.shut`
+ * somewhere it is not. The blue is solid, so the wound track's red cross stays hidden while the
+ * offer stands and the stash list reads clean. The pocket is shut and `.cells.tomb .slot.shut`
  * sets its dim at four classes, so this is written at five to be seen at all — and it breathes the
  * way an armed slot does, fill and rim together, because the offer is a window, not a state. Armed,
  * the slot takes the armed ring instead, the way every other lit pocket does: a class more again.
  * Still air under reduced motion keeps the blue ring.
  */
 .cells.tomb .slot.shut.pickpocket {
-	background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23ff6060" stroke-width="1.5" stroke-opacity="0.7" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>');
-	background-color: rgba(58, 102, 156, 0.55);
+	background-image: none;
+	background-color: rgb(58, 102, 156);
 	border-color: rgba(120, 190, 255, 0.95);
 	box-shadow: 0 0 0 2px rgba(120, 190, 255, 0.9);
 	animation: tomb-pickpocket 1.5s ease-in-out infinite;
@@ -987,7 +987,7 @@ body:has(.card.dragging) .cells.tomb .chip {
 }
 @keyframes tomb-pickpocket {
 	50% {
-		background-color: rgba(58, 102, 156, 0.85);
+		background-color: rgb(72, 122, 182);
 		box-shadow:
 			0 0 0 2px rgba(120, 190, 255, 0.9),
 			0 0 14px rgba(96, 170, 255, 0.55);
@@ -1019,7 +1019,7 @@ body:has(.card.dragging) .cells.tomb .chip {
 	padding: 0 4%;
 	box-sizing: border-box;
 	text-align: center;
-	font-size: clamp(0.34rem, calc(var(--col-w) * 0.082), 0.52rem);
+	font-size: clamp(0.5rem, calc(var(--col-w) * 0.13), 0.85rem);
 	font-weight: 700;
 	line-height: 1;
 	letter-spacing: 0.04em;

@@ -1915,7 +1915,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			ranged: homedPrev.some((card) => shotAt(prev, wasLoc.get(shorthandCard(card)) ?? null)),
 			elfDig: rangedDig,
 			dug: label?.startsWith('dig') ?? false,
-			parked: label?.startsWith('park') ?? false,
+			// The Thief's stash prints as a cache, not a park, but it is a card going into a pocket all the same.
+			parked: (label?.startsWith('park') ?? false) || (label?.startsWith('cache') ?? false),
 			stepped: (label?.startsWith('move') ?? false) || (label?.startsWith('swap') ?? false),
 			armed: armedNow,
 			disarmed,
