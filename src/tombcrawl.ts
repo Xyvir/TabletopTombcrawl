@@ -100,7 +100,7 @@ export const CLAUSES = {
 	/** Petrify: a boss-suit minion wounds the party's kin and class instead of adding a rank. */
 	stoneGaze: true,
 	/**
-	 * Burglarize: a bandit shoves the aspect nearest the chip into the first free pocket to its right and locks the slot
+	 * Burglarize: a bandit shoves the aspect nearest the counter into the first free pocket to its right and locks the slot
 	 * it leaves, closed to everything but the chip. The card is not spent and the chip does not
 	 * move, so the price is the ability, not the heart. Two things call it off: the aspect itself wounded, and a
 	 * track with no pocket to shove it into. There is no level-up exception: the level up arrives with the kill,
@@ -839,7 +839,7 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
 		boss: 'Tomithy Longdall',
 		blurb: 'A scallywag looking to loot the tomb.',
 		power: 'Burglarize',
-		text: 'slaying or stashing this shoves the hero aspect nearest the chip into the first free pocket to its right, and locks the slot it leaves. Whiffed by a wound over that aspect, or by a track with no free pocket to its right.',
+		text: 'slaying or stashing this shoves the hero aspect nearest the counter into the first free pocket to its right, and locks the slot it leaves. Whiffed by a wound over that aspect, or by a track with no free pocket to its right.',
 	},
 	hearts: {
 		name: 'Zombie',
@@ -1214,7 +1214,7 @@ export function burglarizePocket(state: TombState, slot: number): number | null 
 }
 
 /**
- 	 * The hero aspect Burglarize would take: the one nearest the chip that still has a card and no wound over it. The
+ 	 * The hero aspect Burglarize would take: the one nearest the counter that still has a card and no wound over it. The
  * bandit does not spend it — it shoves the card into the first free pocket to the right and shuts the slot
  * it left — so the two things that call the shot are a wounded aspect and a track with nowhere to shove it.
  * Shared with the interface, which marks the card itself: unlike a conversion, the board moves.
@@ -1970,7 +1970,7 @@ export function auraItemWound(state: TombState, card: Card, from: CardLocation):
 }
 
 /**
- 	 * Burglarize: the bandit shoves the aspect nearest the chip into the first free pocket to its right, and the slot it
+ 	 * Burglarize: the bandit shoves the aspect nearest the counter into the first free pocket to its right, and the slot it
  * leaves turns locked. The card is not spent — it is a plain card in a pocket now, a heart that can go home
  * like any other — so the price is the ability, and the chip does not move. A wound over the aspect locks it,
  * and a track with nowhere to shove it takes nothing either: those are the two whiffs. Once the slot is stone
@@ -2127,7 +2127,7 @@ function bossAura(
 			return terrifyApplies(state, card, home) ? cloneWith(state, { wounded: wound(state, 1).wounded }) : state;
 		}
 		case 'spades':
-			// Burglarize shoves the aspect nearest the chip a pocket to the right and shuts the slot it leaves, whether
+			// Burglarize shoves the aspect nearest the counter a pocket to the right and shuts the slot it leaves, whether
 			// the bandit went down to a blade or was only stashed. Nothing is priced into the kill for this, so
 			// both routes land here.
 			return CLAUSES.banditBurglarize ? burglarizeSlot(state) : state;

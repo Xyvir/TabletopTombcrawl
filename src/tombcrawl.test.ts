@@ -833,7 +833,7 @@ describe('nullify and burglarize', () => {
 	});
 
 	test('a Wizard\'s Dualcast glyph is shoved out of the item slot like a flask', () => {
-		// the class card sits left of the item, so the item slot is still the slot nearest the chip
+		// the class card sits left of the item, so the item slot is still the slot nearest the counter
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'class', id: 'TD', suit: 'diamonds', name: 'Wizard', text: '' },
 			{ cell: 2, role: 'consumable', id: 'TC', suit: 'clubs', name: 'Potion', text: '' },

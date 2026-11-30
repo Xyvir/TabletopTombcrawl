@@ -378,9 +378,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 
 	const probeLabel = $derived.by(() => {
 		if (!probe) return '';
-		if (probe.status === 'searching') return 'Solver: looking';
-		if (!probe.solved) return `Solver: no line in ${Math.round(probe.nodes / 1000)}k`;
-		return `Solver: winnable in ${probe.moves}`;
+		if (probe.status === 'searching') return 'Looking for a line';
+		if (!probe.solved) return `No line found`;
+		return `Winnable in ${probe.moves}`;
 	});
 
 	/* ---------- the layout trellis ---------- */
@@ -3042,7 +3042,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	class:dealing
 	bind:this={board}
 	role="application"
-	aria-label="FreeCell board"
+	aria-label="Inventory board"
 	onpointerdown={onBoardPointerDown}
 >
 	<!--
@@ -3241,7 +3241,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					data-drop={`cell:${i}`}
 					data-card={card ? shorthandCard(card) : undefined}
 					data-role={entry ? entry.role : undefined}						title={opening
-							? `Locked pocket — the crawl opens with the first free pocket shut. Nothing can move in; the Burn Counter opens it, and that spend mends one wound as usual.${tomb && pickpocketCacheable(tomb) ? '\nOr the Thief claims it first: click to arm the stash, then click an exposed card, hallway or pocket — no king goes in — it becomes a second flask of its own suit.' : ''}`
+							? `Locked pocket — the crawl opens with the first free pocket shut. Nothing can move in; the Burn Counter opens it, and that spend mends one wound.${tomb && pickpocketCacheable(tomb) ? '\nOr the Thief claims it first: click to arm the stash, then click an exposed card, hallway or pocket. No king goes in. It becomes a second flask of its own suit.' : ''}`
 							: bandit
 							? `Locked pocket — a bandit shoved this aspect into the pocket to its right and shut the slot. Nothing can move in, and the counter still spends it for a mend.`
 							: shut
@@ -3387,10 +3387,10 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					disabled={!ready}
 					title={chipLocked
 						? dealLock(tomb, convertibleCell(tomb))
-							? 'Burn Counter: the pocket beside it is locked — click to burn it open. Nothing can move in until then, and the spend mends one wound as usual.'
+							? 'Burn Counter: the pocket beside it is locked — click to burn it open. Nothing can move in until then, and the spend mends one wound.'
 							: 'Burn Counter: the slot beside it is a locked pocket a bandit left — click to spend it for a mend. Its aspect is gone, but the slot still pays.'
 						: !chipCard
-						? 'Burn Counter: no hero aspects are left. Every slot on the track is a plain pocket now, so there is nothing left to burn — the counter rests at the left edge where the party started.'
+						? 'Burn Counter: no hero aspects are left. Every slot on the track is a plain pocket now, so there is nothing left to burn — the counter rests at the left edge.'
 						: ready
 							? `Burn Counter: aspects to the left, pockets to the right.\nClick to burn '${chipCard.name}': turn it into a pocket — its ability is gone for good — and mend one wound as a bonus. The card stays where it lies as a plain card, free to go home. A wounded aspect cannot be burned.`
 							: conversionPreview
@@ -3428,15 +3428,15 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				class="moves"
 				type="button"
 				title={puzzleRun
-					? 'Copy this session to the clipboard, to paste beside a solver run on the same seed. The proved line this board was cut from is named on the solved screen.'
-					: 'Copy this session to the clipboard, to paste beside a solver run on the same seed'}
+					? 'Click to copy your move history to the clipboard'
+					: 'Click to copy your move history to the clipboard'}
 				onclick={copyRecording}
 			>
 				Moves ({moveCount}{moveIdeal ? `/${moveIdeal}` : ''})
 			</button>
 			<span
 									class="score"
-					title={`Gold: every card that goes home pays a flat price — a rat one, a boss-suit minion two, a General five, and the boss twenty-five whether or not it has been uncovered.${tomb?.depthsOrder ? ' In the Darkest Depths every suit\'s hazard is live, so every card is a monster and pays two: a bare tomb is 104.' : ' A bare tomb is exactly a hundred, so the gold is also the percentage cleared.'}${tomb && !tomb.bossId && !tomb.depthsOrder ? ' The boss king is still under the fog, so the tomb\'s suit is unknown and no card is priced yet: the count reads ? until it is uncovered.' : ''}`}
+					title={`Gold: every card that goes home pays a flat price — a rat one, a boss-suit minion two, a General five, and the boss twenty-five whether or not it has been uncovered.${tomb?.depthsOrder ? ' In the Darkest Depths every suit\'s hazard is live, so every card is a monster and pays two: a bare tomb is 104.' : ' A bare tomb is exactly a hundred.'}${tomb && !tomb.bossId && !tomb.depthsOrder ? ' The boss king is still under the fog, so the tomb\'s suit is unknown and no card is priced yet: the count reads ? until it is uncovered.' : ''}`}
 				>Gold {tombGoldShown}<span class="out-of">/{tombGoldCap}</span></span
 				>
 			{#if probe}
@@ -3444,10 +3444,10 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					class="solve"
 					class:searching={probe.status === 'searching'}
 					title={probe.status === 'searching'
-						? `A solver is looking for a line from this crawl in the background, on ${PROBE_NODES.toLocaleString()} states at most. It reports a line or says nothing.`
+						? `A solver is looking for a line from this crawl in the background.`
 						: probe.solved
-							? `The background search found a line of ${probe.moves} moves from this crawl in ${(probe.elapsedMs / 1000).toFixed(1)}s. Copy the session to take the line with it.`
-							: `The background search spent ${probe.nodes.toLocaleString()} states and found no line. That is not proof this crawl is lost, only that this budget did not crack it.`}
+							? `Line found in ${probe.moves} moves.`
+							: `No line found.`}
 				>{probeLabel}</span
 				>
 			{/if}
@@ -3571,7 +3571,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			<span>Crawl #</span>
 			<input
 				type="text"
-				title="A crawl number, or a pasted boardstring to set the board"
+				title="A crawl number, or a pasted position to set the board"
 				autocapitalize="off"
 				spellcheck="false"
 				placeholder={seed ? String(seed) : 'random'}
@@ -4083,9 +4083,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 									? 'tomb cleared'
 									: 'boss slain'} — {againstTheirs(endCorpus.moves)}
 							{:else if endProbe}
-								solver · {endProbe.solved
+								{endProbe.solved
 									? `${endProbe.moves} steps, tomb cleared — ${againstTheirs(endProbe.moves)}`
-									: `no line in ${endProbe.nodes.toLocaleString()} states`}
+									: `no line found`}
 							{/if}
 						</p>
 					{/if}
