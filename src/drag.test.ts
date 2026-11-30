@@ -8,8 +8,8 @@ const cascade = (column: number, row = 0): CardLocation => ({ fixture: 'cascade'
 const cell = (index: number): CardLocation => ({ fixture: 'cell', data: [index] });
 
 /**
- * A Thief party with a spent Elixir in the item pocket and one exposed card in each of two hallways:
- * everything the Pickpocket window needs, and nothing else that would answer a drag.
+ * A Thief party with the deal's lock still shut and one exposed card in each of two hallways:
+ * everything the Pickpocket stash needs, and nothing else that would answer a drag.
  */
 const PARTY: DraftCard[] = [
 	{ cell: 0, role: 'kin', id: '9D', suit: 'diamonds', name: 'Elf', text: '' },
@@ -22,16 +22,17 @@ interface Setup {
 	columns?: string[][];
 	hidden?: string[];
 	boss?: string;
-	pickpocket?: number | null;
-	exhausted?: number[];
+	/** Slots shut: the deal's lock at 4 unless the test names another. */
+	stone?: number[];
+	wounded?: number[];
 }
 
 function makeState({
 	columns = [['7H'], ['8H']],
 	hidden = [],
 	boss,
-	pickpocket = null,
-	exhausted = [3],
+	stone = [4],
+	wounded = [],
 }: Setup = {}): TombState {
 	const cards: Card[] = initializeDeckOfCards();
 	const byId = new Map<string, Card>(cards.map((card) => [shorthandCard(card), card]));
@@ -57,66 +58,55 @@ function makeState({
 		bossSuit: boss ? 'hearts' : null,
 		depthsOrder: null,
 		constitution: false,
-		stone: Array.from({ length: 7 }, () => false),
-		chip: Math.max(...PARTY.map((entry) => entry.cell)) + 1,
-		exhausted: Array.from({ length: 7 }, (_, index) => exhausted.includes(index)),
-		wounded: Array.from({ length: 7 }, () => 0),
+		stone: Array.from({ length: 7 }, (_, index) => stone.includes(index)),
+		chip: Math.max(...PARTY.map((entry) => entry.cell), ...stone) + 1,
+		exhausted: Array.from({ length: 7 }, () => false),
+		wounded: Array.from({ length: 7 }, (_, index) => (wounded.includes(index) ? 1 : 0)),
 		won: false,
 		died: false,
 		score: null,
 		armed: [],
 		itemWindow: null,
-		pickpocket,
 		synthetic: null,
 	};
 }
 
 describe('the Pickpocket drag', () => {
-	test('lifts a spent pocket card only while its window is open', () => {
-		const closed = makeState();
-		expect(tombDragRun(closed, cell(3))).toBeNull();
-
-		const open = { ...closed, pickpocket: 3 };
-		const run = tombDragRun(open, cell(3));
-		expect(run?.location).toEqual(cell(3));
-		expect(run?.cards.map(shorthandCard)).toEqual(['5C']);
+	test('a drafted aspect is not a hand to take, lock or no lock', () => {
+		const state = makeState();
+		expect(tombDragRun(state, cell(3))).toBeNull();
 	});
 
-	test('keeps the lift while the window is armed', () => {
-		const armed = { ...makeState({ pickpocket: 3 }), armed: [{ kind: 'pickpocket' as const, cell: 3 }] };
-		expect(tombDragRun(armed, cell(3))?.cards.map(shorthandCard)).toEqual(['5C']);
+	test('lights the deal lock for an exposed hallway top', () => {
+		const state = makeState();
+		expect(tombDragTargets(state, cascade(0))).toContain('cell:4');
+		expect(tombDragTargets(state, cascade(1))).toContain('cell:4');
 	});
 
-	test('trades the pocket card onto every exposed hallway top', () => {
-		const open = makeState({ pickpocket: 3 });
-		expect(tombDragTargets(open, cell(3))).toEqual(['cascade:0', 'cascade:1']);
+	test('lights nothing deeper than the one exposed card the stash takes', () => {
+		const state = makeState({ columns: [['7H'], ['8H', '7S']] });
+		expect(tombDragRun(state, cascade(1))?.cards).toHaveLength(2);
+		expect(tombDragTargets(state, cascade(1))).not.toContain('cell:4');
+		expect(tombDragTargets(state, cascade(0))).toContain('cell:4');
 	});
 
-	test('trades an exposed hallway card onto the open pocket', () => {
-		const open = makeState({ pickpocket: 3 });
-		expect(tombDragTargets(open, cascade(0))).toEqual(['cell:3']);
-		expect(tombDragTargets(open, cascade(1))).toEqual(['cell:3']);
+	test('leaves the boss and a fogged top out of the stash', () => {
+		const bossed = makeState({ columns: [['KH'], ['8H']], boss: 'KH' });
+		expect(tombDragTargets(bossed, cascade(0))).not.toContain('cell:4');
+		expect(tombDragTargets(bossed, cascade(1))).toContain('cell:4');
+
+		const fogged = makeState({ columns: [['7H'], ['8H']], hidden: ['7H'] });
+		expect(tombDragTargets(fogged, cascade(0))).not.toContain('cell:4');
+		expect(tombDragTargets(fogged, cascade(1))).toContain('cell:4');
 	});
 
-	test('lights nothing for a hallway run deeper than the one card the window takes', () => {
-		const open = makeState({ columns: [['7H'], ['8H', '7S']], pickpocket: 3 });
-		expect(tombDragRun(open, cascade(1))?.cards).toHaveLength(2);
-		expect(tombDragTargets(open, cascade(1))).toEqual([]);
-	});
+	test('offers no lock once the stash is spent or the Thief is down', () => {
+		// the lock open is a plain pocket: the slot is still a drop, but a park, not the stash
+		const spent = { ...makeState(), stone: Array.from({ length: 7 }, () => false) };
+		expect(tombDragTargets(spent, cascade(0))).toContain('cell:4');
 
-	test('leaves the boss and a fogged top out of the window', () => {
-		const bossed = makeState({ columns: [['KH'], ['8H']], boss: 'KH', pickpocket: 3 });
-		expect(tombDragTargets(bossed, cell(3))).toEqual(['cascade:1']);
-		expect(tombDragTargets(bossed, cascade(0))).toEqual([]);
-
-		const fogged = makeState({ columns: [['7H'], ['8H']], hidden: ['7H'], pickpocket: 3 });
-		expect(tombDragTargets(fogged, cell(3))).toEqual(['cascade:1']);
-		expect(tombDragTargets(fogged, cascade(0))).toEqual([]);
-	});
-
-	test('offers no pocket target once the window is closed', () => {
-		const closed = makeState();
-		expect(tombDragTargets(closed, cell(3))).toEqual([]);
-		expect(tombDragTargets(closed, cascade(0))).not.toContain('cell:3');
+		// a wounded Thief is no Thief: his passive is face down with him
+		const down = makeState({ wounded: [1] });
+		expect(tombDragTargets(down, cascade(0))).not.toContain('cell:4');
 	});
 });

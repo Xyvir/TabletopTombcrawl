@@ -160,11 +160,12 @@ export const CLAUSES = {
 	 */
 	explicitConversion: true,
 	/**
-	 * Pickpocket, rewritten for the explicit conversion: a level up opens a one-action window in which the
-	 * item pocket trades its card with an exposed card of the tableau. It replaces the retired refill
-	 * window, so the two abilities are switched together.
+	 * Pickpocket, retooled for the locked pocket: once per game the Thief stashes an exposed hallway
+	 * card in the deal's locked pocket, where it becomes a second flask of its own suit. The lock
+	 * itself is the once-per-game record — spending it, by stash or by conversion, ends the offer —
+	 * so no new state tracks it. It replaces the level-up swap, so the two are switched together.
 	 */
-	pickpocketSwap: true,
+	pickpocketCache: true,
 };
 
 export type ClauseName = keyof typeof CLAUSES;
@@ -234,7 +235,7 @@ const CLASSES: Record<Suit, Ability> = {
 	},
 	diamonds: {
 		name: 'Thief',
-		text: 'Pickpocket: a level up opens a one-action window. Arm the flask pocket, then click an exposed card — or drag either way between the pocket and the card — and the two trade places, the card you took becoming the flask and spelling from its own suit. A spent flask comes back fresh, because exhaustion does not exist on the tableau.',
+		text: "Pickpocket: once per game, stash an exposed hallway card in the deal's locked pocket — it becomes a second flask of its own suit. No king goes in. Arm the lock, then click the card, or drag the card straight onto the lock.",
 	},
 };
 
@@ -421,11 +422,6 @@ export interface TombState {
 	 * card itself being replaced.
 	 */
 	itemWindow: { cell: number; role: DraftRole; suit: Suit; takes: RestockTakes } | null;
-	/**
-	 * Pickpocket's window: the item pocket a level up just opened, or null. It lasts one action — the swap
-	 * is the only thing that spends it — and it is set by `settle`, cleared at every action's door.
-	 */
-	pickpocket: number | null;
 	/**
 	 * A balance harness pin, set only by `withSyntheticLoadout`: the suits the party is pinned to, for
 	 * whatever roles were named. Null in every real game, and never read by the deal itself.
@@ -623,9 +619,8 @@ export function createTombState(
 		constitution,
 		stone,
 		chip,
-										armed: [],
-					itemWindow: null,
-			pickpocket: null,
+																				armed: [],
+			itemWindow: null,
 			synthetic: null,
 	};
 }
@@ -1246,11 +1241,6 @@ export function canConvert(state: TombState): boolean {
 	return !cellTopWounded(state, cell);
 }
 
-/** Any action other than the conversion closes Pickpocket's one-turn window. */
-function closePickpocket(state: TombState): TombState {
-	return state.pickpocket === null ? state : cloneWith(state, { pickpocket: null });
-}
-
 /**
  * The conversion, made by hand: click the Hero Chip and the hero aspect beside it is spent for good. Its
  * ability is gone, the slot turns into a plain pocket, the chip walks one step left and the track mends one
@@ -1288,7 +1278,6 @@ export function convertChip(state: TombState): TombState | null {
 			chip: state.chip - 1,
 			armed: state.armed.filter((arm) => arm.cell !== cell),
 			itemWindow: null,
-			pickpocket: null,
 		}),
 		currentLevel(state)
 	);
@@ -1789,14 +1778,6 @@ function settle(state: TombState, levelBefore: number): TombState {
 			wounded: result.wounded,
 		});
 		next = refreshGlyphs(next);
-		// Pickpocket: the level opens a one-action window on the item pocket while it still holds a live,
-		// unwounded card. A spent one is fair game, because exhaustion does not travel to the tableau.
-		if (CLAUSES.pickpocketSwap && hasPassive(next, 'Thief')) {
-			const item = next.draft.find((entry) => entry.role === 'consumable');
-			if (item && next.game.cells[item.cell] && !next.wounded[item.cell]) {
-				next = cloneWith(next, { pickpocket: item.cell });
-			}
-		}
 	}
 
 	// Nothing ends a run on its own any more: once the boss king is down the exit is on offer,
@@ -1878,7 +1859,6 @@ export function canRevealFaceDown(state: TombState, location: CardLocation): boo
 
 /** Reveal one face-down card as an exploration: it heals from the left edge of the track. */
 export function revealFaceDown(state: TombState, location: CardLocation): TombState | null {
-	state = closePickpocket(state);
 	if (!canRevealFaceDown(state, location)) return null;
 	const card = cardAt(state.game, location)!;
 
@@ -2019,7 +1999,6 @@ function burglarizeSlot(state: TombState): TombState {
 			stone,
 			armed: state.armed.filter((arm) => arm.cell !== slot),
 			itemWindow: null,
-			pickpocket: null,
 		}),
 		currentLevel(state)
 	);
@@ -2241,7 +2220,6 @@ export function afflictionFired(before: TombState, after: TombState): boolean {
 
 export function tombMove(state: TombState, from: CardLocation, to: CardLocation): TombState | null {
 	if (state.won) return null;
-	state = closePickpocket(state);
 	const cards = tombRun(state, from);
 	if (!cards.length) return null;
 	if (from.fixture === 'cascade' && !runReachesBottom(state, from, cards)) return null;
@@ -2398,7 +2376,6 @@ export function attackWith(
 	reachThroughCover = false,
 	allowFatal = false
 ): TombState | null {
-	state = closePickpocket(state);
 	const preview = attackPreview(state, from, reachThroughCover);
 	if (!preview.legal && !(allowFatal && preview.fatal)) return null;
 	const card = cardAt(state.game, from);
@@ -2512,51 +2489,62 @@ export function abilityUsable(state: TombState, cell: number): boolean {
 	return !state.armed.some((arm) => isAimingKind(arm.kind));
 }
 
-/** Whether Pickpocket's window is open on this pocket and can be armed right now. */
+/**
+ * Whether the Thief can still claim the deal's locked pocket: it stands shut, he stands unwounded,
+ * and no conversion has spent the slot. The lock itself is the once-per-game record — spending it,
+ * by stash or by conversion, ends the offer — so there is no window to open and nothing to close.
+ */
+export function pickpocketCacheable(state: TombState): boolean {
+	if (!CLAUSES.pickpocketCache || state.won) return false;
+	if (!hasPassive(state, 'Thief')) return false;
+	return dealLock(state, DRAFT_CELL_COUNT);
+}
+
+/** Whether the deal's lock can be armed for the stash right now. */
 export function pickpocketUsable(state: TombState, cell: number): boolean {
-	if (!CLAUSES.pickpocketSwap || state.pickpocket !== cell) return false;
-	const entry = draftAt(state, cell);
+	if (cell !== DRAFT_CELL_COUNT || !pickpocketCacheable(state)) return false;
 	return (
-		!!entry &&
-		!!state.game.cells[cell] &&
-		!state.wounded[cell] &&
 		!armInCell(state, cell) &&
 		state.armed.length < 2 &&
-		!state.armed.some((arm) => isAimingKind(arm.kind)) &&
-		!state.won
+		!state.armed.some((arm) => isAimingKind(arm.kind))
 	);
 }
 
 /**
- * The swap itself: the pocket's card and an exposed tableau card trade places. The stolen card becomes
- * the item — its suit picks the ability, and it counts as drafted for its grave the way every party card
- * does — while the old item card lands on the column as a plain card, free to go home.
+ * The stash itself: an exposed hallway card moves into the deal's locked pocket, which opens as a
+ * second flask of the card's own suit. The card becomes the item the way a fed restock does, so it
+ * is no longer a monster and sets no aura off; the slot opens with no mend, because the mend is the
+ * conversion's bonus and this is the spend that replaces it. The new flask starts fresh, and nothing
+ * refreshes it — the one extra item is the whole of the ability, not a refill every level.
  */
-export function swapPickpocket(state: TombState, cell: number, target: Card): TombState | null {
-	const entry = draftAt(state, cell);
-	const held = state.game.cells[cell];
-	if (!entry || !held || state.wounded[cell]) return null;
-	if (isBoss(state, target) || immobileBoss(state, target)) return null;
-	const from = target.location;
-	const game = relocate(cloneWith(state, { armed: state.armed.filter((arm) => arm.kind !== 'pickpocket') }), [
-		{ id: cardId(target), to: { fixture: 'cell', data: [cell] } },
-		{ id: cardId(held), to: from },
-	]);
+export function cachePickpocket(state: TombState, at: CardLocation): TombState | null {
+	if (!pickpocketCacheable(state)) return null;
+	if (at.fixture !== 'cascade') return null;
+	const pile = state.game.tableau[at.data[0]] ?? [];
+	const card = cardAt(state.game, at);
+	if (!card || isFaceDown(state, card) || pile[pile.length - 1] !== card) return null;
+	// No king goes in: the boss the way the fog rule names him, and the generals with him — a king
+	// is never item material, and the stash must not lift one off the board past Indomitable either.
+	if (card.rank === 'king') return null;
+	const cell = DRAFT_CELL_COUNT;
+	const game = relocate(state, [{ id: cardId(card), to: { fixture: 'cell', data: [cell] } }]);
+	const stone = [...state.stone];
+	stone[cell] = false;
 	const exhausted = [...state.exhausted];
 	exhausted[cell] = false;
-	const ability = abilityFor(entry.role, target.suit);
+	const ability = abilityFor('consumable', card.suit);
 	return spendArmedItem(
 		settle(
-		cloneWith(state, {
-			game,
-			armed: state.armed.filter((arm) => arm.kind !== 'pickpocket'),
-			exhausted,
-			pickpocket: null,
-			draft: [
-				...state.draft.filter((existing) => existing.cell !== cell),
-				{ cell, role: entry.role, id: cardId(target), suit: target.suit, name: ability.name, text: ability.text },
-			],
-		}),
+			cloneWith(state, {
+				game,
+				armed: state.armed.filter((arm) => arm.kind !== 'pickpocket'),
+				exhausted,
+				stone,
+				draft: [
+					...state.draft,
+					{ cell, role: 'consumable', id: cardId(card), suit: card.suit, name: ability.name, text: ability.text },
+				],
+			}),
 			currentLevel(state)
 		)
 	);
@@ -2564,12 +2552,10 @@ export function swapPickpocket(state: TombState, cell: number, target: Card): To
 
 export function useAbility(state: TombState, cell: number): TombState | null {
 	if (pickpocketUsable(state, cell)) {
-		// Arming leaves the window lit: the pocket is the button and the swap is the click that spends it,
-		// so putting the arm down again (the disarm every other ability allows) costs nothing. Anything
-		// that is not the swap closes it at that action's own door.
+		// Arming lights the lock: the stash is the click that spends it, so putting the arm down again
+		// (the disarm every other ability allows) costs nothing — arming the lock spends nothing either.
 		return cloneWith(state, { armed: [...state.armed, { kind: 'pickpocket', cell }] });
 	}
-	state = closePickpocket(state);
 	if (!abilityUsable(state, cell)) return null;
 	const entry = draftAt(state, cell)!;
 	// Dualcast is read live rather than off the draft: a stoned Wizard's pocket is an item again, so the
@@ -2631,16 +2617,13 @@ export function armedDrop(state: TombState, from: CardLocation, to: CardLocation
 	}
 	const pocket = state.armed.find((arm) => arm.kind === 'pickpocket');
 	if (pocket) {
-		// The pocket is the target and the card is the aim, the reverse of every other armed drop: dragging
-		// an exposed hallway card onto the lit pocket is the trade, so the drop has to land on that pocket and
-		// the swap is aimed at the card in hand.
+		// The lock is the target and the card is the aim, the reverse of every other armed drop: dragging
+		// an exposed hallway card onto the lit lock is the stash, so the drop has to land on that slot and
+		// the fill is aimed at the card in hand. The lock holds nothing to take hold of, so the trade has
+		// only the one end — the click path's own gate answers it: a buried card, a face-down one or a
+		// king still refuses.
 		const grabbed = cardAt(state.game, from);
 		if (grabbed && to.fixture === 'cell' && to.data[0] === pocket.cell) return armedClick(state, grabbed.location);
-		// A swap has two ends: taking hold of the pocket's own card and dropping it on a hallway card is the
-		// same trade aimed from the other side, and the click path's own gate answers it — a buried card, a
-		// face-down one or the boss still refuses.
-		if (grabbed && from.fixture === 'cell' && from.data[0] === pocket.cell && to.fixture === 'cascade')
-			return armedClick(state, to);
 		return null;
 	}
 	const burn = state.armed.find((arm) => arm.kind === 'burndayraz');
@@ -2662,23 +2645,17 @@ export function armedDrop(state: TombState, from: CardLocation, to: CardLocation
 
 export function tombDrop(state: TombState, from: CardLocation, to: CardLocation): TombState | null {
 	if (state.armed.length) return armedDrop(state, from, to);
-	const cell = state.pickpocket;
-	if (cell === null) return tombMove(state, from, to);
-	const pocketEnd = (location: CardLocation) => location.fixture === 'cell' && location.data[0] === cell;
-	if (pocketEnd(from) && to.fixture === 'cascade') {
-		const pile = state.game.tableau[to.data[0]] ?? [];
-		const target = pile[pile.length - 1];
-		if (!target || isFaceDown(state, target)) return null;
-		return swapPickpocket(state, cell, target);
+	// A hallway card dropped straight onto the deal's lock is the stash with no arming first: the
+	// click path arms the lock and then aims, while a hand already holding the card skips the aim.
+	if (
+		to.fixture === 'cell' &&
+		to.data[0] === DRAFT_CELL_COUNT &&
+		from.fixture === 'cascade' &&
+		pickpocketCacheable(state)
+	) {
+		return cachePickpocket(state, from);
 	}
-	if (pocketEnd(to) && from.fixture === 'cascade') {
-		const pile = state.game.tableau[from.data[0]] ?? [];
-		const grabbed = cardAt(state.game, from);
-		if (!grabbed || isFaceDown(state, grabbed) || pile[pile.length - 1] !== grabbed) return null;
-		return swapPickpocket(state, cell, grabbed);
-	}
-	// Anything else that names the pocket is a miss, not a way to play the item out.
-	return pocketEnd(from) || pocketEnd(to) ? null : tombMove(state, from, to);
+	return tombMove(state, from, to);
 }
 
 /** Put an armed ability away unspent: the cell it came from is released again. */
@@ -2719,8 +2696,8 @@ function releaseArm(state: TombState, cell?: number): TombState {
 	const cells = new Set(targets.map((arm) => arm.cell));
 	const exhausted = [...state.exhausted];
 	// Casting spends a glyph or item as it arms it, so putting the cast down hands that one back. A
-	// Pickpocket arm spends nothing — the window may be opened on an item that is already spent — and
-	// releasing it must not un-spend that item or hand it back its ability.
+	// Pickpocket arm spends nothing — the lock is lit, not an item — and releasing it must not touch
+	// any slot's exhaustion.
 	for (const arm of targets) {
 		if (arm.kind !== 'pickpocket') exhausted[arm.cell] = false;
 	}
@@ -2843,12 +2820,9 @@ export function armedClick(state: TombState, location: CardLocation): TombState 
 	}
 
 	if (armed.kind === 'pickpocket') {
-		// The one target a stolen card can have: the exposed top of a hallway. The boss is no hand's to take.
+		// The one target a stashed card can be: the exposed bottom of a hallway. The boss is no hand's to take.
 		if (location.fixture !== 'cascade') return null;
-		const target = cardAt(state.game, location);
-		const pile = state.game.tableau[location.data[0]] ?? [];
-		if (!target || isFaceDown(state, target) || pile[pile.length - 1] !== target) return null;
-		return swapPickpocket(state, armed.cell, target);
+		return cachePickpocket(state, location);
 	}
 
 	// A draft card in its cell is never a target: an ability only aims at the board.

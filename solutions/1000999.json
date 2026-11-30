@@ -8,11 +8,11 @@
 		"Dwarf",
 		"Fighter",
 		"PISORF",
-		"Purity"
+		"Miasma"
 	],
 	"found": "2026-11-27",
 	"source": "human",
-	"note": "hand-played boss kill: Purity refogs three cards at move 113 to fund the last digs, and the four converts bank the mends the level-12 kings need",
+	"note": "hand-played boss kill: Miasma refogs three cards at move 113 to fund the last digs, and the four converts bank the mends the level-12 kings need",
 	"lines": [
 		"convert locked pocket (cell 5)",
 		"move 9C col 1 -> col 6",
@@ -126,8 +126,8 @@
 		"move 9H TC col 1 -> col 7",
 		"arm PISORF (cell 3)",
 		"park KD col 5 -> cell 6",
-		"arm Purity (cell 4)",
-		"drop Purity (cell 4) -> col 7",
+		"arm Miasma (cell 4)",
+		"drop Miasma (cell 4) -> col 7",
 		"home 9C -> clubs foundation",
 		"home TH -> hearts foundation",
 		"home TD -> diamonds foundation",
@@ -146,7 +146,7 @@
 		"home QD -> diamonds foundation",
 		"home QH -> hearts foundation",
 		"home KS -> spades foundation",
-		"convert Purity (cell 4)",
+		"convert Miasma (cell 4)",
 		"park 9H col 5 -> cell 5",
 		"home KD -> diamonds foundation",
 		"convert PISORF (cell 3)",

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { BOARD_ALPHABET, decodeBoard } from './boardstate';
 import { applyAction } from './solver';
+import { describeStep } from './notation';
 import {
 	getRankForCompare,
 	getSuitForCompare,
@@ -37,6 +38,7 @@ import {
 	healPreview,
 	bossSlain,
 	bossUnlocked,
+	immobileBoss,
 	canBuildOn,
 	canSendHome,
 	carriesPower,
@@ -51,6 +53,8 @@ import {
 	burglarizeTarget,
 	convertibleCell,
 	pickpocketUsable,
+	pickpocketCacheable,
+	cachePickpocket,
 	withSyntheticLoadout,
 	hasGlyph,
 	hasPassive,
@@ -161,7 +165,6 @@ function makeTomb({
 		score: null,
 		armed: [],
 		itemWindow: null,
-		pickpocket: null,
 		synthetic: null,
 	};
 }
@@ -174,7 +177,7 @@ const cell = (index: number) => ({ fixture: 'cell' as const, data: [index] });
  * own body and the next test gets the shipped rules again — the old window is a clause away, not a mystery,
  * and deleting its tests would delete the only description of what the clause still does.
  */
-const LEGACY_CLAUSES = { explicitConversion: false, thiefPickpocket: true, pickpocketSwap: false };
+const LEGACY_CLAUSES = { explicitConversion: false, thiefPickpocket: true };
 const SHIPPED_CLAUSES = { ...CLAUSES };
 afterEach(() => Object.assign(CLAUSES, SHIPPED_CLAUSES));
 
@@ -1031,7 +1034,7 @@ describe('the level cap', () => {
 		const shipped = { ...CLAUSES };
 		const variant = <T>(fn: () => T): T => {
 			try {
-				Object.assign(CLAUSES, { explicitConversion: true, thiefPickpocket: false, pickpocketSwap: true });
+				Object.assign(CLAUSES, { explicitConversion: true, thiefPickpocket: false, pickpocketCache: true });
 				return fn();
 			} finally {
 				Object.assign(CLAUSES, shipped);
@@ -1118,88 +1121,101 @@ describe('the level cap', () => {
 			});
 		});
 
-		test('Pickpocket trades the item pocket with an exposed card on its level-up window', () => {
+		test("Pickpocket stashes an exposed card in the deal's lock as a second flask", () => {
 			variant(() => {
-				const draft = [
+				const draft: DraftCard[] = [
 					{ cell: 0, role: 'class' as const, id: 'TD', suit: 'diamonds' as const, name: 'Thief', text: '' },
 					{ cell: 1, role: 'consumable' as const, id: '5C', suit: 'clubs' as const, name: 'Elixir', text: '' },
 				];
-				const state = makeTomb({ columns: [['7H']], cells: ['TD', '5C'], draft });
-				const open = { ...state, pickpocket: 1 };
-				expect(pickpocketUsable(open, 1)).toBe(true);
+				// the lock still shut at cell 4, the chip beside it at 5
+				const state = makeTomb({ columns: [['7H']], cells: ['TD', '5C'], draft, stone: [4] });
+				expect(chipBoundary(state)).toBe(5);
+				expect(pickpocketCacheable(state)).toBe(true);
+				expect(pickpocketUsable(state, 4)).toBe(true);
+				expect(pickpocketUsable(state, 1)).toBe(false);
 
-				const armed = useAbility(open, 1)!;
-				expect(armed.armed[0]).toMatchObject({ kind: 'pickpocket', cell: 1 });
-				// The pocket stays lit through the arm: the swap is the click that spends the window, so a
-				// second click on the pocket puts the arm down unspent instead of burning the level up.
-				expect(armed.pickpocket).toBe(1);
-
-				// A spent item cannot be cast, and it is exactly the pocket the window refills — the click
-				// gate has to ask the pick as well as the cast, or that item could never be armed.
-				const spent = { ...open, exhausted: [false, true] };
-				expect(abilityUsable(spent, 1)).toBe(false);
-				expect(pickpocketUsable(spent, 1)).toBe(true);
-
-				const putDown = armedClick(armed, cell(1))!;
+				// arming lights the lock, and putting it down again costs nothing
+				const armed = useAbility(state, 4)!;
+				expect(armed.armed[0]).toMatchObject({ kind: 'pickpocket', cell: 4 });
+				const putDown = armedClick(armed, cell(4))!;
 				expect(putDown.armed).toEqual([]);
-				expect(putDown.pickpocket).toBe(1);
 
-				// Putting the window's arm down must not hand a spent item its ability back: the arm spent
-				// nothing, and the card has to go on lying on its side until the trade lands.
-				const spentOpen = { ...open, exhausted: [false, true] };
-				const spentDown = armedClick(useAbility(spentOpen, 1)!, cell(1))!;
-				expect(spentDown.exhausted[1]).toBe(true);
-				expect(abilityUsable(spentDown, 1)).toBe(false);
-				expect(spentDown.pickpocket).toBe(1);
+				// the click path: the armed lock takes the exposed hallway card, which becomes a second
+				// flask of its own suit — fresh, and left of the chip like every aspect
+				const stashed = armedClick(useAbility(state, 4)!, cascade(0))!;
+				expect(shorthandCard(stashed.game.cells[4]!)).toBe('7H');
+				expect(stashed.game.tableau[0]).toHaveLength(0);
+				expect(stashed.draft.find((entry) => entry.cell === 4)).toMatchObject({
+					role: 'consumable',
+					suit: 'hearts',
+					name: 'Potion',
+				});
+				expect(stashed.exhausted[4]).toBe(false);
+				expect(lockedCell(stashed, 4)).toBe(false);
+				expect(chipBoundary(stashed)).toBe(5);
+				expect(describeStep(state, stashed)).toBe('cache 7H col 1 -> cell 5');
 
-				const swapped = armedClick(useAbility(putDown, 1)!, cascade(0))!;
-				expect(shorthandCard(swapped.game.cells[1]!)).toBe('7H');
-				expect(shorthandCard(swapped.game.tableau[0]![0]!)).toBe('5C');
-				expect(swapped.draft.find((entry) => entry.cell === 1)).toMatchObject({ suit: 'hearts', name: 'Potion' });
-				expect(swapped.exhausted[1]).toBe(false);
+				// the lock went with the spend: no second stash, on any card
+				expect(pickpocketCacheable(stashed)).toBe(false);
+				expect(pickpocketUsable(stashed, 4)).toBe(false);
+				expect(cachePickpocket(stashed, cascade(0))).toBeNull();
 
-				// The drag answers the same trade: dropping the exposed card on the lit pocket swaps it, and a
-				// drop anywhere but that pocket is not the window's move at all.
-				const armedAgain = useAbility(putDown, 1)!;
-				const dropped = armedDrop(armedAgain, cascade(0), cell(1))!;
-				expect(shorthandCard(dropped.game.cells[1]!)).toBe('7H');
-				expect(shorthandCard(dropped.game.tableau[0]![0]!)).toBe('5C');
-				expect(dropped.armed).toEqual([]);
-				expect(dropped.pickpocket).toBeNull();
-				expect(armedDrop(armedAgain, cascade(0), cell(0))).toBeNull();
+				// but the new flask converts like the aspect it is
+				expect(canConvert(stashed)).toBe(true);
+				expect(convertibleCell(stashed)).toBe(4);
 
-				// The trade from the other end: the pocket's own card dropped on an exposed hallway card
-				// swaps the same way, and anything but a hallway refuses — a grave is not the window's move.
-				const reversed = armedDrop(armedAgain, cell(1), cascade(0, 0))!;
-				expect(shorthandCard(reversed.game.cells[1]!)).toBe('7H');
-				expect(shorthandCard(reversed.game.tableau[0]![0]!)).toBe('5C');
-				expect(reversed.armed).toEqual([]);
-				expect(reversed.pickpocket).toBeNull();
-				expect(armedDrop(armedAgain, cell(1), { fixture: 'foundation', data: [0] })).toBeNull();
-				expect(armedDrop(armedAgain, cell(0), cascade(0, 0))).toBeNull();
+				// the drag answers the same stash, aimed or straight onto the lock
+				const dropped = armedDrop(useAbility(state, 4)!, cascade(0), cell(4))!;
+				expect(shorthandCard(dropped.game.cells[4]!)).toBe('7H');
+				expect(armedDrop(useAbility(state, 4)!, cascade(0), cell(3))).toBeNull();
+				const byHand = tombDrop(state, cascade(0), cell(4))!;
+				expect(shorthandCard(byHand.game.cells[4]!)).toBe('7H');
+				expect(byHand.draft.find((entry) => entry.cell === 4)).toMatchObject({ name: 'Potion' });
 
-				// The drag needs no arm: the open window itself names the trade, so the exposed card
-				// dropped on the lit pocket swaps, and the pocket's own spent card dropped on a hallway
-				// top swaps the other way. A drag that names the pocket but is not that trade is refused
-				// rather than playing the item out, and a board with no window has no trade at all.
-				const bare = { ...open, exhausted: [false, true] };
-				const byHand = tombDrop(bare, cascade(0), cell(1))!;
-				expect(shorthandCard(byHand.game.cells[1]!)).toBe('7H');
-				expect(shorthandCard(byHand.game.tableau[0]![0]!)).toBe('5C');
-				expect(byHand.armed).toEqual([]);
-				expect(byHand.pickpocket).toBeNull();
-				const reversedBare = tombDrop(bare, cell(1), cascade(0, 0))!;
-				expect(shorthandCard(reversedBare.game.cells[1]!)).toBe('7H');
-				expect(shorthandCard(reversedBare.game.tableau[0]![0]!)).toBe('5C');
-				expect(tombDrop(bare, cell(1), cell(0))).toBeNull();
-				expect(tombDrop(bare, cell(1), { fixture: 'foundation', data: [0] })).toBeNull();
-				expect(tombDrop(state, cascade(0), cell(1))).toBeNull();
+				// a buried card, a face-down one and a king all refuse
+				const buried = makeTomb({ columns: [['8C', '7H']], cells: ['TD', '5C'], draft, stone: [4] });
+				expect(cachePickpocket(buried, cascade(0, 0))).toBeNull();
+				const fogged = makeTomb({ columns: [['7H']], hidden: ['7H'], cells: ['TD', '5C'], draft, stone: [4] });
+				expect(cachePickpocket(fogged, cascade(0))).toBeNull();
+				const bossed = makeTomb({ columns: [['KH']], cells: ['TD', '5C'], draft, stone: [4], boss: 'KH' });
+				expect(cachePickpocket(bossed, cascade(0))).toBeNull();
+				// a general is a king too, even standing beside the boss himself
+				const generals = makeTomb({ columns: [['KH'], ['KS']], cells: ['TD', '5C'], draft, stone: [4], boss: 'KH' });
+				expect(cachePickpocket(generals, cascade(1))).toBeNull();
+				// and the boss stays out with Indomitable lifted: WEYTWUT armed, the boss
+				// hand-movable, the stash still shut
+				const glyphDraft: DraftCard[] = [
+					...draft,
+					{ cell: 2, role: 'glyph' as const, id: '6D', suit: 'diamonds' as const, name: 'WEYTWUT', text: '' },
+				];
+				const glyphBoard = makeTomb({
+					columns: [['KH'], ['7H']],
+					cells: ['TD', '5C', '6D'],
+					draft: glyphDraft,
+					stone: [4],
+					boss: 'KH',
+				});
+				const primed = useAbility(glyphBoard, 2)!;
+				expect(primed.armed[0]).toMatchObject({ kind: 'weytwut', cell: 2 });
+				expect(immobileBoss(primed, primed.game.tableau[0][0]!)).toBe(false);
+				expect(cachePickpocket(primed, cascade(0))).toBeNull();
+
+				// without the Thief standing the lock takes nothing and never lights
+				const plain: DraftCard[] = [
+					{ cell: 0, role: 'class' as const, id: 'TS', suit: 'spades' as const, name: 'Fighter', text: '' },
+					{ cell: 1, role: 'consumable' as const, id: '5C', suit: 'clubs' as const, name: 'Elixir', text: '' },
+				];
+				const noThief = makeTomb({ columns: [['7H']], cells: ['TS', '5C'], draft: plain, stone: [4] });
+				expect(pickpocketCacheable(noThief)).toBe(false);
+				expect(pickpocketUsable(noThief, 4)).toBe(false);
+				expect(useAbility(noThief, 4)).toBeNull();
+				expect(tombDrop(noThief, cascade(0), cell(4))).toBeNull();
 			});
 		});
-
 		test('the shipped rules are the conversion: the chip is the only door', () => {
 			expect(CLAUSES.explicitConversion).toBe(true);
 			expect(CLAUSES.thiefPickpocket).toBe(false);
+			expect(CLAUSES.pickpocketCache).toBe(true);
 			const state = endgame(spread(KINGS), NO_HEAL);
 			expect(canConvert(state)).toBe(true);
 			// The party's own cards leave through the chip alone: no grave, no pocket, no hand.

@@ -551,10 +551,31 @@ thatching, and the transcript prints `convert locked pocket (cell N)`.
 Two abilities can be armed at once — one per slot, at most one of them an aiming spell. A Remedy
 cover waits while a PISORF, WEYTWUT, BURNDAYRAZ, CYDSTEPP, Miasma or Pickpocket aim is taken up, so a
 parked pair (or a moved king) pays no hazard; and BYSSEPS carries while CYDSTEPP buries, so an
-overfull run can be laid on the fog. The cover spends on the action it covers and the carry spends on
-the move, each leaving the other's exhaustion alone. `armed` is a list, and `abilityUsable` refuses a
+overfull run can be laid on the fog. The cover spends on the action it covers and the carry spends on the move, each leaving the other's exhaustion alone. `armed` is a list, and `abilityUsable` refuses a
 second aim or a third arm. Suite green at 2550, all 258 transcripts replay, and three pinning tests
 cover the two pairs and the gate.
+
+### Pickpocket stashes a second flask (adopted 2026-11-30)
+
+The level-up swap is gone: once per game the Thief stashes an exposed hallway card in the deal's locked
+pocket, where it becomes a second flask of its own suit. The lock itself is the once-per-game record —
+spending it by stash or by conversion ends the offer — so no new state tracks it, and the boardstring
+carries nothing extra: a pocket left of the chip past the four draw roles reads as a consumable on decode.
+The stash opens with no mend (the mend is the conversion's bonus), sets no aura off (the card becomes the
+item the way a fed restock does), and nothing refreshes it — one extra item, not a refill every level. The
+new flask converts through the chip like any aspect beside it, and a bandit can shove it like one too.
+
+What it cost: the 5 stored lines that won through the swap no longer replay (all Thief squares), so they
+went to `solutions/archive/` with a `-pickpocket` suffix and the merge demoted the corpus from 220 proved
+keys to 215. Two hand-played lines also named the old flask and needed its new name (`arm Purity` prints
+`arm Miasma` now); their transcripts were updated, not archived. Flat at 200k stalls the first of the five
+squares at par 469 and plan at 200k reaches par 283 — a real sweep wins them back, not a bigger budget alone.
+
+No king goes in (adopted 2026-11-30): the stash refuses the whole rank, not just the boss. The boss himself
+was already out — `isBoss` held even with a movement glyph armed — but a General is no king the item pocket
+should mint into a spare flask, so `cachePickpocket` refuses `rank === 'king'` and the solver and the drag
+targets read the same gate. Pinned both ends: a General standing beside the boss, and the boss with WEYTWUT
+armed (Indomitable genuinely lifted, `immobileBoss` false) and still refused.
 
 ## Gold is a flat table (adopted)
 

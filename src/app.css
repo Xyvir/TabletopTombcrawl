@@ -645,10 +645,6 @@ img {
 		transition: none;
 	}
 
-	/* the card keeps its blue wash and rim, and only the drift goes */
-	.slot.pickpocket img.held {
-		animation: none;
-	}
 }
 
 /* A held card finds its drop by hit-testing the point, so the chip steps out of the way mid-drag. */
@@ -972,22 +968,17 @@ body:has(.card.dragging) .cells.tomb .chip {
 }
 
 /*
- * Pickpocket's one-turn window: the item pocket is a button for exactly one action, so the slot is lit in the
- * blue the card itself wears (see the float below). It has to be written on the draft slot rather than beside
- * the chip's own ring, because the pocket is drafted and `.slot.draft` sets a box-shadow of its own — the gold
- * window ring this rule replaces sat *above* that rule at the same specificity, so it never showed on the one
- * slot it existed for. A class more, and the window's blue wins wherever the two rules end up.
+ * The Thief's open lock: the deal's locked pocket is a button while the stash is still on offer, so
+ * the slot wears the blue the interface keeps for a card that can still be somewhere it is not. It is
+ * written on the shut slot rather than beside the chip's own ring, because the pocket is shut and
+ * `.slot.shut` sets a dim of its own — a class more, and the offer's blue wins. Armed, the slot takes
+ * the armed ring instead, the way every other lit pocket does.
  */
-.slot.draft.pickpocket {
+.slot.shut.pickpocket {
 	border-color: rgba(120, 190, 255, 0.95);
 	box-shadow: 0 0 0 2px rgba(120, 190, 255, 0.9), 0 0 14px rgba(96, 170, 255, 0.5);
+	cursor: pointer;
 }
-
-/*
- * The tomb board always gives its wound track a row of its own, however wide the screen: seven cells
- * cannot fit beside the graveyard, and the board clips whatever overflows. The track is capped to
- * card width so the slots stay card-sized and centred instead of stretching to fill the board.
- */
 .top.tomb {
 	flex-wrap: wrap;
 	/* the stacked header reads from the left edge: title, graveyard, then the track below them */
@@ -1783,83 +1774,6 @@ body:has(.card.dragging) .cells.tomb .chip {
 }
 
 /*
- * Pickpocket, on the card rather than the pocket: a level up opens one action in which the item pocket is a
- * trade — its card for any face-up, unburied card in the tomb — and the card the eye has to find is the one
- * sitting in that pocket. So it lifts off the row and rocks, unevenly: a slow drift with no beat to it, because
- * a steady pulse reads as a countdown and this window has no clock, only the next click. The blue wash is the
- * same one the slot's rim wears, and it is the colour the interface keeps for a mark that is not the tomb's: a
- * card that can still be somewhere it is not. The wash is a colour matrix on the artwork itself, like the
- * boss-suit stain, so it turns and scales with the float instead of sitting over it.
- */
-.slot.pickpocket img.held {
-	/*
-	 * The drift carries the pose the card already had: an unspent item bobs upright, and a spent one bobs
-	 * lying on its side at the spent size. Both come off these two variables, so the exhausted slot keeps
-	 * reading as exhausted for as long as the window is open instead of standing back up to dance.
-	 */
-	--float-turn: 0deg;
-	--float-scale: 1;
-	transform-origin: 50% 72%;
-	animation: pickpocket-float 3.7s ease-in-out infinite;
-}
-
-.slot.exhausted.pickpocket img.held {
-	--float-turn: 90deg;
-	--float-scale: 0.7;
-	/*
-	 * The sideways card has to turn about its own centre, like the spent pose it keeps: the drift's
-	 * low hand-hold pivot (50% 72%) throws a 90-degree card sideways out of its pocket instead of
-	 * rocking it where it lies.
-	 */
-	transform-origin: 50% 50%;
-}
-
-.slot.pickpocket img.held:not(.flip-back) {
-	filter: url(#tombStolen);
-}
-
-/* the rim sits inside the face like every other mark, and rides the card through the drift */
-.slot.pickpocket:not(.selected) img.held:not(.flip-back) {
-	outline: 2px solid rgba(120, 190, 255, 0.95);
-	outline-offset: -2px;
-	box-shadow: 0 0 12px rgba(96, 170, 255, 0.6);
-}
-
-/*
- * The stops are deliberately uneven — gaps of 11, 12, 15, 14, 15, 12, 12 and 9 percent, and never the same
- * tilt or the same size twice — so the card reads as bobbing in a hand rather than ticking.
- */
-@keyframes pickpocket-float {
-	0% {
-		transform: rotate(calc(-2.4deg + var(--float-turn))) scale(calc(1 * var(--float-scale)));
-	}
-	11% {
-		transform: rotate(calc(1.9deg + var(--float-turn))) scale(calc(1.045 * var(--float-scale)));
-	}
-	23% {
-		transform: rotate(calc(3.2deg + var(--float-turn))) scale(calc(0.985 * var(--float-scale)));
-	}
-	38% {
-		transform: rotate(calc(-1.1deg + var(--float-turn))) scale(calc(1.055 * var(--float-scale)));
-	}
-	52% {
-		transform: rotate(calc(-3.6deg + var(--float-turn))) scale(calc(0.99 * var(--float-scale)));
-	}
-	67% {
-		transform: rotate(calc(0.7deg + var(--float-turn))) scale(calc(1.03 * var(--float-scale)));
-	}
-	79% {
-		transform: rotate(calc(2.6deg + var(--float-turn))) scale(calc(1.005 * var(--float-scale)));
-	}
-	91% {
-		transform: rotate(calc(-0.5deg + var(--float-turn))) scale(calc(1.05 * var(--float-scale)));
-	}
-	100% {
-		transform: rotate(calc(-2.4deg + var(--float-turn))) scale(calc(1 * var(--float-scale)));
-	}
-}
-
-/*
  * A pocket that would be wounded and is stained by the tomb at the same time. The stain's colour matrix is the
  * stronger filter of the two — a class more and an element more than the preview's own — so on a boss-suit card
  * the red wash never landed and the price of the move came down to a hairline ring on lavender, the one case
@@ -1961,18 +1875,6 @@ body:has(.card.dragging) .cells.tomb .chip {
 	transform: rotate(22.5deg) scale(0.86);
 	opacity: 1;
 	transition: transform 160ms ease;
-}
-
-/*
- * A spent card keeps its side under the arm that picks it up for Pickpocket: the lean is what a card
- * still in hand does, and this one has to go on reading as spent until the trade lands. The window's
- * own drift carries the same 90 degrees and outranks this, so the pose holds with or without motion.
- * This stays scoped to the Pickpocket window, because a glyph is exhausted the moment it is armed — an
- * unscoped rule would swing every armed glyph straight to 90 degrees instead of the boss-tilt lean.
- */
-.slot.exhausted.armed.pickpocket img:not(.peek) {
-	transform: rotate(90deg) scale(0.7);
-	opacity: 0.75;
 }
 
 @keyframes tomb-armed {

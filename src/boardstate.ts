@@ -34,6 +34,10 @@ import {
  * and the solver probe have something to read. A puzzle is just a board with no crawl behind it, so
  * the prefix is optional — a string without one decodes to `seed 0`, and encodes back the same way.
  *
+ * A pocket left of the chip past the four draw roles is the Thief's second flask: the deal's locked
+ * pocket, opened as a consumable of the stashed card's suit. The lock itself is the once-per-game
+ * record, so the string carries nothing extra for it.
+ *
  * - `columns` is eight pile tokens, bottom card first; `cells` is one token per pocket, left to right.
  * - `*` before a card turns it face down: fog in a column, a wound in a pocket. `!` closes a pocket token
  *   and says the ability there is spent — a pocket with no cards may be `!` alone, a spent slot whose card
@@ -281,10 +285,12 @@ export function decodeBoard(text: string): TombState | null {
 	// suit of the card still sitting there. A pocket behind the chip has converted, so its role is gone —
 	// and a plain card parked there stays plain rather than reading as the item again.
 	const draft: DraftCard[] = [];
-	const aspects = chipMark === null ? DRAFT_CELL_COUNT : Math.min(chipMark, DRAFT_CELL_COUNT);
+	const aspects = chipMark === null ? DRAFT_CELL_COUNT : Math.min(chipMark, cellTexts.length);
 	pocketTops.slice(0, aspects).forEach((card, cell) => {
 		if (!card) return;
-		const role = ROLES_BY_DRAW_ORDER[cell];
+		// A pocket past the four draw roles holds the Thief's second flask: the lock opens as a
+		// consumable the moment a card is stashed in it, and no conversion has moved the chip past it.
+		const role = ROLES_BY_DRAW_ORDER[cell] ?? 'consumable';
 		const ability = abilityFor(role, card.suit);
 		draft.push({
 			cell,
@@ -333,7 +339,6 @@ export function decodeBoard(text: string): TombState | null {
 		score: null,
 		armed: [],
 		itemWindow: null,
-		pickpocket: null,
 		synthetic: null,
 	};
 	return state;

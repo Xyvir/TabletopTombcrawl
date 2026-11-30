@@ -2,9 +2,6 @@
  * What a finger can pick up on the tomb, and where it may put it down. The board is the rules' own, so
  * the drag asks `tombcrawl` what is legal rather than keeping a second copy: every target here is a
  * question put to the same gate the click path uses, which is what keeps the two gestures in step.
- *
- * Pickpocket's window is why this lives apart from the component: the lift and both ends of the trade
- * are rules-shaped, and a drag regression should fail a unit test rather than need a browser hunt.
  */
 import type { CardLocation, CardSequence } from './game/card/card';
 import {
@@ -16,7 +13,9 @@ import {
 	emptyCells,
 	isFaceDown,
 	moveCapacity,
-	swapPickpocket,
+	cachePickpocket,
+	pickpocketCacheable,
+	DRAFT_CELL_COUNT,
 	tombRun,
 	type TombState,
 } from './tombcrawl';
@@ -30,12 +29,7 @@ export function tombDragRun(state: TombState, location: CardLocation): CardSeque
 		if (!card) return null;
 		// An armed CYDSTEPP can pick up a wounded card that would otherwise be locked.
 		const cydsteppLift = state.armed.some((arm) => arm.kind === 'cydstepp');
-		// Pickpocket's open window picks up the pocket's own card, spent or not, and an armed one can
-		// too: the swap is draggable from either end, and the drop's own gate still decides which
-		// hallway it may land on. Other pockets stay locked.
-		const pickpocketLift =
-			state.pickpocket === index || state.armed.some((arm) => arm.kind === 'pickpocket' && arm.cell === index);
-		const parked = !cellCardMovable(state, index) && !cydsteppLift && !pickpocketLift;
+		const parked = !cellCardMovable(state, index) && !cydsteppLift;
 		if (parked && !attackPreview(state, location).legal) return null;
 		return { location, cards: [card], peekOnly: false };
 	}
@@ -67,31 +61,17 @@ export function tombDragTargets(state: TombState, location: CardLocation): strin
 			.filter((index) => index !== fromColumn && (state.game.tableau[index]?.length ?? 0) > 0)
 			.map((index) => `cascade:${index}`);
 	}
-	// Pickpocket's window trades from either end whether it is armed or not: the pocket's own card
-	// dragged onto a hallway top, or a hallway card dragged onto the lit pocket. The arm changes
-	// only how the click path begins the trade, so both gestures light the same targets.
-	const pick = state.armed.find((entry) => entry.kind === 'pickpocket');
-	const pocket = pick ? pick.cell : !arm ? state.pickpocket : null;
-	if (pocket !== null) {
-		// The trade from the other end: the pocket's own card in hand, every hallway top it may change
-		// places with. The click path's own gate answers each column, so the columns a drop may land on
-		// and the rule that answers it stay in step — a boss, a face-down top or a buried aim lights nothing.
-		if (location.fixture === 'cell' && location.data[0] === pocket) {
-			return state.game.tableau
-				.map((column, index) => ({ column, index }))
-				.filter(({ column }) => {
-					const top = column[column.length - 1];
-					return !!top && !isFaceDown(state, top) && !!swapPickpocket(state, pocket, top);
-				})
-				.map(({ index }) => `cascade:${index}`);
+	// Pickpocket: the deal's lock takes one exposed hallway card, which becomes a second flask. The lock
+	// lights beside the ordinary targets whenever the stash is legal — aimed or not, since a hand already
+	// holding the card skips the aim — and asking `cachePickpocket` itself is what keeps the lit target
+	// and the rule that answers it in step: a king, a face-down top or a buried card simply lights nothing.
+	const cache: string[] = [];
+	if (location.fixture === 'cascade' && run.cards.length === 1 && pickpocketCacheable(state)) {
+		const pile = state.game.tableau[location.data[0]] ?? [];
+		const top = pile[pile.length - 1];
+		if (top && cardAt(state.game, location) === top && cachePickpocket(state, location)) {
+			cache.push(`cell:${DRAFT_CELL_COUNT}`);
 		}
-		// The pocket is the target and the card is the aim, the reverse of every other armed drop: the card
-		// has to be one exposed hallway card, since the swap takes the top of a pile and nothing under it.
-		// Asking `swapPickpocket` itself is what keeps the lit target and the rule that answers it in step —
-		// a boss, a face-down card or a buried one simply lights nothing.
-		const card = location.fixture === 'cascade' ? cardAt(state.game, location) : null;
-		const trades = !!card && run.cards.length === 1 && !!swapPickpocket(state, pocket, card);
-		return trades ? [`cell:${pocket}`] : [];
 	}
 	const keys: string[] = [];
 	// A drafted item left of the chip, or a wounded cell, has no board targets.
@@ -107,5 +87,5 @@ export function tombDragTargets(state: TombState, location: CardLocation): strin
 	if (attackPreview(state, location).legal) {
 		state.game.foundations.forEach((_, index) => keys.push(`foundation:${index}`));
 	}
-	return keys;
+	return [...cache, ...keys];
 }

@@ -51,7 +51,8 @@ export interface StateSnapshot {
 	score: number | null;
 	armed: TombState['armed'];
 	itemWindow: { cell: number; role: DraftCard['role']; suit: Card['suit']; takes: RestockTakes } | null;
-	pickpocket: number | null;
+	/** Retired with the level-up swap: old records may still carry a window, and it is never restored. */
+	pickpocket?: number | null;
 	game: GameSnapshot;
 }
 
@@ -95,7 +96,6 @@ export function snapshotState(state: TombState): StateSnapshot {
 		score: state.score,
 		armed: state.armed.map((arm) => ({ ...arm })),
 		itemWindow: state.itemWindow ? { ...state.itemWindow } : null,
-		pickpocket: state.pickpocket,
 		game: {
 			cellCount: state.game.cells.length,
 			cascadeCount: state.game.tableau.length,
@@ -146,7 +146,6 @@ export function restoreState(snapshot: StateSnapshot): TombState {
 		score: snapshot.score,
 		armed: (snapshot.armed ?? []).map((arm) => ({ ...arm })),
 		itemWindow: snapshot.itemWindow ? { ...snapshot.itemWindow } : null,
-		pickpocket: snapshot.pickpocket,
 		synthetic: null,
 	};
 }

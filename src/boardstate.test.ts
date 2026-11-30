@@ -2,16 +2,19 @@ import { describe, expect, test } from 'vitest';
 import {
 	attackPreview,
 	attackWith,
+	cachePickpocket,
 	cellCards,
 	convertChip,
 	createTombState,
 	currentLevel,
 	FREE_CELL_COUNT,
 	foundationTopRank,
+	hasPassive,
 	hp,
 	isFaceDown,
 	revealFaceDown,
 	tombPar,
+	withSyntheticLoadout,
 	type TombState,
 } from './tombcrawl';
 import { decodeBoard, encodeBoard } from './boardstate';
@@ -186,6 +189,29 @@ describe('boardstring', () => {
 		expect(encodeBoard(back)).toBe(text);
 		// The seeded form still carries its number through.
 		expect(decodeBoard(encodeBoard(dealt))!.seed).toBe(1803);
+	});
+
+	test("the Thief's stashed flask round-trips as a fifth draft entry", () => {
+		const dealt = createTombState(1803, FREE_CELL_COUNT.med);
+		const thief = withSyntheticLoadout(dealt, '*d**');
+		expect(hasPassive(thief, 'Thief')).toBe(true);
+		// an exposed non-king hallway top: kings are the boss's business, never the stash's
+		const top = thief.game.tableau
+			.map((pile, column) => ({ top: pile[pile.length - 1], column, row: pile.length - 1 }))
+			.find(({ top }) => !!top && top.rank !== 'king' && !isFaceDown(thief, top));
+		expect(top).toBeDefined();
+		const stashed = cachePickpocket(thief, { fixture: 'cascade', data: [top!.column, top!.row] })!;
+		const text = encodeBoard(stashed);
+		const back = decodeBoard(text)!;
+		expect(back.chip).toBe(5);
+		expect(back.draft.map((entry) => entry.cell)).toEqual([0, 1, 2, 3, 4]);
+		expect(back.draft[4]).toMatchObject({
+			role: 'consumable',
+			suit: top!.top.suit,
+			id: shorthandCard(top!.top),
+		});
+		expect(board(back)).toEqual(board(stashed));
+		expect(encodeBoard(back)).toBe(text);
 	});
 
 	test('refuses text that is not a board', () => {

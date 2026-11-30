@@ -346,37 +346,6 @@
 			"at": "2026-11-27"
 		},
 		{
-			"loadout": "cdcd",
-			"boss": "clubs",
-			"seed": 1021403,
-			"moves": 106,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Orc",
-					"suit": "clubs"
-				},
-				{
-					"role": "class",
-					"name": "Thief",
-					"suit": "diamonds"
-				},
-				{
-					"role": "glyph",
-					"name": "PISORF",
-					"suit": "clubs"
-				},
-				{
-					"role": "consumable",
-					"name": "Remedy",
-					"suit": "diamonds"
-				}
-			],
-			"at": "2026-11-26"
-		},
-		{
 			"loadout": "cdch",
 			"boss": null,
 			"seed": 1007661,
@@ -525,7 +494,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -618,42 +587,11 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
 			"at": "2026-11-23"
-		},
-		{
-			"loadout": "cdsc",
-			"boss": "clubs",
-			"seed": 78473,
-			"moves": 118,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Orc",
-					"suit": "clubs"
-				},
-				{
-					"role": "class",
-					"name": "Thief",
-					"suit": "diamonds"
-				},
-				{
-					"role": "glyph",
-					"name": "BYSSEPS",
-					"suit": "spades"
-				},
-				{
-					"role": "consumable",
-					"name": "Elixir",
-					"suit": "clubs"
-				}
-			],
-			"at": "2026-11-24"
 		},
 		{
 			"loadout": "cdsd",
@@ -742,7 +680,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -866,7 +804,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -990,7 +928,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -1114,7 +1052,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -1238,7 +1176,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -1362,7 +1300,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -1486,7 +1424,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -1610,7 +1548,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -1734,7 +1672,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -2108,7 +2046,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -2232,7 +2170,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -2387,7 +2325,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -2511,7 +2449,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -2697,7 +2635,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -2821,7 +2759,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -2945,7 +2883,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -3069,7 +3007,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -3193,7 +3131,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -3696,37 +3634,6 @@
 			"at": "2026-11-26"
 		},
 		{
-			"loadout": "hdcc",
-			"boss": "diamonds",
-			"seed": 1003494,
-			"moves": 126,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Human",
-					"suit": "hearts"
-				},
-				{
-					"role": "class",
-					"name": "Thief",
-					"suit": "diamonds"
-				},
-				{
-					"role": "glyph",
-					"name": "PISORF",
-					"suit": "clubs"
-				},
-				{
-					"role": "consumable",
-					"name": "Elixir",
-					"suit": "clubs"
-				}
-			],
-			"at": "2026-11-26"
-		},
-		{
 			"loadout": "hdcd",
 			"boss": "spades",
 			"seed": 2435,
@@ -3813,7 +3720,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -3913,37 +3820,6 @@
 			"at": "2026-11-24"
 		},
 		{
-			"loadout": "hdds",
-			"boss": "diamonds",
-			"seed": 327,
-			"moves": 102,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Human",
-					"suit": "hearts"
-				},
-				{
-					"role": "class",
-					"name": "Thief",
-					"suit": "diamonds"
-				},
-				{
-					"role": "glyph",
-					"name": "WEYTWUT",
-					"suit": "diamonds"
-				},
-				{
-					"role": "consumable",
-					"name": "Purity",
-					"suit": "spades"
-				}
-			],
-			"at": "2026-11-24"
-		},
-		{
 			"loadout": "hdhc",
 			"boss": null,
 			"seed": 1000460,
@@ -3970,37 +3846,6 @@
 					"role": "consumable",
 					"name": "Elixir",
 					"suit": "clubs"
-				}
-			],
-			"at": "2026-11-25"
-		},
-		{
-			"loadout": "hdhd",
-			"boss": "diamonds",
-			"seed": 1000437,
-			"moves": 116,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Human",
-					"suit": "hearts"
-				},
-				{
-					"role": "class",
-					"name": "Thief",
-					"suit": "diamonds"
-				},
-				{
-					"role": "glyph",
-					"name": "CYDSTEPP",
-					"suit": "hearts"
-				},
-				{
-					"role": "consumable",
-					"name": "Remedy",
-					"suit": "diamonds"
 				}
 			],
 			"at": "2026-11-25"
@@ -4061,7 +3906,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -4185,7 +4030,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -4309,7 +4154,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -4433,7 +4278,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -4557,7 +4402,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -4681,7 +4526,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -4805,7 +4650,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -4929,7 +4774,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -5053,7 +4898,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -5177,7 +5022,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -5642,7 +5487,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -5828,7 +5673,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -5952,7 +5797,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -6076,7 +5921,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -6200,7 +6045,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -6324,7 +6169,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -6448,7 +6293,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -6572,7 +6417,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -6696,7 +6541,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -6820,7 +6665,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Purity",
+					"name": "Miasma",
 					"suit": "spades"
 				}
 			],
@@ -6917,14 +6762,6 @@
 			"at": "2026-11-27"
 		},
 		{
-			"loadout": "cdcd",
-			"difficulty": "med",
-			"seed": 1021403,
-			"moves": 106,
-			"goal": "boss",
-			"at": "2026-11-26"
-		},
-		{
 			"loadout": "cdch",
 			"difficulty": "med",
 			"seed": 1007661,
@@ -6987,14 +6824,6 @@
 			"moves": 109,
 			"goal": "boss",
 			"at": "2026-11-23"
-		},
-		{
-			"loadout": "cdsc",
-			"difficulty": "med",
-			"seed": 78473,
-			"moves": 118,
-			"goal": "boss",
-			"at": "2026-11-24"
 		},
 		{
 			"loadout": "cdsd",
@@ -7933,14 +7762,6 @@
 			"at": "2026-11-26"
 		},
 		{
-			"loadout": "hdcc",
-			"difficulty": "med",
-			"seed": 1003494,
-			"moves": 126,
-			"goal": "boss",
-			"at": "2026-11-26"
-		},
-		{
 			"loadout": "hdcd",
 			"difficulty": "med",
 			"seed": 2435,
@@ -7997,26 +7818,10 @@
 			"at": "2026-11-24"
 		},
 		{
-			"loadout": "hdds",
-			"difficulty": "med",
-			"seed": 327,
-			"moves": 102,
-			"goal": "boss",
-			"at": "2026-11-24"
-		},
-		{
 			"loadout": "hdhc",
 			"difficulty": "med",
 			"seed": 1000460,
 			"moves": 141,
-			"goal": "boss",
-			"at": "2026-11-25"
-		},
-		{
-			"loadout": "hdhd",
-			"difficulty": "med",
-			"seed": 1000437,
-			"moves": 116,
 			"goal": "boss",
 			"at": "2026-11-25"
 		},
@@ -8894,14 +8699,6 @@
 				}
 			}
 		},
-		"cdsc": {
-			"med": {
-				"boss": {
-					"seed": 78473,
-					"moves": 118
-				}
-			}
-		},
 		"hhsc": {
 			"med": {
 				"boss": {
@@ -9019,14 +8816,6 @@
 				"boss": {
 					"seed": 1000392,
 					"moves": 129
-				}
-			}
-		},
-		"hdhd": {
-			"med": {
-				"boss": {
-					"seed": 1000437,
-					"moves": 116
 				}
 			}
 		},
@@ -9363,14 +9152,6 @@
 				"boss": {
 					"seed": 1003456,
 					"moves": 123
-				}
-			}
-		},
-		"hdcc": {
-			"med": {
-				"boss": {
-					"seed": 1003494,
-					"moves": 126
 				}
 			}
 		},
@@ -9750,14 +9531,6 @@
 				}
 			}
 		},
-		"cdcd": {
-			"med": {
-				"boss": {
-					"seed": 1021403,
-					"moves": 106
-				}
-			}
-		},
 		"cddd": {
 			"med": {
 				"boss": {
@@ -10123,14 +9896,6 @@
 				"boss": {
 					"seed": 663,
 					"moves": 114
-				}
-			}
-		},
-		"hdds": {
-			"med": {
-				"boss": {
-					"seed": 327,
-					"moves": 102
 				}
 			}
 		},
@@ -10955,9 +10720,47 @@
 				"score": null,
 				"at": "2026-11-15T02:19:01.737Z"
 			}
+		},
+		"cdsc": {
+			"med": {
+				"seed": 78473,
+				"score": null,
+				"at": "2026-11-24"
+			}
+		},
+		"hdhd": {
+			"med": {
+				"seed": 1000437,
+				"score": null,
+				"at": "2026-11-25"
+			}
+		},
+		"hdcc": {
+			"med": {
+				"seed": 1003494,
+				"score": null,
+				"at": "2026-11-26"
+			}
+		},
+		"cdcd": {
+			"med": {
+				"seed": 1021403,
+				"score": null,
+				"at": "2026-11-26"
+			}
+		},
+		"hdds": {
+			"med": {
+				"seed": 327,
+				"score": null,
+				"at": "2026-11-24"
+			}
 		}
 	},
 	"missing": [
+		"hdhd",
+		"hdcc",
+		"hdds",
 		"cchh",
 		"cchs",
 		"cccc",
@@ -10965,7 +10768,9 @@
 		"cccs",
 		"ccss",
 		"cdhh",
+		"cdcd",
 		"cdcs",
+		"cdsc",
 		"dhhc",
 		"dhhs",
 		"dhcd",

@@ -15,6 +15,7 @@ import {
 	FREE_CELL_COUNT,
 	TOMB_RULES,
 	armedClick,
+	cachePickpocket,
 	convertChip,
 	armedDrop,
 	attackWith,
@@ -22,6 +23,7 @@ import {
 	cardAt,
 	createTombState,
 	currentLevel,
+	dealLock,
 	disarm,
 	hp,
 	revealFaceDown,
@@ -141,6 +143,16 @@ export function step(state: TombState, text: string): TombState | null {
 	// use   Potion (cell 4)   — an item whose effect lands as it is used, rather than one left armed
 	if ((m = /^use (\w+) \(cell (\d+)\)$/.exec(text))) return useAbility(state, Number(m[2]) - 1);
 	if ((m = /^drop (\w+) \(cell (\d+)\)$/.exec(text))) return disarm(state, Number(m[2]) - 1);
+
+	// cache  7H col 3 -> cell 5 — the Thief's stash: an exposed hallway card into the deal's
+	// still-locked pocket, where it becomes a second flask of its own suit.
+	if ((m = /^cache (\w+) col (\d+) -> cell (\d+)$/.exec(text))) {
+		const [, id, col, slot] = m;
+		const from = locOf(state, id);
+		if (from.fixture !== 'cascade' || from.data[0] !== Number(col) - 1) throw new Error(`${id} is not in col ${col}`);
+		if (!dealLock(state, Number(slot) - 1)) throw new Error(`cell ${slot} is not the deal's lock`);
+		return cachePickpocket(state, from);
+	}
 
 	// swap  AS col 4 <-> 8D col 4
 	if ((m = /^swap (\w+) col (\d+) <-> (\w+) col (\d+)$/.exec(text))) {

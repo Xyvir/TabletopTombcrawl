@@ -51,6 +51,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		suitLoadoutForDisplayCode,
 		abilityUsable,
 		pickpocketUsable,
+		pickpocketCacheable,
 		afflictionFired,
 		afflictionSuit,
 		afflictionTargets,
@@ -1069,8 +1070,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	 * The conversion a drag would spend, marked on the chip itself: a card in hand with no grave open to it
 	 * has only one way out of its aspect, and that way is a conversion — the aspect goes plain and the chip walks
 	 * a step left. Only the aspect the chip has reached can leave at all, so the ones behind it (locked by the
-	 * conversion order) say nothing at all, and a Thief's Pickpocket is the exception: he plays the item into
-	 * a hallway and the aspect waits on its refill instead, so the chip stays put and has nothing to warn about.
+	 * conversion order) say nothing at all.
 	 */
 	const conversionPreview = $derived.by(() => {
 		if (!tomb || !aim || aim.fixture !== 'cell') return false;
@@ -1081,7 +1081,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		if ((tomb.wounded[cell] ?? 0) > 0) return false;
 		// a card with a grave open to it is a home, not a slot spent
 		if (attackPreview(tomb, aim).legal) return false;
-		return !(CLAUSES.thiefPickpocket && entry.role === 'consumable' && hasPassive(tomb, 'Thief'));
+		return true;
 	});
 	/**
 	 * The chip's own `!`, mounted on the token and nowhere else. Hovering the chip is the whole question —
@@ -1129,6 +1129,20 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		if (gap === 0) return 'the same count';
 		return gap > 0 ? `${gap} shorter` : `${-gap} longer`;
 	}
+	/**
+	 * The reference count the status bar sets the move count beside, when the board has one: a
+	 * puzzle's proved line, or the corpus row's moves when this crawl is the row's own seed. A
+	 * placeholder square, a rolled seed, or a crawl on a different seed has no reference, so the
+	 * count stands alone.
+	 */
+	const moveIdeal = $derived.by(() => {
+		if (puzzleRun) return puzzleRun.limit > 0 ? puzzleRun.limit : null;
+		if (!tomb) return null;
+		const entry = entriesByLayout.get(dealParty || loadoutOf(tomb));
+		return entry && entry.seed === tomb.seed ? entry.moves : null;
+	});
+	/** The count the bar shows: a puzzle's own counter, so it can never disagree with its solved card. */
+	const moveCount = $derived(puzzleRun ? puzzleRun.used : recordedSteps.length);
 
 	/**
 	 * The hint over a spent slot names what will restock it: the one suit it lost, any card at all when a
@@ -2012,20 +2026,24 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					if (from && to) setTimeout(() => spawnWisp(from, to, 'gold'), index * 90);
 				});
 			}
-			// A Thief's bounty: the grave that took the kill names the pocket that now takes any card.
-			if (next.pickpocket !== null && next.pickpocket !== prev.pickpocket && homeSlot !== null) {
-				const from = wispPoint(board?.querySelector(`[data-drop="foundation:${homeSlot}"]`) ?? null);
-				const to = wispPoint(pocketAt(next.pickpocket));
-				if (from && to) setTimeout(() => spawnWisp(from, to, 'gold'), 60);
-			}
 		}
 		void tick().then(() => animateFrom(rects, next.game, null));
 	}
 
-	/** An empty free cell is only ever a target: for an armed PISORF it takes the whole pair. */
+	/**
+	 * An empty free cell is only ever a target: for an armed PISORF it takes the whole pair — and the
+	 * deal's lock is the Thief's button: clicking it arms the stash, then a hallway card fills it.
+	 */
 	function emptyCellClick(event: MouseEvent, location: CardLocation) {
 		const state = tomb;
-		if (!state || !state.armed.length) return tap(location);
+		if (!state) return;
+		if (!state.armed.length) {
+			if (location.fixture === 'cell' && pickpocketUsable(state, location.data[0])) {
+				const armed = useAbility(state, location.data[0]);
+				if (armed) return void commit(armed);
+			}
+			return tap(location);
+		}
 		event.stopPropagation();
 		const next = armedClick(state, location);
 		if (next) return void commit(next);
@@ -2124,9 +2142,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				shake(el);
 				return;
 			}
-			// The window is the one thing a spent pocket can still offer — Pickpocket refills from the
-			// tableau — so the pick is asked beside the cast, or a spent item could never be armed.
-			if (abilityUsable(state, index) || pickpocketUsable(state, index)) {
+			if (abilityUsable(state, index)) {
 				const used = useAbility(state, index);
 				if (used) {
 					commit(used);
@@ -3064,18 +3080,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					values="0.58 0 0 0 0.2471 0 0.58 0 0 0.0988 0 0 0.58 0 0.42 0 0 0 1 0"
 				/>
 			</filter>
-			<!--
-				Pickpocket's window: the item card is washed the blue the interface keeps for a card that can still be
-				somewhere it is not. Same shape as the tomb stains — a matrix on the artwork, so it turns and scales with
-				the float — but pulled the other way: red comes down, blue goes up, and the pips stay dark against it.
-			-->
-			<filter id="tombStolen" color-interpolation-filters="sRGB">
-				<feColorMatrix
-					type="matrix"
-					values="0.46 0 0 0 0.13 0 0.6 0 0 0.15 0 0 0.78 0 0.32 0 0 0 1 0"
-				/>
-			</filter>
-		</defs>
+					</defs>
 	</svg>
 
 	<header class="top" class:tomb={!!tomb}>
@@ -3242,7 +3247,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					class:aura={!entry && !!card && !!tomb && carriesPower(tomb, card) && !isBoss(tomb, card) && !down}
 					class:armed={!!tomb?.armed.some((arm) => arm.cell === i)}
 					class:locked={!!card && !!tomb && isBoss(tomb, card) && bossProtected(tomb)}
-					class:pickpocket={!!tomb && tomb.pickpocket === i}
+					// The Thief's open lock: the deal's locked pocket is a button while the stash is on offer.
+					class:pickpocket={!!tomb && dealLock(tomb, i) && pickpocketCacheable(tomb)}
 					// The pocket the Hero Chip is wedged against: its ribbon has to keep clear of the token.
 					class:beside-chip={!!tomb && chipAt > 0 && i === chipAt - 1}
 					class:locking={!!preview?.locks.includes(i)}
@@ -3251,7 +3257,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					data-drop={`cell:${i}`}
 					data-card={card ? shorthandCard(card) : undefined}
 					data-role={entry ? entry.role : undefined}						title={opening
-							? `Locked pocket — the crawl opens with the first free pocket shut. Nothing can move in; the Hero Chip opens it, and that spend mends one wound as usual.`
+							? `Locked pocket — the crawl opens with the first free pocket shut. Nothing can move in; the Hero Chip opens it, and that spend mends one wound as usual.${tomb && pickpocketCacheable(tomb) ? '\nOr the Thief claims it first: click to arm the stash, then click an exposed hallway card — no king goes in — it becomes a second flask of its own suit.' : ''}`
 							: bandit
 							? `Locked pocket — a bandit shoved this aspect into the pocket to its right and shut the slot. Nothing can move in, and the chip still spends it for a mend.`
 							: shut
@@ -3432,8 +3438,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				>{tombTitle(tomb)}</span
 				></span
 			>
-			<!-- Status in dress, a button in fact: the count is still the copy shortcut. A puzzle counts its
-			     moves here too; only the solved screen sets them beside the line's own count. -->
+			<!-- Status in dress, a button in fact: the count is still the copy shortcut. A board with a
+			     reference line reads its moves against it here, not only on the solved screen. -->
 			<button
 				class="moves"
 				type="button"
@@ -3442,7 +3448,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					: 'Copy this session to the clipboard, to paste beside a solver run on the same seed'}
 				onclick={copyRecording}
 			>
-				Moves ({recordedSteps.length})
+				Moves ({moveCount}{moveIdeal ? `/${moveIdeal}` : ''})
 			</button>
 			<span
 									class="score"

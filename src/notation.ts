@@ -4,6 +4,7 @@ import {
 	ROLE_WORD,
 	TOMB_RULES,
 	currentLevel,
+	dealLock,
 	hp,
 	maxHp,
 	parCleared,
@@ -36,7 +37,7 @@ export const disarmLabel = (name: string, slot: number) => `drop  ${name} (cell 
 export const useLabel = (name: string, slot: number) => `use   ${name} (cell ${slot + 1})`;
 export const convertLabel = (name: string, slot: number) => `convert ${name} (cell ${slot + 1})`;
 export const pickpocketLabel = (card: Card, at: CardLocation) =>
-	`steal ${cardName(card)} ${where(at)} -> item`;
+	`cache ${cardName(card)} ${where(at)} -> cell ${DRAFT_CELL_COUNT + 1}`;
 
 export function moveLabel(cards: Card[], from: CardLocation, to: CardLocation, buried: boolean): string {
 	const what = cards.map(cardName).join(' ');
@@ -104,6 +105,10 @@ export function describeStep(before: TombState, after: TombState): string | null
 				? (after.game.tableau[first.location.data[0]]?.[first.location.data[1] - 1] ?? null)
 				: null;
 		const buried = !!under && before.hidden.includes(shorthandCard(under));
+		// A card put into the deal's still-locked pocket is the Thief's stash, not a park: a park into a
+		// shut slot is refused, so the lock standing in the board before is what tells the two apart.
+		if (first.location.fixture === 'cell' && dealLock(before, first.location.data[0]))
+			return pickpocketLabel(first, from);
 		if (first.location.fixture === 'cell' && from.fixture === 'cascade')
 			return parkLabel(first, from, first.location);
 		return moveLabel(moved, from, first.location, buried);
