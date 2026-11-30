@@ -88,9 +88,10 @@ button.titlecard:focus-visible {
 }
 
 /*
- * All three sheets share one card: every panel renders and stacks in a single grid cell while the
- * inactive ones hide but keep their size, so the card always takes the trellis's measure and the
- * pills never move when the tab changes. The card's own scroll reaches anything taller than it.
+ * One card, one tab at a time: every panel renders, but the inactive ones leave the layout
+ * entirely, so the card takes the active tab's own measure. The trellis tab fits as-is with
+ * no scroll; a taller tab (puzzles) grows to the card's cap and the card's own scroll
+ * reaches the rest. Switching tabs starts back at the top (see switchSheet).
  */
 .sheet-panels {
 	display: grid;
@@ -102,7 +103,7 @@ button.titlecard:focus-visible {
 }
 
 .sheet-panels > .sheet-hidden {
-	visibility: hidden;
+	display: none;
 }
 
 /* the Depths tab: 24 king orders, each its own descent */

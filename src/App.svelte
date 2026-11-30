@@ -649,8 +649,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	}
 
 	/**
-	 * All three sheets share one card sized to the trellis, so a scroll left over from another tab
-	 * would open the next one mid-page: switching tabs starts back at the top.
+	 * The card sizes to the active tab, so a scroll left over from another tab would open the
+	 * next one mid-page: switching tabs starts back at the top.
 	 */
 	function switchSheet(tab: 'loadouts' | 'puzzles' | 'depths') {
 		sheetTab = tab;
@@ -3390,8 +3390,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						<span
 							class="sash"
 							out:scale={{ start: 0.55, opacity: 0, duration: reducedMotion() ? 0 : 260, easing: cubicOut }}
-													><span class="role" data-suit={entry.suit}>{(live ?? entry).name}</span></span
-						>
+																									><span class="role" data-suit={entry.suit}><span aria-hidden="true">{SUIT_GLYPH[entry.suit]}</span> {(live ?? entry).name} <span aria-hidden="true">{SUIT_GLYPH[entry.suit]}</span></span></span
+											>
 					{/if}
 				</button>
 			{/each}
