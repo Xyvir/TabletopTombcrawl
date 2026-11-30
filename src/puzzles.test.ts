@@ -16,7 +16,7 @@ describe('pinned puzzles', () => {
 			// A puzzle is a board to play, not a finished crawl: something is still in the tomb.
 			expect(board!.game.cards.some((card) => card.location.fixture !== 'foundation'), puzzle.id).toBe(true);
 			// Every pinned board is a clear: nothing goes in that the search could not take to a bare tomb.
-			// The proved line is the board's clock: the note names it, and the run counts down from it.
+			// The proved line is the board's reference time: the note names it, and the solved screen reads it.
 			expect(puzzle.time, puzzle.id).toBeGreaterThan(0);
 			expect(puzzle.note, puzzle.id).toMatch(new RegExp(`^time ${puzzle.time} · `));
 		}

@@ -2434,7 +2434,21 @@ body:has(.card.dragging) .cells.tomb .chip {
 	cursor: pointer;
 }
 
-/* Past the collapse the clock is negative: the number turns, so overtime is never mistaken for time. */
-.tombhud .moves.overtime {
-	color: #ff6b5e;
+/*
+ * The puzzle's end card: the board's name under the banner, set in the sheet's own gold, above the
+ * reckoning. Its three answers wrap rather than squeeze on a narrow sheet.
+ */
+.win .solve-name {
+	margin: 0;
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 1.05rem;
+	font-weight: 400;
+	letter-spacing: 0.03em;
+	color: #f4c96b;
+}
+
+.win.solved .confirm-row {
+	flex-wrap: wrap;
+	justify-content: center;
+	margin-top: 0.6rem;
 }

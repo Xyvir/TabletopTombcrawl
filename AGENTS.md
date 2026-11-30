@@ -725,14 +725,15 @@ sent home is a conversion walking out, so it never counts as the cut. 43 of 44 c
 miss is seed 1010359's first-queen cut, which lands with an ability in hand and an `armed` mark a boardstring does
 not carry. The module is generated: edit the cutter, not the layouts.
 
-A puzzle is played on a clock, not a move count: the status line reads `Time: N`, starting at the moves the
-proved line needed from that board and counting down one per move. Spend the last of it with cards still buried
-and the tomb collapses — "The tomb collapsed; you are out of time" with **Undo**, **Restart** and **Continue
-anyway**. Undo hands the move back to the clock, restart puts the same board back with a fresh clock (never a
-redeal), and continuing runs the clock into the negatives in red: the board can still be studied and even cleared,
-but a clear past the limit never takes the puzzle's mark. Marks live in their own IndexedDB store, one per puzzle
-id: `solved` (the tomb came bare inside the clock, with the moves it took) or `collapsed`, and a collapse never
-overwrites a solve. The sheet shows the player's own result under the pinned line's time.
+A puzzle plays on the move count like any crawl: the proved line's length is a reference, not a budget. It was
+first built as a countdown that collapsed the tomb when it ran out (with **Undo**, **Restart** and **Continue
+anyway**), and that read as a nag rather than a game, so it was removed: nothing is gated, and a clear past the
+line is still a clear. The line shows on the puzzle's own solve card, which lands a beat after the tomb banner (2.45s, and
+at once under reduced motion): "you cleared it in 14 moves — the line that clears this board takes 12 —
+2 moves past it", with **Next puzzle**, **Play it again** and **Puzzle sheet**. Undo hands a move back to the count, and restart puts the same board back from the
+start (never a redeal). Marks live in their own IndexedDB store, one per puzzle id: `solved` with the moves the
+clear took, and a slower clear never overwrites a faster one. The sheet shows the player's own result under the
+pinned line's time.
 
 Every puzzle is a **clear**; a board that cannot be cleared does not go in. The hearts tomb has no proved clear to
 cut, so its boards come from `puzzles/extras.json` instead: the hearts boss lines' queen and king cuts with one of

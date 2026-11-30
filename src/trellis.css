@@ -698,7 +698,3 @@ button.titlecard:focus-visible {
 	text-transform: uppercase;
 	color: #8fd6a5;
 }
-
-.puzzle-table .presult[data-status='collapsed'] {
-	color: #e08a7a;
-}

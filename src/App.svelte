@@ -188,6 +188,11 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	const FANFARE_MS = 2200;
 	/** A level up is the smallest banner and clears quickly, so a run of levels can each be read. */
 	const LESSER_FANFARE_MS = 1300;
+/**
+ * A puzzle's end card lands a beat after the tomb banner: the banner is the news, the card is the
+ * reckoning. The banner holds the screen for FANFARE_MS, so this is that beat plus one more.
+ */
+const SOLVE_CARD_MS = FANFARE_MS + 250;
 
 	/** Tabletop Tombcrawl is the table the app opens on; the toggle falls back to plain FreeCell. */
 	const opening = createTombState();
@@ -456,23 +461,29 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	/** Puzzle results, kept the same way and read back into the sheet beside their boards. */
 	let puzzleMarks = $state<Map<string, PuzzleRecord>>(new Map());
 	/**
-	 * The puzzle on the board, when the crawl is one. Its clock is the length of the line that clears it —
-	 * `limit` moves — and `used` counts the moves spent. `collapsed` is the moment the clock ran out with
-	 * cards still buried; `overtime` is the player choosing to stay on into the negatives, which is allowed
-	 * and never counts as a clear.
+	 * The puzzle on the board, when the crawl is one. `limit` is the moves the proved line that clears
+	 * it needed, and `used` counts the moves spent; the line is a reference the solved screen reads, not
+	 * a budget — nothing is gated on it, and any clear is a solve.
 	 */
-	let puzzleRun = $state<{
-		id: string;
-		layout: string;
-		limit: number;
-		used: number;
-		collapsed: boolean;
-		overtime: boolean;
-	} | null>(null);
-	/** Moves left on a puzzle's clock; null on a plain crawl, which counts moves up instead. */
-	const puzzleTime = $derived(puzzleRun ? puzzleRun.limit - puzzleRun.used : null);
-	/** Cards still in the tomb, for the collapse screen's sentence. */
-	const buriedCount = $derived(tomb ? tomb.game.cards.filter((card) => card.location.fixture !== 'foundation').length : 0);
+	let puzzleRun = $state<{ id: string; layout: string; limit: number; used: number } | null>(null);
+	/** The puzzle's own end card: it waits out the tomb banner, then takes the screen. */
+	let solveCard = $state(false);
+	let solveTimer: ReturnType<typeof setTimeout> | null = null;
+	/** The pinned board on the table, so the card can name it and offer the next one. */
+	const solvedPuzzle = $derived(PUZZLES.find((puzzle) => puzzle.id === puzzleRun?.id) ?? null);
+	const nextPuzzleEntry = $derived.by(() => {
+		const at = solvedPuzzle ? PUZZLES.indexOf(solvedPuzzle) : -1;
+		return at >= 0 ? (PUZZLES[at + 1] ?? null) : null;
+	});
+	/** How the clear sat against the proved line: on it, inside it, or past it. */
+	const solveNote = $derived.by(() => {
+		const run = puzzleRun;
+		if (!run) return '';
+		const gap = run.used - run.limit;
+		if (gap === 0) return 'right on it';
+		const count = `${Math.abs(gap)} ${Math.abs(gap) === 1 ? 'move' : 'moves'}`;
+		return gap < 0 ? `${count} inside it` : `${count} past it`;
+	});
 	/**
 	 * The trellis square this deal belongs to, when the sheet holds its seed: a random deal of the same
 	 * party is not the corpus deal, so a rolled or typed seed the corpus does not hold names no square.
@@ -619,6 +630,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		seedInput = String(filler.seed);
 		clearClickMemory();
 		puzzleRun = null;
+		resetSolveCard();
 		forgetSavedCrawl();
 		tombHistory = [];
 		tombSelected = null;
@@ -640,6 +652,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		seedInput = '';
 		clearClickMemory();
 		puzzleRun = null;
+		resetSolveCard();
 		forgetSavedCrawl();
 		tombHistory = [];
 		tombSelected = null;
@@ -660,6 +673,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		const board = variant === 'tomb' ? decodeBoard(puzzle.layout.trim()) : null;
 		if (!board) return;
 		layoutOpen = false;
+		resetSolveCard();
 		puzzleDraft = '';
 		seedInput = '';
 		clearClickMemory();
@@ -676,15 +690,12 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		dealLayout = '';
 		dealParty = '';
 		game = board.game;
-		// A pasted position has no proved line behind it, so it plays without a clock.
-		puzzleRun =
-			puzzle.time > 0
-				? { id: puzzle.id, layout: puzzle.layout, limit: puzzle.time, used: 0, collapsed: false, overtime: false }
-				: null;
+		// A pasted position has no proved line behind it, so its clear has no line to be set against.
+		puzzleRun = puzzle.time > 0 ? { id: puzzle.id, layout: puzzle.layout, limit: puzzle.time, used: 0 } : null;
 	}
 
 	/**
-	 * Put a pinned puzzle back on its own board with a fresh clock: a restart is the same position, not a
+	 * Put a pinned puzzle back on its own board from the start: a restart is the same position, not a
 	 * redeal, so it can only come from the layout the run carries.
 	 */
 	function restartPuzzle() {
@@ -693,38 +704,57 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	}
 
 	/**
-	 * Stay on past the collapse. The clock keeps running into the negatives and turns red; the tomb is
-	 * still there to be studied, but a clear past the limit never takes the puzzle's mark.
-	 */
-	function continueAnyway() {
-		if (puzzleRun) puzzleRun = { ...puzzleRun, collapsed: false, overtime: true };
-	}
-
-	/**
-	 * One move spent against the puzzle's clock. The proved line is the budget: spend all of it with cards
-	 * still buried and the tomb collapses. Clearing inside it is a solve; clearing past it is not.
+	 * One move counted against the puzzle's line. The count is kept so the solved screen can set the clear
+	 * beside the moves the proved line took; it gates nothing, and a clear past the line is still a clear.
 	 */
 	function spendPuzzleTime(state: TombState) {
 		const run = puzzleRun;
-		if (!run || run.collapsed) return;
+		if (!run) return;
 		const used = run.used + 1;
-		const bare = state.game.cards.every((card) => card.location.fixture === 'foundation');
-		if (bare) {
-			puzzleRun = { ...run, used };
-			void recordPuzzle(run.id, used <= run.limit && !run.overtime ? 'solved' : 'collapsed', used);
-			return;
+		puzzleRun = { ...run, used };
+		if (state.game.cards.every((card) => card.location.fixture === 'foundation')) {
+			void recordPuzzle(run.id, used);
+			queueSolveCard();
 		}
-		puzzleRun = { ...run, used, collapsed: !run.overtime && used >= run.limit };
-		if (!run.overtime && used >= run.limit) void recordPuzzle(run.id, 'collapsed', used);
 	}
 
-	/** A clear inside the clock outranks a collapse, and a faster clear outranks a slower one. */
-	async function recordPuzzle(id: string, status: PuzzleRecord['status'], time: number) {
+	/** A puzzle keeps its best clear: a faster solve is never overwritten by a slower one. */
+	async function recordPuzzle(id: string, time: number) {
 		const held = puzzleMarks.get(id);
-		if (held?.status === 'solved' && (status !== 'solved' || held.time <= time)) return;
-		const record: PuzzleRecord = { id, status, time, at: Date.now() };
+		if (held && held.time <= time) return;
+		const record: PuzzleRecord = { id, status: 'solved', time, at: Date.now() };
 		puzzleMarks = new Map(puzzleMarks).set(id, record);
 		await markPuzzle(record);
+	}
+
+	/** Any new board takes the end card with it, and the timer that was waiting for it. */
+	function resetSolveCard() {
+		if (solveTimer) clearTimeout(solveTimer);
+		solveTimer = null;
+		solveCard = false;
+	}
+
+	/**
+	 * The puzzle's end card, one beat after the tomb banner clears. Reduced motion has no banner to wait
+	 * for, so the card lands at once.
+	 */
+	function queueSolveCard() {
+		resetSolveCard();
+		if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+			solveCard = true;
+			return;
+		}
+		solveTimer = setTimeout(() => {
+			solveTimer = null;
+			solveCard = true;
+		}, SOLVE_CARD_MS);
+	}
+
+	/** The pinned sheet, opened on its Puzzles tab, so a solve can walk back to the next board. */
+	function openPuzzleSheet() {
+		resetSolveCard();
+		sheetTab = 'puzzles';
+		layoutOpen = true;
 	}
 
 	/** Start the corpus deal for a party: the same rules the corpus was solved under. */
@@ -733,6 +763,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		seedInput = '';
 		clearClickMemory();
 		puzzleRun = null;
+		resetSolveCard();
 		forgetSavedCrawl();
 		tombHistory = [];
 		tombSelected = null;
@@ -818,6 +849,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		variant = 'tomb';
 		// A kept crawl is a board, not a clock: a puzzle resumed after a reload plays on untimed.
 		puzzleRun = null;
+		resetSolveCard();
 		tomb = held;
 		game = held.game;
 		tombHistory = saved.history.map(restoreState);
@@ -2170,6 +2202,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 
 	function setVariant(next: 'tomb' | 'vanilla') {
 		if (variant === next) return;
+		resetSolveCard();
 		clearClickMemory();
 		forgetSavedCrawl();
 		tombHistory = [];
@@ -2457,9 +2490,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			tombHistory = tombHistory.slice(0, -1);
 			tomb = previous;
 			game = previous.game;
-			// Undo gives the move back to the clock, and takes back a collapse with it: the collapse is the
-			// clock running out, so a move returned is time returned.
-			if (puzzleRun) puzzleRun = { ...puzzleRun, used: Math.max(0, puzzleRun.used - 1), collapsed: false };
+			// Undo gives the move back to the puzzle's count too: a move returned is a move unspent.
+			if (puzzleRun) puzzleRun = { ...puzzleRun, used: Math.max(0, puzzleRun.used - 1) };
 			queueSave();
 			tombSelected = null;
 			void tick().then(() => animateFrom(before, previous.game, null));
@@ -2778,6 +2810,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 			function newDeal() {
 		clearClickMemory();
 		puzzleRun = null;
+		resetSolveCard();
 		forgetSavedCrawl();
 		pendingDeath = null;
 		pendingExit = false;
@@ -3367,18 +3400,17 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 				>{tombTitle(tomb)}</span
 				></span
 			>
-			<!-- Status in dress, a button in fact: the count is still the copy shortcut. A puzzle swaps the
-			     count for its clock, which turns red once the tomb has collapsed and the clock is negative. -->
+			<!-- Status in dress, a button in fact: the count is still the copy shortcut. A puzzle counts its
+			     moves here too; only the solved screen sets them beside the line's own count. -->
 			<button
 				class="moves"
-				class:overtime={puzzleTime !== null && puzzleTime < 0}
 				type="button"
 				title={puzzleRun
-					? `This board gives ${puzzleRun.limit} ${puzzleRun.limit === 1 ? 'move' : 'moves'}: the length of the line that clears it. A clear past them is a clear, but never the puzzle's mark. Click to copy this session.`
+					? 'Copy this session to the clipboard, to paste beside a solver run on the same seed. The proved line this board was cut from is named on the solved screen.'
 					: 'Copy this session to the clipboard, to paste beside a solver run on the same seed'}
 				onclick={copyRecording}
 			>
-				{#if puzzleTime !== null}Time: {puzzleTime}{:else}Moves ({recordedSteps.length}){/if}
+				Moves ({recordedSteps.length})
 			</button>
 			<span
 									class="score"
@@ -3701,9 +3733,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 												<span class="pname">{puzzle.name}</span>
 												<span class="pnote">{puzzle.note}</span>
 												{#if mark}
-													<span class="presult" data-status={mark.status}>
-														{mark.status === 'solved' ? `you: cleared in ${mark.time}` : `you: collapsed at ${mark.time}`}
-													</span>
+													<span class="presult">you: cleared in {mark.time}</span>
 												{/if}
 											</th>
 												<td><code>{puzzle.layout.slice(0, 12)}…</code></td>
@@ -3727,6 +3757,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 								if (puzzleBoard) {
 									// A pasted position has no proved line behind it, so it carries no clock.
 									puzzleRun = null;
+									resetSolveCard();
 									startPuzzle({ id: '', layout: puzzleDraft, time: 0 });
 								}
 							}}
@@ -3975,27 +4006,32 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		</div>
 	{/if}
 
-	{#if puzzleRun?.collapsed}
+	{#if solveCard && puzzleRun && endCleared}
 		<!--
-			Out of time with cards still buried. Nothing is lost yet: undo gives the last move back, restart puts
-			the board back, and staying on is allowed — the clock runs into the negatives in red and the clear
-			that follows is never the puzzle's mark.
+			The puzzle's own reckoning. The tomb banner has had its beat, so the clear can be read: the
+			board's name, the moves it took, and the proved line set beside them.
 		-->
-		<div class="win confirm collapsed" role="dialog" aria-modal="true" aria-labelledby="collapse-say">
-			<p id="collapse-say">The tomb collapsed; you are out of time</p>
-			<p class="confirm-note">
-				This board gives {puzzleRun.limit} {puzzleRun.limit === 1 ? 'move' : 'moves'} — the length of the
-				line that clears it — and all of them are spent with {buriedCount} still in the tomb.
-			</p>
+		<div class="win solved" role="dialog" aria-modal="true" aria-labelledby="solve-say">
+			<p id="solve-say">Solved!</p>
+			<p class="solve-name">{solvedPuzzle?.name}</p>
+			<div class="win-earned">
+				<span class="said">you cleared it in</span>
+				<span class="fig steps"><span class="n">{puzzleRun.used}</span><span class="k">moves</span></span>
+			</div>
+			<p class="win-note">the line that clears this board takes {puzzleRun.limit} — {solveNote}</p>
 			<div class="confirm-row">
-				<button class="btn primary" type="button" onclick={undoMove}>Undo</button>
-				<button class="btn" type="button" onclick={restartPuzzle}>Restart</button>
-				<button class="btn" type="button" onclick={continueAnyway}>Continue anyway</button>
+				{#if nextPuzzleEntry}
+					<button class="btn primary" type="button" onclick={() => nextPuzzleEntry && startPuzzle(nextPuzzleEntry)}
+						>Next puzzle</button
+					>
+				{/if}
+				<button class="btn" type="button" onclick={restartPuzzle}>Play it again</button>
+				<button class="btn" type="button" onclick={openPuzzleSheet}>Puzzle sheet</button>
 			</div>
 		</div>
 	{/if}
 
-	{#if (tomb && tomb.won) || (!tomb && game.win)}
+	{#if ((tomb && tomb.won) || (!tomb && game.win)) && !(puzzleRun && endCleared)}
 		<div class="win">
 			{#if tomb}
 				<p>{endDied ? 'You Died Fighting' : endCleared ? 'All Gold Retrieved!' : 'You Escape Alive.'}</p>

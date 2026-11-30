@@ -3,8 +3,8 @@
  * reload. Two results matter: the boss died, or the whole tomb came home. A layout keeps its best
  * result, so a later worse attempt never takes the mark away.
  *
- * Puzzle marks are the same idea on a pinned board: the tomb cleared inside the time a solver's own
- * line needed, or it collapsed first. There is no boss result — a puzzle is always a clear.
+ * Puzzle marks are the same idea on a pinned board: the tomb came bare, and the moves it took are kept
+ * beside the moves the proved line needed. There is no boss result — a puzzle is always a clear.
  */
 import { LAYOUT_STORE, PUZZLE_STORE, openTombcrawlDb } from './db';
 
@@ -69,16 +69,16 @@ export async function readLayouts(): Promise<Map<string, LayoutRecord>> {
 }
 
 /**
- * How a pinned puzzle went. `solved` means the tomb came bare inside the moves a proved line needed;
- * `collapsed` means the time ran out first, and staying on past the collapse never upgrades it.
+ * How a pinned puzzle went. A puzzle is always a clear, so there is one result: `solved`, with the moves
+ * it took. The `collapsed` mark an older timed build wrote is no longer written or shown.
  */
-export type PuzzleStatus = 'solved' | 'collapsed';
+export type PuzzleStatus = 'solved';
 
 export interface PuzzleRecord {
 	/** The puzzle's own id, e.g. `2165-first-king-fogged`. */
 	id: string;
 	status: PuzzleStatus;
-	/** Moves spent when the tomb cleared (solved) or when the clock ran out (collapsed). */
+	/** Moves spent clearing the tomb, set beside the moves the proved line took. */
 	time: number;
 	at: number;
 }
@@ -86,8 +86,9 @@ export interface PuzzleRecord {
 /** Every puzzle the player has a result on. Storage being unavailable simply reads as no results. */
 export async function readPuzzles(): Promise<Map<string, PuzzleRecord>> {
 	try {
+		// A `collapsed` row from the timed build is a run that never cleared: it has no mark to show.
 		const rows = await withStore<PuzzleRecord[]>(PUZZLE_STORE, 'readonly', (store) => store.getAll());
-		return new Map(rows.map((row) => [row.id, row]));
+		return new Map(rows.filter((row) => row.status === 'solved').map((row) => [row.id, row]));
 	} catch (error) {
 		console.warn('tombcrawl: saved puzzle results could not be read', error);
 		return new Map();
