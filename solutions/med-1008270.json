@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1005001-1010000, hybrid, 10,874 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AD -> diamonds foundation",
 		"home AC -> clubs foundation",
 		"dig AS col 5 row 5",

@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1000001-1005000, hybrid, 84,051 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AC -> clubs foundation",
 		"dig AH col 8 row 5",
 		"range AH col 8 row 5",
@@ -71,7 +71,7 @@
 		"move QD col 7 -> col 4",
 		"dig TC col 7 row 3",
 		"dig 6S col 7 row 1",
-		"convert Remedy (cell 4)",
+		"burn Remedy (cell 4)",
 		"move 9D cell 4 -> col 7",
 		"move 8C 7D col 5 -> col 7",
 		"move KS cell 5 -> col 5",

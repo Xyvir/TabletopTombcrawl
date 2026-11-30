@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 21,935 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AC -> clubs foundation",
 		"dig AS col 2 row 5",
 		"home AS -> spades foundation",
@@ -29,7 +29,7 @@
 		"dig 2H col 4 row 5",
 		"move 7S col 1 -> col 6",
 		"dig JD col 8 row 1",
-		"convert Purity (cell 4)",
+		"burn Purity (cell 4)",
 		"move TS cell 4 -> col 8",
 		"dig 9C col 1 row 5",
 		"move 8H 7S col 6 -> col 1",

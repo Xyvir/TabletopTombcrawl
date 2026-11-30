@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1005001-1010000, hybrid, 5,128 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"park TH col 4 -> cell 5",
 		"dig 7H col 4 row 5",
 		"park 7H col 4 -> cell 6",
@@ -71,7 +71,7 @@
 		"move KC col 2 -> col 6",
 		"dig 2D col 2 row 3",
 		"move 2D col 2 -> col 1",
-		"convert Purity (cell 4)",
+		"burn Purity (cell 4)",
 		"move 6S cell 4 -> col 5",
 		"park 3H col 2 -> cell 4",
 		"dig 5H col 2 row 1",

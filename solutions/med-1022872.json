@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1022501-1025000, plan, 56,148 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"park 5D col 3 -> cell 5",
 		"dig AS col 3 row 5",
@@ -100,7 +100,7 @@
 		"arm WEYTWUT (cell 3) · col 1 with col 5",
 		"move JC col 5 -> col 8",
 		"dig 9S col 5 row 1",
-		"convert WEYTWUT (cell 4)",
+		"burn WEYTWUT (cell 4)",
 		"move 8D cell 5 -> col 5",
 		"move TS 9D col 7 -> col 4",
 		"home 6D -> diamonds foundation",
@@ -135,11 +135,11 @@
 		"home QC -> clubs foundation",
 		"home QS -> spades foundation",
 		"home QH -> hearts foundation",
-		"convert WEYTWUT (cell 3)",
+		"burn WEYTWUT (cell 3)",
 		"home KH -> hearts foundation",
-		"convert Wizard (cell 2)",
+		"burn Wizard (cell 2)",
 		"move 2C cell 2 -> col 1",
-		"convert Orc (cell 1)",
+		"burn Orc (cell 1)",
 		"home KC -> clubs foundation"
 	],
 	"actions": [

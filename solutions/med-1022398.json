@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1020001-1022500, plan, 71,202 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AS -> spades foundation",
 		"home AD -> diamonds foundation",
 		"home 2S -> spades foundation",
@@ -114,7 +114,7 @@
 		"move KC col 8 -> col 1",
 		"dig QC col 8 row 1",
 		"home QC -> clubs foundation",
-		"convert Potion (cell 4)",
+		"burn Potion (cell 4)",
 		"home KC -> clubs foundation"
 	],
 	"actions": [

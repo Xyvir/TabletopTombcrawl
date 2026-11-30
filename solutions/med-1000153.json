@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1000001-1005000, hybrid, 4,973 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"park 3S col 3 -> cell 5",
 		"dig QH col 3 row 5",
 		"park QH col 3 -> cell 6",

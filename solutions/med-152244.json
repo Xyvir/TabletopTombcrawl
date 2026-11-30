@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, 543,919 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"dig 2S col 5 row 5",
 		"range AD col 5 row 4",
 		"park JH col 3 -> cell 5",
@@ -26,7 +26,7 @@
 		"home 2H -> hearts foundation",
 		"dig KS col 1 row 5",
 		"park KS col 1 -> cell 6",
-		"convert Purity (cell 4)",
+		"burn Purity (cell 4)",
 		"dig 3H col 1 row 3",
 		"range 3H col 1 row 3",
 		"dig 3S col 4 row 5",

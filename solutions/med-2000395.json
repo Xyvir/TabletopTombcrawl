@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 8,748 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home 2C -> clubs foundation",
 		"park TD col 2 -> cell 5",
 		"dig 6S col 2 row 5",
@@ -106,7 +106,7 @@
 		"home TH -> hearts foundation",
 		"home TC -> clubs foundation",
 		"home JC -> clubs foundation",
-		"convert Elixir (cell 4)",
+		"burn Elixir (cell 4)",
 		"home QH -> hearts foundation",
 		"home JH -> hearts foundation",
 		"home QC -> clubs foundation",
@@ -117,10 +117,10 @@
 		"home QD -> diamonds foundation",
 		"dig JD col 6 row 1",
 		"home JD -> diamonds foundation",
-		"convert BYSSEPS (cell 3)",
+		"burn BYSSEPS (cell 3)",
 		"home KH -> hearts foundation",
 		"move TS cell 3 -> col 1",
-		"convert Fighter (cell 2)",
+		"burn Fighter (cell 2)",
 		"home KC -> clubs foundation"
 	],
 	"actions": [

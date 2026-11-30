@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 27,000 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"park 2S col 4 -> cell 5",
 		"dig AS col 4 row 5",
@@ -64,7 +64,7 @@
 		"home 5H -> hearts foundation",
 		"dig 6H col 8 row 3",
 		"home 6H -> hearts foundation",
-		"convert Elixir (cell 4)",
+		"burn Elixir (cell 4)",
 		"home 5C -> clubs foundation",
 		"park 5S col 6 -> cell 4",
 		"dig JD col 6 row 3",

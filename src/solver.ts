@@ -47,7 +47,7 @@ import {
 import {
 	armLabel,
 	cardName,
-	convertLabel,
+	burnLabel,
 	digLabel,
 	homeLabel,
 	moveLabel,
@@ -85,7 +85,7 @@ export type SolverAction =
 	| { kind: 'weytwut'; cell: number; a: CardLocation; b: CardLocation }
 	/** Miasma aims at a hallway rather than a card, so its arm and its aim are one action too. */
 	| { kind: 'purity'; cell: number; column: number }
-	/** The Hero Chip, clicked: one hero aspect spent for one wound. */
+	/** The Burn Counter, clicked: one hero aspect burned for one wound. */
 	| { kind: 'convert' }
 	/** Pickpocket, stashing an exposed card in the deal's locked pocket as a second flask. */
 	| { kind: 'pickpocket'; at: CardLocation };
@@ -171,21 +171,7 @@ export function generateMoves(state: TombState): SolverMove[] {
 		add({ kind: 'home', at: card.location }, homeLabel(card), attackWith(state, card.location));
 	}
 
-	// BURNDAYRAZ reaches under cover: a buried card it can see is one it can send home.
-	if (state.armed.some((arm) => arm.kind === 'burndayraz')) {
-		for (const card of state.game.cards) {
-			if (card.location.fixture !== 'cascade' || isFaceDown(state, card)) continue;
-			const pile = state.game.tableau[card.location.data[0]] ?? [];
-			if (pile[pile.length - 1] === card) continue;
-			add(
-				{ kind: 'home', at: card.location, reach: true },
-				`burn  ${cardName(card)} ${where(card.location)} row ${card.location.data[1] + 1}`,
-				attackWith(state, card.location, true)
-			);
-		}
-	}
-
-	// An Elf's ranged shot: a card down a lane of exposed number cards is killed where it lies.
+		// An Elf's ranged shot: a card down a lane of exposed number cards is killed where it lies.
 	if (hasPassive(state, 'Elf')) {
 		for (const card of state.game.cards) {
 			if (card.location.fixture !== 'cascade' || isFaceDown(state, card)) continue;
@@ -250,14 +236,14 @@ export function generateMoves(state: TombState): SolverMove[] {
 		}
 	}
 
-	// The explicit conversion: the Hero Chip spends the slot beside it for one wound — an aspect, or a stone
-	// pocket a bandit left, which has no ability left to spend and still pays the mend.
+	// The burn: the Burn Counter spends the aspect beside it for one wound — or a stone pocket a bandit
+	// left, which has no ability left to spend and still pays the mend.
 	if (canConvert(state)) {
 		const cell = convertibleCell(state);
 		const entry = draftAt(state, cell);
 		add(
 			{ kind: 'convert' },
-			entry ? convertLabel(entry.name, entry.cell) : `convert locked pocket (cell ${cell + 1})`,
+			entry ? burnLabel(entry.name, entry.cell) : `burn locked pocket (cell ${cell + 1})`,
 			convertChip(state)
 		);
 	}
@@ -289,7 +275,7 @@ export function generateMoves(state: TombState): SolverMove[] {
 	}
 
 	/*
-	 * Casting. BYSSEPS, CYDSTEPP, BURNDAYRAZ, a Remedy or a Miasma arm and then wait for the move that
+	 * Casting. BYSSEPS, CYDSTEPP, a Remedy or a Miasma arm and then wait for the move that
 	 * spends them, so arming is a move of its own. PISORF and WEYTWUT are aimed at what they act on with
 	 * a second click, and the rules refuse a plain move while they are armed, so their arm and their aim
 	 * are generated as one action; an Elixir mends the glyph and has no target at all.

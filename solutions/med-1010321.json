@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1010001-1015000, hybrid, 7,913 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AC -> clubs foundation",
 		"park 9C col 2 -> cell 5",
 		"dig 5C col 2 row 5",
@@ -44,7 +44,7 @@
 		"arm Elixir (cell 4)",
 		"arm WEYTWUT (cell 3) · col 2 with col 7",
 		"home 2D -> diamonds foundation",
-		"convert Elixir (cell 4)",
+		"burn Elixir (cell 4)",
 		"home 2C -> clubs foundation",
 		"park JC col 2 -> cell 4",
 		"dig AH col 2 row 1",
@@ -82,7 +82,7 @@
 		"move 6C 5D col 4 -> col 8",
 		"move 8C 7D col 4 -> col 6",
 		"arm WEYTWUT (cell 3) · col 4 with col 8",
-		"convert WEYTWUT (cell 3)",
+		"burn WEYTWUT (cell 3)",
 		"home 5D -> diamonds foundation",
 		"move 8D cell 3 -> col 3",
 		"park TC col 4 -> cell 3",
@@ -129,9 +129,9 @@
 		"home QD -> diamonds foundation",
 		"dig 8H col 6 row 1",
 		"home 8H -> hearts foundation",
-		"convert Fighter (cell 2)",
+		"burn Fighter (cell 2)",
 		"home QS -> spades foundation",
-		"convert Human (cell 1)",
+		"burn Human (cell 1)",
 		"home 5H -> hearts foundation"
 	],
 	"actions": [

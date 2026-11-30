@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1005001-1010000, hybrid, 2,499 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AS -> spades foundation",
 		"home 2S -> spades foundation",
 		"dig AH col 4 row 5",
@@ -33,7 +33,7 @@
 		"home AC -> clubs foundation",
 		"arm Purity (cell 4) · col 1",
 		"dig 6D col 5 row 1",
-		"convert Purity (cell 4)",
+		"burn Purity (cell 4)",
 		"move 6S cell 4 -> col 4",
 		"park 9D col 8 -> cell 4",
 		"dig 5S col 8 row 3",

@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1022501-1025000, plan, 9,203 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home 2S -> spades foundation",
 		"home 4S -> spades foundation",
 		"park 4C col 8 -> cell 5",
@@ -69,7 +69,7 @@
 		"dig KS col 5 row 1",
 		"home AS -> spades foundation",
 		"dig JH col 8 row 1",
-		"convert Elixir (cell 4)",
+		"burn Elixir (cell 4)",
 		"move QH cell 5 -> col 5",
 		"move JS TD col 2 -> col 5",
 		"move KH QS JD col 6 -> col 2",

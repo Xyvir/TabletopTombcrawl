@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1025001-1027500, plan, 24,788 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"move 9C col 1 -> col 5",
 		"move 8H col 2 -> col 5",
 		"park JH col 4 -> cell 6",
@@ -37,8 +37,8 @@
 		"park KH col 6 -> cell 7",
 		"home AS -> spades foundation",
 		"dig 9D col 8 row 5",
-		"convert Potion (cell 4)",
-		"convert PISORF (cell 3)",
+		"burn Potion (cell 4)",
+		"burn PISORF (cell 3)",
 		"home 2C -> clubs foundation",
 		"home AH -> hearts foundation",
 		"park QD col 2 -> cell 3",
@@ -122,10 +122,10 @@
 		"home 6H -> hearts foundation",
 		"home TC -> clubs foundation",
 		"home 8H -> hearts foundation",
-		"convert Fighter (cell 2)",
+		"burn Fighter (cell 2)",
 		"home 7S -> spades foundation",
 		"home JH -> hearts foundation",
-		"convert Elf (cell 1)",
+		"burn Elf (cell 1)",
 		"home AD -> diamonds foundation"
 	],
 	"actions": [

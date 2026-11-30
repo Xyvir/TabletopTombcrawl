@@ -15,7 +15,7 @@
 	"source": "human",
 	"note": "hand-played full clear: a Miasma drop refogs col 8 at move 125 to fund the last digs, the boss falls at move 136, and the last four converts pay the level-12 kings before the bare tomb closes",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"dig 8S col 3 row 5",
 		"move 7H col 1 -> col 3",
@@ -153,14 +153,14 @@
 		"home QD -> diamonds foundation",
 		"home KD -> diamonds foundation",
 		"dig KS col 8 row 1",
-		"convert Miasma (cell 4)",
+		"burn Miasma (cell 4)",
 		"home QH -> hearts foundation",
 		"home 4S -> spades foundation",
-		"convert CYDSTEPP (cell 3)",
+		"burn CYDSTEPP (cell 3)",
 		"home KS -> spades foundation",
-		"convert Priest (cell 2)",
+		"burn Priest (cell 2)",
 		"home KH -> hearts foundation",
-		"convert Dwarf (cell 1)",
+		"burn Dwarf (cell 1)",
 		"home 4H -> hearts foundation",
 		"home 3S -> spades foundation"
 	]

@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 3,087 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AC -> clubs foundation",
 		"dig 9H col 2 row 5",
 		"move 8C col 1 -> col 2",
@@ -47,7 +47,7 @@
 		"move 7H col 8 -> col 3",
 		"move 6S cell 7 -> col 3",
 		"dig 5S col 7 row 3",
-		"convert Elixir (cell 4)",
+		"burn Elixir (cell 4)",
 		"move JC cell 4 -> col 2",
 		"park 5S col 7 -> cell 4",
 		"park 2D col 7 -> cell 7",

@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1000001-1005000, hybrid, 1,370 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"park TH col 5 -> cell 5",
 		"dig AS col 5 row 5",
@@ -113,7 +113,7 @@
 		"home QC -> clubs foundation",
 		"dig QH col 8 row 1",
 		"home QH -> hearts foundation",
-		"convert Purity (cell 4)",
+		"burn Purity (cell 4)",
 		"home KC -> clubs foundation"
 	],
 	"actions": [

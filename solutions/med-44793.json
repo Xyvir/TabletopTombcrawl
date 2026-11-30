@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "branched at step 45, where the old line spends a party card the conversion now refuses, 165 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home 2S -> spades foundation",
 		"dig 9S col 8 row 5",
 		"home 4S -> spades foundation",

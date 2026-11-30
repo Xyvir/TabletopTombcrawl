@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1005001-1010000, hybrid, 33,730 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AS -> spades foundation",
 		"home 3S -> spades foundation",
 		"park TD col 3 -> cell 5",
@@ -116,9 +116,9 @@
 		"home TD -> diamonds foundation",
 		"home JD -> diamonds foundation",
 		"home QC -> clubs foundation",
-		"convert Remedy (cell 4)",
+		"burn Remedy (cell 4)",
 		"move QD cell 4 -> col 1",
-		"convert PISORF (cell 3)",
+		"burn PISORF (cell 3)",
 		"home KS -> spades foundation",
 		"home KD -> diamonds foundation"
 	],

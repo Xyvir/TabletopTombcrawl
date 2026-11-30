@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1005001-1010000, hybrid, 82,223 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"park 4S col 1 -> cell 5",
 		"dig AH col 1 row 5",
 		"home AH -> hearts foundation",
@@ -65,7 +65,7 @@
 		"dig AD col 8 row 3",
 		"home AD -> diamonds foundation",
 		"move 3C cell 5 -> col 5",
-		"convert Potion (cell 4)",
+		"burn Potion (cell 4)",
 		"move 3H cell 4 -> col 1",
 		"park JH col 7 -> cell 4",
 		"home 3H -> hearts foundation",

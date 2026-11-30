@@ -579,7 +579,7 @@ img {
 }
 
 /*
- * The Hero Chip: a poker chip wedged in the gap between the last hero aspect and the first
+ * The Burn Counter: a poker chip wedged in the gap between the last hero aspect and the first
  * plain pocket. Its track is the boundary between them, so it walks one slot left each time an
  * aspect converts. The last conversion leaves it at index 0 — the left edge of the party's first
  * slot — where it stays inert instead of vanishing, so the track keeps its own history on the board.
@@ -608,7 +608,7 @@ img {
 		radial-gradient(circle, #efe4cc 0 26%, transparent 27%),
 		repeating-conic-gradient(from 0deg, #a72c2c 0 22.5deg, #efe4cc 22.5deg 45deg);
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
-	/* it is the Hero Chip, so it has to be hoverable to carry its own tooltip */
+	/* it is the Burn Counter, so it has to be hoverable to carry its own tooltip */
 	pointer-events: auto;
 	cursor: help;
 	z-index: 2;
@@ -1637,7 +1637,7 @@ body:has(.card.dragging) .cells.tomb .chip {
 
 @media (max-width: 560px) {
 	/*
-	 * The Hero Chip is wedged in the gap beside the last aspect, and the token reaches a few pixels over
+	 * The Burn Counter is wedged in the gap beside the last aspect, and the token reaches a few pixels over
 	 * that pocket's face — right where the ribbon's right end sits. On a phone there is nothing to spare:
 	 * the token shrinks to what the gap can hide, and the ribbon beside it drops a size and steps its text
 	 * left, away from the corner the two share.

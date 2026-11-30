@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 28,703 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AD -> diamonds foundation",
 		"park 5H col 1 -> cell 6",
 		"park 2H col 8 -> cell 7",
@@ -49,8 +49,8 @@
 		"home 2S -> spades foundation",
 		"home 3S -> spades foundation",
 		"dig QC col 5 row 1",
-		"convert Elixir (cell 4)",
-		"convert PISORF (cell 3)",
+		"burn Elixir (cell 4)",
+		"burn PISORF (cell 3)",
 		"move 2C cell 3 -> col 1",
 		"move 5C 4D col 6 -> col 4",
 		"move QC col 5 -> col 6",
@@ -135,7 +135,7 @@
 		"park KC col 1 -> cell 3",
 		"park KD col 3 -> cell 4",
 		"home KD -> diamonds foundation",
-		"convert locked pocket (cell 2)",
+		"burn locked pocket (cell 2)",
 		"park KH col 5 -> cell 2",
 		"home KS -> spades foundation"
 	],

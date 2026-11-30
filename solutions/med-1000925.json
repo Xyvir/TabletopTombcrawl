@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1000001-1005000, hybrid, 8,560 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AS -> spades foundation",
 		"arm WEYTWUT (cell 3) · col 4 with col 5",
 		"move 3D col 1 -> col 4",
@@ -58,7 +58,7 @@
 		"home 4D -> diamonds foundation",
 		"move 9D col 2 -> col 4",
 		"dig JC col 2 row 1",
-		"convert BYSSEPS (cell 4)",
+		"burn BYSSEPS (cell 4)",
 		"move 6S cell 4 -> col 1",
 		"move 5D col 3 -> col 1",
 		"move TC 9D col 4 -> col 7",

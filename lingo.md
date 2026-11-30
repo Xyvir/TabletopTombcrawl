@@ -41,10 +41,11 @@ One crawl *is* the whole game, the way one floor is the whole of a Desktop Dunge
 word works as both the sit-down and the board. "New crawl" drafts a fresh party and a fresh seed,
 "Restart crawl" replays the one you have, and "End crawl" is how a crawl is left once the boss is down.
 
-The track is two things with the **Hero Chip** between them: the four cards to its left are **hero aspects**,
+The track is two things with the **Burn Counter** between them: the four cards to its left are **hero aspects**,
 and the cells to its right are **pockets**. The role word (`Kin`, `Class`, `Glyph`, `Item`) says which kind of
-aspect it is when that matters. A converted aspect becomes a pocket like any other — that is the point of
-choosing *pocket* over `slot` or `cell` for what is left once the hero is gone.
+aspect it is when that matters. A burned aspect becomes a pocket like any other — that is the point of
+choosing *pocket* over `slot` or `cell` for what is left once the hero is gone. The counter is a poker chip,
+and it only ever walks left.
 
 Every ability in the game names both where it comes from and what kind of thing it is, and those two words
 are fixed. Copy says **trait** only of a kin, **skill** only of a class, **hazard** only of a monster,
@@ -102,18 +103,18 @@ Four verbs cover every way a card moves, and copy uses only these.
 | **Slay** | Send a card to its grave. Every route is a slay: the attack that pays HP, the plain play straight to the graveyard, and a glyph that carries a card there. | send home / auto-foundation | `attackWith`, `canSendHome` |
 | **Stash** | Send a card from the tomb into a pocket, to wait there. | move to a free cell | `tombMove` to a cell, "park" |
 | **Restock** | Claim a waiting party pocket: the card played in becomes the party thing that lives there, or remakes the one that owned the pocket before. | refill the item | `itemWindow` |
-| **Convert** | Give up a party pocket's claim through the chip: the ability is spent, the card stays lying in the pocket as a plain card, the chip walks one step left and the track mends one wound. A **locked** pocket has no ability to spend and still pays the mend, and the deal opens with one beside the chip, so the first conversion opens it. A wounded card cannot be converted. | lose the drafted card | `convertibleCell`, consumed draft |
+| **Burn** | Give up a party pocket's claim on the counter: the ability is spent, the card stays lying in the pocket as a plain card, the counter walks one step left and the track mends one wound. A **locked** pocket has no ability to spend and still pays the mend, and the deal opens with one beside the counter, so the first burn opens it. A wounded card cannot be burned. | lose the drafted card | `convertibleCell`, consumed draft |
 
 Notes that follow from those:
 
-- **Restock is an opportunity, conversion is a cost.** A party card that leaves opens the pocket for one
-  action; play the matching card in that action and you restock, do anything else and you convert. The
+- **Restock is an opportunity, burning is a cost.** A party card that leaves opens the pocket for one
+  action; play the matching card in that action and you restock, do anything else and you burn. The
   copy should say which one the player is about to do, never "use the item or lose it".
-- **A slain party card converts its own pocket.** The thing that lived there is dead, so the pocket is
-  plain from then on — slay and convert can both happen on one move.
-- **A wound locks the pocket it lies on.** A wounded card cannot be converted, and a bandit shoves a
+- **A slain party card burns its own pocket.** The thing that lived there is dead, so the pocket is
+  plain from then on — slay and burn can both happen on one move.
+- **A wound locks the pocket it lies on.** A wounded card cannot be burned, and a bandit shoves a
   wounded aspect nowhere — arriving wounded is the counterplay, the same bargain a wraith offers. A locked
-  pocket is not a wound: it locks nothing, and the chip still mends when it is spent.
+  pocket is not a wound: it locks nothing, and the counter still mends when it is spent.
 - **Stash is the code's "park".** The hazard still fires on it: a stashed carrier sets off its power where it
   lies. Copy says stash; nothing in copy says park.
 
@@ -137,7 +138,7 @@ Copy that still uses the standard name, each a one-line change:
 - `aria-label="free cell 2"` — becomes `pocket 2`; `foundation 2` becomes `grave 2`; `column 3, 5 cards`
   becomes `hallway 3, 5 cards`.
 - The exhausted pocket: "Exhausted item slot — play a ♣ card here… Miss it and this is an ordinary free
-  cell." — becomes restock/convert: "Play a ♣ card here to restock it. Anything else converts this pocket."
+  cell." — becomes restock/burn: "Play a ♣ card here to restock it. Anything else burns the aspect."
 - Elf's Perception and the Viper's power still say `column` — become hallway.
 - The frozen boss: "the foundation stays shut until one other king is home" — becomes "the graveyard stays
   shut until another king lies in it".

@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1005001-1010000, hybrid, 39,696 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"dig AS col 4 row 5",
 		"home AS -> spades foundation",
@@ -48,7 +48,7 @@
 		"move 8C col 6 -> col 5",
 		"dig 7D col 6 row 3",
 		"move 7D col 6 -> col 5",
-		"convert BYSSEPS (cell 4)",
+		"burn BYSSEPS (cell 4)",
 		"move QS cell 4 -> col 1",
 		"park 6D col 8 -> cell 4",
 		"park 9C col 8 -> cell 7",

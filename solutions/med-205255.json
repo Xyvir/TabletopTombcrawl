@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "re-proved best-first by scripts/verify.ts, 156,150 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"park JS col 3 -> cell 6",
 		"dig AC col 3 row 5",
 		"home AC -> clubs foundation",

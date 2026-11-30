@@ -1064,7 +1064,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	const filledPockets = $derived(tomb ? tomb.game.cells.filter((card) => !!card).length : 0);
 	/** Empty free cells: each one is a single card away from being another heart. */
 	const openSlots = $derived(tomb ? emptyCells(tomb).length : 0);
-	/** Where the Hero Chip sits: the boundary between hero aspects and plain pockets. */
+	/** Where the Burn Counter sits: the boundary between hero aspects and plain pockets. */
 	const chipAt = $derived(tomb ? chipBoundary(tomb) : 0);
 	/**
 	 * The conversion a drag would spend, marked on the chip itself: a card in hand with no grave open to it
@@ -1152,7 +1152,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		const takes = state?.itemWindow?.takes;
 		const feed =
 			takes === 'any' ? 'any card' : takes === 'other' ? 'a card of another suit' : `a ${suit} card`;
-		return `Spent flask pocket — play ${feed} here on your next action to restock it. Anything else converts this pocket.`;
+		return `Spent flask pocket — play ${feed} here on your next action to restock it. Anything else burns the aspect.`;
 	}
 
 	/**
@@ -1805,7 +1805,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		return 'mana';
 	}
 
-	/** The chip, clicked: the one conversion in the game, once the explicit rule is switched on. */
+	/** The counter, clicked: the one burn in the game, once the explicit rule is switched on. */
 	function convertChipClick() {
 		if (!tomb) return;
 		const next = convertChip(tomb);
@@ -2351,18 +2351,6 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		}
 	}
 
-	/**
-	 * The exact card under the pointer. A drop normally means "this column", but BURNDAYRAZ burns the
-	 * card it is pointed at however many cards are stacked on top of it, so a buried card's sliver is
-	 * a target in its own right rather than a stand-in for the top of its column.
-	 */
-	function cardUnderPointer(x: number, y: number): CardLocation | null {
-		const id = document.elementFromPoint(x, y)?.closest<HTMLElement>('.card')?.dataset.card;
-		if (!id) return null;
-		const card = game.cards.find((candidate) => shorthandCard(candidate) === id);
-		return card?.location ?? null;
-	}
-
 	/** The location a `data-drop` key names, in the shape the rules take. */
 	function locationFromDrop(drop: string | undefined): CardLocation | null {
 		if (!drop) return null;
@@ -2376,10 +2364,6 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	}
 
 	function dropTargetAt(x: number, y: number): CardLocation | null {
-		if (tomb?.armed.some((arm) => arm.kind === 'burndayraz')) {
-			const aimed = cardUnderPointer(x, y);
-			if (aimed) return aimed;
-		}
 		return locationFromDrop(document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-drop]')?.dataset.drop);
 	}
 
@@ -3249,7 +3233,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					class:locked={!!card && !!tomb && isBoss(tomb, card) && bossProtected(tomb)}
 					// The Thief's open lock: the deal's locked pocket is a button while the stash is on offer.
 					class:pickpocket={!!tomb && dealLock(tomb, i) && pickpocketCacheable(tomb)}
-					// The pocket the Hero Chip is wedged against: its ribbon has to keep clear of the token.
+					// The pocket the Burn Counter is wedged against: its ribbon has to keep clear of the token.
 					class:beside-chip={!!tomb && chipAt > 0 && i === chipAt - 1}
 					class:locking={!!preview?.locks.includes(i)}
 					class:need={!!preview?.need.includes(i)}
@@ -3257,9 +3241,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					data-drop={`cell:${i}`}
 					data-card={card ? shorthandCard(card) : undefined}
 					data-role={entry ? entry.role : undefined}						title={opening
-							? `Locked pocket — the crawl opens with the first free pocket shut. Nothing can move in; the Hero Chip opens it, and that spend mends one wound as usual.${tomb && pickpocketCacheable(tomb) ? '\nOr the Thief claims it first: click to arm the stash, then click an exposed card, hallway or pocket — no king goes in — it becomes a second flask of its own suit.' : ''}`
+							? `Locked pocket — the crawl opens with the first free pocket shut. Nothing can move in; the Burn Counter opens it, and that spend mends one wound as usual.${tomb && pickpocketCacheable(tomb) ? '\nOr the Thief claims it first: click to arm the stash, then click an exposed card, hallway or pocket — no king goes in — it becomes a second flask of its own suit.' : ''}`
 							: bandit
-							? `Locked pocket — a bandit shoved this aspect into the pocket to its right and shut the slot. Nothing can move in, and the chip still spends it for a mend.`
+							? `Locked pocket — a bandit shoved this aspect into the pocket to its right and shut the slot. Nothing can move in, and the counter still spends it for a mend.`
 							: shut
 						// Constitution is off, so the pocket is shut for as long as he is face down. A card in it is still a
 						// heart and still plays out; nothing new moves in until the wound heals.
@@ -3403,15 +3387,15 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					disabled={!ready}
 					title={chipLocked
 						? dealLock(tomb, convertibleCell(tomb))
-							? 'Hero Chip: the pocket beside it is locked — click to open it. Nothing can move in until then, and the spend mends one wound as usual.'
-							: 'Hero Chip: the slot beside it is a locked pocket a bandit left — click to spend it for a mend. Its aspect is gone, but the slot still pays.'
+							? 'Burn Counter: the pocket beside it is locked — click to burn it open. Nothing can move in until then, and the spend mends one wound as usual.'
+							: 'Burn Counter: the slot beside it is a locked pocket a bandit left — click to spend it for a mend. Its aspect is gone, but the slot still pays.'
 						: !chipCard
-						? 'Hero Chip: no hero aspects are left. Every slot on the track is a plain pocket now, so there is nothing left to convert — the chip rests at the left edge where the party started.'
+						? 'Burn Counter: no hero aspects are left. Every slot on the track is a plain pocket now, so there is nothing left to burn — the counter rests at the left edge where the party started.'
 						: ready
-							? `Hero Chip: aspects to the left, pockets to the right.\nClick to convert '${chipCard.name}': turn it into a pocket — its ability is gone for good — and mend one wound as a bonus. The card stays where it lies as a plain card, free to go home. A wounded aspect cannot be converted.`
+							? `Burn Counter: aspects to the left, pockets to the right.\nClick to burn '${chipCard.name}': turn it into a pocket — its ability is gone for good — and mend one wound as a bonus. The card stays where it lies as a plain card, free to go home. A wounded aspect cannot be burned.`
 							: conversionPreview
-								? 'Playing this card out converts its slot: the chip walks one step left.'
-								: 'Hero Chip: the hero aspects to its left are your live abilities, and the pockets to its right are plain — they only hold a card. Each conversion turns one aspect into a pocket.'}
+								? 'Playing this card out burns its slot: the counter walks one step left.'
+								: 'Burn Counter: the hero aspects to its left are your live abilities, and the pockets to its right are plain — they only hold a card. Each burn turns one aspect into a pocket.'}
 					onclick={convertChipClick}
 					onpointerenter={() => (chipHover = true)}
 					onpointerleave={() => (chipHover = false)}

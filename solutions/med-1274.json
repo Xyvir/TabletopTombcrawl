@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "rescued from the level-cap break, 635 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home 2S -> spades foundation",
 		"home AS -> spades foundation",
 		"move JH col 8 -> col 3",

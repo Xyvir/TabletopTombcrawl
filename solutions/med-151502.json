@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 3,883 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AD -> diamonds foundation",
 		"park 7S col 5 -> cell 5",
 		"dig 4S col 5 row 5",

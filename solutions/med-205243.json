@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 48,310 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"dig AD col 8 row 5",
 		"range AD col 8 row 5",
 		"arm Elixir (cell 4)",
@@ -66,7 +66,7 @@
 		"move KH col 8 -> col 7",
 		"dig 4C col 8 row 1",
 		"move QC cell 7 -> col 7",
-		"convert Elixir (cell 4)",
+		"burn Elixir (cell 4)",
 		"home 3C -> clubs foundation",
 		"home 3H -> hearts foundation",
 		"range 5D col 5 row 1",

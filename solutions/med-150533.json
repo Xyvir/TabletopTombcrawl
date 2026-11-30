@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 28,223 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home 3H -> hearts foundation",
 		"park 6H col 6 -> cell 5",
 		"dig AC col 6 row 5",
@@ -85,7 +85,7 @@
 		"dig 8C col 7 row 1",
 		"home 8C -> clubs foundation",
 		"home 9C -> clubs foundation",
-		"convert Potion (cell 4)",
+		"burn Potion (cell 4)",
 		"home KH -> hearts foundation",
 		"home 8S -> spades foundation",
 		"home 9D -> diamonds foundation",

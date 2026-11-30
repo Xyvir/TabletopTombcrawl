@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 15,912 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"park QD col 1 -> cell 5",
 		"dig JH col 1 row 5",
 		"park JH col 1 -> cell 6",
@@ -36,7 +36,7 @@
 		"home 2C -> clubs foundation",
 		"home 4C -> clubs foundation",
 		"dig 3S col 7 row 5",
-		"convert Potion (cell 4)",
+		"burn Potion (cell 4)",
 		"move 2H cell 4 -> col 7",
 		"arm PISORF (cell 3) · QS JH col 6 to cell 4",
 		"dig 4D col 6 row 5",

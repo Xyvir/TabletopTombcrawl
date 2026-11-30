@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1022501-1025000, plan, 55,712 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"dig AH col 2 row 5",
 		"range AH col 2 row 5",
 		"move 7D col 1 -> col 5",

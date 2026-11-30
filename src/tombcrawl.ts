@@ -152,10 +152,10 @@ export const CLAUSES = {
 	 */
 	wraithSlot: false,
 	/**
-	 * The conversion is explicit: clicking the Hero Chip is the only way a hero aspect ever leaves its slot. It
-	 * spends the ability for good, leaves the card lying in the pocket as a plain card, walks the chip one
+	 * The burn is explicit: clicking the Burn Counter is the only way a hero aspect ever leaves its slot. It
+	 * spends the ability for good, leaves the card lying in the pocket as a plain card, walks the counter one
 	 * step left and mends a wound as a bonus. A drafted card is never picked up, parked, played out or sent
-	 * home, and no refill window opens — the chip is the conversion, not a tracker for one made somewhere else.
+	 * home, and no refill window opens — the counter is the burn, not a tracker for one made somewhere else.
 	 * Switched off, the old rules come back: a card beside the chip could be played out for free.
 	 */
 	explicitConversion: true,
@@ -358,7 +358,7 @@ export interface DraftCard {
 }
 
 export type ArmedAbility = {
-	kind: 'burndayraz' | 'cydstepp' | 'pisorf' | 'weytwut' | 'remedy' | 'purity' | 'sack' | 'pickpocket';
+	kind: 'cydstepp' | 'pisorf' | 'weytwut' | 'remedy' | 'purity' | 'sack' | 'pickpocket';
 	cell: number;
 	first?: string;
 };
@@ -396,7 +396,7 @@ export interface TombState {
 	 */
 	stone: boolean[];
 	/**
-	 * Where the Hero Chip stands: hero aspects lie to its left, plain pockets to its right. The deal sets it
+	 * Where the Burn Counter stands: hero aspects lie to its left, plain pockets to its right. The deal sets it
 	 * just right of the party, or one step further when the deal's own pocket is locked, and only a conversion
 	 * moves it — a bandit never does.
 	 */
@@ -904,8 +904,6 @@ export function kindForAbilityName(name: string): ArmedAbility['kind'] | null {
 		case 'Miasma':
 		case 'Purity':
 			return 'purity';
-		case 'BURNDAYRAZ':
-			return 'burndayraz';
 		case 'PISORF':
 			return 'pisorf';
 		case 'WEYTWUT':
@@ -1176,8 +1174,8 @@ function runReachesBottom(state: TombState, from: CardLocation, run: Card[]): bo
 }
 
 /**
- * The Hero Chip's boundary: hero aspects sit to its left, plain pockets to its right. Under the explicit
-	 * conversion the chip keeps its own mark and only a conversion moves it — the deal sets it beside the party
+  * The Burn Counter's boundary: hero aspects sit to its left, plain pockets to its right. Under the explicit
+ * burn the counter keeps its own mark and only a burn moves it — the deal sets it beside the party
 	 * (one step further when the first free pocket opens locked), and a bandit that empties a slot leaves it
 	 * where it stands. The legacy path derives it from the draft, since nothing else moved it.
 	 */
@@ -1228,7 +1226,7 @@ export function burglarizeTarget(state: TombState): DraftCard | undefined {
 }
 
 /**
- * Whether the Hero Chip itself can be clicked: a live, unwounded hero aspect beside it, under the explicit rule.
+ * Whether the Burn Counter itself can be clicked: a live, unwounded hero aspect beside it, under the explicit rule.
  * A wound locks the aspect — the conversion cannot spend a face-down card, and neither can a bandit.
  */
 export function canConvert(state: TombState): boolean {
@@ -1243,8 +1241,8 @@ export function canConvert(state: TombState): boolean {
 }
 
 /**
- * The conversion, made by hand: click the Hero Chip and the hero aspect beside it is spent for good. Its
- * ability is gone, the slot turns into a plain pocket, the chip walks one step left and the track mends one
+ * The burn, made by hand: click the Burn Counter and the hero aspect beside it is spent for good. Its
+ * ability is gone, the slot turns into a plain pocket, the counter walks one step left and the track mends one
  * wound as a bonus. The card stays where it lies — a plain card in the pocket, free to go home like any
  * other — so the price is always an ability, never a heart.
  */
@@ -1384,11 +1382,11 @@ export function canSendHome(state: TombState, from: CardLocation, ignoreCover = 
 		}
 		// The party leaves only through the chip: a drafted card cannot reach its grave on its own.
 		if (draftAt(state, from.data[0]) && CLAUSES.explicitConversion) {
-			return { legal: false, reason: 'convert it through the chip first' };
+			return { legal: false, reason: 'burn it on the counter first' };
 		}
 		// Conversion runs in order: only the drafted item beside the chip may leave its slot.
 		if (draftAt(state, from.data[0]) && from.data[0] !== convertibleCell(state)) {
-			return { legal: false, reason: 'convert the item beside the chip first' };
+			return { legal: false, reason: 'burn the item beside the counter first' };
 		}
 	} else {
 		const column = state.game.tableau[from.data[0]] ?? [];
@@ -1448,13 +1446,9 @@ export interface AttackPreview {
 
 export function attackPreview(state: TombState, from: CardLocation, reachThroughCover = false): AttackPreview {
 	const card = cardAt(state.game, from);
-	// BURNDAYRAZ burns any card it can see: the whole cover is ignored, however deep the card lies.
 	// The aim is passed in explicitly too, because the spell is spent before the attack lands.
-	// An Elf's shot ignores cover the way a burn does, but only down a lane his sight reaches.
-	const ignoreCover =
-		reachThroughCover ||
-		(hasArm(state, 'burndayraz') && from.fixture === 'cascade') ||
-		elfSight(state, from);
+	// An Elf's shot ignores cover, but only down a lane his sight reaches.
+	const ignoreCover = reachThroughCover || elfSight(state, from);
 	const check = canSendHome(state, from, ignoreCover);
 	if (!card) return { legal: false, reason: check.reason, damage: 0, locks: [], need: [], fatal: false, wounds: [] };
 	if (!check.legal)
@@ -1547,7 +1541,7 @@ function relocate(state: TombState, moves: { id: string; to: CardLocation }[]): 
 }
 
 /**
- * A card can leave the middle of a column — BURNDAYRAZ slays through cover — and the base game seats
+ * An Elf's ranged slay can take a card from the middle of a column — and the base game seats
  * its columns by index, so the hole would be left behind as a gap with nothing in it (and render as
  * an undefined card). Re-seat every column from the bottom up instead: the run that sat above the
  * gap closes it and keeps the order it already had.
@@ -2591,10 +2585,9 @@ export function useAbility(state: TombState, cell: number): TombState | null {
 		case 'Purity':
 			next = cloneWith(next, { armed: [...next.armed, { kind: 'purity', cell }] });
 			break;
-		case 'BURNDAYRAZ':
 		case 'PISORF':
 		case 'WEYTWUT': {
-			const kind = ability.name === 'BURNDAYRAZ' ? 'burndayraz' : ability.name === 'PISORF' ? 'pisorf' : 'weytwut';
+			const kind = ability.name === 'PISORF' ? 'pisorf' : 'weytwut';
 			next = cloneWith(next, { armed: [...next.armed, { kind, cell }] });
 			break;
 		}
@@ -2628,17 +2621,6 @@ export function armedDrop(state: TombState, from: CardLocation, to: CardLocation
 		const grabbed = cardAt(state.game, from);
 		if (grabbed && to.fixture === 'cell' && to.data[0] === pocket.cell) return armedClick(state, grabbed.location);
 		return null;
-	}
-	const burn = state.armed.find((arm) => arm.kind === 'burndayraz');
-	if (burn) {
-		// A drop onto a foundation spends the spell on the card in hand, however deeply it lay — on its own
-		// grave, because that is the pile its pip names.
-		if (to.fixture === 'foundation') {
-			const aimed = cardAt(state.game, from);
-			if (!aimed || to.data[0] !== foundationIndexOf(aimed.suit)) return null;
-			return attackWith(cloneWith(state, { armed: state.armed.filter((arm) => arm !== burn) }), from, true);
-		}
-		return armedClick(state, to);
 	}
 	// The sack answers the drop itself: the grabbed run is the one it carries.
 	// CYDSTEPP answers the drop with the grabbed card laid on the fog.
@@ -2727,8 +2709,8 @@ function aimingArm(state: TombState): ArmedAbility | undefined {
 }
 
 /**
- * Resolve a click while an ability is armed. BURNDAYRAZ burns a card it can see however deeply it
- * lies, IMAWAL lays a card on the fog, PISORF moves an exposed card anywhere, WEYTWUT swaps two.
+ * Resolve a click while an ability is armed. CYDSTEPP lays a card on the fog, PISORF moves an exposed
+ * card anywhere, WEYTWUT swaps two.
  */
 export function armedClick(state: TombState, location: CardLocation): TombState | null {
 	state = closeItemWindow(state);
@@ -2831,13 +2813,6 @@ export function armedClick(state: TombState, location: CardLocation): TombState 
 
 	// A draft card in its cell is never a target: an ability only aims at the board.
 	if (location.fixture === 'cell') return null;
-
-	if (armed.kind === 'burndayraz') {
-		const card = cardAt(state.game, location);
-		// Buried is fine, hidden is not: the spell has to see the card it burns.
-		if (!card || isFaceDown(state, card) || location.fixture !== 'cascade') return null;
-		return attackWith(cloneWith(state, { armed: state.armed.filter((arm) => arm !== armed) }), location, true);
-	}
 
 	// WEYTWUT: two exposed cards trade physical places.
 	const card = cardAt(state.game, location);

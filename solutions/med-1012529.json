@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1010001-1015000, hybrid, 1,745 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AS -> spades foundation",
 		"dig 3S col 6 row 5",
 		"home 3S -> spades foundation",
@@ -112,14 +112,14 @@
 		"dig QD col 8 row 1",
 		"home QD -> diamonds foundation",
 		"home KD -> diamonds foundation",
-		"convert Purity (cell 4)",
-		"convert BYSSEPS (cell 3)",
+		"burn Purity (cell 4)",
+		"burn BYSSEPS (cell 3)",
 		"home KH -> hearts foundation",
 		"home 2S -> spades foundation",
-		"convert Priest (cell 2)",
+		"burn Priest (cell 2)",
 		"home 4H -> hearts foundation",
 		"home 6S -> spades foundation",
-		"convert Dwarf (cell 1)",
+		"burn Dwarf (cell 1)",
 		"home QS -> spades foundation"
 	],
 	"actions": [

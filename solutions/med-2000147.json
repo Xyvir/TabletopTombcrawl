@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 8,697 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home 2S -> spades foundation",
 		"home AD -> diamonds foundation",
 		"move 8H col 3 -> col 5",
@@ -82,7 +82,7 @@
 		"move 6C col 1 -> col 3",
 		"dig QH col 1 row 1",
 		"move QC cell 5 -> col 4",
-		"convert WEYTWUT (cell 4)",
+		"burn WEYTWUT (cell 4)",
 		"move 8D cell 4 -> col 6",
 		"park 4D col 8 -> cell 4",
 		"park 5C col 8 -> cell 5",

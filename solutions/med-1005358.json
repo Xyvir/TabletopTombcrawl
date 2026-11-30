@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1005001-1010000, hybrid, 2,582 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"move 4C col 7 -> col 2",
 		"arm WEYTWUT (cell 3) · col 1 with col 8",
 		"move 5S col 1 -> col 8",
@@ -68,7 +68,7 @@
 		"home 4C -> clubs foundation",
 		"move 5D col 2 -> col 1",
 		"dig TH col 2 row 5",
-		"convert Remedy (cell 4)",
+		"burn Remedy (cell 4)",
 		"home 5S -> spades foundation",
 		"home 5C -> clubs foundation",
 		"arm WEYTWUT (cell 3) · col 5 with col 7",

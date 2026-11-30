@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "branched at step 74, where the old line spends a party card the conversion now refuses, 619 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AC -> clubs foundation",
 		"home 2H -> hearts foundation",
 		"arm CYDSTEPP (cell 3)",
@@ -95,7 +95,7 @@
 		"move TC col 3 -> col 5",
 		"move 7H col 7 -> col 3 (onto fog)",
 		"home 8S -> spades foundation",
-		"convert Potion (cell 4)",
+		"burn Potion (cell 4)",
 		"move 7C col 1 -> col 4",
 		"move 9D col 7 -> col 5",
 		"move 8D col 1 -> col 7",

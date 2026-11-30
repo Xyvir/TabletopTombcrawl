@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, 269,972 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"dig TH col 7 row 5",
 		"range 3H col 7 row 4",

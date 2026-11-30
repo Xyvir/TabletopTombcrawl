@@ -35,7 +35,7 @@ export const parkLabel = (card: Card, from: CardLocation, to: CardLocation) =>
 export const armLabel = (name: string, slot: number) => `arm   ${name} (cell ${slot + 1})`;
 export const disarmLabel = (name: string, slot: number) => `drop  ${name} (cell ${slot + 1})`;
 export const useLabel = (name: string, slot: number) => `use   ${name} (cell ${slot + 1})`;
-export const convertLabel = (name: string, slot: number) => `convert ${name} (cell ${slot + 1})`;
+export const burnLabel = (name: string, slot: number) => `burn ${name} (cell ${slot + 1})`;
 export const pickpocketLabel = (card: Card, at: CardLocation) =>
 	`cache ${cardName(card)} ${where(at)} -> cell ${DRAFT_CELL_COUNT + 1}`;
 
@@ -92,10 +92,10 @@ export function describeStep(before: TombState, after: TombState): string | null
 		// A conversion: a hero aspect leaves the draft without moving anywhere, and the chip steps. Nothing
 		// else on the board changes, so this is the only line that can describe it.
 		const converted = before.draft.find((entry) => !after.draft.some((now) => now.cell === entry.cell));
-		if (converted) return convertLabel(converted.name, converted.cell);
+		if (converted) return burnLabel(converted.name, converted.cell);
 		// A locked pocket: the chip spends an empty slot for its mend, so nothing on the board changes but the
 		// chip's own mark. The deal's own lock prints the same way — it is the first thing a burned line does.
-		if (after.chip !== before.chip) return convertLabel('locked pocket', before.chip - 1);
+		if (after.chip !== before.chip) return burnLabel('locked pocket', before.chip - 1);
 	}
 	if (moved.length) {
 		const first = moved[0];

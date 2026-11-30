@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "re-solved after the stone pocket stopped evicting: 50 moves kept, the rest searched, 224,858 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home 2S -> spades foundation",
 		"home 2C -> clubs foundation",
 		"home 2D -> diamonds foundation",

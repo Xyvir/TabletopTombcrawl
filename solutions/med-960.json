@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "wave sweep, scored wide pass then a deep run, 387,608 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"home 2H -> hearts foundation",
 		"dig AD col 7 row 5",

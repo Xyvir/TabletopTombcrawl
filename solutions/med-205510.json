@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "plan fill, best, plan, 9,395 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"move 3H col 4 -> col 6",
 		"dig AH col 4 row 5",
 		"home AH -> hearts foundation",
@@ -34,7 +34,7 @@
 		"park 9D col 4 -> cell 7",
 		"dig 2H col 4 row 1",
 		"move 2H col 4 -> col 7",
-		"convert PISORF (cell 4)",
+		"burn PISORF (cell 4)",
 		"move KC cell 4 -> col 4",
 		"park 5D col 8 -> cell 4",
 		"dig 6D col 8 row 5",

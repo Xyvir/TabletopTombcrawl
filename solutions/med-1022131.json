@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1020001-1022500, plan, 43,373 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"park QS col 3 -> cell 5",
 		"dig AS col 3 row 5",
 		"home AS -> spades foundation",

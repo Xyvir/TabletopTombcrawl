@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1022501-1025000, plan, 732 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AC -> clubs foundation",
 		"home AS -> spades foundation",
 		"home 3S -> spades foundation",

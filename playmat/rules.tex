@@ -144,7 +144,7 @@
 			\node[anchor=north west, align=left, font=\footnotesize, text=black, inner sep=0] at (7.5,19.2)
 			{\textbf{to lay a crawl out}\\[2pt]
 				\begin{tabular}{@{}l@{\hspace{5pt}}p{155mm}@{}}
-					\suit{$\bullet$} & Place the Hero Chip one pip right of the Flask; the first plain pocket opens locked. \\
+					\suit{$\bullet$} & Place the Burn Counter one pip right of the Flask; the first plain pocket opens locked. \\
 					\suit{$\bullet$} & Deal 4 cards face up into the Hero aspects (Kin, Class, Glyph, Flask). \\
 					\suit{$\bullet$} & Deal 1 card face down across all 8 hallways, then 1 face up across all 8;
 					repeat until each hallway holds 6 cards. \\
@@ -165,7 +165,7 @@
 			
 			% ------------------------------------------------ Hero Aspect reminder row (Left Sheet)
 			\node[anchor=south, inner sep=0, font=\scriptsize, text=black] at (139.7,45.8)
-			{\textbf{Hero Chip:} Hero Aspects to the left, pockets to the right; the first pocket starts locked.};
+			{\textbf{Burn Counter:} Hero Aspects to the left, pockets to the right; the first pocket starts locked.};
 			
 			% Col 1 reminder (soft left)
 			\draw[black, line width=0.6pt] (48.4,50.0) -- (48.4,83.0);
@@ -227,7 +227,7 @@
 					& \emph{Block next Monster hazard}
 			\end{tabular}};
 			
-			% ----------------------------------------- the Hero Chip (top border of reminder row)
+			% ----------------------------------------- the Burn Counter (top border of reminder row)
 			\foreach \dx in {9.0, 270.4} {
 				\fill[white] (\dx,50.0) circle (3.2);
 				\fill[black] (\dx,50.0) circle (2.3);
@@ -414,9 +414,9 @@
 		\begin{enumerate}[leftmargin=10pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt]
 			\item \kw{The Hero:} Deal the top four cards face up into the four left-most pockets of the \kw{Status
 				Track}, in order: \kw{Kin}, \kw{Class}, \kw{Glyph}, and \kw{Flask}.
-			\item \kw{The Hero Chip:} Place the \kw{Hero Chip} on the divider one space right of the Flask pocket,
-			separating your four hero aspects from the plain pockets (a Dwarf unlocks an eighth). The first plain
-			pocket opens \kw{locked}: nothing may be stashed in it until the chip opens it.
+			\item \kw{The Burn Counter:} Place the \kw{Burn Counter} on the divider one space right of the Flask pocket,
+				separating your four hero aspects from the plain pockets (a Dwarf unlocks an eighth). The first plain
+			pocket opens \kw{locked}: nothing may be stashed in it until the counter opens it.
 			\item \kw{The Hallways:} Deal the remaining 48 cards in rows \emph{across} the eight \kw{hallways} from
 			left to right—one row face down, the next face up—repeating until each column holds six cards (three
 			under \kw{fog}, ending with a face-up \kw{mouth} card).
@@ -458,11 +458,12 @@
 			turn sideways (\kw{exhausted}) when used (Flasks stay spent; exhausted cards still count as Hearts and
 			can leave their pocket). Whenever your Level increases, \kw{heal 1 wound} (2 with a Priest) and turn
 			all exhausted Glyphs upright (\kw{refreshed}).
-			\item \kw{Converting (Hero Chip):} A Hero aspect leaves play only by conversion, and only through the
-			chip: the face-up aspect immediately to its \emph{left} is spent for
-			good---its ability is gone. The card stays lying in its pocket as plain storage (free to be
-			moved, stashed or sent home like any other card); move the chip one space left along the track, following the arrows, to mark the spend, and you
-			\kw{heal 1 wound}. A wounded aspect cannot be converted, and the chip never steps back.
+			\item \kw{Burning (Burn Counter):} A Hero aspect leaves play only by burning, and only through the
+				counter: the face-up aspect immediately to its \emph{left} is spent for
+				good---its ability is gone. The card stays lying in its pocket as plain storage (free to be
+				moved, stashed or sent home like any other card); move the counter one space left along the track, following the arrows, to mark the spend, and you
+				\kw{heal 1 wound}. A wounded aspect cannot be burned, and the counter never steps back.
+				This is the tomb's take on \emph{Desktop Dungeons'} item conversion: an item spent, a wound mended.
 		\end{itemize}
 		
 		\rh{Turn actions}
@@ -484,10 +485,10 @@
 			underneath, keeping skipped ranks playable later. Ranks your own Hero cards hold count as home, so a
 			drafted 3 and 4 let that suit's grave take a 5 straight off the 2. Slaying is the only way cards leave
 			play.
-			\item \kw{Convert:} Spend the aspect beside the Hero Chip: its pocket becomes plain
-			storage, it stays there as an ordinary card, the chip steps one space left and you heal 1 wound. A
-			wounded aspect locks this, as does a wounded neighbour. A \kw{locked} pocket beside the chip opens the
-			same way, with no aspect spent.
+			\item \kw{Burn (convert aspect to pocket):} Spend the aspect beside the Burn Counter: its pocket becomes plain
+				storage, it stays there as an ordinary card, the counter steps one space left and you heal 1 wound. A
+				wounded aspect locks this, as does a wounded neighbour. A \kw{locked} pocket beside the counter opens the
+				same way, with no aspect spent.
 			\item \kw{Action Order:} When multiple effects trigger together, resolve in order: \textbf{(1)} exhaust
 			any Glyph/Flask used and pay wound costs, \textbf{(2)} move, dig, or slay the card(s), \textbf{(3)}
 			resolve triggered hazards, then check for a Level Up. The level up lands after the hazard has been paid:

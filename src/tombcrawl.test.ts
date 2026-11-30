@@ -441,7 +441,7 @@ describe('conversion order', () => {
 
 		// the spade is rank-legal, but it sits left of the chip so it has to wait its turn
 		expect(canSendHome(state, cell(0)).legal).toBe(false);
-		expect(canSendHome(state, cell(0)).reason).toContain('chip');
+		expect(canSendHome(state, cell(0)).reason).toContain('counter');
 		expect(attackWith(state, cell(0))).toBeNull();
 		expect(tombMove(state, cell(0), { fixture: 'foundation', data: [0] })).toBeNull();
 		expect(cellCardMovable(state, 0)).toBe(false);
@@ -484,7 +484,7 @@ describe('conversion order', () => {
 	});
 
 	test('an item sent home leaves its slot open for one action to restock', () => {
-		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: 'AS', suit: 'spades', name: 'BURNDAYRAZ', text: '' }];
+		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: 'AS', suit: 'spades', name: 'BYSSEPS', text: '' }];
 		const state = makeTomb({ columns: [['5D']], cells: ['AS', '3S'], draft });
 		expect(chipBoundary(state)).toBe(1);
 
@@ -504,7 +504,7 @@ describe('conversion order', () => {
 	});
 
 	test('any other action sends the chip past the emptied slot', () => {
-		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: 'AS', suit: 'spades', name: 'BURNDAYRAZ', text: '' }];
+		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: 'AS', suit: 'spades', name: 'BYSSEPS', text: '' }];
 		const state = makeTomb({ columns: [['5D'], ['4H']], cells: ['AS', '3S'], draft });
 		const home = attackWith(state, cell(0))!;
 		expect(chipBoundary(home)).toBe(1);
@@ -560,7 +560,7 @@ describe('the wound turn', () => {
 describe('nullify and burglarize', () => {
 	const draft: DraftCard[] = [
 		{ cell: 0, role: 'consumable', id: 'TC', suit: 'clubs', name: 'Potion', text: '' },
-		{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BURNDAYRAZ', text: '' },
+		{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BYSSEPS', text: '' },
 	];
 	const board = (overrides: Partial<Setup> = {}) =>
 		makeTomb({
@@ -592,7 +592,7 @@ describe('nullify and burglarize', () => {
 	});
 
 	test('a kill that would spend the last heart is refused', () => {
-		// one heart left, and the Mana Wraith wants its glyph burned on top of its three damage
+		// one heart left, and the Mana Wraith wants its glyph drained on top of its three damage
 		const state = board({ wounded: [1, 2, 3] });
 		expect(currentLevel(state)).toBe(1);
 		expect(hp(state)).toBe(1);
@@ -606,7 +606,7 @@ describe('nullify and burglarize', () => {
 		expect(attackWith(state, cascade(0, 0))).toBe(null);
 	});
 
-	test('an already spent Glyph is still burned', () => {
+	test('an already spent Glyph is still drained', () => {
 		const state = board({ exhausted: [1], columns: [['3D']], foundations: ['2D'] });
 		const next = attackWith(state, cascade(0, 0))!;
 
@@ -622,7 +622,7 @@ describe('nullify and burglarize', () => {
 		});
 		expect(hp(state)).toBe(2);
 
-		// three damage plus the burned glyph
+		// three damage plus the drained glyph
 		const preview = attackPreview(state, cascade(0, 0));
 		expect(preview.legal).toBe(false);
 		expect(preview.reason).toContain('needs 4 wounds');
@@ -664,7 +664,7 @@ describe('nullify and burglarize', () => {
 		expect(hp(next)).toBe(before);
 	});
 
-	test('parking a Mana Wraith in a free cell burns the Glyph too', () => {
+	test('parking a Mana Wraith in a free cell drains the Glyph too', () => {
 		const state = board({ columns: [['4D']], foundations: ['3D'], boss: 'KD' });
 		const next = tombMove(state, cascade(0, 0), cell(4))!;
 
@@ -685,7 +685,7 @@ describe('nullify and burglarize', () => {
 		const state = makeTomb({
 			columns: [['4C']],
 			cells: [null, 'TS', 'KD', 'QD'],
-			draft: [{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BURNDAYRAZ', text: '' }],
+			draft: [{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BYSSEPS', text: '' }],
 			boss: 'KS',
 		});
 		const feeding = {
@@ -699,9 +699,9 @@ describe('nullify and burglarize', () => {
 		expect(next.wounded[0]).toBe(0);
 	});
 
-	test('a level up lifts the burn the same kill dealt, so the glyph ends ready', () => {
+	test('a level up lifts the drain the same kill dealt, so the glyph ends ready', () => {
 		// The third suit reaching three is the level up; the diamonds three is a Mana Wraith, so one kill
-		// both burns the glyph and levels the delver up. The power resolves first and the level up
+		// both drains the glyph and levels the delver up. The power resolves first and the level up
 		// after it, the way a level up in DD clears the ailment that was just laid on you.
 		const state = board({
 			columns: [['3D']],
@@ -714,13 +714,13 @@ describe('nullify and burglarize', () => {
 
 		const next = attackWith(state, cascade(0, 0))!;
 		expect(currentLevel(next)).toBe(4);
-		// the burn landed, then the level up mended and refreshed it
+		// the drain landed, then the level up mended and refreshed it
 		expect(next.exhausted[1]).toBe(false);
 		expect(next.wounded[1]).toBe(0);
 		expect(abilityUsable(next, 1)).toBe(true);
 
 		// the same kill without the level up leaves the glyph exactly as the Mana Wraith left it, so the
-		// burn is really what the level up lifted, not something it never happened to take
+		// the drain is really what the level up lifted, not something it never happened to take
 		const noLevel = board({
 			columns: [['3D']],
 			cells: ['TC', 'TS', 'KS', 'QS'],
@@ -729,12 +729,12 @@ describe('nullify and burglarize', () => {
 			boss: 'KD',
 		});
 		expect(currentLevel(noLevel)).toBe(3);
-		const burned = attackWith(noLevel, cascade(0, 0))!;
-		expect(currentLevel(burned)).toBe(3);
-		expect(burned.exhausted[1]).toBe(true);
+		const drained = attackWith(noLevel, cascade(0, 0))!;
+		expect(currentLevel(drained)).toBe(3);
+		expect(drained.exhausted[1]).toBe(true);
 	});
 
-	test('a burned glyph a level up does not mend stays locked, so it cannot be cast', () => {
+	test('a drained glyph a level up does not mend stays locked, so it cannot be cast', () => {
 		// The track already has a wound to the left, so the level up's one heal leaves the glyph
 		// face-down: the exhaustion is gone, but the ability is still not there to use.
 		const state = board({
@@ -858,7 +858,7 @@ describe('nullify and burglarize', () => {
 	test('an armed Remedy covers a burglary, so the item keeps its slot', () => {
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'consumable', id: 'TC', suit: 'clubs', name: 'Remedy', text: '' },
-			{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BURNDAYRAZ', text: '' },
+			{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BYSSEPS', text: '' },
 		];
 		const state = makeTomb({
 			columns: [['5S']],
@@ -877,7 +877,7 @@ describe('nullify and burglarize', () => {
 		expect(next.armed).toEqual([]);
 	});
 
-	test('a converted glyph is not there to burn, so the kill costs only its damage', () => {
+	test('a burned-away glyph is not there to drain, so the kill costs only its damage', () => {
 		const state = board({ draft: [] });
 		const preview = attackPreview(state, cascade(0, 0));
 		expect(preview.damage).toBe(3);
@@ -1263,7 +1263,7 @@ describe('the bysseps glyph', () => {
 describe('the remedy', () => {
 	const draft: DraftCard[] = [
 		{ cell: 0, role: 'consumable', id: 'TD', suit: 'diamonds', name: 'Remedy', text: '' },
-		{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BURNDAYRAZ', text: '' },
+		{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BYSSEPS', text: '' },
 	];
 	const board = (overrides: Partial<Setup> = {}) =>
 		makeTomb({
@@ -1296,7 +1296,7 @@ describe('the remedy', () => {
 	test('while it is armed, a boss-suit kill ignores the power', () => {
 		// one heart has to be left standing, so this kill runs a rank below the deadly one
 		const kill = board({ columns: [['3D']], foundations: ['2D'], boss: 'KD' });
-		// without the remedy the Mana Wraith would burn the Glyph before the wounds land
+		// without the remedy the Mana Wraith would drain the Glyph before the wounds land
 		expect(attackPreview(kill, cascade(0, 0)).locks).toContain(1);
 
 		const armed = useAbility(kill, 0)!;
@@ -1313,7 +1313,7 @@ describe('the remedy', () => {
 	});
 
 	test('a minion parked in a free cell is covered too', () => {
-		// unarmed, the Mana Wraith burns the Glyph even when the card is only going to a cell
+		// unarmed, the Mana Wraith drains the Glyph even when the card is only going to a cell
 		const parking = board({ columns: [['4D']], boss: 'KD' });
 		const plain = tombMove(parking, cascade(0, 0), cell(4))!;
 		expect(plain.wounded[1]).toBe(1);
@@ -1355,7 +1355,7 @@ describe('the remedy', () => {
 
 describe('the potion and the elixir', () => {
 	const draft: DraftCard[] = [
-		{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'BURNDAYRAZ', text: '' },
+		{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'BYSSEPS', text: '' },
 		{ cell: 1, role: 'consumable', id: '5H', suit: 'hearts', name: 'Potion', text: '' },
 	];
 	const board = (overrides: Partial<Setup> = {}) =>
@@ -1380,7 +1380,7 @@ describe('the potion and the elixir', () => {
 
 	test('the elixir heals the glyph and un-exhausts it', () => {
 		const elixir: DraftCard[] = [
-			{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'BURNDAYRAZ', text: '' },
+			{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'BYSSEPS', text: '' },
 			{ cell: 1, role: 'consumable', id: '5C', suit: 'clubs', name: 'Elixir', text: '' },
 		];
 		const state = makeTomb({ columns: [['4C']], cells: ['2S', '5C'], draft: elixir, wounded: [0], exhausted: [0] });
@@ -1819,7 +1819,7 @@ describe('tombcrawl progression rules', () => {
 	});
 
 	test('a drafted card does not open a rank while the pile is still short of it', () => {
-		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: '3S', suit: 'spades', name: 'BURNDAYRAZ', text: '' }];
+		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: '3S', suit: 'spades', name: 'BYSSEPS', text: '' }];
 		const state = makeTomb({
 			columns: [['4S']],
 			cells: ['3S', 'KD', 'QD', '2C', '3C', '4C', '5C'],
@@ -1955,103 +1955,6 @@ describe('tombcrawl progression rules', () => {
 		test('nothing to mend reads out nothing', () => {
 			const state = makeTomb({ columns: [['3D', '2C']], hidden: ['2C'] });
 			expect(healPreview(state, cascade(0, 1))).toEqual([]);
-		});
-	});
-
-	describe('BURNDAYRAZ through any cover', () => {
-		const glyph: DraftCard[] = [{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'BURNDAYRAZ', text: '' }];
-
-		test('reaches a card with exactly one card stacked on it', () => {
-			const state = makeTomb({ columns: [['4H', '9C']], cells: ['2S', '5D', '6C', '7D'], draft: glyph, foundations: ['3H'] });
-			expect(canSendHome(state, cascade(0, 0)).legal).toBe(false);
-			expect(attackPreview(state, cascade(0, 0)).legal).toBe(false);
-
-			const primed = useAbility(state, 0)!;
-			expect(attackPreview(primed, cascade(0, 0))).toMatchObject({ legal: true, reason: '' });
-
-			const home = armedClick(primed, cascade(0, 0))!;
-			expect(home.game.cards.find((card) => shorthandCard(card) === '4H')!.location.fixture).toBe('foundation');
-		});
-
-		test('reaches a card under any number of covers', () => {
-			const state = makeTomb({
-				columns: [['4H', '9C', '8D', 'JS', 'KC']],
-				cells: ['2S', '5D', '6C', '7D'],
-				draft: glyph,
-				foundations: ['3H'],
-			});
-			expect(attackPreview(state, cascade(0, 0)).legal).toBe(false);
-
-			const primed = useAbility(state, 0)!;
-			expect(attackPreview(primed, cascade(0, 0))).toMatchObject({ legal: true, reason: '' });
-
-			const home = armedClick(primed, cascade(0, 0))!;
-			expect(home.game.cards.find((card) => shorthandCard(card) === '4H')!.location.fixture).toBe('foundation');
-		});
-
-		test('the gap a burn leaves closes up behind it', () => {
-			const state = makeTomb({
-				columns: [['4H', '9C', '8D', 'JS', 'KC']],
-				cells: ['2S', '5D', '6C', '7D'],
-				draft: glyph,
-				foundations: ['3H'],
-			});
-			const primed = useAbility(state, 0)!;
-			const home = armedClick(primed, cascade(0, 0))!;
-
-			const column = home.game.tableau[0];
-			// nothing is left behind where the card stood
-			expect(column.length).toBe(4);
-			expect(column.every(Boolean)).toBe(true);
-			// the run above the gap keeps its order and steps down one place
-			expect(column.map((card) => shorthandCard(card))).toEqual(['9C', '8D', 'JS', 'KC']);
-			expect(column.map((card) => card.location.data[1])).toEqual([0, 1, 2, 3]);
-		});
-
-		test('a drop onto a foundation spends the spell on the card in hand', () => {
-			const state = makeTomb({
-				columns: [['4H', '9C', '8D', 'JS', 'KC']],
-				cells: ['2S', '5D', '6C', '7D'],
-				draft: glyph,
-				// the three sits on the hearts grave, the pile the four's own pip names
-				foundations: [null, null, '3H'],
-			});
-			const primed = useAbility(state, 0)!;
-			// the grabbed card is the buried one, and the drop lands on a pile
-			const home = armedDrop(primed, cascade(0, 0), { fixture: 'foundation', data: [2] })!;
-
-			expect(home.armed).toEqual([]);
-			const burned = home.game.cards.find((card) => shorthandCard(card) === '4H')!;
-			expect(burned.location).toEqual({ fixture: 'foundation', data: [2] });
-			// the column it came from closes up behind it
-			expect(home.game.tableau[0].every(Boolean)).toBe(true);
-			expect(home.game.tableau[0].length).toBe(4);
-		});
-
-		test('still has to see the card: fog is not a target', () => {
-			const state = makeTomb({
-				columns: [['4H', '9C']],
-				cells: ['2S', '5D', '6C'],
-				draft: glyph,
-				foundations: ['3H'],
-				hidden: ['4H'],
-			});
-			const primed = useAbility(state, 0)!;
-			expect(attackPreview(primed, cascade(0, 0)).legal).toBe(false);
-			expect(armedClick(primed, cascade(0, 0))).toBe(null);
-		});
-
-				test('a Fighter can skip the missing ace and still reach through the cover', () => {
-			const party: DraftCard[] = [
-				{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'BURNDAYRAZ', text: '' },
-				{ cell: 1, role: 'class', id: 'KS', suit: 'spades', name: 'Fighter', text: '' },
-			];
-			const state = makeTomb({ columns: [['2H', '6S']], cells: ['2S', 'KS', '5D'], draft: party });
-			const primed = useAbility(state, 0)!;
-
-			expect(attackPreview(primed, cascade(0, 0))).toMatchObject({ legal: true });
-			const home = armedClick(primed, cascade(0, 0))!;
-			expect(home.game.cards.find((card) => shorthandCard(card) === '2H')!.location.fixture).toBe('foundation');
 		});
 	});
 
@@ -2397,7 +2300,7 @@ describe('tombcrawl progression rules', () => {
 });
 
 describe('tombcrawl wounds and exhaustion', () => {
-	const glyph: DraftCard[] = [{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'BURNDAYRAZ', text: '' }];
+	const glyph: DraftCard[] = [{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'BYSSEPS', text: '' }];
 
 	test('a wound is damage: it costs HP and locks the cell', () => {
 		const state = makeTomb({ columns: [['3S']], cells: ['2S'], draft: glyph, wounded: [0] });
@@ -2422,7 +2325,7 @@ describe('tombcrawl wounds and exhaustion', () => {
 	});
 
 	test('a spent card still counts as HP until it is wounded', () => {
-		const spent: DraftCard[] = [{ cell: 1, role: 'glyph', id: '3S', suit: 'spades', name: 'BURNDAYRAZ', text: '' }];
+		const spent: DraftCard[] = [{ cell: 1, role: 'glyph', id: '3S', suit: 'spades', name: 'BYSSEPS', text: '' }];
 		const state = makeTomb({
 			columns: [['2S']],
 			// the spent glyph is the rightmost card, so the first wound lands on it
@@ -2710,7 +2613,7 @@ describe('tombcrawl item refresh', () => {
 	// The refill window the explicit conversion retired: switched back on here, it still works as described.
 	beforeEach(() => Object.assign(CLAUSES, LEGACY_CLAUSES));
 
-	const glyph: DraftCard[] = [{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'BURNDAYRAZ', text: '' }];
+	const glyph: DraftCard[] = [{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'BYSSEPS', text: '' }];
 	// The ace home lets the card beside the chip go home, which is the exit that restocks its slot.
 	// Four cards on the track, so the single point that kill costs lands on the right edge and leaves
 	// the card the test wants to feed still face up.
@@ -2777,7 +2680,7 @@ describe('tombcrawl item refresh', () => {
 	test('any other action misses the chance for good', () => {
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'consumable', id: '5C', suit: 'clubs', name: 'Elixir', text: '' },
-			{ cell: 1, role: 'glyph', id: '2S', suit: 'spades', name: 'BURNDAYRAZ', text: '' },
+			{ cell: 1, role: 'glyph', id: '2S', suit: 'spades', name: 'BYSSEPS', text: '' },
 		];
 		// the glyph sits beside the chip, so it is the one that may go home and open its slot
 		const played = attackWith(base(draft, ['5C', '2S', '5S', '6S']), cell(1))!;
@@ -2872,7 +2775,7 @@ describe('tombcrawl item refresh', () => {
 	test('without a Thief, an item played into the crypt converts the slot instead', () => {
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'class', id: '4C', suit: 'clubs', name: 'Fighter', text: '' },
-			{ cell: 1, role: 'glyph', id: '5S', suit: 'spades', name: 'BURNDAYRAZ', text: '' },
+			{ cell: 1, role: 'glyph', id: '5S', suit: 'spades', name: 'BYSSEPS', text: '' },
 		];
 		const state = makeTomb({ columns: [['6D']], cells: ['4C', '5S', '3H', '9D'], foundations: ['4D'], draft });
 		const played = tombMove(state, cell(1), cascade(0))!;
@@ -3029,7 +2932,7 @@ describe('nullify on the slot', () => {
 			draft,
 			boss: 'KD',
 		});
-	const glyph: DraftCard = { cell: 2, role: 'glyph', id: 'TS', suit: 'spades', name: 'BURNDAYRAZ', text: '' };
+	const glyph: DraftCard = { cell: 2, role: 'glyph', id: 'TS', suit: 'spades', name: 'BYSSEPS', text: '' };
 	const shipped = CLAUSES.wraithSlot;
 	afterEach(() => {
 		CLAUSES.wraithSlot = shipped;
@@ -3449,7 +3352,7 @@ describe('the hazard preview', () => {
 		// the nearest aspect is the one at stake, whatever the chip has already spent
 		const glyph: DraftCard[] = [
 			{ cell: 0, role: 'class', id: 'TD', suit: 'diamonds', name: 'Wizard', text: '' },
-			{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BURNDAYRAZ', text: '' },
+			{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BYSSEPS', text: '' },
 		];
 		const later = makeTomb({ columns: [['5S']], cells: ['TD', 'TS', null], boss: 'KS', draft: glyph });
 		expect(burglarizeTarget(later)?.id).toBe('TS');
@@ -3514,7 +3417,7 @@ describe('the hazard preview', () => {
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'kin', id: '2C', suit: 'clubs', name: 'Orc', text: '' },
 			{ cell: 1, role: 'class', id: '3C', suit: 'clubs', name: 'Wizard', text: '' },
-			{ cell: 2, role: 'glyph', id: '4C', suit: 'clubs', name: 'BURNDAYRAZ', text: '' },
+			{ cell: 2, role: 'glyph', id: '4C', suit: 'clubs', name: 'BYSSEPS', text: '' },
 		];
 		const state = makeTomb({ columns: [['5C']], cells: ['2C', '3C', '4C'], boss: 'KC', draft });
 		// one hazard, one card: the kin answers for it, and the class is only next
@@ -3528,7 +3431,7 @@ describe('the hazard preview', () => {
 	test('an armed Remedy silences the warning, since the blow would not set the power off', () => {
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'consumable', id: 'TH', suit: 'hearts', name: 'Remedy', text: '' },
-			{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BURNDAYRAZ', text: '' },
+			{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BYSSEPS', text: '' },
 		];
 		const state = makeTomb({ columns: [['2C', '3C'], ['4H']], cells: ['TH', null], hidden: ['3C'], boss: 'KH', draft });
 		expect(afflictionTargets(state, cardIn(state, '4H'))).toEqual(['TH']);

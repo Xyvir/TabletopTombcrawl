@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1000001-1005000, hybrid, 18,985 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home 2C -> clubs foundation",
 		"park 9H col 6 -> cell 5",
 		"dig KH col 6 row 5",
@@ -96,7 +96,7 @@
 		"home 7C -> clubs foundation",
 		"home 6H -> hearts foundation",
 		"dig KS col 2 row 1",
-		"convert CYDSTEPP (cell 4)",
+		"burn CYDSTEPP (cell 4)",
 		"home 3H -> hearts foundation",
 		"move QD cell 7 -> col 2",
 		"move JC cell 5 -> col 2",

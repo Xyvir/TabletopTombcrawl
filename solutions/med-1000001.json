@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1000001-1005000, hybrid, 2,447 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"park 7C col 3 -> cell 5",
 		"dig 3C col 3 row 5",
 		"move 3C col 3 -> col 6",
@@ -38,7 +38,7 @@
 		"dig 6H col 4 row 5",
 		"move 6H col 4 -> col 2",
 		"move 2H col 4 -> col 6",
-		"convert Elixir (cell 4)",
+		"burn Elixir (cell 4)",
 		"move 4C cell 4 -> col 7",
 		"home 2H -> hearts foundation",
 		"move 3D cell 7 -> col 7",

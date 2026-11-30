@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1010001-1015000, hybrid, 35,989 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home 2C -> clubs foundation",
 		"move 4S col 4 -> col 6",
 		"dig AS col 4 row 5",
@@ -114,8 +114,8 @@
 		"park QC col 1 -> cell 5",
 		"home 8C -> clubs foundation",
 		"dig KC col 1 row 1",
-		"convert Remedy (cell 4)",
-		"convert CYDSTEPP (cell 3)",
+		"burn Remedy (cell 4)",
+		"burn CYDSTEPP (cell 3)",
 		"home QC -> clubs foundation",
 		"home KC -> clubs foundation",
 		"home QH -> hearts foundation",
@@ -125,9 +125,9 @@
 		"home 7H -> hearts foundation",
 		"home 2D -> diamonds foundation",
 		"home QS -> spades foundation",
-		"convert Fighter (cell 2)",
+		"burn Fighter (cell 2)",
 		"home 8S -> spades foundation",
-		"convert Orc (cell 1)",
+		"burn Orc (cell 1)",
 		"home AC -> clubs foundation"
 	],
 	"actions": [

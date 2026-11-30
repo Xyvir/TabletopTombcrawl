@@ -14,7 +14,7 @@
 	"source": "solver",
 	"note": "scan 1022501-1025000, plan, 1,942 states",
 	"lines": [
-		"convert locked pocket (cell 5)",
+		"burn locked pocket (cell 5)",
 		"home AH -> hearts foundation",
 		"home AC -> clubs foundation",
 		"home 2H -> hearts foundation",
@@ -39,7 +39,7 @@
 		"dig QH col 4 row 1",
 		"dig 3S col 8 row 3",
 		"dig 7H col 6 row 5",
-		"convert PISORF (cell 4)",
+		"burn PISORF (cell 4)",
 		"move 6C cell 4 -> col 3",
 		"move 5H cell 6 -> col 3",
 		"move 4D 3C col 1 -> col 5",
