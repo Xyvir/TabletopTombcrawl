@@ -81,7 +81,7 @@ export type SolverAction =
 	 */
 	| { kind: 'pisorf'; cell: number; from: CardLocation; to: number }
 	| { kind: 'weytwut'; cell: number; a: CardLocation; b: CardLocation }
-	/** Purity aims at a hallway rather than a card, so its arm and its aim are one action too. */
+	/** Miasma aims at a hallway rather than a card, so its arm and its aim are one action too. */
 	| { kind: 'purity'; cell: number; column: number }
 	/** The Hero Chip, clicked: one hero aspect spent for one wound. */
 	| { kind: 'convert' }
@@ -277,7 +277,7 @@ export function generateMoves(state: TombState): SolverMove[] {
 	}
 
 	/*
-	 * Casting. BYSSEPS, CYDSTEPP, BURNDAYRAZ, a Remedy or a Purity arm and then wait for the move that
+	 * Casting. BYSSEPS, CYDSTEPP, BURNDAYRAZ, a Remedy or a Miasma arm and then wait for the move that
 	 * spends them, so arming is a move of its own. PISORF and WEYTWUT are aimed at what they act on with
 	 * a second click, and the rules refuse a plain move while they are armed, so their arm and their aim
 	 * are generated as one action; an Elixir mends the glyph and has no target at all.
@@ -327,8 +327,8 @@ export function generateMoves(state: TombState): SolverMove[] {
 			}
 			continue;
 		}
-		if (entry.name === 'Purity') {
-			// Purity names a hallway, so arming it and aiming it are one action, one per column.
+		if (entry.name === 'Miasma' || entry.name === 'Purity') {
+			// Miasma names a hallway, so arming it and aiming it are one action, one per column.
 			for (let col = 0; col < state.game.tableau.length; col++) {
 				const action = { kind: 'purity' as const, cell: slot, column: col };
 				add(action, `${armLabel(entry.name, slot)} · ${where(column(col, 0))}`, applyAction(state, action));
@@ -603,6 +603,7 @@ function itemWorth(name: string, missing: number): number {
 		case 'Potion':
 			return missing;
 		case 'Remedy':
+		case 'Miasma':
 		case 'Purity':
 			return 1;
 		default:
@@ -1964,7 +1965,7 @@ export function solvePlanned(options: SolveOptions = {}): SolveResult {
  * fog when the tomb runs dry. Each phase is fenced into its own kind of work, so a sorting phase can
  * never spend the facedown cards a heal phase banks on: digs happen only as heals (one a cycle, while
  * the track is hurt, never to spend a full bank up front), and arrangement is all tableau moves, parks
- * and spell lifts. A Purity refog is the midgame bank the plan gradient cannot see — burying a hallway's
+ * and spell lifts. A Miasma refog is the midgame bank the plan gradient cannot see — burying a hallway's
  * mouth to re-dig it prints hearts — so the heal phases fence in the refog with the redigs, and the
  * score never has to learn to love fog. Three cycles with no new home or level mean the tomb is stuck,
  * and the driver stops rather than banking the same hallway forever.
@@ -2052,7 +2053,7 @@ export function solveModes(options: SolveOptions = {}): SolveResult {
 			const open = generateMoves(state).filter((move) => move.action.kind === 'dig');
 			if (open.length) take(bestOf(open));
 		}
-		// Still hurt with no dig left is what the Purity is for: refog a worked hallway and re-dig it.
+		// Still hurt with no dig left is what the Miasma is for: refog a worked hallway and re-dig it.
 		// The search picks the hallway, and a plain dig wins the race wherever fog is left.
 		if (!isWon(state) && hp(state) < maxHp(state) && !generateMoves(state).some((move) => move.action.kind === 'dig')) {
 			const startHp = hp(state);

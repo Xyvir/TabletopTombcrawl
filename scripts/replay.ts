@@ -126,11 +126,11 @@ export function step(state: TombState, text: string): TombState | null {
 		return revealFaceDown(state, at);
 	}
 
-	// drop  Purity (cell 4) -> col 2 — a Purity cast names the hallway it refogs, while a bare drop
+	// drop  Miasma (cell 4) -> col 2 — a Miasma cast names the hallway it refogs, while a bare drop
 	// puts the spell away unspent
 	if ((m = /^drop (\w+) \(cell (\d+)\) -> col (\d+)$/.exec(text))) {
 		const cast = state.armed.find((arm) => arm.kind === 'purity');
-		if (!cast || cast.cell !== Number(m[2]) - 1) throw new Error(`no Purity armed in cell ${m[2]}`);
+		if (!cast || cast.cell !== Number(m[2]) - 1) throw new Error(`no Miasma armed in cell ${m[2]}`);
 		return armedClick(state, column(Number(m[3]) - 1));
 	}
 	// convert Remedy (cell 4) — the Hero Chip, clicked: the hero aspect beside it is spent for one wound.

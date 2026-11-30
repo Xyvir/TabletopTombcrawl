@@ -626,7 +626,7 @@ if (mode === 'merge') {
 		}
 	}
 	// A row's party is a reading of the deal, so an ability that has been replaced or renamed would
-	// otherwise keep the name it had when the row was found — a shard written before Revive became Purity
+	// otherwise keep the name it had when the row was found — a shard written before Revive became Miasma
 	// still says Revive. The label and the boss are refreshed from the seed as it deals today, and a seed
 	// whose deal no longer answers to the row's key is dropped rather than shown on the wrong square.
 	const refreshed = new Map<string, Entry>();

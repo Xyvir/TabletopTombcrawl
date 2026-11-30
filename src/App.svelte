@@ -47,6 +47,8 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		ROLE_LABEL,
 		ROLE_WORD,
 				abilityFor,
+		displayCodeForLoadout,
+		suitLoadoutForDisplayCode,
 		abilityUsable,
 		pickpocketUsable,
 		afflictionFired,
@@ -175,7 +177,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	const FOUNDATION_FLIGHT_MS = 250;
 	/** A card coming out of the fog squashes, shows its face, then opens back out. */
 	const FLIP_MS = 210;
-	/** Purity turns the mouth of a hallway over, so each card waits this long for the one before it. */
+	/** Miasma turns the mouth of a hallway over, so each card waits this long for the one before it. */
 	const TURN_STAGGER_MS = 70;
 	/**
 	 * A restart puts the fog back on cards that were dug out, and they turn over in the air on the way home.
@@ -535,17 +537,17 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	let codeInputEl = $state<HTMLInputElement | null>(null);
 
 	function openCodeEdit() {
-		codeDraft = inspectedKey.toUpperCase();
+		codeDraft = displayCodeForLoadout(inspectedKey);
 		codeEditing = true;
 		void tick().then(() => codeInputEl?.select());
 	}
 
 	function confirmCodeEdit(start: boolean) {
-		const clean = codeDraft.toLowerCase().replace(/[^hcds]/g, '').slice(0, 4);
-		if (clean.length === 4) hovered = clean;
+		const clean = codeDraft.replace(/[^A-Za-z]/g, '').slice(0, 4);
+		const key = suitLoadoutForDisplayCode(clean) ?? '';
+		if (key) hovered = key;
 		codeEditing = false;
-		if (start && clean.length === 4) {
-			const key = clean;
+		if (start && key) {
 		const entry = entriesByLayout.get(key);
 		if (entry) startLayout(entry);
 		else if (placeholderFor(key)) startPlaceholder(key);
@@ -608,6 +610,36 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		const status = layoutStatus(key);
 		return status === 'placeholder' ? 'seed only, no win yet' : status;
 	}
+
+	/** A puzzle's tomb suit, read off its note (`diamonds tomb`) or the board when the suit is hidden. */
+	function puzzleSuit(puzzle: Puzzle): string {
+		const noted = /([a-z]+) tomb/.exec(puzzle.note)?.[1];
+		if (noted && noted !== 'suit still hidden') return noted;
+		const board = decodeBoard(puzzle.layout);
+		return board?.bossSuit ?? 'unknown';
+	}
+
+	/** A puzzle's party as the aspect code the trellis shows, e.g. `OFbe`. */
+	function puzzleCode(puzzle: Puzzle): string {
+		const board = decodeBoard(puzzle.layout);
+		return board ? displayCodeForLoadout(loadoutOf(board)) : '';
+	}
+
+	/** King-cut puzzles grouped by dungeon, Barrow first, unknown suits last. */
+	const puzzlesByTomb = $derived.by(() => {
+		const order = ['spades', 'hearts', 'clubs', 'diamonds', 'unknown'];
+		const groups = new Map<string, Puzzle[]>();
+		for (const puzzle of PUZZLES) {
+		const suit = puzzleSuit(puzzle);
+		const list = groups.get(suit) ?? [];
+		list.push(puzzle);
+		groups.set(suit, list);
+		}
+		for (const list of groups.values()) list.sort((a, b) => a.id.localeCompare(b.id));
+		return [...groups.entries()].sort(
+			(a, b) => order.indexOf(a[0]) - order.indexOf(b[0])
+		);
+	});
 
 	function openLayout() {
 		codeEditing = false;
@@ -3714,7 +3746,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					<div class="puzzles-body" role="tabpanel" tabindex="0" aria-label="Puzzles">
 						<p class="puzzles-intro">
 							Fixed layouts rather than deals. A puzzle opens straight onto the board it names — an
-							endgame to study with no crawl in front of it — and every layout is a boardstring. {PUZZLES.length} are pinned, each deal's queen and king cuts together.
+							endgame to study with no crawl in front of it — and every layout is a boardstring. {PUZZLES.length} are pinned, one king-cut board a deal, grouped by dungeon.
 						</p>
 						{#if PUZZLES.length}
 							<table class="puzzle-table">
@@ -3726,11 +3758,13 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 									</tr>
 								</thead>
 								<tbody>
-									{#each PUZZLES as puzzle (puzzle.id)}
+									{#each puzzlesByTomb as [suit, list] (suit)}
+										<tr class="ptomb"><th colspan="3" scope="colgroup">{suit === 'unknown' ? 'Dungeon (?)' : (TOMBS as Record<string, string>)[suit]}</th></tr>
+										{#each list as puzzle (puzzle.id)}
 										{@const mark = puzzleMarks.get(puzzle.id)}
 										<tr>
 											<th scope="row">
-												<span class="pname">{puzzle.name}</span>
+												<span class="pname">{puzzle.name} <span class="pcode">{puzzleCode(puzzle)}</span></span>
 												<span class="pnote">{puzzle.note}</span>
 												{#if mark}
 													<span class="presult">you: cleared in {mark.time}</span>
@@ -3742,7 +3776,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 											</td>
 										</tr>
 									{/each}
-								</tbody>
+								{/each}
+							</tbody>
 							</table>
 						{:else}
 							<p class="puzzle-empty">
@@ -3826,14 +3861,14 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 											if (!codeEditing) hovered = key;
 										}}
 												onclick={() => (entry ? startLayout(entry) : startPlaceholder(key))}
-																									title={`kin ${kin} · class ${cls} · glyph ${glyph} · flask ${item}: ${
+																																					title={`${displayCodeForLoadout(key)} — ${abilityFor('kin', kin).name} · ${abilityFor('class', cls).name} · ${abilityFor('glyph', glyph).name} · ${abilityFor(cls === 'clubs' ? 'glyph' : 'consumable', item).name}: ${
 															entry
 																? `seed ${entry.seed}, boss slain in ${entry.moves} moves${entry.at ? `, found ${entry.at.slice(0, 10)}` : ''}`
 																: filler
 																																			? `seed ${filler.seed}${filler.score === null ? '' : `, ${filler.score}/500 reached`} — no win yet`
 																	: 'no seed found yet'
 														}`}
-													aria-label={`${key} ${statusWord(key)}`}
+												aria-label={`${displayCodeForLoadout(key)} ${statusWord(key)}`}
 											></button>
 										{/each}
 									{/each}
@@ -3872,9 +3907,10 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 									autocomplete="off"
 									spellcheck={false}
 									oninput={() => {
-										const clean = codeDraft.toLowerCase().replace(/[^hcds]/g, '').slice(0, 4);
-										codeDraft = clean.toUpperCase();
-										if (clean.length === 4) hovered = clean;
+										const clean = codeDraft.replace(/[^A-Za-z]/g, '').slice(0, 4);
+										codeDraft = clean;
+										const key = suitLoadoutForDisplayCode(clean);
+										if (key) hovered = key;
 									}}
 									onkeydown={(event) => {
 										event.stopPropagation();
@@ -3888,7 +3924,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 								<h3
 									title="Double-click to type a loadout code"
 									ondblclick={openCodeEdit}
-								>{inspectedKey.toUpperCase()}</h3>
+								>{displayCodeForLoadout(inspectedKey)}</h3>
 							{/if}
 							<ul>
 								{#each ROLE_ORDER as role (role)}

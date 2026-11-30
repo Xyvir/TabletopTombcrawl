@@ -1696,7 +1696,7 @@ body:has(.card.dragging) .cells.tomb .chip {
 }
 
 /*
- * Purity turns the mouth of a hallway over, card by card. The delay rides a custom property so the wrapper
+   * Miasma turns the mouth of a hallway over, card by card. The delay rides a custom property so the wrapper
  * and the back image start together. Only the back keeps its backwards fill — invisible while its
  * turn waits — while the wrapper fills forwards alone: a card still waiting must sit upright with
  * its face showing, not lean early into a turn it has not begun.

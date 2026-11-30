@@ -17,7 +17,7 @@ The tabletop rules stay loose where loose is what a player can remember, and the
 the desktop game un-fiddly. That is a deliberate split, not a drift: the two are the same game, and the concession
 is only ever in *who makes a choice the rules leave open*.
 
-- **Purity** may fog any three cards at a table. The app fogs the bottom three of one hallway, because a scatter
+- **Miasma** may fog any three cards at a table. The app fogs the bottom three of one hallway, because a scatter
   across hallways is three aims for a card the player rarely wants.
 - **A wound in a two-card PISORF pocket** may be put on either card at a table. The app always turns the bottom
   card first, which is the choice a player would reach for anyway: the top card is the only one that can be
@@ -543,7 +543,7 @@ thatching, and the transcript prints `convert locked pocket (cell N)`.
 ### Double-arming (adopted 2026-11-28)
 
 Two abilities can be armed at once — one per slot, at most one of them an aiming spell. A Remedy
-cover waits while a PISORF, WEYTWUT, BURNDAYRAZ, CYDSTEPP, Purity or Pickpocket aim is taken up, so a
+cover waits while a PISORF, WEYTWUT, BURNDAYRAZ, CYDSTEPP, Miasma or Pickpocket aim is taken up, so a
 parked pair (or a moved king) pays no hazard; and BYSSEPS carries while CYDSTEPP buries, so an
 overfull run can be laid on the fog. The cover spends on the action it covers and the carry spends on
 the move, each leaving the other's exhaustion alone. `armed` is a list, and `abilityUsable` refuses a
@@ -642,7 +642,7 @@ boss, holding one heart. Park-and-kill loops do not rescue it, because the park 
 Measured over custom boards (`corpus/state-probe.ts`, gitignored — one card per column, everything else home):
 
 - **kings only, no potion, shipped track:** no clear. The search finds none in 200k states, and it cannot: four
-  are owed and the endgame has no heal at all (the Elixir mends its glyph for one, the Purity has no fog).
+  are owed and the endgame has no heal at all (the Elixir mends its glyph for one, the Miasma has no fog).
 - **kings only with a Potion:** still none, off by exactly one. The flask is the rightmost party card, so it can
   only bank the wounds that land in the pockets to its right — three — and it locks the moment a wound reaches it.
 - **clubs (Petrify), diamonds (Mana Burn), spades (Mug):** no better. Petrify and the Burn add hearts to the

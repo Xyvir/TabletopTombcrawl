@@ -257,12 +257,12 @@ const GLYPHS: Record<Suit, Ability> = {
 	},
 };
 
-/** Purity buries the mouth of a hallway rather than the whole lane: three heals, not a hallway's bank. */
-const PURITY_REFOG_CARDS = 3;
+/** Miasma buries the mouth of a hallway rather than the whole lane: three heals, not a hallway's bank. */
+export const MIASMA_REFOG_CARDS = 3;
 
 const CONSUMABLES: Record<Suit, Ability> = {
 	spades: {
-		name: 'Purity',
+		name: 'Miasma',
 		text: 'Arm, then turn the three bottommost unfogged cards of a hallway to fog. Fog already there does not count against the three, and the boss is not a card the spell can touch.',
 	},
 	hearts: {
@@ -293,6 +293,57 @@ export function abilityFor(role: DraftRole, suit: Suit): Ability {
 
 /** The four roles in draw order: the party's cells, left to right. */
 export const ROLES_BY_DRAW_ORDER: DraftRole[] = ['kin', 'class', 'glyph', 'consumable'];
+
+/**
+ * Loadout codes name the aspect, not the suit: the first letter of the drafted ability, so every
+ * party reads distinctly. Kin and class read uppercase, glyph and item lowercase, e.g. `OFbe` for
+ * Orc Fighter BYSSEPS Elixir. Within a role the letter is unique, so matching is case-insensitive.
+ */
+const ASPECT_LETTER: Record<DraftRole, Record<Suit, string>> = {
+	kin: { hearts: 'H', clubs: 'O', diamonds: 'E', spades: 'D' },
+	class: { spades: 'F', hearts: 'P', clubs: 'W', diamonds: 'T' },
+	glyph: { spades: 'b', hearts: 'c', clubs: 'p', diamonds: 'w' },
+	consumable: { spades: 'm', hearts: 'p', clubs: 'e', diamonds: 'r' },
+};
+
+/** The aspect letter a role brings when its card is a given suit. */
+export function aspectLetterFor(role: DraftRole, suit: Suit): string {
+	return ASPECT_LETTER[role][suit];
+}
+
+/** The suit an aspect letter names in a role, case-insensitive so typed codes need no shift key. */
+export function suitForAspectLetter(role: DraftRole, letter: string): Suit | null {
+	const upper = letter.toUpperCase();
+	const table = ASPECT_LETTER[role];
+	for (const suit of Object.keys(table) as Suit[]) {
+		if (table[suit].toUpperCase() === upper) return suit;
+	}
+	return null;
+}
+
+/** A suit-key loadout like `cssc` read as the aspect code the trellis shows, e.g. `OFbe`. */
+export function displayCodeForLoadout(loadout: string): string {
+	const letters = [...loadout];
+	return letters
+		.map((letter, index) => {
+			const role = ROLES_BY_DRAW_ORDER[index];
+		if (!role) return letter;
+		const suits: Record<string, Suit> = { h: 'hearts', c: 'clubs', d: 'diamonds', s: 'spades' };
+		const suit = suits[letter.toLowerCase()];
+		return suit ? ASPECT_LETTER[role][suit] : letter;
+	})
+		.join('');
+}
+
+/** An aspect code like `OFbe` read back as the suit-key loadout the corpus uses, e.g. `cssc`. */
+export function suitLoadoutForDisplayCode(code: string): string | null {
+	const letters = [...code];
+	if (letters.length !== ROLES_BY_DRAW_ORDER.length) return null;
+	const suits = letters.map((letter, index) => suitForAspectLetter(ROLES_BY_DRAW_ORDER[index]!, letter));
+	if (suits.some((suit) => !suit)) return null;
+	const bySuit: Record<Suit, string> = { hearts: 'h', clubs: 'c', diamonds: 'd', spades: 's' };
+	return (suits as Suit[]).map((suit) => bySuit[suit]).join('');
+}
 
 export interface DraftCard {
 	/** Free cell index, 0-3 by draw order. */
@@ -854,6 +905,7 @@ export function kindForAbilityName(name: string): ArmedAbility['kind'] | null {
 		case 'Sack':
 		case 'BYSSEPS':
 			return 'sack';
+		case 'Miasma':
 		case 'Purity':
 			return 'purity';
 		case 'BURNDAYRAZ':
@@ -2546,6 +2598,7 @@ export function useAbility(state: TombState, cell: number): TombState | null {
 		case 'BYSSEPS':
 			next = cloneWith(next, { armed: [...next.armed, { kind: 'sack', cell }] });
 			break;
+		case 'Miasma':
 		case 'Purity':
 			next = cloneWith(next, { armed: [...next.armed, { kind: 'purity', cell }] });
 			break;
@@ -2716,7 +2769,7 @@ export function armedClick(state: TombState, location: CardLocation): TombState 
 	const without = (kind: ArmedAbility['kind']) =>
 		state.armed.filter((arm) => arm !== armed || arm.kind !== kind);
 
-	// Purity names a hallway rather than a card: its three bottommost unfogged cards turn to fog, the boss aside.
+	// Miasma names a hallway rather than a card: its three bottommost unfogged cards turn to fog, the boss aside.
 	if (armed.kind === 'purity') {
 		if (location.fixture !== 'cascade') return null;
 		const column = state.game.tableau[location.data[0]] ?? [];
@@ -2724,13 +2777,13 @@ export function armedClick(state: TombState, location: CardLocation): TombState 
 		let turned = 0;
 		// The mouth is the last card of the pile, so the sweep starts there and walks into the deep
 		// end only as far as the spell reaches.
-		for (let index = column.length - 1; index >= 0 && turned < PURITY_REFOG_CARDS; index--) {
+		for (let index = column.length - 1; index >= 0 && turned < MIASMA_REFOG_CARDS; index--) {
 			const id = cardId(column[index]!);
 			// The boss is not a card the spell can touch, and fog already there is already fog.
 			if (id === state.bossId || hidden.includes(id)) continue;
 			hidden.push(id);
 			turned += 1;
-			if (turned === PURITY_REFOG_CARDS) break;
+			if (turned === MIASMA_REFOG_CARDS) break;
 		}
 		if (!turned) return null;
 		return spendArmedItem(cloneWith(state, { hidden, armed: state.armed.filter((arm) => arm !== armed) }));
