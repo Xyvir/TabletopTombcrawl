@@ -3104,7 +3104,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					type="button"
 					class="titlecard"
 					onclick={openLayout}
-					title="Choose a crawl: every arrangement the four roles can make, how far you have got with it, and the pinned puzzles"
+					title="Choose a Hero: every arrangement the four roles can make, how far you have got with it, and the pinned puzzles"
 					aria-label="Tabletop Tombcrawl — choose a crawl"
 				>
 					<span class="titlemark">{@html titleMark}</span>
@@ -3657,7 +3657,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			class="layout-sheet"
 			role="dialog"
 			aria-modal="true"
-								aria-label="Choose a crawl"
+								aria-label="Choose a Hero"
 					tabindex="-1"
 			bind:this={sheetEl}
 			onkeydown={(event) => {
@@ -3673,8 +3673,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						{sheetTab === 'depths'
 							? 'The Darkest Depths (!)'
 							: sheetTab === 'puzzles'
-								? 'Puzzles'
-								: 'Choose a crawl'}
+								? 'Clear Puzzles'
+								: 'Choose a Hero'}
 					</h2>
 				</header>
 				<div class="tiers" role="tablist" aria-label="Sheet">
@@ -3685,7 +3685,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						aria-selected={sheetTab === 'loadouts'}
 						onclick={() => switchSheet('loadouts')}
 					>
-						Recommended Crawls
+						By Hero
 					</button>
 					<button
 						type="button"
@@ -3694,7 +3694,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						aria-selected={sheetTab === 'puzzles'}
 						onclick={() => switchSheet('puzzles')}
 					>
-						Puzzles
+						Clear Puzzles
 					</button>
 					<button
 						type="button"
@@ -3776,7 +3776,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						class:sheet-hidden={sheetTab !== 'puzzles'}
 						role="tabpanel"
 						tabindex="0"
-						aria-label="Puzzles"
+						aria-label="Clear Puzzles"
 					>
 						<p class="puzzles-intro">
 							Fixed layouts rather than deals. A puzzle opens straight onto the board it names — an

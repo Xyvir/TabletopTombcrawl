@@ -202,7 +202,7 @@ Copy that still uses the standard name, each a one-line change:
 - **Crawl** for a playthrough, always; "run" is banned in that sense. A *run of cards* stays a run — that is
   the sequence, not the game.
 - **Loadout** is the configuration: the four party spots plus the crawl seed that proves them. The sheet's
-  crawl tab says "Recommended Crawls"; a **puzzle** is the other kind of board — a pinned layout, not a deal.
+  first tab says "By Hero"; a **puzzle** is the other kind of board — a pinned layout, not a deal.
 - **Gold** is what the tomb pays, and it is a flat price per card: a rat one, a boss-suit minion two, a General
   five, and the boss twenty-five. A bare tomb is exactly a hundred, so the gold is read as a percentage
   without a percent sign beside it. Until the boss king is uncovered the tomb's suit is unknown and no card is
