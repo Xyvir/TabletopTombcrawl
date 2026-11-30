@@ -47,6 +47,13 @@ export const PUZZLES: Puzzle[] = [
 		layout: '32809:^w..z...../*X.*V.m.G.x.*u.y.*t~4'
 	},
 	{
+		id: '1000437-first-king',
+		name: '1000437 · first king',
+		note: 'time 24 · diamonds tomb',
+		time: 24,
+		layout: '1000437:w.Y..c.*U.g.z.ys/G.J.W.t!.o!.^x.k~5'
+	},
+	{
 		id: '1000999-first-king-fogged',
 		name: '1000999 · first king (fogged)',
 		note: 'time 17 · hearts tomb · KC 9H fogged for the mend',

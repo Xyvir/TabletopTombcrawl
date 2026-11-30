@@ -1740,7 +1740,8 @@
 			],
 			"at": "2026-11-28",
 			"source": "human",
-			"note": "hand-played clear to a bare tomb: KD stays fogged until move 126 and the last four kings are homed off three burglarize-stone converts"
+			"note": "hand-played clear to a bare tomb: KD stays fogged until move 126 and the last four kings are homed off three burglarize-stone converts",
+			"__src": "artifact"
 		},
 		{
 			"loadout": "dcdd",
@@ -2298,7 +2299,8 @@
 					"suit": "spades"
 				}
 			],
-			"at": "2026-11-18"
+			"at": "2026-11-18",
+			"__src": "artifact"
 		},
 		{
 			"loadout": "dhdc",
@@ -3818,6 +3820,39 @@
 				}
 			],
 			"at": "2026-11-25"
+		},
+		{
+			"loadout": "hdhd",
+			"boss": "diamonds",
+			"seed": 1000437,
+			"moves": 160,
+			"difficulty": "med",
+			"goal": "clear",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "diamonds"
+				}
+			],
+			"at": "2026-11-30",
+			"source": "human",
+			"note": "hand-played all-clear to a bare tomb: JC stashed turn 2, Elixir burned for the KD run home"
 		},
 		{
 			"loadout": "hdhh",
@@ -7756,6 +7791,14 @@
 			"at": "2026-11-25"
 		},
 		{
+			"loadout": "hdhd",
+			"difficulty": "med",
+			"seed": 1000437,
+			"moves": 160,
+			"goal": "clear",
+			"at": "2026-11-30"
+		},
+		{
 			"loadout": "hdhh",
 			"difficulty": "med",
 			"seed": 1000392,
@@ -10101,11 +10144,11 @@
 				}
 			}
 		},
-		"dcdc": {
+		"hdhd": {
 			"med": {
 				"clear": {
-					"seed": 1571,
-					"moves": 137
+					"seed": 1000437,
+					"moves": 160
 				}
 			}
 		},
@@ -10354,6 +10397,14 @@
 				"boss": {
 					"seed": 3816,
 					"moves": 86
+				}
+			}
+		},
+		"dcdc": {
+			"med": {
+				"clear": {
+					"seed": 1571,
+					"moves": 137
 				}
 			}
 		},
@@ -10626,13 +10677,6 @@
 				"at": "2026-11-24"
 			}
 		},
-		"hdhd": {
-			"med": {
-				"seed": 1000437,
-				"score": null,
-				"at": "2026-11-25"
-			}
-		},
 		"hdcc": {
 			"med": {
 				"seed": 1003494,
@@ -10670,7 +10714,6 @@
 		}
 	},
 	"missing": [
-		"hdhd",
 		"hdcc",
 		"hdds",
 		"cchh",
