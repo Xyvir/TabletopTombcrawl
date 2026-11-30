@@ -1256,6 +1256,8 @@ export function conversionHeals(state: TombState): string[] {
 	return newlyHealed(state, cloneWith(state, { wounded }));
 }
 
+// Lineage, for maintainers only: this is Desktop Dungeons' item conversion — an item spent for the
+// crawl's good, here a wound mended. Player-facing copy never says so; it just says burn.
 export function convertChip(state: TombState): TombState | null {
 	if (!canConvert(state)) return null;
 	const cell = convertibleCell(state);

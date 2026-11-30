@@ -37,8 +37,7 @@ Two rules for this file:
 A **crawl** is the whole board; the **tomb** is only the part you play in. Copy that means everything on the
 table says crawl, and copy that means the eight hallways says tomb — "a card in the tomb", "the tomb empties".
 
-One crawl *is* the whole game, the way one floor is the whole of a Desktop Dungeons run, which is why the
-word works as both the sit-down and the board. "New crawl" drafts a fresh party and a fresh seed,
+One crawl *is* the whole game, which is why the word works as both the sit-down and the board. "New crawl" drafts a fresh party and a fresh seed,
 "Restart crawl" replays the one you have, and "End crawl" is how a crawl is left once the boss is down.
 
 The track is two things with the **Burn Counter** between them: the four cards to its left are **hero aspects**,
@@ -125,9 +124,8 @@ Notes that follow from those:
 - Today a kill cannot happen. A slay whose HP bill would take the delver to zero is refused, and the board
   says so with the skull instead of the crossed swords: the icon means *this would kill you*, not *this is
   a kill*.
-- The word stays reserved on purpose. Dying to a monster is the natural end of a run under Dungeon Dice and
-  dungeon ascendance, so kill is the verb those rules will need; spending it on cards now would leave the
-  game with no word for the death that ends a run.
+- The word stays reserved on purpose. Dying to a monster is the natural end of a run, so kill is kept free
+  for the death that ends one; spending it on cards now would leave the game with no word for it.
 
 ---
 
@@ -199,7 +197,7 @@ Copy that still uses the standard name, each a one-line change:
 - **Exhaust** is the verb, **spent** is the status, **refresh** is what a glyph does when it comes back.
   Three words, three jobs — the Gorgon exhausts your item, the item sits there spent, the glyph refreshes.
 - **Heal**, never mend.
-- **Level** and "level up" stay. Depth was rejected: it is Desktop Dungeons' word, not this tomb's.
+- **Level** and "level up" stay. Depth was rejected: it is another dungeon-crawler's word, not this tomb's.
 - **Status track**, always, never "the track".
 - **Crawl** for a playthrough, always; "run" is banned in that sense. A *run of cards* stays a run — that is
   the sequence, not the game.
