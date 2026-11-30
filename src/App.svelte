@@ -454,6 +454,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		return ROLE_ORDER.map((_, index) => SUIT_BY_LETTER[key[index] ?? 'h'] ?? 'hearts');
 	});
 	let sheetEl = $state<HTMLElement>();
+	let sheetCardEl = $state<HTMLElement>();
 	let corpus = $state<CorpusFile | null>(null);
 	// Opening the sheet moves the focus onto it, so Escape and the arrow-free grid work from the keyboard.
 	$effect(() => {
@@ -645,6 +646,15 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	function openLayout() {
 		codeEditing = false;
 		layoutOpen = true;
+	}
+
+	/**
+	 * All three sheets share one card sized to the trellis, so a scroll left over from another tab
+	 * would open the next one mid-page: switching tabs starts back at the top.
+	 */
+	function switchSheet(tab: 'loadouts' | 'puzzles' | 'depths') {
+		sheetTab = tab;
+		sheetCardEl?.scrollTo({ top: 0 });
 	}
 
 	function closeLayout() {
@@ -3629,7 +3639,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				if (event.target === event.currentTarget) closeLayout();
 			}}
 		>
-			<div class="layout-card">
+			<div class="layout-card" bind:this={sheetCardEl}>
 				<header>
 					<h2>
 						{sheetTab === 'depths'
@@ -3645,7 +3655,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						class="btn"
 						role="tab"
 						aria-selected={sheetTab === 'loadouts'}
-						onclick={() => (sheetTab = 'loadouts')}
+						onclick={() => switchSheet('loadouts')}
 					>
 						Recommended Crawls
 					</button>
@@ -3654,7 +3664,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						class="btn"
 						role="tab"
 						aria-selected={sheetTab === 'puzzles'}
-						onclick={() => (sheetTab = 'puzzles')}
+						onclick={() => switchSheet('puzzles')}
 					>
 						Puzzles
 					</button>
@@ -3663,14 +3673,15 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						class="btn"
 						role="tab"
 						aria-selected={sheetTab === 'depths'}
-						onclick={() => (sheetTab = 'depths')}
+						onclick={() => switchSheet('depths')}
 					>
 						Darkest Depths (!)
 					</button>
 				</div>
-				{#if sheetTab === 'depths'}
+				<div class="sheet-panels">
 					<div
-						class="depths-body"
+						class="sheet-panel depths-body"
+						class:sheet-hidden={sheetTab !== 'depths'}
 						role="tabpanel"
 						tabindex="0"
 						aria-label="The Darkest Depths"
@@ -3728,12 +3739,17 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 							</p>
 						</aside>
 					</div>
-				{:else if sheetTab === 'puzzles'}
-					<!--
+				<!--
 						Pinned layouts: the board is the puzzle, so a start drops the crawl onto the exact position
-						the boardstring names. Nothing in the sheet picks a seed here.
+					the boardstring names. Nothing in the sheet picks a seed here.
 					-->
-					<div class="puzzles-body" role="tabpanel" tabindex="0" aria-label="Puzzles">
+					<div
+						class="sheet-panel puzzles-body"
+						class:sheet-hidden={sheetTab !== 'puzzles'}
+						role="tabpanel"
+						tabindex="0"
+						aria-label="Puzzles"
+					>
 						<p class="puzzles-intro">
 							Fixed layouts rather than deals. A puzzle opens straight onto the board it names — an
 							endgame to study with no crawl in front of it — and every layout is a boardstring. {PUZZLES.length} are pinned, one king-cut board a deal, grouped by dungeon.
@@ -3803,7 +3819,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 							<p class="puzzle-error" role="alert">That is not a boardstring.</p>
 						{/if}
 					</div>
-				{:else}
+				<div class="sheet-panel" class:sheet-hidden={sheetTab !== 'loadouts'}>
 					<div class="layout-body" role="group" aria-label="The recommended crawls" onmouseleave={() => (hovered = null)}>
 					<div class="trellis">
 						<span class="corner" style="grid-area: 1 / 1"></span>
@@ -3980,8 +3996,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					<span><i class="playable"></i>playable</span>
 					<span><i class="placeholder"></i>seed, no win yet</span>
 					<span><i class="missing"></i>no seed yet</span>
+					</div>
+					</div>
 				</div>
-				{/if}
 			</div>
 		</div>
 	{/if}

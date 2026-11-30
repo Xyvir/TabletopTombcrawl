@@ -87,6 +87,24 @@ button.titlecard:focus-visible {
 	color: #fff;
 }
 
+/*
+ * All three sheets share one card: every panel renders and stacks in a single grid cell while the
+ * inactive ones hide but keep their size, so the card always takes the trellis's measure and the
+ * pills never move when the tab changes. The card's own scroll reaches anything taller than it.
+ */
+.sheet-panels {
+	display: grid;
+}
+
+.sheet-panels > .sheet-panel {
+	grid-area: 1 / 1;
+	min-width: 0;
+}
+
+.sheet-panels > .sheet-hidden {
+	visibility: hidden;
+}
+
 /* the Depths tab: 24 king orders, each its own descent */
 .depths-body {
 	display: grid;
