@@ -37,6 +37,12 @@ When the corpus status board is wanted, launch it in its own PowerShell window w
 host ignores the ANSI clear a long-lived painter would use. Do not run it in Freebuff's integrated
 terminal, and do not leave a chat-owned PTY copy of it running.
 
+## Every push ships the rebuilt site
+
+The live site is served from `docs/` on master, and `vite build` writes there (`outDir: 'docs'`). So on any
+push request: run `npx vite build`, verify the new bundle mentions the change, and commit `docs/` alongside
+the source in the push. Source without the rebuilt `docs/` leaves the live site on the old bundle.
+
 ## Sweeps run under three quarters of the machine
 
 `scripts/sweep.sh` puts a memory lid on a batch: `MEM_MB` defaults to **three quarters (75%) of physical RAM**,
