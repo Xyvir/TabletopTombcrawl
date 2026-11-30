@@ -202,8 +202,7 @@ button.titlecard:focus-visible {
 .puzzles-body {
 	display: grid;
 	gap: 0.7rem;
-	/* The sheet is as wide as the trellis; a puzzle is a short row, so the panel keeps its own measure. */
-	max-width: 34rem;
+	/* The sheet is as wide as the trellis, so the rows stretch to fill it. */
 }
 
 .puzzles-intro {
