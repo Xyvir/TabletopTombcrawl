@@ -1003,6 +1003,34 @@ body:has(.card.dragging) .cells.tomb .chip {
 		animation: none;
 	}
 }
+
+/*
+ * The stash reminder on the Thief's open lock: what each suit becomes, listed down the line
+ * from hearts — ♥ Potion ♥, ♠ Miasma ♠, ♦ Remedy ♦, ♣ Elixir ♣ — all in the sash's white.
+ */
+.slot .pp-cycle {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 0.35em;
+	padding: 0 4%;
+	box-sizing: border-box;
+	text-align: center;
+	font-size: clamp(0.34rem, calc(var(--col-w) * 0.082), 0.52rem);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #fff;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+	pointer-events: none;
+}
+.slot .pp-cycle > span {
+	white-space: nowrap;
+}
 .top.tomb {
 	flex-wrap: wrap;
 	/* the stacked header reads from the left edge: title, graveyard, then the track below them */
@@ -1622,6 +1650,14 @@ body:has(.card.dragging) .cells.tomb .chip {
 	pointer-events: none;
 }
 
+/* The pips flanking the name read a size up from it on desktop, so the suit parses before the word
+   does; the phone keeps them at name size, where the ribbon is already at its widest. */
+.slot .role .rpip {
+	font-size: 1.35em;
+	line-height: 1;
+	vertical-align: -0.12em;
+}
+
 /* The ribbon takes the hue of the suit it is tied to, so the party reads at a glance. */
 .slot .role[data-suit='clubs'] {
 	background: linear-gradient(180deg, var(--suit-clubs-a), var(--suit-clubs-b));
@@ -1658,6 +1694,11 @@ body:has(.card.dragging) .cells.tomb .chip {
 	.slot.beside-chip .role {
 		font-size: clamp(0.32rem, calc(var(--col-w) * 0.12), 0.5rem);
 		padding-right: 1.1em;
+	}
+
+	.slot .role .rpip {
+		font-size: 1em;
+		vertical-align: baseline;
 	}
 }
 

@@ -426,6 +426,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	/** Draw order: the corpus keys a party the same way, one letter per role. */
 	const SUITS = ['hearts', 'clubs', 'diamonds', 'spades'] as const;
 	const SUIT_GLYPH: Record<string, string> = { hearts: '♥', clubs: '♣', diamonds: '♦', spades: '♠' };
+	/** The stash reminder's list: every suit's flask, down the line from hearts. */
+	const PICKPOCKET_CYCLE = ['hearts', 'clubs', 'diamonds', 'spades'] as Suit[];
 	let layoutOpen = $state(false);
 	/** Which sheet is open: the recommended crawls, the pinned puzzles, or the Depths and its 24 king orders. */
 	let sheetTab = $state<'loadouts' | 'puzzles' | 'depths'>('loadouts');
@@ -3358,10 +3360,18 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 										>
 									{/each}
 								</span>
+															{/if}
 							{/if}
 						{/if}
-					{/if}
-					{#if doomed}
+						{#if tomb && dealLock(tomb, i) && pickpocketCacheable(tomb)}
+							<!-- The stash reminder: what each suit becomes, listed down the line from hearts. -->
+							<span class="pp-cycle" aria-hidden="true">
+								{#each PICKPOCKET_CYCLE as suit (suit)}
+									<span>{SUIT_GLYPH[suit]} {abilityFor('consumable', suit).name} {SUIT_GLYPH[suit]}</span>
+								{/each}
+							</span>
+						{/if}
+						{#if doomed}
 						<!-- The bill, drawn on the pocket it would take rather than over the whole track. -->
 						<span class="doom" aria-hidden="true">{@render skull()}</span>
 					{/if}
@@ -3390,7 +3400,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						<span
 							class="sash"
 							out:scale={{ start: 0.55, opacity: 0, duration: reducedMotion() ? 0 : 260, easing: cubicOut }}
-																									><span class="role" data-suit={entry.suit}><span aria-hidden="true">{SUIT_GLYPH[entry.suit]}</span> {(live ?? entry).name} <span aria-hidden="true">{SUIT_GLYPH[entry.suit]}</span></span></span
+																									><span class="role" data-suit={entry.suit}><span class="rpip" aria-hidden="true">{SUIT_GLYPH[entry.suit]}</span> {(live ?? entry).name} <span class="rpip" aria-hidden="true">{SUIT_GLYPH[entry.suit]}</span></span></span
 											>
 					{/if}
 				</button>
