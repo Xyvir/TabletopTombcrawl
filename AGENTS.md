@@ -3,8 +3,8 @@
 ## Overlapping windows are the design, not a bug
 
 DD and FreeCell both run on many small, overlapping windows of opportunity, and that is the shape this game
-wants. A power that has nothing to do on a particular crawl is not a broken rule: the Hero Chip is
-what turns a quiet slot into a decision, so an ability going idle is one more thing to weigh when the chip
+wants. A power that has nothing to do on a particular crawl is not a broken rule: the Burn Counter is
+what turns a quiet slot into a decision, so an ability going idle is one more thing to weigh when the counter
 moves, and the choice of when to spend it is the interesting part.
 
 So do not retune a power, or reject a rule, because it can be inert on some seeds — including a Thief whose
@@ -488,10 +488,10 @@ name; `aura` and `affliction` stay the code's words for the category, the way th
 
 ### Mug shoves and stones (adopted 2026-11-27)
 
-Mug no longer forces a conversion and never moves the Hero Chip. A bandit's slay or stash **shoves the hero
-aspect nearest the chip into the first free pocket to its right, and the slot it leaves turns to stone**. The
+Mug no longer forces a burn and never moves the Burn Counter. A bandit's slay or stash **shoves the hero
+aspect nearest the counter into the first free pocket to its right, and the slot it leaves turns to stone**. The
 card is not spent: it is a plain card in a pocket now, still a heart, and it goes home like any other. The
-chip stays where it stands, so the price is the ability alone.
+counter stays where it stands, so the price is the ability alone.
 
 Two things whiff: the aspect itself wounded, and a track with no free pocket to its right. Those are the
 player's two counterplays, and the wound one is the same bargain a wraith offers. The level-up exception is
@@ -501,15 +501,15 @@ A stone pocket is the Dwarf's pocket's cousin, not the same thing, and it has it
 Constitution's (it reopens when his wound heals and keys off the drafted Dwarf), while `banditStone` is
 permanent and per-cell (`TombState.stone`). Both are shut to builds, PISORF and `emptyCells`, through
 `stonePocket`. A bandit's stone is always empty, so the Dwarf's card-in-pocket rules are never tested for it.
-It still pays the chip: `canConvert` accepts a stone slot and `convertChip` spends it for the mend with no
+It still pays the counter: `canConvert` accepts a stone slot and `convertChip` spends it for the mend with no
 ability to take, so one eviction never costs an ability *and* the heal.
 
-`TombState.chip` is stored now, because the chip's mark can no longer be derived from the draft: an eviction
-empties an aspect slot without moving the chip. The deal sets it to `DRAFT_CELL_COUNT`, only a conversion
+`TombState.chip` is stored now, because the counter's mark can no longer be derived from the draft: an eviction
+empties an aspect slot without moving the counter. The deal sets it to `DRAFT_CELL_COUNT`, only a burn
 decrements it, and `chipBoundary` falls back to the draft's own reading under the legacy clause. A boardstring
-writes a shut pocket as `@` — an empty token could not say it — and rebuilds the chip as one past the
+writes a shut pocket as `@` — an empty token could not say it — and rebuilds the counter as one past the
 furthest aspect or stone. The warning moved with the card: `afflictionTargets` marks the aspect a bandit would
-shove, since the card is what moves, and the chip's `!` is the conversion hover alone. Notation ignores the
+shove, since the card is what moves, and the counter's `!` is the burn hover alone. Notation ignores the
 shoved card, so a player's park still records as the park.
 
 ### Burglarize and nullify: the four verbs again (adopted 2026-11-27)
@@ -525,16 +525,16 @@ carry the longer name. Nothing mechanical moved: `banditMug` is `banditBurglariz
 ### The crawl opens with a locked pocket (adopted 2026-11-29)
 
 The deal opens its first free pocket **locked**: `CLAUSES.lockedPocket` sets `stone[DRAFT_CELL_COUNT]` and puts the
-chip one step right of the party, so the slot beside the chip is shut rather than an aspect. Nothing can be stashed in
-it, it is not a heart, and only the chip opens it — `lockedCell` reads the permanent shut, `dealLock` names the deal's
+counter one step right of the party, so the slot beside the counter is shut rather than an aspect. Nothing can be stashed in
+it, it is not a heart, and only the counter opens it — `lockedCell` reads the permanent shut, `dealLock` names the deal's
 own pocket (cell 4, the one a burglarize can never leave), and `shutPocket` is the union with Constitution's. The
 price is the track's third stow pocket, and the HUD's `+N` while it stands.
 
-What it buys is the **fifth conversion**: four aspects plus the lock, one more mend than the cap's endgame arithmetic
+What it buys is the **fifth burn**: four aspects plus the lock, one more mend than the cap's endgame arithmetic
 is short by (see “The cap's endgame arithmetic”). It can be spent on any turn, so the mend is banked at the player's
 discretion rather than burned by the opening.
 
-The stored lines were not re-solved. Every file in `solutions/` got a **turn-one convert burn** — `convert locked
+The stored lines were not re-solved. Every file in `solutions/` got a **turn-one burn** — `burn locked
 pocket (cell 5)`, and `{ kind: 'convert' }` in `actions` where a line keeps them — which spends the lock on the healthy
 opening board and leaves exactly the old starting position (chip 4, four aspects intact, stone clear). All 260
 transcripts replay (`scripts/replay.ts`), and the merge re-published 220/256 keys with the same squares.
@@ -544,12 +544,12 @@ board hashed as its parent and the search pruned it as already seen. Both are in
 branch the flat search takes for itself.
 
 Copy calls the slot a **locked pocket** everywhere: `@` in a boardstring, a padlock drawn on the slot instead of the old
-thatching, and the transcript prints `convert locked pocket (cell N)`.
+thatching, and the transcript prints `burn locked pocket (cell N)`.
 
 ### Double-arming (adopted 2026-11-28)
 
 Two abilities can be armed at once — one per slot, at most one of them an aiming spell. A Remedy
-cover waits while a PISORF, WEYTWUT, BURNDAYRAZ, CYDSTEPP, Miasma or Pickpocket aim is taken up, so a
+cover waits while a PISORF, WEYTWUT, CYDSTEPP, Miasma or Pickpocket aim is taken up, so a
 parked pair (or a moved king) pays no hazard; and BYSSEPS carries while CYDSTEPP buries, so an
 overfull run can be laid on the fog. The cover spends on the action it covers and the carry spends on the move, each leaving the other's exhaustion alone. `armed` is a list, and `abilityUsable` refuses a
 second aim or a third arm. Suite green at 2550, all 258 transcripts replay, and three pinning tests
@@ -559,11 +559,11 @@ cover the two pairs and the gate.
 
 The level-up swap is gone: once per game the Thief stashes an exposed card — hallway or pocket, never
 the party itself — in the deal's locked pocket, where it becomes a second flask of its own suit. The lock itself is the once-per-game record —
-spending it by stash or by conversion ends the offer — so no new state tracks it, and the boardstring
-carries nothing extra: a pocket left of the chip past the four draw roles reads as a consumable on decode.
-The stash opens with no mend (the mend is the conversion's bonus), sets no aura off (the card becomes the
+spending it by stash or by burning ends the offer — so no new state tracks it, and the boardstring
+carries nothing extra: a pocket left of the counter past the four draw roles reads as a consumable on decode.
+The stash opens with no mend (the mend is the burn's bonus), sets no aura off (the card becomes the
 item the way a fed restock does), and nothing refreshes it — one extra item, not a refill every level. The
-new flask converts through the chip like any aspect beside it, and a bandit can shove it like one too.
+new flask burns through the counter like any aspect beside it, and a bandit can shove it like one too.
 
 What it cost: the 5 stored lines that won through the swap no longer replay (all Thief squares), so they
 went to `solutions/archive/` with a `-pickpocket` suffix and the merge demoted the corpus from 220 proved
@@ -576,6 +576,17 @@ was already out — `isBoss` held even with a movement glyph armed — but a Gen
 should mint into a spare flask, so `cachePickpocket` refuses `rank === 'king'` and the solver and the drag
 targets read the same gate. Pinned both ends: a General standing beside the boss, and the boss with WEYTWUT
 armed (Indomitable genuinely lifted, `immobileBoss` false) and still refused.
+
+### The chip is the Burn Counter (adopted 2026-11-30)
+
+Copy renamed the Hero Chip to the **Burn Counter** and the convert action to **burn**: tooltips, the transcript
+(`burn NAME (cell N)`), the rules sheet and the glossary all say burn. The code keeps its names — `convertChip`,
+`canConvert`, `chipBoundary`, `kind: 'convert'`, `TombState.chip` — per the lingo rule that code stays while copy
+moves, and `scripts/replay.ts` reads both verbs so archived lines keep the old one. The 252 stored lines were
+migrated to `burn`. BURNDAYRAZ is retired outright: no ability ever dealt it, so the arm kind, the through-cover
+slay, the drag branches, the solver's burn branch and its tests all went with it. The playmat's Burn titles keep
+`(convert aspect to pocket)` as a gloss, and the Desktop Dungeons lineage lives only in a comment on
+`convertChip` — never in player-facing copy.
 
 ## Gold is a flat table (adopted)
 
@@ -700,12 +711,12 @@ all on the tomb that is meant to be the hardest. Keeping both is softer still, b
 before any king and the king gate never bites for a careful party. The king gate is the harder version: the first
 king still bites whether the tomb is read or not.
 
-The arithmetic. Boss kill: the first General 2, the other three 1 each = **5** against the four conversions and the deal's
+The arithmetic. Boss kill: the first General 2, the other three 1 each = **5** against the four burns and the deal's
 lock — payable, with heals to spare, but not free. Clear: 5 + the four party cards leaving their pockets (4) − the
-track's four hearts = **9 damage against 4 hearts and 4 mends**, one heart more than the four conversions hold.
-That is the band this was asked for: all four converts plus the deal's locked pocket (opened on a wound rather
+track's four hearts = **9 damage against 4 hearts and 4 mends**, one heart more than the four burns hold.
+That is the band this was asked for: all four burns plus the deal's locked pocket (opened on a wound rather
 than burned on turn one) or a fog dug for its mend. The wound gate is untouched and is still the ordering puzzle —
-the first General's second heart lands on the aspect beside the chip, so a conversion made after it is locked until a
+the first General's second heart lands on the aspect beside the counter, so a burn made after it is locked until a
 heal lifts the card.
 
 An Orc gets the cleanest out in the game: Aggression prices a kill into the leading grave at nothing, so the first
@@ -724,15 +735,15 @@ line was lost — the rule adds no wound to a line that the fog version did not 
 fewer after the first General, so all 260 transcripts replay and the merge publishes the same 220 keys. The corpus
 still shows why the tomb needed a window: four hearts rows of 220, none of them a clear.
 
-### Boardstrings carry the chip and the status track (adopted 2026-11-30)
+### Boardstrings carry the counter and the status track (adopted 2026-11-30)
 
     [seed:]<columns>/<cells>~<chip>
 
-The Hero Chip is written now, because it is the one boundary no card can imply: a conversion moves the chip
+The Burn Counter is written now, because it is the one boundary no card can imply: a burn moves the counter
 without moving a card, so nothing on the board remembers where the aspect/pocket line fell. `~` closes the
-string with the chip's index (`~-1` is the chip off the left edge), and everything left of it is still a hero
-aspect. That is what the loadout is read from: one role per pocket left of the chip, in draw order, so a
-converted pocket behind the chip is plain for good — a card parked back into it no longer reads as the item
+string with the counter's index (`~-1` is the counter off the left edge), and everything left of it is still a hero
+aspect. That is what the loadout is read from: one role per pocket left of the counter, in draw order, so a
+burned pocket behind the counter is plain for good — a card parked back into it no longer reads as the item
 again, which was the one fidelity hole a pinned board had.
 
 The rest of the status track was already there and is now complete: `*` before a card is fog in a column or a
@@ -740,7 +751,7 @@ wound in a pocket, `@` alone is a locked pocket, and `!` closes a pocket token a
 alone, a slot whose button card has already gone home. Constitution is read off the cell count rather than the
 drafted kin, so a Dwarf who has converted still carries the pocket he opened.
 
-Old strings have no `~` and decode the old way (chip inferred one past the furthest aspect or stone), so
+Old strings have no `~` and decode the old way (counter inferred one past the furthest aspect or stone), so
 nothing written down before this broke. Cut against the 18 stored clear lines, every first-king and
 first-queen board now round-trips with nothing lost and the rest of its own line replays to par 0 — 35 of 36
 cuts; the one that still diverges (seed 1010359, its first-queen cut) loses something not carried at all, most
@@ -752,7 +763,7 @@ hold.
 `node scripts/run.mjs scripts/puzzle-cuts.ts` walks every `goal: clear` line in `solutions/`, takes the board the
 move before its first queen goes home and again before its first king, decodes each cut and replays the rest of
 that line to a bare tomb, then writes `src/puzzles.ts` with the survivors — tightest endgame first. A party card
-sent home is a conversion walking out, so it never counts as the cut. 43 of 44 cuts verify across 22 clears; the
+sent home is a burn walking out, so it never counts as the cut. 43 of 44 cuts verify across 22 clears; the
 miss is seed 1010359's first-queen cut, which lands with an ability in hand and an `armed` mark a boardstring does
 not carry. The module is generated: edit the cutter, not the layouts.
 
@@ -772,5 +783,5 @@ their own court cards fogged. A dig pays a mend, and the endgame was short by ex
 and all six hearts cut boards clear at 150k inside a tenth of a second (a second fog is needed where one is not
 enough, e.g. seed 1000999's king cut). The extras carry the search's own action list and the generator replays it
 to a bare tomb, so they are pinned on the same proof as a cut. The softer terrify alone did not do it: uncut, all
-four hearts boss lines' queen and king boards fail at 200k flat and 2M plan, because they arrive with the chip spent
+four hearts boss lines' queen and king boards fail at 200k flat and 2M plan, because they arrive with the counter spent
 and no fog.
