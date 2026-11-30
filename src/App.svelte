@@ -651,8 +651,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	}
 
 	/**
-	 * The card sizes to the active tab, so a scroll left over from another tab would open the
-	 * next one mid-page: switching tabs starts back at the top.
+	 * Only the card's height follows the active tab (its width is the widest tab's), so a scroll
+	 * left over from another tab would open the next one mid-page: switching tabs starts back
+	 * at the top.
 	 */
 	function switchSheet(tab: 'loadouts' | 'puzzles' | 'depths') {
 		sheetTab = tab;

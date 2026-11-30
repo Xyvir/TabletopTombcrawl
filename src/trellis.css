@@ -31,8 +31,10 @@ button.titlecard:focus-visible {
 	inset: 0;
 	z-index: 70;
 	display: grid;
-	place-items: center;
+	/* The card hangs from the top, so a taller tab grows downward and the tab pills stay put. */
+	place-items: start center;
 	padding: var(--gap);
+	padding-top: max(var(--gap), 4dvh);
 	background: rgba(5, 7, 10, 0.74);
 	backdrop-filter: blur(3px);
 }
@@ -88,8 +90,9 @@ button.titlecard:focus-visible {
 }
 
 /*
- * One card, one tab at a time: every panel renders, but the inactive ones leave the layout
- * entirely, so the card takes the active tab's own measure. The trellis tab fits as-is with
+ * One card, one tab at a time: every panel renders, and the inactive ones still count for
+ * width while standing zero tall, so the card keeps the widest tab's measure across all
+ * three and only its height follows the active tab. The trellis tab fits as-is with
  * no scroll; a taller tab (puzzles) grows to the card's cap and the card's own scroll
  * reaches the rest. Switching tabs starts back at the top (see switchSheet).
  */
@@ -103,7 +106,10 @@ button.titlecard:focus-visible {
 }
 
 .sheet-panels > .sheet-hidden {
-	display: none;
+	visibility: hidden;
+	height: 0;
+	overflow: hidden;
+	pointer-events: none;
 }
 
 /* the Depths tab: 24 king orders, each its own descent */
