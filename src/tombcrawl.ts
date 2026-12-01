@@ -100,7 +100,7 @@ export const CLAUSES = {
 	/** Petrify: a boss-suit minion wounds the party's kin and class instead of adding a rank. */
 	stoneGaze: true,
 	/**
-	 * Burglarize: a bandit shoves the aspect nearest the counter into the first free pocket to its right and locks the slot
+	 * Dupify: a bandit shoves the aspect nearest the counter into the first free pocket to its right and locks the slot
 	 * it leaves, closed to everything but the chip. The card is not spent and the chip does not
 	 * move, so the price is the ability, not the heart. Two things call it off: the aspect itself wounded, and a
 	 * track with no pocket to shove it into. There is no level-up exception: the level up arrives with the kill,
@@ -838,7 +838,7 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
 		name: 'Bandit',
 		boss: 'Tomithy Longdall',
 		blurb: 'A scallywag looking to loot the tomb.',
-		power: 'Burglarize',
+		power: 'Dupify',
 		text: 'slaying or stashing this shoves the hero aspect nearest the counter into the first free pocket to its right, and locks the slot it leaves. Whiffed by a wound over that aspect, or by a track with no free pocket to its right.',
 	},
 	hearts: {
@@ -1214,7 +1214,7 @@ export function burglarizePocket(state: TombState, slot: number): number | null 
 }
 
 /**
- 	 * The hero aspect Burglarize would take: the one nearest the counter that still has a card and no wound over it. The
+ 	 * The hero aspect Dupify would take: the one nearest the counter that still has a card and no wound over it. The
  * bandit does not spend it — it shoves the card into the first free pocket to the right and shuts the slot
  * it left — so the two things that call the shot are a wounded aspect and a track with nowhere to shove it.
  * Shared with the interface, which marks the card itself: unlike a conversion, the board moves.
@@ -1923,7 +1923,7 @@ function consumeDraft(state: TombState, cell: number): DraftCard[] {
  */
 /**
  	 * The cells Nullify drains. The item used to share this list — one hazard for each spent slot — but the
- 	 * item is Burglarize's now: a bandit forces its conversion without a heal rather than spending it, so this list is
+ 	 * item is Dupify's now: a bandit forces its conversion without a heal rather than spending it, so this list is
  	 * the Mana Wraith's alone. The glyphs are its own, and a Wizard's Dualcast makes the item slot one of them.
  */
 function auraCells(state: TombState): number[] {
@@ -1970,7 +1970,7 @@ export function auraItemWound(state: TombState, card: Card, from: CardLocation):
 }
 
 /**
- 	 * Burglarize: the bandit shoves the aspect nearest the counter into the first free pocket to its right, and the slot it
+ 	 * Dupify: the bandit shoves the aspect nearest the counter into the first free pocket to its right, and the slot it
  * leaves turns locked. The card is not spent — it is a plain card in a pocket now, a heart that can go home
  * like any other — so the price is the ability, and the chip does not move. A wound over the aspect locks it,
  * and a track with nowhere to shove it takes nothing either: those are the two whiffs. Once the slot is stone
@@ -2068,7 +2068,7 @@ function stoneGaze(state: TombState, card: Card): TombState {
 /**
  * The cards an hazard is aimed at right now, for the board to warn on while the carrier is under the
  	 * pointer: the card Terrify would turn down, the kin and class Petrify would wound, the glyphs Nullify
- 	 * would drain. Burglarize is the exception — it moves the aspect into a pocket and shuts the slot it leaves,
+ 	 * would drain. Dupify is the exception — it moves the aspect into a pocket and shuts the slot it leaves,
  	 * so the card itself is marked (`burglarizeTarget`) and the chip stays quiet. An armed
  * Remedy turns the whole aura off, so it warns on nothing at all: nothing would happen.
  */
@@ -2081,7 +2081,7 @@ export function afflictionTargets(state: TombState, card: Card): string[] {
 			return hit ? [cardId(hit)] : [];
 		}
 		case 'spades': {
-			// Burglarize shoves the nearest aspect one pocket right and shuts the slot it leaves: the card itself is
+			// Dupify shoves the nearest aspect one pocket right and shuts the slot it leaves: the card itself is
 			// what moves, so the card is what the warning marks.
 			const entry = burglarizeTarget(state);
 			return entry ? [entry.id] : [];
@@ -2127,7 +2127,7 @@ function bossAura(
 			return terrifyApplies(state, card, home) ? cloneWith(state, { wounded: wound(state, 1).wounded }) : state;
 		}
 		case 'spades':
-			// Burglarize shoves the aspect nearest the counter a pocket to the right and shuts the slot it leaves, whether
+			// Dupify shoves the aspect nearest the counter a pocket to the right and shuts the slot it leaves, whether
 			// the bandit went down to a blade or was only stashed. Nothing is priced into the kill for this, so
 			// both routes land here.
 			return CLAUSES.banditBurglarize ? burglarizeSlot(state) : state;
@@ -2184,7 +2184,7 @@ export function afflictionSuit(before: TombState, after: TombState): Suit | null
 	const suit = prior ? hazardSuit(before, prior) : null;
 	if (!suit) return null;
 	switch (suit) {
-		// Terrify and Burglarize leave evidence: a wound on top of the blow's own bill, or a slot turned locked.
+		// Terrify and Dupify leave evidence: a wound on top of the blow's own bill, or a slot turned locked.
 		case 'hearts':
 			return terrifyApplies(before, prior!) && newlyWounded(before, after).length > 0 ? suit : null;
 		case 'spades':

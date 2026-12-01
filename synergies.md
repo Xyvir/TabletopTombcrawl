@@ -3,7 +3,7 @@
 Every unordered pair a party can actually hold — 16 abilities and 4 hazards.
 
 - 16 abilities = 4 kin traits + 4 class skills + 4 glyphs + 4 flasks
-- 4 hazards = burglarize (♠ Bandit), terrify (♥ Zombie), petrify (♣ Gorgon), nullify (♦ Mana Wraith)
+- 4 hazards = dupify (♠ Bandit), terrify (♥ Zombie), petrify (♣ Gorgon), nullify (♦ Mana Wraith)
 - 98 ability × ability + 64 ability × hazard = **162 pairs**
 - In each `Interaction` cell: say whether the pair is a synergy or an antisynergy, and note the
   board shape that makes it live. A pair that is inert on a given crawl is not a broken rule.
@@ -14,7 +14,7 @@ Every unordered pair a party can actually hold — 16 abilities and 4 hazards.
 **Class skills** — Powerstrike (Fighter, ♠), Bloodgift (Priest, ♥), Dualcast (Wizard, ♣), Pickpocket (Thief, ♦)
 **Glyphs** — BYSSEPS (♠), CYDSTEPP (♥), PISORF (♣), WEYTWUT (♦)
 **Flasks** — Miasma (♠), Potion (♥), Elixir (♣), Remedy (♦)
-**Hazards** — burglarize, terrify, petrify, nullify
+**Hazards** — dupify, terrify, petrify, nullify
 
 ## What is not a pair, and why
 
@@ -179,19 +179,19 @@ most one of them an aiming spell, so two arming spells have to be taken one at a
 
 | Pair | Interaction |
 | --- | --- |
-| Aggression × burglarize | |
+| Aggression × dupify | |
 | Aggression × terrify | |
 | Aggression × petrify | |
 | Aggression × nullify | |
-| Perception × burglarize | |
+| Perception × dupify | |
 | Perception × terrify | |
 | Perception × petrify | |
 | Perception × nullify | |
-| Constitution × burglarize | |
+| Constitution × dupify | |
 | Constitution × terrify | |
 | Constitution × petrify | |
 | Constitution × nullify | |
-| Intuition × burglarize | |
+| Intuition × dupify | |
 | Intuition × terrify | |
 | Intuition × petrify | |
 | Intuition × nullify | |
@@ -200,19 +200,19 @@ most one of them an aiming spell, so two arming spells have to be taken one at a
 
 | Pair | Interaction |
 | --- | --- |
-| Powerstrike × burglarize | |
+| Powerstrike × dupify | |
 | Powerstrike × terrify | |
 | Powerstrike × petrify | |
 | Powerstrike × nullify | |
-| Bloodgift × burglarize | |
+| Bloodgift × dupify | |
 | Bloodgift × terrify | |
 | Bloodgift × petrify | |
 | Bloodgift × nullify | |
-| Dualcast × burglarize | |
+| Dualcast × dupify | |
 | Dualcast × terrify | |
 | Dualcast × petrify | |
 | Dualcast × nullify | |
-| Pickpocket × burglarize | |
+| Pickpocket × dupify | |
 | Pickpocket × terrify | |
 | Pickpocket × petrify | |
 | Pickpocket × nullify | |
@@ -221,19 +221,19 @@ most one of them an aiming spell, so two arming spells have to be taken one at a
 
 | Pair | Interaction |
 | --- | --- |
-| BYSSEPS × burglarize | |
+| BYSSEPS × dupify | |
 | BYSSEPS × terrify | |
 | BYSSEPS × petrify | |
 | BYSSEPS × nullify | |
-| CYDSTEPP × burglarize | |
+| CYDSTEPP × dupify | |
 | CYDSTEPP × terrify | |
 | CYDSTEPP × petrify | |
 | CYDSTEPP × nullify | |
-| PISORF × burglarize | |
+| PISORF × dupify | |
 | PISORF × terrify | |
 | PISORF × petrify | |
 | PISORF × nullify | |
-| WEYTWUT × burglarize | |
+| WEYTWUT × dupify | |
 | WEYTWUT × terrify | |
 | WEYTWUT × petrify | |
 | WEYTWUT × nullify | |
@@ -242,19 +242,19 @@ most one of them an aiming spell, so two arming spells have to be taken one at a
 
 | Pair | Interaction |
 | --- | --- |
-| Miasma × burglarize | |
+| Miasma × dupify | |
 | Miasma × terrify | |
 | Miasma × petrify | |
 | Miasma × nullify | |
-| Potion × burglarize | |
+| Potion × dupify | |
 | Potion × terrify | |
 | Potion × petrify | |
 | Potion × nullify | |
-| Elixir × burglarize | |
+| Elixir × dupify | |
 | Elixir × terrify | |
 | Elixir × petrify | |
 | Elixir × nullify | |
-| Remedy × burglarize | |
+| Remedy × dupify | |
 | Remedy × terrify | |
 | Remedy × petrify | |
 | Remedy × nullify | |

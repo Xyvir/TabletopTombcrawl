@@ -557,7 +557,7 @@ describe('the wound turn', () => {
 	});
 });
 
-describe('nullify and burglarize', () => {
+describe('nullify and dupify', () => {
 	const draft: DraftCard[] = [
 		{ cell: 0, role: 'consumable', id: 'TC', suit: 'clubs', name: 'Potion', text: '' },
 		{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BYSSEPS', text: '' },
@@ -753,7 +753,7 @@ describe('nullify and burglarize', () => {
 		expect(abilityUsable(next, 1)).toBe(false);
 	});
 
-	test('burglarize shoves the nearest aspect into the first free pocket and stones the slot it leaves', () => {
+	test('dupify shoves the nearest aspect into the first free pocket and stones the slot it leaves', () => {
 		const draft: DraftCard[] = [{ cell: 0, role: 'consumable', id: 'TC', suit: 'clubs', name: 'Potion', text: '' }];
 		const state = makeTomb({
 			columns: [['5S']],
@@ -855,7 +855,7 @@ describe('nullify and burglarize', () => {
 		expect(lockedCell(next, 2)).toBe(true);
 	});
 
-	test('an armed Remedy covers a burglary, so the item keeps its slot', () => {
+	test('an armed Remedy covers a dupify, so the item keeps its slot', () => {
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'consumable', id: 'TC', suit: 'clubs', name: 'Remedy', text: '' },
 			{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BYSSEPS', text: '' },
@@ -1530,7 +1530,7 @@ describe('tombcrawl damage and free-cell HP', () => {
 		expect(attackWith(state, cascade(0))).toBe(null);
 	});
 
-	test('parking a bandit in a free cell burglarizes the item, and costs no heart', () => {
+	test('parking a bandit in a free cell dupifies the item, and costs no heart', () => {
 		const draft: DraftCard[] = [{ cell: 0, role: 'consumable', id: '2C', suit: 'clubs', name: 'Potion', text: '' }];
 		const state = makeTomb({
 			columns: [['5S']],
@@ -1541,7 +1541,7 @@ describe('tombcrawl damage and free-cell HP', () => {
 		expect(hp(state)).toBe(5);
 
 		const parked = tombMove(state, cascade(0, 0), cell(5))!;
-		// the parked card is a fresh heart on the track, and Burglarize takes no heart at all: the evicted card is
+		// the parked card is a fresh heart on the track, and Dupify takes no heart at all: the evicted card is
 		// still lying face up in the pocket it was shoved into
 		expect(hp(parked)).toBe(6);
 		// the bandit shoves the flask into the one free pocket and the slot it leaves turns to stone
@@ -2123,7 +2123,7 @@ describe('tombcrawl progression rules', () => {
 		expect(next.wounded.slice(0, 3)).toEqual([1, 0, 0]);
 	});
 
-	test('an off-suit king burglarizes the consumable in a spade tomb', () => {
+	test('an off-suit king dupifies the consumable in a spade tomb', () => {
 		const draft: DraftCard[] = [{ cell: 0, role: 'consumable', id: '7C', suit: 'clubs', name: 'Potion', text: '' }];
 		const state = makeTomb({
 			columns: [['KH']],
@@ -2965,7 +2965,7 @@ describe('nullify on the slot', () => {
 
 describe('tombcrawl monsters', () => {
 	test('every boss suit names its monster, its boss and its power', () => {
-		expect(MONSTERS.spades).toMatchObject({ name: 'Bandit', boss: 'Tomithy Longdall', power: 'Burglarize' });
+		expect(MONSTERS.spades).toMatchObject({ name: 'Bandit', boss: 'Tomithy Longdall', power: 'Dupify' });
 		expect(MONSTERS.hearts).toMatchObject({ name: 'Zombie', boss: 'Frank', power: 'Terrify' });
 		expect(MONSTERS.clubs).toMatchObject({ name: 'Gorgon', boss: 'Medusa', power: 'Petrify' });
 		expect(MONSTERS.diamonds).toMatchObject({ name: 'Mana Wraith', boss: 'Tormented One', power: 'Nullify' });

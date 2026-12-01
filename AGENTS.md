@@ -532,6 +532,10 @@ carry the longer name. Nothing mechanical moved: `banditMug` is `banditBurglariz
 `mugSlot` are `burglarizePocket`/`burglarizeTarget`/`burglarizeSlot`, and the hazard flash kind is
 `burglarize`. No stored line was re-measured and the corpus is untouched.
 
+### Dupify: the bandit hazard renamed (adopted 2026-12-01)
+
+Burglarize became **dupify** — to make someone a dupe: con, swindle. Only the display name moved: `MONSTERS.spades.power`, the playmat, `lingo.md` and the synergy rows. The code keeps its identifiers (`burglarizePocket`/`burglarizeTarget`/`burglarizeSlot`, `banditBurglarize`, the hazard flash kind `burglarize`), and dated notes, corpus lines and solution notes keep the old name as the record of what it was called then.
+
 ### The crawl opens with a locked pocket (adopted 2026-11-29)
 
 The deal opens its first free pocket **locked**: `CLAUSES.lockedPocket` sets `stone[DRAFT_CELL_COUNT]` and puts the

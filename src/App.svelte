@@ -1103,7 +1103,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	/**
 	 * The chip's own `!`, mounted on the token and nowhere else. Hovering the chip is the whole question —
 	 * what would a conversion spend, and what does it mend — so the mark answers on the hover and the mend
-	 * lights up on the track beside it. A bandit no longer puts it there: Burglarize moves the aspect itself, so the
+	 * lights up on the track beside it. A bandit no longer puts it there: Dupify moves the aspect itself, so the
 	 * card wears the hazard's mark and the chip stays quiet. A wounded aspect locks the conversion, and there is
 	 * nothing to warn about then.
 	 */
@@ -1781,7 +1781,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	}
 
 	/**
-	 * The deal's one monster hazard, e.g. "Hazard: Burglarize — slaying or stashing this shoves the aspect nearest the
+	 * The deal's one monster hazard, e.g. "Hazard: Dupify — slaying or stashing this shoves the aspect nearest the
 	 * chip into the first free pocket, and locks the slot it leaves." The court and every other king wear it, so it is always read from the boss suit. A court card
 	 * also carries the monster's one-line description; a General and the boss speak for themselves. The verb is
 	 * set capitalized where it follows the label, because a lowercase verb after the label read as a mistake.
@@ -1815,7 +1815,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			return !!was && was.location.fixture !== 'foundation';
 		});
 		if (!slain) return null;
-		// Burglarize shows when the bandit emptied a slot: the aspect moved to a pocket, so the draft shrinks.
+		// Dupify shows when the bandit emptied a slot: the aspect moved to a pocket, so the draft shrinks.
 		if (slain.suit === 'spades') return after.draft.length < before.draft.length ? 'burglarize' : null;
 		// Terrify and Petrify are wounds, and the wound flash already answers for them; Nullify needs a glyph
 		// to drain.
@@ -1930,7 +1930,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 							usedItem: !!usedEntry && !usedIsGlyph,
 				usedMiasma: (usedEntry?.name === 'Miasma') && !usedIsGlyph,
 			// A conversion the chip makes is a sound of its own; a bandit forcing the step is the hazard and
-			// nothing else. Burglarize empties the slot without mending anything, so convert.ogg must not layer over it.
+			// nothing else. Dupify empties the slot without mending anything, so convert.ogg must not layer over it.
 			converted: next.draft.length < prev.draft.length && power !== 'burglarize',
 			leveled,
 			bossFound: foundBoss,

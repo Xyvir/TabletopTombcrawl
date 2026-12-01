@@ -27,7 +27,7 @@ Two rules for this file:
 | **Court** | The boss suit's ace through queen. Carries the deal's hazard. | boss-suit minions |
 | **General** | A king of any other suit, named *<Boss>'s General of <Suit>* — "JORMUNGANDR's General of Clubs". Carries the deal's hazard too. | off-suit king |
 | **Rat** | Any card with no power: outside the boss suit and off the king's rank. The suit names its colour: **Black Rat** (spades), **Grey Rat** (clubs), **Brown Rat** (hearts), **Red Rat** (diamonds). Its rank measures it *Small* (ace–5), *Medium* (6–9) or *Large* (10–Q). A tooltip reads *A nondescript tomb rat.* and **No hazard.** | plain card |
-| **Hazard** | The deal's one monster power — burglarize, terrify, petrify or nullify — worn by the court and the kings. Copy introduces it as *Hazard: <verb> — …*, with the verb lowercase after the label, because the line reads the card rather than titling it. `aura` and `affliction` stay the code's words. | monster power |
+| **Hazard** | The deal's one monster power — dupify, terrify, petrify or nullify — worn by the court and the kings. Copy introduces it as *Hazard: <verb> — …*, with the verb capitalized after the label. `aura` and `affliction` stay the code's words. | monster power |
 | **Wound** | The unit of damage: one face-down card on the status track. Copy says wounds, never HP. The board marks it with a band-aid. | lost HP |
 | **Dig** | Turning over a face-down card in the tomb. Heals. | reveal / flip |
 | **Unexplored room** | A face-down card in the tomb, before it is dug. | fogged card |
@@ -76,9 +76,9 @@ The word is *the boss*, never *the boss king*: the throne is dealt as a king of 
 on it, and Medusa is a woman — the rank is the card's, the word is the post. Generals keep their rank: they are kings,
 and they say so.
 
-Monster names are per suit and never per card: Bandit (spades, burglarize), Zombie (hearts, terrify),
+Monster names are per suit and never per card: Bandit (spades, dupify), Zombie (hearts, terrify),
 Gorgon (clubs, petrify), Mana Wraith (diamonds, nullify). The four hazards are punchy symmetric verbs, and the ones
-that name a rule are written as the verb it performs: a zombie terrifies, a gorgon petrifies, a bandit burglarizes and a
+that name a rule are written as the verb it performs: a zombie terrifies, a gorgon petrifies, a bandit dupifies and a
 mana wraith nullifies. Where one is named on its own — a status line, a heading — it keeps its capital.
 
 The tomb you are in is named for its type and its monster, never for its boss: Barrow of Bandits (spades),
