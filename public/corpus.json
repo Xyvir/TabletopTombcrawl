@@ -6552,6 +6552,37 @@
 			"at": "2026-11-25"
 		},
 		{
+			"loadout": "sssc",
+			"boss": null,
+			"seed": 5000405,
+			"moves": 141,
+			"difficulty": "med",
+			"goal": "clear",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "clubs"
+				}
+			],
+			"at": "2026-12-01"
+		},
+		{
 			"loadout": "sssd",
 			"boss": "diamonds",
 			"seed": 1005468,
@@ -8615,6 +8646,14 @@
 			"at": "2026-11-25"
 		},
 		{
+			"loadout": "sssc",
+			"difficulty": "med",
+			"seed": 5000405,
+			"moves": 141,
+			"goal": "clear",
+			"at": "2026-12-01"
+		},
+		{
 			"loadout": "sssd",
 			"difficulty": "med",
 			"seed": 1005468,
@@ -10096,6 +10135,14 @@
 				}
 			}
 		},
+		"sssc": {
+			"med": {
+				"clear": {
+					"seed": 5000405,
+					"moves": 141
+				}
+			}
+		},
 		"ddcd": {
 			"med": {
 				"boss": {
@@ -10698,13 +10745,6 @@
 				"at": "2026-11-24"
 			}
 		},
-		"sssc": {
-			"med": {
-				"seed": 5000405,
-				"score": null,
-				"at": "2026-11-27"
-			}
-		},
 		"dcsh": {
 			"med": {
 				"seed": 1139,
@@ -10754,7 +10794,6 @@
 		"sdch",
 		"sdcd",
 		"sdcs",
-		"sdsc",
-		"sssc"
+		"sdsc"
 	]
 }

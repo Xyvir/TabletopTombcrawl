@@ -29,6 +29,16 @@ make a move legal that the table would refuse. And the rule sheet keeps the loos
 the app to the mat is never taught a narrower rule than the one they will play. A concession that changes *what is
 legal* rather than *which of the legal things happens* is a rules question first, not a UX one.
 
+## Long moves stay explicit (no supermoves)
+
+A run moves one hop at a time, through pockets and hallways a hand could really stage it through —
+never by a Microsoft-style supermove that counts open tableau columns as extra carrying capacity. That
+formula was built and reverted on 2026-12-01: it would teach the app a shortcut the table refuses, and the
+explicit hops are the point, not the friction. BYSSEPS already carries the run the pockets cannot, which is
+the game's own answer to the long move. Do not reimplement column-counting capacity, with or without a
+staging animation, without settling the rules question first: a player moving from the app to the mat must
+never have learned a move the mat will not let them make.
+
 ## Corpus status board
 
 When the corpus status board is wanted, launch it in its own PowerShell window with
