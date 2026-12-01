@@ -1781,16 +1781,17 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	}
 
 	/**
-	 * The deal's one monster hazard, e.g. "Hazard: burglarize — slaying or stashing this shoves the aspect nearest the
+	 * The deal's one monster hazard, e.g. "Hazard: Burglarize — slaying or stashing this shoves the aspect nearest the
 	 * chip into the first free pocket, and locks the slot it leaves." The court and every other king wear it, so it is always read from the boss suit. A court card
 	 * also carries the monster's one-line description; a General and the boss speak for themselves. The verb is
-	 * set lowercase where it follows the label, because the line is a reading of the card rather than a title.
+	 * set capitalized where it follows the label, because a lowercase verb after the label read as a mistake.
 	 */
 	function auraTitle(state: TombState, card: Card | null, withName = true) {
 		const suit = state.depthsOrder ? (card?.suit ?? null) : state.bossSuit;
 		if (!suit) return '';
 		const monster = MONSTERS[suit];
-		const line = `Hazard: ${monster.power.toLowerCase()} — ${monster.text}`;
+		const power = monster.power;
+		const line = `Hazard: ${power.charAt(0).toUpperCase()}${power.slice(1).toLowerCase()} — ${monster.text}`;
 		if (!withName) return line;
 		const name = card ? carrierName(state, card) : monster.name;
 		const blurb = card && card.rank !== 'king' ? `${monster.blurb}\n` : '';
