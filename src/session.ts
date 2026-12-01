@@ -67,6 +67,13 @@ export interface SavedSession {
 	 * a claim about the deal the player was handed. Absent on records written before the key was kept.
 	 */
 	party?: string;
+	/**
+	 * The trellis square the crawl belongs to, as it was lit when the crawl was kept. The seed only
+	 * names a corpus deal — a placeholder's seed is in no proof — so the square is carried rather than
+	 * re-derived on the way back in. Absent on records written before the square was kept, which fall
+	 * back to the seed the way they always have.
+	 */
+	layout?: string;
 	/** The move recorder: every position the crawl has stood on, oldest first, before the current one. */
 	history: StateSnapshot[];
 	current: StateSnapshot;

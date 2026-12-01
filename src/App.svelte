@@ -866,6 +866,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			at: Date.now(),
 			difficulty,
 			party: dealParty,
+			layout: dealLayout,
 			history: tombHistory.map(snapshotState),
 			current: snapshotState(tomb),
 		});
@@ -901,7 +902,10 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		tombHistory = saved.history.map(restoreState);
 		tombSelected = null;
 		tombLast = null;
-		dealLayout = layoutForSeed(held.seed);
+		// The square comes back as it was lit: the seed only names a corpus deal, so re-deriving it
+		// here would leave a placeholder's square dark even though the session knew it. A record from
+		// before the square was kept carries none, and falls back to the seed the way it always has.
+		dealLayout = saved.layout ?? layoutForSeed(held.seed);
 		// The party is not on the board once a conversion has emptied a slot, so a saved crawl carries it;
 		// an older record without it still names the deal off the opening board at the front of its log.
 		dealParty = saved.party ?? (saved.history[0] ? loadoutOf(restoreState(saved.history[0])) : loadoutOf(held));
