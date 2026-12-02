@@ -441,7 +441,7 @@ describe('conversion order', () => {
 
 		// the spade is rank-legal, but it sits left of the chip so it has to wait its turn
 		expect(canSendHome(state, cell(0)).legal).toBe(false);
-		expect(canSendHome(state, cell(0)).reason).toContain('counter');
+		expect(canSendHome(state, cell(0)).reason).toContain('tracker');
 		expect(attackWith(state, cell(0))).toBeNull();
 		expect(tombMove(state, cell(0), { fixture: 'foundation', data: [0] })).toBeNull();
 		expect(cellCardMovable(state, 0)).toBe(false);

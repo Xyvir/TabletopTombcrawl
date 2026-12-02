@@ -177,7 +177,7 @@ export const ROLE_LABEL: Record<DraftRole, string> = {
 	kin: 'Kin trait · always on',
 	class: 'Class skill · always on',
 	glyph: 'Glyph spell · armed, spends on use, refreshes on level up',
-	consumable: 'Flask · spent once, restocked after it is slain',
+	consumable: 'Flask · spent once; the slot stays spent until it is burned',
 };
 
 /**
@@ -228,15 +228,15 @@ const CLASSES: Record<Suit, Ability> = {
 	},
 	hearts: {
 		name: 'Priest',
-		text: 'Bloodgift: every dig and every level up heals two wounds instead of one.',
+		text: 'Bloodgift: every dig and every level up mends two wounds instead of one.',
 	},
 	clubs: {
 		name: 'Wizard',
-		text: 'Dualcast: the flask aspect holds a second glyph in place of its flask, spelling from its own suit. Both refresh on a level up, and a Mana Wraith drains them both.',
+		text: 'Dualcast: your flask slot holds a second glyph instead of a flask, spelling from its own suit. Both refresh on a level up, and a Mana Wraith drains them both.',
 	},
 	diamonds: {
 		name: 'Thief',
-		text: "Pickpocket: once per game, stash an exposed hallway card in the deal's locked pocket — it becomes a second flask of its own suit. No king goes in. Arm the lock, then click the card, or drag the card straight onto the lock.",
+		text: "Pickpocket: once per game, stash an exposed hallway card in the ration slot — it becomes a second flask of its own suit. No king goes in. Click the ration slot, then the card, or drag the card straight onto it.",
 	},
 };
 
@@ -269,11 +269,11 @@ const CONSUMABLES: Record<Suit, Ability> = {
 	},
 	hearts: {
 		name: 'Potion',
-		text: 'Drink to heal every wound on the status track at once.',
+		text: 'Drink to mend every wound on the status track at once.',
 	},
 	clubs: {
 		name: 'Elixir',
-		text: "Spend to refresh and heal your glyph — the glyph's own wound, not another card's.",
+		text: "Spend to refresh and mend your glyph — the glyph's own wound, not another card's.",
 	},
 	diamonds: {
 		name: 'Remedy',
@@ -839,7 +839,7 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
 		boss: 'Tomithy Longdall',
 		blurb: 'A scallywag looking to loot the tomb.',
 		power: 'Muggify',
-		text: 'slaying or stashing this shoves the hero aspect nearest the counter into the first free pocket to its right, and locks the slot it leaves. Whiffed by a wound over that aspect, or by a track with no free pocket to its right.',
+		text: 'slaying or stashing this shoves the card nearest the tracker into the first free pocket to its right, and locks the slot it leaves. Whiffed by a wound over that card, or by a track with no free pocket to its right.',
 	},
 	hearts: {
 		name: 'Zombie',
@@ -1384,11 +1384,11 @@ export function canSendHome(state: TombState, from: CardLocation, ignoreCover = 
 		}
 		// The party leaves only through the chip: a drafted card cannot reach its grave on its own.
 		if (draftAt(state, from.data[0]) && CLAUSES.explicitConversion) {
-			return { legal: false, reason: 'burn it on the counter first' };
+			return { legal: false, reason: 'burn it on the tracker first' };
 		}
 		// Conversion runs in order: only the drafted item beside the chip may leave its slot.
 		if (draftAt(state, from.data[0]) && from.data[0] !== convertibleCell(state)) {
-			return { legal: false, reason: 'burn the item beside the counter first' };
+			return { legal: false, reason: 'burn the flask slot beside the tracker first' };
 		}
 	} else {
 		const column = state.game.tableau[from.data[0]] ?? [];

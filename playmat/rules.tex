@@ -153,7 +153,7 @@
 			
 			% Monster - Hazard reminders below each gravestone
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (314.4,72.0)
-			{\MatHazard{Bandit}{Muggify}{\emph{Shoves an aspect into a pocket}\\\emph{Locks the slot it leaves}}};
+			{\MatHazard{Bandit}{Muggify}{\emph{Shoves a card into a pocket}\\\emph{Locks the slot it leaves}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (386.9,72.0)
 			{\MatHazard{Zombie}{Terrify}{\emph{+1 wound until a General is slain}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (461.9,72.0)
@@ -168,8 +168,8 @@
 			\node[anchor=north west, align=left, font=\footnotesize, text=black, inner sep=0] at (7.5,19.2)
 			{\textbf{to lay a crawl out}\\[2pt]
 				\begin{tabular}{@{}l@{\hspace{5pt}}p{155mm}@{}}
-					\MatStep{Place the Burn Counter on the $\star$ pip above the first plain pocket; that pocket opens locked.} \\
-					\MatStep{Deal 4 cards face up into the Hero aspects (Kin, Class, Glyph, Flask).} \\
+					\MatStep{Place the burn tracker on the $\star$ pip above the first plain pocket; that pocket is the ration slot.} \\
+					\MatStep{Deal 4 cards face up into the four card slots (Kin, Class, Glyph, Flask).} \\
 					\MatStep{Deal 1 card face down across all 8 hallways, then 1 face up across all 8;
 					repeat until each hallway holds 6 cards.} \\
 					\MatStep{When a King appears face up in a hallway, tilt it 90$^\circ$ to mark the Boss
@@ -225,11 +225,11 @@
 					\MatCue{$\spadesuit$}{Fighter} Powerstrike \\
 					\MatCueNote{Skip 1 rank on slay} \\[0.8pt]
 					\MatCue{$\heartsuit$}{Priest} Bloodgift \\
-					\MatCueNote{2x heal on dig and levelup} \\[0.8pt]
+					\MatCueNote{2x mend on dig and levelup} \\[0.8pt]
 					\MatCue{$\clubsuit$}{Wizard} Dualcast \\
 					\MatCueNote{Flask slot holds 2nd Glyph} \\[0.8pt]
 					\MatCue{$\diamondsuit$}{Thief} Pickpocket \\
-					\MatCueNote{Stash a card in the lock: 2nd Flask}
+					\MatCueNote{Stash a card in the ration slot: 2nd Flask}
 			\end{tabular}};
 			\node[anchor=north, inner sep=0, font=\fontsize{6.8}{7.4}\selectfont, text=black] at (161.9,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{4pt}}l@{}}
@@ -247,9 +247,9 @@
 					\MatCue{$\spadesuit$}{Miasma} \\
 					\MatCueNote{Re-fog up to 3 cards} \\[0.8pt]
 					\MatCue{$\heartsuit$}{Potion} \\
-					\MatCueNote{Heal all track wounds} \\[0.8pt]
+					\MatCueNote{Mend all track wounds} \\[0.8pt]
 					\MatCue{$\clubsuit$}{Elixir} \\
-					\MatCueNote{Refresh \& heal your Glyph(s)} \\[0.8pt]
+					\MatCueNote{Refresh \& mend your Glyph(s)} \\[0.8pt]
 					\MatCue{$\diamondsuit$}{Remedy} \\
 					\MatCueNote{Block next Monster hazard}
 			\end{tabular}};
@@ -279,7 +279,7 @@
 			\fill[black] (314.4,87.5) circle (2.6);
 			\node[text=white, font=\fontsize{10}{10}\selectfont] at (314.4,87.5) {$\star$};
 			\node[anchor=west, inner sep=0, font=\scriptsize, text=black] at (322.0,87.5)
-			{\textbf{Burn Counter:} Counter starts on the star; burning advances it left and mends one wound. Hero Aspects to the left, pockets to the right; the first pocket starts locked.};
+			{\textbf{Burn tracker:} starts on the star; each burn walks it left and mends one wound. Slots to the left, pockets to the right; the first pocket is the ration slot.};
 			\fi
 			
 			% ----------------------------------------------------------- status track
@@ -313,7 +313,7 @@
 			\softlineH[dashed]{500.4}{541.3}{92.0}{0.75}
 			\softlineH[dashed]{500.4}{541.3}{92.0+\ch}{0.75}
 			
-			\foreach \scx/\lab in {28.5/KIN, 86.9/CLASS, 161.9/GLYPH, 236.15/FLASK} {
+			\foreach \scx/\lab in {28.5/KIN, 86.9/CLASS, 161.9/GLYPH, 236.15/FLASK, 314.4/RATION} {
 				\node[anchor=north, font=\small\bfseries\sffamily, text=black] at (\scx,96.0) {\lab};
 			}
 			\foreach \px in {28.5, 86.9, 161.9, 236.15, 314.4, 386.9, 461.9, 520.85} {
@@ -396,7 +396,7 @@
 			\HeadMain{FLASK} \HeadNote{exhaust; spent once used} \\
 			\midrule
 			\SuitCell{$\spadesuit$} &
-			\Ability{Bandit}{Muggify}{Slaying or stashing this shoves the hero aspect nearest the counter into the first free pocket to its right and locks the slot it leaves (if the aspect is not wounded and there is a free pocket).} &
+			\Ability{Bandit}{Muggify}{Slaying or stashing this shoves the card nearest the tracker into the first free pocket to its right and locks the slot it leaves (if the card is not wounded and there is a free pocket).} &
 			\Ability{Dwarf}{Constitution}{Unlocks 8th track pocket.} &
 			\Ability{Fighter}{Powerstrike}{Slay a card skipping 1 missing rank above a grave's top card.} &
 			\Power{BYSSEPS}{Move any valid run regardless of empty pocket limits.} &
@@ -405,21 +405,21 @@
 			\SuitCell{$\heartsuit$} &
 			\Ability{Zombie}{Terrify}{Until a General has been slain, slaying or stashing this deals 1 extra wound.} &
 			\Ability{Human}{Intuition}{Ignore your lowest grave when calculating Level.} &
-			\Ability{Priest}{Bloodgift}{Digging and leveling up heal 2 wounds instead of 1.} &
+			\Ability{Priest}{Bloodgift}{Digging and leveling up mend 2 wounds instead of 1.} &
 			\Power{CYDSTEPP}{Place a card or run onto a fogged card, or move the Boss to an empty hallway.} &
-			\Power{Potion}{Heal all wounds on the Status Track.} \\
+			\Power{Potion}{Mend all wounds on the Status Track.} \\
 			\midrule
 			\SuitCell{$\clubsuit$} &
 			\Ability{Gorgon}{Petrify}{Slaying or stashing this wounds your Kin and Class, one card each from the left, and stops at the Class.} &
 			\Ability{Orc}{Aggression}{Slaying into your fullest grave costs 0 wounds.} &
-			\Ability{Wizard}{Dualcast}{Your Flask aspect holds a second Glyph instead.} &
+			\Ability{Wizard}{Dualcast}{Your flask slot holds a second Glyph instead.} &
 			\Power{PISORF}{Stack a 2-card run into 1 empty pocket (counts as 2 cards and 2 Hearts).} &
-			\Power{Elixir}{Refresh and heal your Glyph (affects only the Glyph itself).} \\
+			\Power{Elixir}{Refresh and mend your Glyph (affects only the Glyph itself).} \\
 			\midrule
 			\SuitCell{$\diamondsuit$} &
 			\Ability{Mana Wraith}{Nullify}{Slaying this nullifies your spell slot: the Glyph is exhausted and wounded (both Glyphs under Wizard's Dualcast).} &
 			\Ability{Elf}{Perception}{Slay or dig any buried card covered only by face-up number cards (A--10).} &
-			\Ability{Thief}{Pickpocket}{Once per game, stash an exposed card---hallway or pocket, never the party itself---in the deal's locked pocket; it becomes a second Flask of its own suit. No king goes in.} &
+			\Ability{Thief}{Pickpocket}{Once per game, stash an exposed card---hallway or pocket, never the party itself---in the ration slot; it becomes a second flask of its own suit. No king goes in.} &
 			\Power{WEYTWUT}{Swap any two face-up cards.} &
 			\Power{Remedy}{Ignore any Monster hazard on your next slay or stash.} \\
 			\bottomrule
@@ -445,9 +445,10 @@
 		\begin{tightenum}
 			\item \kw{The Hero:} Deal the top four cards face up into the four left-most pockets of the \kw{Status
 				Track}, in order: \kw{Kin}, \kw{Class}, \kw{Glyph}, and \kw{Flask}.
-			\item \kw{The Burn Counter:} Place the \kw{Burn Counter} on the divider one space right of the Flask pocket,
-				separating your four hero aspects from the plain pockets (a Dwarf unlocks an eighth). The first plain
-			pocket opens \kw{locked}: nothing may be stashed in it until the counter opens it.
+			\item \kw{The burn tracker:} Place the \kw{burn tracker} on the divider one space right of the flask
+				slot, separating your four card slots from the plain pockets (a Dwarf unlocks an eighth). The first
+				plain pocket opens \kw{locked}: it is the \kw{ration slot}, and nothing may be stashed in it until the
+				tracker burns it.
 			\item \kw{The Hallways:} Deal the remaining 48 cards in rows \emph{across} the eight \kw{hallways} from
 			left to right—one row face down, the next face up—repeating until each column holds six cards (three
 			under \kw{fog}, ending with a face-up \kw{mouth} card).
@@ -472,7 +473,7 @@
 		of another card). Only a movement Glyph can lift it from a hallway, and only \kw{CYDSTEPP} can set it in
 		an empty hallway.
 		
-		\rh{Status Track: health, combat \& Hero slots}
+		\rh{Status Track: health, combat \& card slots}
 		Your Status Track acts as both your inventory and your life bar:
 		\begin{tightlist}
 			\item \kw{Hearts (HP):} Every \emph{face-up} card in the track is 1 Heart (a two-card PISORF stack counts
@@ -481,19 +482,18 @@
 			capped at \textbf{Level 12} (an empty grave is 0, so you start at Level 1; no level-ups occur after all
 			Jacks are slain). Slaying a card applies wounds equal to \textbf{Card Rank minus Your Level} (minimum
 			0)—you must have \textbf{at least 1 Heart left} afterward, or the slay is illegal.
-			\item \kw{Taking Wounds \& Healing:} Each wound flips the \emph{rightmost} face-up track card face
+			\item \kw{Taking Wounds \& Mending:} Each wound flips the \emph{rightmost} face-up track card face
 			down, working inward (in a two-card PISORF pocket, choose which card turns). Face-down cards are \kw{locked}—they cannot
-			be moved, slain, or used. Healing flips wounded cards face up from the \emph{leftmost} wounded card
+			be moved, slain, or used. Mending flips wounded cards face up from the \emph{leftmost} wounded card
 			outward.
 			\item \kw{Leveling Up \& Abilities:} Kin and Class traits stay active while face up. Glyphs and Flasks
 			turn sideways (\kw{exhausted}) when used (Flasks stay spent; exhausted cards still count as Hearts and
-			can leave their pocket). Whenever your Level increases, \kw{heal 1 wound} (2 with a Priest) and turn
+			can leave their pocket). Whenever your Level increases, \kw{mend 1 wound} (2 with a Priest) and turn
 			all exhausted Glyphs upright (\kw{refreshed}).
-			\item \kw{Burning (Burn Counter):} A Hero aspect leaves play only by burning, and only through the
-				counter: the face-up aspect immediately to its \emph{left} is spent for
-				good---its ability is gone. The card stays lying in its pocket as plain storage (free to be
-				moved, stashed or sent home like any other card); move the counter one space left along the track, following the arrows, to mark the spend, and you
-				\kw{heal 1 wound}. A wounded aspect cannot be burned, and the counter never steps back.
+			\item \kw{Burning (burn tracker):} Burn a slot to turn it into a pocket: its ability is spent for good,
+				the card in it is unblocked, and you \kw{mend 1 wound}. A wounded slot cannot be burned, a wounded
+				neighbour locks it too, and the tracker never steps back. The \kw{ration slot} is the first burn it
+				reaches.
 		\end{tightlist}
 		
 		\rh{Turn actions}
@@ -505,9 +505,9 @@
 			valid hallway mouth, another empty pocket, or a grave.
 			\item \kw{Stash (Free Cell):} Move an exposed mouth card into an empty pocket. Stashed Boss's suits and
 			Kings trigger their hazard.
-			\item \kw{Dig:} When a hallway's mouth card is face down (fog), flip it face up and \kw{heal 1 wound}
+			\item \kw{Dig:} When a hallway's mouth card is face down (fog), flip it face up and \kw{mend 1 wound}
 			(2 with a Priest). Nothing flips fog except digging (or Miasma). You may leave fogged cards un-dug
-			until you need the heal.
+			until you need the mend.
 			\item \kw{Use Glyph / Flask:} Turn a ready Glyph or Flask sideways (\kw{exhausted}) to apply its effect—either
 			on its own (e.g., WEYTWUT, Potion) or as part of a move or slay (e.g., BYSSEPS, Remedy).
 			\item \kw{Slay (Foundation Play):} Move an exposed mouth card or face-up pocket card onto its suit's
@@ -515,10 +515,9 @@
 			underneath, keeping skipped ranks playable later. Ranks your own Hero cards hold count as home, so a
 			drafted 3 and 4 let that suit's grave take a 5 straight off the 2. Slaying is the only way cards leave
 			play.
-			\item \kw{Burn (convert aspect to pocket):} Spend the aspect beside the Burn Counter: its pocket becomes plain
-				storage, it stays there as an ordinary card, the counter steps one space left and you heal 1 wound. A
-				wounded aspect locks this, as does a wounded neighbour. A \kw{locked} pocket beside the counter opens the
-				same way, with no aspect spent.
+			\item \kw{Burn (spend a slot):} Burn the slot beside the tracker: it becomes plain storage, its card is
+				free to be moved, stashed or sent home, the tracker steps one space left, and you \kw{mend 1 wound}.
+				The \kw{ration slot} burns the same way and pays the same mend.
 			\item \kw{Action Order:} When multiple effects trigger together, resolve in order: \textbf{(1)} exhaust
 			any Glyph/Flask used and pay wound costs, \textbf{(2)} move, dig, or slay the card(s), \textbf{(3)}
 			resolve triggered hazards, then check for a Level Up. The level up lands after the hazard has been paid.

@@ -1,0 +1,295 @@
+% Tabletop Tombcrawl -- the playmat at half size, on ONE landscape sheet.
+%
+% Footprints are half a poker card (31.75 x 44.45 mm), so all eight hallways and
+% all eight pockets fit across a letter-format landscape page: this is the mat
+% from rules.tex folded onto a single sheet, with the same reminders, for a
+% skinny half-width deck. Print at 100% ("actual size"), landscape, no scaling.
+%
+% Same split as rules.tex: positions live in the TikZ body, words live in the
+% \Mat... copy macros and the nodes below, so copy can be edited without
+% touching the drawing.
+%
+% If the deck is a different size, change \cw and \ch (and \gp if the columns
+% need to breathe). Eight columns have to fit 264 mm, so \cw above ~32 mm means
+% fewer columns will hold; a shorter card simply leaves more room below.
+
+\documentclass[10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[letterpaper,landscape,margin=7.5mm]{geometry}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{booktabs}
+
+% ---------------------------------------------------------------- palette
+\definecolor{ink}{HTML}{1B1F27}
+\definecolor{rust}{HTML}{8A4B2A}
+\definecolor{gold}{HTML}{A9792B}
+\definecolor{faint}{HTML}{7C7568}
+
+\color{ink}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ------------------------------------------------------------- card sizes
+\def\cw{31.75}    % footprint width  (half a poker card)
+\def\ch{44.45}    % footprint height (half a poker card)
+\def\gp{1.45}     % gap between footprints, mm
+\pgfmathsetmacro{\pitch}{\cw+\gp}
+
+% ------------------------------------------------------------ type helpers
+\newcommand{\suit}[1]{{\color{ink!55}#1}}
+\newcommand{\kw}[1]{\textbf{#1}}
+
+% --------------------------------------------------- mat-page copy macros
+% One place for the words. \MatHazard / \MatStep / \MatGold / \MatCue /
+% \MatCueNote are deliberately separate from the rules sheet's \Ability and
+% \Power: the mat prints short cue phrases, the rules print the full text, so
+% one edit must never silently rewrite the other.
+\newcommand{\MatHazard}[3]{\textbf{#1} -- #2\\#3}
+\newcommand{\MatStep}[1]{\suit{$\bullet$} & #1}
+\newcommand{\MatGold}[2]{#1 & #2}
+\newcommand{\MatCue}[2]{\suit{#1} & \textbf{#2} \suit{#1}}
+\newcommand{\MatCueNote}[1]{& \emph{#1}}
+
+% A faded tomb rail: solid where the top card lies, dissolving at the page edge
+% so the piles run off the mat rather than stopping at a hard line.
+\newcommand{\rail}[1]{%
+	\draw[black, line width=0.55pt] (#1,162.6) -- (#1,204.9);
+	\draw[black!55, line width=0.55pt] (#1,204.9) -- (#1,208.6);
+	\draw[black!28, line width=0.55pt] (#1,208.6) -- (#1,212.4);
+	\draw[black!10, line width=0.55pt] (#1,212.4) -- (#1,215.9);
+}
+
+\begin{document}
+	\thispagestyle{empty}\null
+	\begin{tikzpicture}[remember picture, overlay]
+		\begin{scope}[shift={($(current page.north west)$)}, x=1mm, y=-1mm]
+
+			\renewcommand{\suit}[1]{{\color{black}#1}}
+
+			% ------------------------------------------------------------- heading
+			\node[anchor=north west, inner sep=0, align=left] at (7.5,7.0)
+			{{\sffamily\bfseries\fontsize{11}{12.5}\selectfont TABLETOP TOMBCRAWL PLAYMAT}};
+
+			\node[anchor=north east, inner sep=0, align=right, font=\fontsize{6.6}{7.8}\selectfont, text=black]
+			at (271.65,7.2)
+			{a solo-play 52-card dungeon crawl\\
+				half-size mat --- half a poker card (31.75 $\times$ 44.45\,mm) per footprint};
+
+			\node[anchor=north west, inner sep=0, align=left, font=\fontsize{6.6}{7.8}\selectfont\itshape, text=black]
+			at (7.5,13.2)
+			{You will need a poker chip; a D12 is suggested for easier level tracking.};
+
+			% ------------------------------------------------------- setup steps
+			\node[anchor=north west, inner sep=0, align=left, font=\fontsize{6.6}{7.8}\selectfont, text=black]
+			at (7.5,17.6)
+			{{\sffamily\bfseries\fontsize{6.6}{7.8}\selectfont to lay a crawl out}\\[2.2pt]
+				\begin{tabular}{@{}l@{\hspace{4pt}}p{112mm}@{}}
+					\MatStep{Place the burn tracker on the $\star$ pip above the first plain pocket; that pocket is the ration slot.} \\
+					\MatStep{Deal 4 cards face up into the four card slots (Kin, Class, Glyph, Flask).} \\
+					\MatStep{Deal 1 card face down across all 8 hallways, then 1 face up across all 8;\
+					repeat until each hallway holds 6 cards.} \\
+					\MatStep{When a King appears face up in a hallway, tilt it 90$^\circ$ to mark the Boss suit.} \\
+				\end{tabular}};
+
+			% ---------------------------------------------------------- gold pays
+			\node[anchor=north east, inner sep=0, align=right, font=\fontsize{6.4}{7.6}\selectfont, text=black]
+			at (271.65,17.6)
+			{{\sffamily\bfseries\fontsize{6.6}{7.8}\selectfont gold pays}\\[2.2pt]
+				\begin{tabular}{@{}r@{\hspace{6pt}}l@{}}
+					\MatGold{25$\times$1}{the boss (first revealed king)} \\
+					\MatGold{5$\times$3}{a General (offsuit kings)} \\
+					\MatGold{2$\times$12}{a Monster (boss's suit)} \\
+					\MatGold{1$\times$36}{a rat (everything else)} \\
+					\midrule
+					\MatGold{100}{a bare tomb} \\
+				\end{tabular}};
+
+			% ----------------------------------------------------------- graveyard
+			\node[anchor=south west, inner sep=0, font=\sffamily\bfseries\fontsize{6.6}{7.8}\selectfont, text=black]
+			at (7.5,38.4) {GRAVEYARD};
+			\node[anchor=south east, inner sep=0, font=\fontsize{6.4}{7.6}\selectfont, text=black]
+			at (271.65,38.4) {build graves A--K; Hero Level = lowest grave + 1 (max 12)};
+
+			% Gravestones over every other column (2, 4, 6, 8), so each hazard
+			% reminder below gets the width of a whole card rather than half of
+			% one: that is the same trick the two-row cue band uses -- the bands
+			% are not bound to the half-wide pockets they sit above.
+			\foreach \gc/\sy in {56.625/{$\spadesuit$}, 123.125/{$\heartsuit$}, 189.625/{$\clubsuit$}, 256.125/{$\diamondsuit$}} {
+				\draw[draw=black, line width=0.7pt, line join=round]
+				(\gc-11.0, 62.0)
+				-- (\gc-11.0, 52.0)
+				arc[start angle=180, end angle=360, radius=11.0]
+				-- (\gc+11.0, 62.0)
+				-- cycle;
+				\node[text=black, font=\fontsize{17}{17}\selectfont] at (\gc,57.4) {\sy};
+			}
+
+			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (56.625,63.6)
+			{\MatHazard{Bandit}{Muggify}{\emph{Shoves a card into a pocket}\\\emph{Locks the slot it leaves}}};
+			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (123.125,63.6)
+			{\MatHazard{Zombie}{Terrify}{\emph{+1 wound until a General is slain}}};
+			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (189.625,63.6)
+			{\MatHazard{Gorgon}{Petrify}{\emph{Wounds Kin, then Class}}};
+			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (256.125,63.6)
+			{\MatHazard{Mana Wraith}{Nullify}{\emph{Exhausts \& wounds Glyph(s)}}};
+
+			% ------------------------------------------------------- cue band
+			% Four groups across the full width (66 mm each, twice a pocket's
+			% width), so each cue reads on two short lines -- name, then note --
+			% instead of being squeezed into a half-width slot.
+			\foreach \gi/\gname in {0/KIN, 1/CLASS, 2/GLYPH, 3/FLASK} {
+				\pgfmathsetmacro{\gx}{7.5+\gi*66.04}
+				\node[anchor=south west, inner sep=0, font=\sffamily\bfseries\fontsize{6.4}{7.4}\selectfont, text=black]
+				at (\gx,74.8) {\gname};
+				\draw[black!25, line width=0.4pt] (\gx+11.5,75.1) -- (\gx+64.0,75.1);
+			}
+
+			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (7.5,76.8) {%
+				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
+					\MatCue{$\spadesuit$}{Dwarf} Constitution \\
+					\MatCueNote{one extra pocket} \\[0.9pt]
+					\MatCue{$\heartsuit$}{Human} Intuition \\
+					\MatCueNote{Ignore lowest grave for Level} \\[0.9pt]
+					\MatCue{$\clubsuit$}{Orc} Aggression \\
+					\MatCueNote{free slays to fullest grave} \\[0.9pt]
+					\MatCue{$\diamondsuit$}{Elf} Perception \\
+					\MatCueNote{Slay or dig thru As--10s}
+			\end{tabular}};
+			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (73.54,76.8) {%
+				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
+					\MatCue{$\spadesuit$}{Fighter} Powerstrike \\
+					\MatCueNote{Skip 1 rank on slay} \\[0.9pt]
+					\MatCue{$\heartsuit$}{Priest} Bloodgift \\
+					\MatCueNote{2x mend on dig and levelup} \\[0.9pt]
+					\MatCue{$\clubsuit$}{Wizard} Dualcast \\
+					\MatCueNote{Flask slot holds 2nd Glyph} \\[0.9pt]
+					\MatCue{$\diamondsuit$}{Thief} Pickpocket \\
+					\MatCueNote{Stash a card in the ration slot: 2nd Flask}
+			\end{tabular}};
+			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (139.58,76.8) {%
+				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
+					\MatCue{$\spadesuit$}{BYSSEPS} \\
+					\MatCueNote{Move run ignoring pocket limits} \\[0.9pt]
+					\MatCue{$\heartsuit$}{CYDSTEPP} \\
+					\MatCueNote{Build on fog; move Boss} \\[0.9pt]
+					\MatCue{$\clubsuit$}{PISORF} \\
+					\MatCueNote{Stack 2-card run in pocket} \\[0.9pt]
+					\MatCue{$\diamondsuit$}{WEYTWUT} \\
+					\MatCueNote{Swap any two face-up cards}
+			\end{tabular}};
+			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (205.62,76.8) {%
+				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
+					\MatCue{$\spadesuit$}{Miasma} \\
+					\MatCueNote{Re-fog up to 3 cards} \\[0.9pt]
+					\MatCue{$\heartsuit$}{Potion} \\
+					\MatCueNote{Mend all track wounds} \\[0.9pt]
+					\MatCue{$\clubsuit$}{Elixir} \\
+					\MatCueNote{Refresh \& mend your Glyph(s)} \\[0.9pt]
+					\MatCue{$\diamondsuit$}{Remedy} \\
+					\MatCueNote{Block next Monster hazard}
+			\end{tabular}};
+
+			% ------------------------------------------------------ burn counter
+			% The track floats in the band between the cue row and the status
+			% track, so a dotted line joins the pips; the star sits over the
+			% first plain pocket (the one that opens locked).
+			\draw[black, dotted, line width=0.5pt] (7.5,105.4) -- (156.375,105.4);
+			\foreach \k in {0,...,4} {
+				\pgfmathsetmacro{\dx}{7.5+\k*\pitch}
+				\fill[white] (\dx,105.4) circle (2.5);
+				\fill[black] (\dx,105.4) circle (1.9);
+				\draw[white, line width=0.5pt, line cap=round] (\dx+1.0,105.4) -- (\dx-0.9,105.4);
+				\draw[white, line width=0.5pt, line cap=round, line join=round]
+				(\dx-0.2,105.4-0.65) -- (\dx-1.0,105.4) -- (\dx-0.2,105.4+0.65);
+			}
+			\fill[white] (156.375,105.4) circle (2.7);
+			\fill[black] (156.375,105.4) circle (2.0);
+			\node[text=white, font=\fontsize{7.5}{7.5}\selectfont] at (156.375,105.4) {$\star$};
+
+			\node[anchor=north west, inner sep=0, align=left, text width=108mm, font=\fontsize{5.8}{6.7}\selectfont, text=black]
+			at (162.0,100.6)
+			{\textbf{Burn tracker:} starts on the star; each burn walks it left and mends one wound.
+				Slots to the left, pockets to the right; the first pocket is the ration slot.};
+
+			% --------------------------------------------------------- status track
+			\node[anchor=south west, inner sep=0, font=\sffamily\bfseries\fontsize{6.6}{7.8}\selectfont, text=black]
+			at (7.5,110.6) {STATUS TRACK};
+			\node[anchor=south east, inner sep=0, font=\fontsize{6.4}{7.6}\selectfont, text=black]
+			at (271.65,110.6) {wounds land at the right and work inward};
+
+			% Eight pockets in one row: four aspects, the locked one, two plain,
+			% and the Dwarf's -- dashed, because only his deal opens it.
+			\foreach \i in {0,...,7} {
+				\pgfmathsetmacro{\tx}{7.5+\i*\pitch}
+				\ifnum\i=7
+				\draw[draw=black!45, dashed, line width=0.55pt] (\tx,111.0) rectangle ++(\cw,\ch);
+				\else
+				\draw[draw=black, line width=0.6pt] (\tx,111.0) rectangle ++(\cw,\ch);
+				\fi
+			}
+
+			\foreach \i/\lab in {0/KIN,1/CLASS,2/GLYPH,3/FLASK,4/RATION} {
+				\pgfmathsetmacro{\tx}{7.5+\i*\pitch+\cw/2}
+				\node[anchor=north, 				font=\sffamily\bfseries\fontsize{6.2}{7}\selectfont, text=black] at (\tx,113.2) {\lab};
+			}
+
+			% The Dwarf's cupped pocket, pure line art: it is his alone.
+			\pgfmathsetmacro{\hxp}{7.5+7*\pitch+\cw/2}
+			\pgfmathsetmacro{\py}{111.0+\ch/2}
+			\draw[draw=black, line width=0.7pt] (\hxp-4.6,\py-3.2) arc[start angle=180, end angle=360, radius=4.6] -- cycle;
+			\draw[draw=black, fill=white, line width=0.7pt] (\hxp-4.9,\py-3.2) rectangle (\hxp+4.9,\py-1.9);
+			\draw[draw=black, fill=white, line width=0.7pt] (\hxp-0.6,\py-1.9) rectangle (\hxp+0.6,\py+0.7);
+			\draw[black, line width=1.1pt, line cap=round] (\hxp-4.6,\py-5.0) .. controls (\hxp-7.4,\py-4.8) and (\hxp-8.4,\py-8.0) .. (\hxp-7.0,\py-10.9);
+			\draw[black, line width=1.1pt, line cap=round] (\hxp+4.6,\py-5.0) .. controls (\hxp+7.4,\py-4.8) and (\hxp+8.4,\py-8.0) .. (\hxp+7.0,\py-10.9);
+			\node[anchor=north, font=\fontsize{5.0}{5.8}\selectfont\itshape, text=black] at (\hxp,\py+3.6) {dwarf only};
+
+			% Pocket pips on the plain pockets (the aspects carry cards instead).
+			\foreach \i in {4,5,6} {
+				\pgfmathsetmacro{\px}{7.5+\i*\pitch+\cw/2}
+				\draw[draw=black, line width=0.6pt, line join=round]
+				(\px-1.5,\py-5.0) -- (\px+1.5,\py-5.0) -- (\px+1.5,\py-1.5) --
+				(\px+5.0,\py-1.5) -- (\px+5.0,\py+1.5) -- (\px+1.5,\py+1.5) --
+				(\px+1.5,\py+5.0) -- (\px-1.5,\py+5.0) -- (\px-1.5,\py+1.5) --
+				(\px-5.0,\py+1.5) -- (\px-5.0,\py-1.5) -- (\px-1.5,\py-1.5) -- cycle;
+			}
+			% A faint cross in the four aspect pockets too, so an empty track still reads.
+			\foreach \i in {0,1,2,3} {
+				\pgfmathsetmacro{\px}{7.5+\i*\pitch+\cw/2}
+				\draw[black!18, line width=0.6pt, line join=round]
+				(\px-1.5,\py-5.0) -- (\px+1.5,\py-5.0) -- (\px+1.5,\py-1.5) --
+				(\px+5.0,\py-1.5) -- (\px+5.0,\py+1.5) -- (\px+1.5,\py+1.5) --
+				(\px+1.5,\py+5.0) -- (\px-1.5,\py+5.0) -- (\px-1.5,\py+1.5) --
+				(\px-5.0,\py+1.5) -- (\px-5.0,\py-1.5) -- (\px-1.5,\py-1.5) -- cycle;
+			}
+
+			% ------------------------------------------------------------- tomb
+			\node[anchor=south east, inner sep=0, font=\fontsize{6.4}{7.6}\selectfont, text=black]
+			at (271.65,158.9) {{\sffamily\bfseries THE TOMB} --- eight columns, six cards deep};
+
+			\foreach \i/\hname in {1/First, 2/Second, 3/Third, 4/Fourth, 5/Fifth, 6/Sixth, 7/Seventh, 8/Eighth} {
+				\pgfmathsetmacro{\hx}{7.5+(\i-1)*\pitch}
+				\draw[black, line width=1.0pt] (\hx,162.6) -- ++(\cw,0);
+				\draw[black, line width=0.6pt] (\hx,162.6) -- ++(0,3.4);
+				\draw[black, line width=0.6pt] (\hx+\cw,162.6) -- ++(0,3.4);
+				% the name sits above the line, where the top card cannot bury it
+				\node[anchor=south west, font=\sffamily\bfseries\fontsize{5.4}{6.2}\selectfont, text=black]
+				at (\hx+0.9,162.0) {\hname};
+				\rail{\hx}
+				\rail{\hx+\cw}
+				% the bottom edge of the top card's footprint, so six cards can be
+				% stacked on it and counted down the rails
+				\draw[black!25, dashed, line width=0.35pt] (\hx,162.6+\ch) -- ++(\cw,0);
+			}
+
+		\end{scope}
+	\end{tikzpicture}
+\end{document}

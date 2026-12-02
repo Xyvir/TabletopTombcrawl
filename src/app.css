@@ -1671,6 +1671,21 @@ body:has(.card.dragging) .cells.tomb .chip {
 	background: linear-gradient(180deg, var(--suit-diamonds-a), var(--suit-diamonds-b));
 }
 
+/*
+ * The ration slot's banner: the fifth slot holds no card, so it has no name to tie round a face —
+ * the band reads RATION instead, with no pips because there is no suit in it. It takes the shut
+ * pocket's granite rather than a suit's hue, so the band and the pocket behind it agree, and it
+ * lies over the padlock: the pocket is still shut, and the slot still says which one it is.
+ */
+.slot .role.ration {
+	background: linear-gradient(180deg, #62676f, #43474e);
+	color: rgba(238, 241, 246, 0.9);
+	letter-spacing: 0.16em;
+	box-shadow:
+		0 2px 4px rgba(0, 0, 0, 0.5),
+		0 0 0 1px rgba(214, 218, 224, 0.22) inset;
+}
+
 @media (max-width: 560px) {
 	/*
 	 * The Burn Counter is wedged in the gap beside the last aspect, and the token reaches a few pixels over

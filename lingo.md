@@ -17,7 +17,10 @@ Two rules for this file:
 | Term | Means | Standard / FreeCell name |
 | --- | --- | --- |
 | **Status track** | The whole row of pockets: health, party and storage in one line. Directional — wounds fill from the right, the party sits at the left. | free cells + cells |
-| **Pocket** | One spot on the status track. Holds one card in every mode: storage, party claim, or a wound. | one free cell |
+| **Pocket** | One spot on the status track. Holds one card. The five party positions are **slots**; a slot becomes a pocket once it is burned, and the plain cells always were one. | one free cell |
+| **Slot** | One of the five party positions: kin, class, glyph, flask, ration. Carries one ability and holds a card — except the ration, which holds none. Burning it makes it a pocket. | a draft position |
+| **Ration** | The fifth slot: the pocket the deal opens 🔒 locked, and the first burn the tracker reaches. It holds no card; burning it opens the pocket where it sits and pays the usual mend. | the locked pocket |
+| **Burn tracker** | The poker chip that divides slots from pockets. Its position is the state — one burn per step left, never back — so it tracks where the line is rather than counting burns. Copy never says counter. | the chip / the marker |
 | **Tomb** | The eight hallways where the cards lie, face-up and under fog. The play area. | the tableau |
 | **Hallway** | One column of the tomb, dug from its mouth downwards. Eight per deal. | one column / cascade |
 | **Crawl** | One whole board: the tomb, the status track and the graveyard. The run, start to finish. "Restart crawl", "Crawl #12345". | the deal / the game |
@@ -29,7 +32,7 @@ Two rules for this file:
 | **Rat** | Any card with no power: outside the boss suit and off the king's rank. The suit names its colour: **Black Rat** (spades), **Grey Rat** (clubs), **Brown Rat** (hearts), **Red Rat** (diamonds). Its rank measures it *Small* (ace–5), *Medium* (6–9) or *Large* (10–Q). A tooltip reads *A nondescript tomb rat.* and **No hazard.** | plain card |
 | **Hazard** | The deal's one monster power — muggify, terrify, petrify or nullify — worn by the court and the kings. Copy introduces it as *Hazard: <verb> — …*, with the verb capitalized after the label. `aura` and `affliction` stay the code's words. | monster power |
 | **Wound** | The unit of damage: one face-down card on the status track. Copy says wounds, never HP. The board marks it with a band-aid. | lost HP |
-| **Dig** | Turning over a face-down card in the tomb. Heals. | reveal / flip |
+| **Dig** | Turning over a face-down card in the tomb. Mends a wound. | reveal / flip |
 | **Unexplored room** | A face-down card in the tomb, before it is dug. | fogged card |
 | **Delver** | The player. Not "you" in rules text, "the delver" where a subject is needed. | player |
 | **Steps** | One move of the crawl; the track metaphor makes a move a step. Copy counts steps, never moves. | moves |
@@ -40,16 +43,16 @@ table says crawl, and copy that means the eight hallways says tomb — "a card i
 One crawl *is* the whole game, which is why the word works as both the sit-down and the board. "New crawl" drafts a fresh party and a fresh seed,
 "Restart crawl" replays the one you have, and "End crawl" is how a crawl is left once the boss is down.
 
-The track is two things with the **Burn Counter** between them: the four cards to its left are **hero aspects**,
-and the cells to its right are **pockets**. The role word (`Kin`, `Class`, `Glyph`, `Item`) says which kind of
-aspect it is when that matters. A burned aspect becomes a pocket like any other — that is the point of
-choosing *pocket* over `slot` or `cell` for what is left once the hero is gone. The counter is a poker chip,
-and it only ever walks left.
+The track is two things with the **burn tracker** between them: **slots** to its left, **pockets** to its
+right. Five slots — kin, class, glyph, flask, and the **ration**, which holds no card. Burning a slot turns it
+into a pocket like any other, which is why the two words split: the slot is the party's claim, the pocket is
+what is left once it is spent. The tracker is a poker chip, and it only ever walks left, never back, so it
+tracks where the line is rather than counting how many burns there have been.
 
 Every ability in the game names both where it comes from and what kind of thing it is, and those two words
 are fixed. Copy says **trait** only of a kin, **skill** only of a class, **hazard** only of a monster,
-**spell** only of a glyph, **effect** only of an item — so the source is never in doubt, and a phrase like
-"the item's spell" cannot happen.
+**spell** only of a glyph, **effect** only of a flask — so the source is never in doubt, and a phrase like
+"the flask's spell" cannot happen.
 
 | Source | The thing it gives | When it works | Example |
 | --- | --- | --- | --- |
@@ -57,10 +60,10 @@ are fixed. Copy says **trait** only of a kin, **skill** only of a class, **hazar
 | Class | **skill** | always on, while the card is unwounded | Powerstrike |
 | Monster | **hazard** | the deal's one, worn by the court and the kings | Nullify |
 | Glyph | **spell** | armed, spent by the action it is armed for, refreshed on a level up | PISORF |
-| Item | **effect** | spent once, then restocked after it is slain | Potion |
+| Flask | **effect** | spent once, and the slot stays spent until it is burned | Potion |
 
 The role labels on the pockets carry the same four words, so a hover teaches the pairing without a rules
-page: *Kin trait*, *Class skill*, *Glyph spell*, *Item effect*.
+page: *Kin trait*, *Class skill*, *Glyph spell*, *Flask effect*.
 
 The passive words are symmetrical, which keeps the convention from having to be rehearsed every time. A
 **kin trait** is one noun naming the delver's nature — Aggression, Perception, Constitution, Intuition — and
@@ -95,25 +98,22 @@ rather than being one. Their courts are graded *Lesser* (ace–5), bare
 
 ## Verbs
 
-Four verbs cover every way a card moves, and copy uses only these.
+Three verbs cover every way a card moves, and copy uses only these.
 
 | Verb | Means | Standard / FreeCell name | In code |
 | --- | --- | --- | --- |
 | **Slay** | Send a card to its grave. Every route is a slay: the attack that pays HP, the plain play straight to the graveyard, and a glyph that carries a card there. | send home / auto-foundation | `attackWith`, `canSendHome` |
 | **Stash** | Send a card from the tomb into a pocket, to wait there. | move to a free cell | `tombMove` to a cell, "park" |
-| **Restock** | Claim a waiting party pocket: the card played in becomes the party thing that lives there, or remakes the one that owned the pocket before. | refill the item | `itemWindow` |
-| **Burn** | Give up a party pocket's claim on the counter: the ability is spent, the card stays lying in the pocket as a plain card, the counter walks one step left and the track mends one wound. A **locked** pocket has no ability to spend and still pays the mend, and the deal opens with one beside the counter, so the first burn opens it. A wounded card cannot be burned. | lose the drafted card | `convertibleCell`, consumed draft |
+| **Burn** | Give up a slot's claim on the tracker: the ability is spent, the card stays lying there as a plain card and is free to move, the tracker walks one step left and the track mends one wound. The **ration slot** holds no card — burning it is the first burn the tracker reaches, and it opens the pocket where it sits for the same mend. A wounded slot cannot be burned. | lose the drafted card | `convertibleCell`, consumed draft |
 
 Notes that follow from those:
 
-- **Restock is an opportunity, burning is a cost.** A party card that leaves opens the pocket for one
-  action; play the matching card in that action and you restock, do anything else and you burn. The
-  copy should say which one the player is about to do, never "use the item or lose it".
-- **A slain party card burns its own pocket.** The thing that lived there is dead, so the pocket is
-  plain from then on — slay and burn can both happen on one move.
+- **Burning is the only way out.** The refill window is retired (`explicitConversion`): a party card is never
+  picked up, parked, played out or sent home, so nothing is ever waiting to be fed and nothing is restocked.
+  A slot becomes a pocket exactly once, when the tracker burns it.
 - **A wound locks the pocket it lies on.** A wounded card cannot be burned, and a bandit shoves a
   wounded aspect nowhere — arriving wounded is the counterplay, the same bargain a wraith offers. A locked
-  pocket is not a wound: it locks nothing, and the counter still mends when it is spent.
+  ration slot is not a wound: it locks nothing, and the tracker still mends when it burns it.
 - **Stash is the code's "park".** The hazard still fires on it: a stashed carrier sets off its power where it
   lies. Copy says stash; nothing in copy says park.
 
@@ -135,8 +135,6 @@ Copy that still uses the standard name, each a one-line change:
 
 - `aria-label="free cell 2"` — becomes `pocket 2`; `foundation 2` becomes `grave 2`; `column 3, 5 cards`
   becomes `hallway 3, 5 cards`.
-- The exhausted pocket: "Exhausted item slot — play a ♣ card here… Miss it and this is an ordinary free
-  cell." — becomes restock/burn: "Play a ♣ card here to restock it. Anything else burns the aspect."
 - Elf's Perception and the Viper's power still say `column` — become hallway.
 - The frozen boss: "the foundation stays shut until one other king is home" — becomes "the graveyard stays
   shut until another king lies in it".
@@ -159,9 +157,11 @@ Copy that still uses the standard name, each a one-line change:
 - **Lane** for a hallway (an Elf's lane) — one more word for the same strip. An Elf digs down a hallway.
 - **Vault / crypt** for the graveyard — a card is *slain* to get there, so the destination sounds like
   burial, not storage. The board's own CSS already called that row the graveyard and counted four graves.
-- **Slot / cell / pouch / socket / station** for a pocket — slot reads as UI furniture, cell is the FreeCell
-  word and means prison, pouch implies bulk, socket only fits the party mode, station says where a card sits
-  rather than that it holds something.
+- **Slot / cell / pouch / socket / station** for a *plain* pocket — slot now names the party's five positions,
+  so it no longer means a plain cell; cell is the FreeCell word and means prison, pouch implies bulk, socket
+  only fits the party mode, station says where a card sits rather than that it holds something.
+- **Burn Counter** for the chip — a counter reads as a pileable token (+1/+1 counters) or as a tally, but this
+  is one marker whose position is the state. It is the **burn tracker**.
 - **Lay to rest** for a slay — superseded: slay is one verb for kill and burial, and two words for it was the
   synonym problem this file exists to fix.
 - **Goon / Grunt / Mook** for plain cards — Rat won: a creature in a tomb, not a soldier. Soldiers collide
@@ -195,10 +195,19 @@ Copy that still uses the standard name, each a one-line change:
 - **Dig** is the verb; *unexplored* survives only in the name of the card, "Unexplored Room".
 - **Fog** is a card not yet dug; **buried** is a card under another. "Face-down" is code; copy says fog.
 - **Exhaust** is the verb, **spent** is the status, **refresh** is what a glyph does when it comes back.
-  Three words, three jobs — the Gorgon exhausts your item, the item sits there spent, the glyph refreshes.
-- **Heal**, never mend.
+  Three words, three jobs — using a flask exhausts it, the flask then lies there spent for the rest of the
+  deal, and a glyph comes back upright on a level up. The one hazard that exhausts is the Wraith's nullify,
+  and it takes glyphs alone: petrify turns Kin, then Class, and stops there, so a Gorgon never reaches a
+  glyph or flask slot.
+- **Mend**, never heal: a wound is mended, and the game already says wounds rather than HP. `heal()` and
+  `levelUpHeal` stay the code's names.
 - **Level** and "level up" stay. Depth was rejected: it is another dungeon-crawler's word, not this tomb's.
 - **Status track**, always, never "the track".
+- **Slot** for the party's five positions (kin, class, glyph, flask, ration) — the fourth is the **flask**
+  slot, the app's own role word, never the item slot; **pocket** for every other spot on the track, including
+  what a burned slot becomes. **Ration** is the fifth slot — never a pocket. The code's role key is `consumable`;
+  `item` survives only in identifiers (`itemWindow`).
+- **Burn tracker** for the chip, never burn counter: it tracks where the line is, it does not count tokens.
 - **Crawl** for a playthrough, always; "run" is banned in that sense. A *run of cards* stays a run — that is
   the sequence, not the game.
 - **Loadout** is the configuration: the four party spots plus the crawl seed that proves them. The sheet's
@@ -216,5 +225,5 @@ Copy that still uses the standard name, each a one-line change:
 ### Kept as is
 
 - LEVEL, HP and GOLD in the HUD.
-- Kin, Class, Glyph, Item, and their passive / active labels.
+- Kin, Class, Glyph, Flask, and their passive / active labels.
 - The reference board's "FreeCell" name. It is an homage to the game this one is built from, not a leak.

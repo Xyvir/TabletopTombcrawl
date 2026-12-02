@@ -74,6 +74,11 @@ export interface SavedSession {
 	 * back to the seed the way they always have.
 	 */
 	layout?: string;
+	/**
+	 * Undos taken in this crawl. It is not read off the recorder: an undo empties history rather than
+	 * filling it, so the count has to be kept beside it. Absent on records written before it was kept.
+	 */
+	undos?: number;
 	/** The move recorder: every position the crawl has stood on, oldest first, before the current one. */
 	history: StateSnapshot[];
 	current: StateSnapshot;

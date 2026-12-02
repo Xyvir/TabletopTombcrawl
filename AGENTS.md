@@ -803,3 +803,21 @@ enough, e.g. seed 1000999's king cut). The extras carry the search's own action 
 to a bare tomb, so they are pinned on the same proof as a cut. The softer terrify alone did not do it: uncut, all
 four hearts boss lines' queen and king boards fail at 200k flat and 2M plan, because they arrive with the counter spent
 and no fog.
+
+### Mend is the verb (adopted 2026-12-02)
+
+A wound is **mended**. "Heal" is gone from copy — app tooltips, both mats and the printed rules — and the glossary's rule reads "Mend, never heal": the game already says wounds and never HP, and *mend* is what the Burn Counter copy (the lines read most often) already said. `heal()`, `levelUpHeal`, `healingIds` and the `'heal'` flash kind stay the code's names. Both PDFs were rebuilt and counted: 0 heal-family words in `rules.pdf` and in `half.pdf`.
+
+### Restock is retired (adopted 2026-12-02)
+
+`CLAUSES.explicitConversion` is on, so a drafted card is never picked up, parked, played out or sent home: the refill window never opens, `itemWindow` is never set in play, and its "play a card here to restock it" hint was deleted from `App.svelte`. A slot becomes a pocket exactly once — when the tracker burns it. The legacy clause, its branch in the engine and its tests stay; no copy describes the window, and `lingo.md` now says burning is the only way out.
+
+### Five slots, a ration, and a burn tracker (adopted 2026-12-02)
+
+The party's five positions are **slots** — kin, class, glyph, item, ration — and "hero aspect" is retired from copy. "Aspect" survives only in code (`aspectLetterFor`, `suitForAspectLetter`, the boardstring code). The deal's locked pocket is the **ration slot**: the fifth slot, holding no card, and the **first** burn the tracker reaches, because it is the one pocket the deal opens shut; every later burn is the player's own party. The Wizard's Dualcast and the Thief's Pickpocket read as twins — one puts a glyph in the item slot, the other a second flask in the ration.
+
+The chip is the **burn tracker**, not the Burn Counter: a counter reads as a pileable token (+1/+1 counters) or as a tally, while this is one marker whose *position* is the state — slots to its left, pockets to its right, one step left per burn and never back. The "status track" / "burn tracker" echo is accepted on purpose: the tracker is furniture of the status track, and copy never shortens the chip to "the track". This supersedes "The chip is the Burn Counter (adopted 2026-11-30)".
+
+One sentence is true of every burn, and both mats print it: **burn a slot to turn it into a pocket — the card in it is unblocked, the tracker steps one space left, and you mend a wound.** The ration slot pays the pocket and the mend and nothing else, because it never held a card. The fourth slot is the **flask** slot — the name the app's own role word has always used (`ROLE_WORD.consumable`), so the mats' FLASK label was right all along; this pass briefly printed ITEM and was put back to FLASK the same day. `item` survives only in identifiers (`itemWindow`), and the role key is `consumable`.
+
+Code keeps `chip`, `chipAt`, `convertibleCell`, `dealLock`, `chipWarning` and the `@` boardstring. Only copy moved — including the transcript label, where the deal's empty-slot burn now prints `burn ration slot (cell N)`.

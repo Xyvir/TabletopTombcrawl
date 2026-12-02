@@ -243,7 +243,7 @@ export function generateMoves(state: TombState): SolverMove[] {
 		const entry = draftAt(state, cell);
 		add(
 			{ kind: 'convert' },
-			entry ? burnLabel(entry.name, entry.cell) : `burn locked pocket (cell ${cell + 1})`,
+			entry ? burnLabel(entry.name, entry.cell) : `burn ration slot (cell ${cell + 1})`,
 			convertChip(state)
 		);
 	}

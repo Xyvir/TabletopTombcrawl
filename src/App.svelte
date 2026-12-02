@@ -472,6 +472,11 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	 * a budget — nothing is gated on it, and any clear is a solve.
 	 */
 	let puzzleRun = $state<{ id: string; layout: string; limit: number; used: number } | null>(null);
+	/**
+	 * Undos taken in the crawl on the board. The move recorder cannot count them — an undo empties it
+	 * rather than filling it — so the session keeps its own tally, cleared with the crawl that earned it.
+	 */
+	let undoCount = $state(0);
 	/** The puzzle's own end card: it waits out the tomb banner, then takes the screen. */
 	let solveCard = $state(false);
 	let solveTimer: ReturnType<typeof setTimeout> | null = null;
@@ -867,6 +872,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			difficulty,
 			party: dealParty,
 			layout: dealLayout,
+			undos: undoCount,
 			history: tombHistory.map(snapshotState),
 			current: snapshotState(tomb),
 		});
@@ -884,6 +890,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			clearTimeout(saveTimer);
 			saveTimer = null;
 		}
+		// Every caller here is replacing the crawl, so the undo tally of the one being left goes with it.
+		undoCount = 0;
 		void clearSession();
 	}
 
@@ -896,6 +904,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		variant = 'tomb';
 		// A kept crawl is a board, not a clock: a puzzle resumed after a reload plays on untimed.
 		puzzleRun = null;
+		// The tally kept beside the recorder, not inside it; a record from before it existed reads as none.
+		undoCount = saved.undos ?? 0;
 		resetSolveCard();
 		tomb = held;
 		game = held.game;
@@ -1126,6 +1136,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	 * line is never just a score in a vacuum.
 	 */
 	const endMoves = $derived(recordedSteps.length);
+	/** How many moves were taken back: read beside the count, because the two never cancel out. */
+	const undoNote = $derived(undoCount === 0 ? 'with no undos' : undoCount === 1 ? 'with 1 undo' : `with ${undoCount} undos`);
 	const endGold = $derived(tomb ? tombGoldNow : 0);
 	const endCleared = $derived(tomb ? tombPar(tomb) === 0 : false);
 	const endBoss = $derived(tomb ? bossSlain(tomb) : false);
@@ -1160,17 +1172,6 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	});
 	/** The count the bar shows: a puzzle's own counter, so it can never disagree with its solved card. */
 	const moveCount = $derived(puzzleRun ? puzzleRun.used : recordedSteps.length);
-
-	/**
-	 * The hint over a spent slot names what will restock it: the one suit it lost, any card at all when a
-	 * Thief's Pickpocket was won with a kill, or any card but that suit when he emptied it into the crypt.
-	 */
-	function itemSlotHint(state: TombState | null, suit: string): string {
-		const takes = state?.itemWindow?.takes;
-		const feed =
-			takes === 'any' ? 'any card' : takes === 'other' ? 'a card of another suit' : `a ${suit} card`;
-		return `Spent flask pocket — play ${feed} here on your next action to restock it. Anything else burns the aspect.`;
-	}
 
 	/**
 	 * Whether a kill on this card is a shot rather than a swing. The Elf shoots over cover, so an
@@ -2540,6 +2541,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			if (!previous) return;
 			const before = cardRects();
 			tombHistory = tombHistory.slice(0, -1);
+			// A move taken back is still an undo spent: the count reads the player's line, not the board's.
+			undoCount += 1;
 			tomb = previous;
 			game = previous.game;
 			// Undo gives the move back to the puzzle's count too: a move returned is a move unspent.
@@ -2551,7 +2554,11 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		}
 		// the deal itself is a history entry; undoing it would empty the board
 		if (PREVIOUS_ACTION_TYPE_IS_START_OF_GAME.has(game.previousAction.type)) return;
-		apply(game.undo({ toggleCursor: true }));
+		const undone = game.undo({ toggleCursor: true });
+		// A game with nothing to take back hands itself back unchanged, which is not an undo taken.
+		if (undone === game) return;
+		undoCount += 1;
+		apply(undone);
 	}
 
 	/**
@@ -3276,9 +3283,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					data-drop={`cell:${i}`}
 					data-card={card ? shorthandCard(card) : undefined}
 					data-role={entry ? entry.role : undefined}						title={opening
-							? `Locked pocket — the crawl opens with the first free pocket shut. Nothing can move in; the Burn Counter opens it, and that spend mends one wound.${tomb && pickpocketCacheable(tomb) ? '\nOr the Thief claims it first: click to arm the stash, then click an exposed card, hallway or pocket. No king goes in. It becomes a second flask of its own suit.' : ''}`
+							? `Ration slot — the fifth slot, and the only one with no card. It opens shut: nothing can move in until the burn tracker burns it, and that burn opens the pocket and mends a wound.${tomb && pickpocketCacheable(tomb) ? '\nOr the Thief claims it first: click to arm the stash, then click an exposed card, hallway or pocket. No king goes in. It becomes a second flask of its own suit.' : ''}`
 							: bandit
-							? `Locked pocket — a bandit shoved this aspect into the pocket to its right and shut the slot. Nothing can move in, and the counter still spends it for a mend.`
+							? `Locked pocket — a bandit shoved this card into the pocket to its right and shut the slot. Nothing can move in, and the tracker still spends it for a mend.`
 							: shut
 						// Constitution is off, so the pocket is shut for as long as he is face down. A card in it is still a
 						// heart and still plays out; nothing new moves in until the wound heals.
@@ -3288,17 +3295,15 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						: wounded
 							? `Wounded ${wounded.rank} of ${wounded.suit} — face down. ${
 									tomb && woundedCanGoHome(tomb)
-										? 'Heal it face up, or slay it straight to its grave, before you can use it.'
-										: 'Heal it face up before you can use it.'
+										? 'Mend it face up, or slay it straight to its grave, before you can use it.'
+										: 'Mend it face up before you can use it.'
 								}${tomb ? `\n${goldNote(tomb, wounded)}` : ''}`
 						: entry
 							? `${(live ?? entry).name} — ${ROLE_LABEL[entry.role]}.\n${(live ?? entry).text}${
 									tomb?.armed.some((arm) => arm.cell === i) ? '\nClick to disarm.' : ''
 								}`
-							: pending
-								? itemSlotHint(tomb, pending.suit)
-								: undefined}
-					aria-label={`pocket ${i + 1}${card ? `, ${card.rank} of ${card.suit}` : ', empty'}${entry ? `, ${ROLE_WORD[entry.role]}: ${(live ?? entry).name}` : ''}${shut ? ', locked' : ''}`}
+							: undefined}
+					aria-label={`pocket ${i + 1}${card ? `, ${card.rank} of ${card.suit}` : ', empty'}${entry ? `, ${ROLE_WORD[entry.role]}: ${(live ?? entry).name}` : ''}${shut ? (tomb && dealLock(tomb, i) ? ', the ration slot, locked' : ', locked') : ''}`}
 					onclick={(event) => (card ? tapCard(event, card) : emptyCellClick(event, location))}
 					onpointerdown={(event) => card && onCardPointerDown(event, card)}
 					onpointerenter={() => {
@@ -3391,6 +3396,17 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					>
 						{#if slaying && shotAt(tomb, location)}{@render bolt()}{:else}{@render swords()}{/if}
 					</span>
+					{#if opening && !entry && !(tomb && pickpocketCacheable(tomb))}
+						<!--
+							The ration's banner: the deal's shut pocket is the one slot with no card, so it has no
+							name to tie a ribbon round. It wears the party's band anyway, in the shut pocket's own
+							granite and with no pips — there is no suit in it — laid over the padlock, so the slot
+							still says which one it is.
+						-->
+						<span class="sash">
+							<span class="role ration" aria-hidden="true">RATION</span>
+						</span>
+					{/if}
 					{#if entry}
 						<!--
 							A spent aspect leaves the way it arrived, in reverse: the label fades and the ribbon
@@ -3430,15 +3446,15 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					disabled={!ready}
 					title={chipLocked
 						? dealLock(tomb, convertibleCell(tomb))
-							? 'Burn Counter: the pocket beside it is locked — click to burn it open. Nothing can move in until then, and the spend mends one wound.'
-							: 'Burn Counter: the slot beside it is a locked pocket a bandit left — click to spend it for a mend. Its aspect is gone, but the slot still pays.'
+							? 'Burn tracker: the pocket beside it is the ration slot — click to burn it: the pocket opens, and a wound mends. There is one ration per crawl.'
+							: 'Burn tracker: the slot beside it is a stone a bandit left — click to spend it for a mend. Its ability is gone, but the slot still pays.'
 						: !chipCard
-						? 'Burn Counter: no hero aspects are left. Every slot on the track is a plain pocket now, so there is nothing left to burn — the counter rests at the left edge.'
+						? 'Burn tracker: no slots are left. Every slot on the track is a plain pocket now, so there is nothing left to burn — the tracker rests at the left edge.'
 						: ready
-							? `Burn Counter: aspects to the left, pockets to the right.\nClick to burn '${chipCard.name}': turn it into a pocket — its ability is gone for good — and mend one wound as a bonus. The card stays where it lies as a plain card, free to go home. A wounded aspect cannot be burned.`
+							? `Burn tracker: slots to the left, pockets to the right.\nClick to burn '${chipCard.name}': turn it into a pocket — its ability is gone for good — and mend one wound as a bonus. The card stays where it lies as a plain card, free to go home. A wounded slot cannot be burned.`
 							: conversionPreview
-								? 'Playing this card out burns its slot: the counter walks one step left.'
-								: 'Burn Counter: the hero aspects to its left are your live abilities, and the pockets to its right are plain — they only hold a card. Each burn turns one aspect into a pocket.'}
+								? 'Playing this card out burns its slot: the tracker walks one step left.'
+								: 'Burn tracker: the slots to its left are your live abilities, and the pockets to its right are plain — they only hold a card. Each burn turns one slot into a pocket.'}
 					onclick={convertChipClick}
 					onpointerenter={() => (chipHover = true)}
 					onpointerleave={() => (chipHover = false)}
@@ -3554,8 +3570,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 								? `${auraTitle(tomb, card)}\n${goldNote(tomb, card)}`
 								: down && tomb
 									? canRevealFaceDown(tomb, card.location)
-										? 'Unexplored Room — dig it to heal a wound.'
-										: 'Unexplored Room — buried. Dig the cards above it off first; the dig heals a wound.'
+										? 'Unexplored Room — dig it to mend a wound.'
+										: 'Unexplored Room — buried. Dig the cards above it off first; the dig mends a wound.'
 									: tomb
 										? `${ratName(card)}\nA nondescript tomb rat.\nNo hazard.\n${goldNote(tomb, card)}`
 										: undefined}
@@ -4095,6 +4111,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				<span class="fig steps"><span class="n">{puzzleRun.used}</span><span class="k">moves</span></span>
 			</div>
 			<p class="win-note">the line that clears this board takes {puzzleRun.limit} — {solveNote}</p>
+			<p class="win-note undo-note">{undoNote}</p>
 			<div class="confirm-row">
 				{#if nextPuzzleEntry}
 					<button class="btn primary" type="button" onclick={() => nextPuzzleEntry && startPuzzle(nextPuzzleEntry)}
@@ -4119,6 +4136,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					<span class="said">in</span>
 					<span class="fig steps"><span class="n">{endMoves}</span><span class="k">moves</span></span>
 				</div>
+				<!-- Undos are part of the reckoning even on a death: they are how the line was played, not what it earned. -->
+				<p class="win-note undo-note">{undoNote}</p>
 				{#if !endDied}
 					<!-- A death has no result to label and no line to compare: the numbers above are the reckoning. -->
 					<p class="win-note">{endCleared ? 'tomb cleared' : endBoss ? 'boss slain' : 'no boss kill'}</p>

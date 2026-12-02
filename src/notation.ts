@@ -95,7 +95,7 @@ export function describeStep(before: TombState, after: TombState): string | null
 		if (converted) return burnLabel(converted.name, converted.cell);
 		// A locked pocket: the chip spends an empty slot for its mend, so nothing on the board changes but the
 		// chip's own mark. The deal's own lock prints the same way — it is the first thing a burned line does.
-		if (after.chip !== before.chip) return burnLabel('locked pocket', before.chip - 1);
+		if (after.chip !== before.chip) return burnLabel('ration slot', before.chip - 1);
 	}
 	if (moved.length) {
 		const first = moved[0];
