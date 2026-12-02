@@ -48,6 +48,19 @@
 \newcommand{\dn}[1]{{\color{faint}\footnotesize #1}}
 \newcommand{\suit}[1]{{\color{ink!55}#1}}
 
+% --------------------------------------------------- page-1 copy macros
+% All verbose styling lives in these definitions. The body below holds the
+% words: to change copy, edit the body text and leave these alone.
+\newcommand{\DocTitle}[1]{{\color{rust}\sffamily\bfseries\Large #1}\\[1pt]}
+\newcommand{\DocSubtitle}[1]{{\color{faint}\sffamily\small #1}}
+\newcommand{\HeadMain}[1]{\sffamily\bfseries\scriptsize\color{rust} #1}
+\newcommand{\HeadNote}[1]{{\scriptsize\color{faint}(#1)}}
+\newcommand{\SuitCell}[1]{{\large\color{ink!65}#1}}
+\newcommand{\Ability}[3]{\textbf{#1} \emph{(#2)}: #3}
+\newcommand{\Power}[2]{\textbf{#1}: #2}
+\newenvironment{tightlist}{\begin{itemize}[leftmargin=8pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt,label=\suit{$\bullet$}]}{\end{itemize}}
+\newenvironment{tightenum}{\begin{enumerate}[leftmargin=10pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt]}{\end{enumerate}}
+
 % --------------------------------------------------- soft-edge line helpers
 % Draw a horizontal segment from #2 (solid end) to #3 (fade-out end) at y=#4,
 % fading smoothly over the outer 18 mm so edge boxes run cleanly into the margin.
@@ -354,8 +367,8 @@
 	\newgeometry{margin=7.5mm}
 	\setlength{\parskip}{1.0pt}
 	\noindent
-	{\color{rust}\sffamily\bfseries\Large TABLETOP TOMBCRAWL}\\[1pt]
-	{\color{faint}\sffamily\small An ASCII-RPG Flavored FreeCell Variant}
+	\DocTitle{TABLETOP TOMBCRAWL}
+	\DocSubtitle{An ASCII-RPG Flavored FreeCell Variant}
 	
 	\vspace{3pt}
 	{\fontsize{7.0}{8.1}\selectfont
@@ -364,40 +377,40 @@
 		\setlength{\belowrulesep}{1.4pt}
 		\begin{tabularx}{\linewidth}{@{}c@{\hspace{5pt}}*{5}{!{\color{ink!18}\vrule}@{\hspace{5pt}}>{\raggedright\arraybackslash}X@{\hspace{4pt}}}}
 			\toprule
-			\sffamily\bfseries\scriptsize\color{rust} SUIT &
-			{\sffamily\bfseries\scriptsize\color{rust} MONSTER} {\scriptsize\color{faint}(Boss's suit \& Kings)} &
-			{\sffamily\bfseries\scriptsize\color{rust} KIN} {\scriptsize\color{faint}(passive while face up)} &
-			{\sffamily\bfseries\scriptsize\color{rust} CLASS} {\scriptsize\color{faint}(passive while face up)} &
-			{\sffamily\bfseries\scriptsize\color{rust} GLYPH} {\scriptsize\color{faint}(exhaust; refreshes on level up)} &
-			{\sffamily\bfseries\scriptsize\color{rust} FLASK} {\scriptsize\color{faint}(exhaust; spent once used)} \\
+			\HeadMain{SUIT} &
+			\HeadMain{MONSTER} \HeadNote{Boss's suit \& Kings} &
+			\HeadMain{KIN} \HeadNote{passive while face up} &
+			\HeadMain{CLASS} \HeadNote{passive while face up} &
+			\HeadMain{GLYPH} \HeadNote{exhaust; refreshes on level up} &
+			\HeadMain{FLASK} \HeadNote{exhaust; spent once used} \\
 			\midrule
-			{\large\color{ink!65}$\spadesuit$} &
-			\textbf{Bandit} \emph{(Muggify)}: Slaying or stashing this shoves the hero aspect nearest the counter into the first free pocket to its right and locks the slot it leaves (if the aspect is not wounded and there is a free pocket). &
-			\textbf{Dwarf} \emph{(Constitution)}: Unlocks 8th track pocket. &
-			\textbf{Fighter} \emph{(Powerstrike)}: Slay a card skipping 1 missing rank above a grave's top card. &
-			\textbf{BYSSEPS}: Move any valid run regardless of empty pocket limits. &
-			\textbf{Miasma}: Flip up to 3 face-up cards in a hallway face down into fog, bottom up (skipping already-fogged cards; excludes the Boss). \\
+			\SuitCell{$\spadesuit$} &
+			\Ability{Bandit}{Muggify}{Slaying or stashing this shoves the hero aspect nearest the counter into the first free pocket to its right and locks the slot it leaves (if the aspect is not wounded and there is a free pocket).} &
+			\Ability{Dwarf}{Constitution}{Unlocks 8th track pocket.} &
+			\Ability{Fighter}{Powerstrike}{Slay a card skipping 1 missing rank above a grave's top card.} &
+			\Power{BYSSEPS}{Move any valid run regardless of empty pocket limits.} &
+			\Power{Miasma}{Flip up to 3 face-up cards in a hallway face down into fog, bottom up (skipping already-fogged cards; excludes the Boss).} \\
 			\midrule
-			{\large\color{ink!65}$\heartsuit$} &
-			\textbf{Zombie} \emph{(Terrify)}: Until a General has been slain, slaying or stashing this deals 1 extra wound. &
-			\textbf{Human} \emph{(Intuition)}: Ignore your lowest grave when calculating Level. &
-			\textbf{Priest} \emph{(Bloodgift)}: Digging and leveling up heal 2 wounds instead of 1. &
-			\textbf{CYDSTEPP}: Place a card or run onto a fogged card, or move the Boss to an empty hallway. &
-			\textbf{Potion}: Heal all wounds on the Status Track. \\
+			\SuitCell{$\heartsuit$} &
+			\Ability{Zombie}{Terrify}{Until a General has been slain, slaying or stashing this deals 1 extra wound.} &
+			\Ability{Human}{Intuition}{Ignore your lowest grave when calculating Level.} &
+			\Ability{Priest}{Bloodgift}{Digging and leveling up heal 2 wounds instead of 1.} &
+			\Power{CYDSTEPP}{Place a card or run onto a fogged card, or move the Boss to an empty hallway.} &
+			\Power{Potion}{Heal all wounds on the Status Track.} \\
 			\midrule
-			{\large\color{ink!65}$\clubsuit$} &
-			\textbf{Gorgon} \emph{(Petrify)}: Slaying or stashing this wounds your Kin and Class, one card each from the left, and stops at the Class. &
-			\textbf{Orc} \emph{(Aggression)}: Slaying into your fullest grave costs 0 wounds. &
-			\textbf{Wizard} \emph{(Dualcast)}: Your Flask aspect holds a second Glyph instead. &
-			\textbf{PISORF}: Stack a 2-card run into 1 empty pocket (counts as 2 cards and 2 Hearts). &
-			\textbf{Elixir}: Refresh and heal your Glyph (affects only the Glyph itself). \\
+			\SuitCell{$\clubsuit$} &
+			\Ability{Gorgon}{Petrify}{Slaying or stashing this wounds your Kin and Class, one card each from the left, and stops at the Class.} &
+			\Ability{Orc}{Aggression}{Slaying into your fullest grave costs 0 wounds.} &
+			\Ability{Wizard}{Dualcast}{Your Flask aspect holds a second Glyph instead.} &
+			\Power{PISORF}{Stack a 2-card run into 1 empty pocket (counts as 2 cards and 2 Hearts).} &
+			\Power{Elixir}{Refresh and heal your Glyph (affects only the Glyph itself).} \\
 			\midrule
-			{\large\color{ink!65}$\diamondsuit$} &
-			\textbf{Mana Wraith} \emph{(Nullify)}: Slaying this nullifies your spell slot: the Glyph is exhausted and wounded (both Glyphs under Wizard's Dualcast). &
-			\textbf{Elf} \emph{(Perception)}: Slay or dig any buried card covered only by face-up number cards (A--10). &
-			\textbf{Thief} \emph{(Pickpocket)}: Once per game, stash an exposed card---hallway or pocket, never the party itself---in the deal's locked pocket; it becomes a second Flask of its own suit. No king goes in. &
-			\textbf{WEYTWUT}: Swap any two face-up cards. &
-			\textbf{Remedy}: Ignore any Monster hazard on your next slay or stash. \\
+			\SuitCell{$\diamondsuit$} &
+			\Ability{Mana Wraith}{Nullify}{Slaying this nullifies your spell slot: the Glyph is exhausted and wounded (both Glyphs under Wizard's Dualcast).} &
+			\Ability{Elf}{Perception}{Slay or dig any buried card covered only by face-up number cards (A--10).} &
+			\Ability{Thief}{Pickpocket}{Once per game, stash an exposed card---hallway or pocket, never the party itself---in the deal's locked pocket; it becomes a second Flask of its own suit. No king goes in.} &
+			\Power{WEYTWUT}{Swap any two face-up cards.} &
+			\Power{Remedy}{Ignore any Monster hazard on your next slay or stash.} \\
 			\bottomrule
 	\end{tabularx}}
 	
@@ -409,16 +422,16 @@
 		Build your hero, explore the tomb, and survive long enough to slay the \kw{Boss} or empty all eight
 		hallways (\kw{Clear Tomb}). When either goal is met—or when no legal move remains—tally
 		your \kw{gold} to close the run:
-		\begin{itemize}[leftmargin=8pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt,label=\suit{$\bullet$}]
+		\begin{tightlist}
 			\item \kw{1 gold} per \kw{Rat} (Ace--Queen of the three non-boss suits; 36 cards).
 			\item \kw{2 gold} per \kw{Monster} (Ace--Queen of the Boss's suit; 12 cards).
 			\item \kw{5 gold} per \kw{General} (the three non-boss Kings).
 			\item \kw{25 gold} for the \kw{Boss} (100 gold total for a full clear).
-		\end{itemize}
+		\end{tightlist}
 		
 		\rh{Setup}
 		Shuffle a standard 52-card deck and deal as follows:
-		\begin{enumerate}[leftmargin=10pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt]
+		\begin{tightenum}
 			\item \kw{The Hero:} Deal the top four cards face up into the four left-most pockets of the \kw{Status
 				Track}, in order: \kw{Kin}, \kw{Class}, \kw{Glyph}, and \kw{Flask}.
 			\item \kw{The Burn Counter:} Place the \kw{Burn Counter} on the divider one space right of the Flask pocket,
@@ -427,7 +440,7 @@
 			\item \kw{The Hallways:} Deal the remaining 48 cards in rows \emph{across} the eight \kw{hallways} from
 			left to right—one row face down, the next face up—repeating until each column holds six cards (three
 			under \kw{fog}, ending with a face-up \kw{mouth} card).
-		\end{enumerate}
+		\end{tightenum}
 		
 		\rh{The Boss, Generals \& Monsters}
 		The first King \emph{face up} in a hallway is the \kw{Boss}—turn it \kw{90 degrees} (sideways) to
@@ -450,7 +463,7 @@
 		
 		\rh{Status Track: health, combat \& Hero slots}
 		Your Status Track acts as both your inventory and your life bar:
-		\begin{itemize}[leftmargin=8pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt,label=\suit{$\bullet$}]
+		\begin{tightlist}
 			\item \kw{Hearts (HP):} Every \emph{face-up} card in the track is 1 Heart (a two-card PISORF stack counts
 			as 2 Hearts). Empty pockets are open storage, not Hearts.
 			\item \kw{Level \& Combat Wounds:} Your \kw{Level} is \textbf{1 + the lowest grave's top rank},
@@ -470,11 +483,11 @@
 				good---its ability is gone. The card stays lying in its pocket as plain storage (free to be
 				moved, stashed or sent home like any other card); move the counter one space left along the track, following the arrows, to mark the spend, and you
 				\kw{heal 1 wound}. A wounded aspect cannot be burned, and the counter never steps back.
-		\end{itemize}
+		\end{tightlist}
 		
 		\rh{Turn actions}
 		On your turn, perform any legal action in any order:
-		\begin{itemize}[leftmargin=8pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt,label=\suit{$\bullet$}]
+		\begin{tightlist}
 			\item \kw{Move (Build):} Place an exposed hallway \kw{mouth} card—or a valid descending,
 			alternating-color \kw{run} starting at a mouth—onto a mouth card of the opposite color and one rank
 			higher. A run may contain at most \textbf{empty pockets + 1} cards. Face-up pocket cards may move to a
@@ -498,7 +511,7 @@
 			\item \kw{Action Order:} When multiple effects trigger together, resolve in order: \textbf{(1)} exhaust
 			any Glyph/Flask used and pay wound costs, \textbf{(2)} move, dig, or slay the card(s), \textbf{(3)}
 			resolve triggered hazards, then check for a Level Up. The level up lands after the hazard has been paid.
-		\end{itemize}
+		\end{tightlist}
 
 		\rh{The Darkest Depths (no Boss)}
 		If the four Hero cards dealt are all four Kings, the tomb opens with no Boss: the Kings are your party,
