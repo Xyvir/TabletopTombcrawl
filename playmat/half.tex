@@ -93,7 +93,7 @@
 			at (7.5,17.6)
 			{{\sffamily\bfseries\fontsize{6.6}{7.8}\selectfont to lay a crawl out}\\[2.2pt]
 				\begin{tabular}{@{}l@{\hspace{4pt}}p{112mm}@{}}
-					\MatStep{Place the burn tracker on the $\star$ pip above the first plain pocket; that pocket is the ration slot.} \\
+					\MatStep{Place the burn tracker on the $\star$ pip right of the ration slot.} \\
 					\MatStep{Deal 4 cards face up into the four card slots (Kin, Class, Glyph, Flask).} \\
 					\MatStep{Deal 1 card face down across all 8 hallways, then 1 face up across all 8;\
 					repeat until each hallway holds 6 cards.} \\
@@ -202,7 +202,7 @@
 			% The track floats in the band between the cue row and the status
 			% track, so a dotted line joins the pips; the star sits over the
 			% first plain pocket (the one that opens locked).
-			\draw[black, dotted, line width=0.5pt] (7.5,105.4) -- (156.375,105.4);
+			\draw[black, dotted, line width=0.5pt] (7.5,105.4) -- (193.59,105.4);
 			\foreach \k in {0,...,4} {
 				\pgfmathsetmacro{\dx}{7.5+\k*\pitch}
 				\fill[white] (\dx,105.4) circle (2.5);
@@ -211,12 +211,12 @@
 				\draw[white, line width=0.5pt, line cap=round, line join=round]
 				(\dx-0.2,105.4-0.65) -- (\dx-1.0,105.4) -- (\dx-0.2,105.4+0.65);
 			}
-			\fill[white] (156.375,105.4) circle (2.7);
-			\fill[black] (156.375,105.4) circle (2.0);
-			\node[text=white, font=\fontsize{7.5}{7.5}\selectfont] at (156.375,105.4) {$\star$};
+			\fill[white] (193.59,105.4) circle (2.7);
+			\fill[black] (193.59,105.4) circle (2.0);
+			\node[text=white, font=\fontsize{7.5}{7.5}\selectfont] at (193.59,105.4) {$\star$};
 
-			\node[anchor=north west, inner sep=0, align=left, text width=108mm, font=\fontsize{5.8}{6.7}\selectfont, text=black]
-			at (162.0,100.6)
+			\node[anchor=north west, inner sep=0, align=left, text width=70mm, font=\fontsize{5.8}{6.7}\selectfont, text=black]
+			at (200.0,99.4)
 			{\textbf{Burn tracker:} starts on the star; each burn walks it left and mends one wound.
 				Slots to the left, pockets to the right; the first pocket is the ration slot.};
 
