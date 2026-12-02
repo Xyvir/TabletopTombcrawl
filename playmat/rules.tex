@@ -61,6 +61,17 @@
 \newenvironment{tightlist}{\begin{itemize}[leftmargin=8pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt,label=\suit{$\bullet$}]}{\end{itemize}}
 \newenvironment{tightenum}{\begin{enumerate}[leftmargin=10pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt]}{\end{enumerate}}
 
+% --------------------------------------------------- mat-page copy macros
+% Same split as page 1 for the playmat: positions stay in the TikZ nodes,
+% styling lives here, and the nodes below hold only words. Separate from
+% the page-1 chart on purpose: the mat prints short cue phrases, the chart
+% prints full rules, so one edit must never silently rewrite the other.
+\newcommand{\MatHazard}[3]{\textbf{#1} -- #2\\#3}
+\newcommand{\MatStep}[1]{\suit{$\bullet$} & #1}
+\newcommand{\MatGold}[2]{#1 & #2}
+\newcommand{\MatCue}[2]{\suit{#1} & \textbf{#2} \suit{#1}}
+\newcommand{\MatCueNote}[1]{& \emph{#1}}
+
 % --------------------------------------------------- soft-edge line helpers
 % Draw a horizontal segment from #2 (solid end) to #3 (fade-out end) at y=#4,
 % fading smoothly over the outer 18 mm so edge boxes run cleanly into the margin.
@@ -142,13 +153,13 @@
 			
 			% Monster - Hazard reminders below each gravestone
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (314.4,72.0)
-			{\textbf{Bandit} -- Muggify\\\emph{Shoves an aspect into a pocket}\\\emph{Locks the slot it leaves}};
+			{\MatHazard{Bandit}{Muggify}{\emph{Shoves an aspect into a pocket}\\\emph{Locks the slot it leaves}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (386.9,72.0)
-			{\textbf{Zombie} -- Terrify\\\emph{+1 wound until a General is slain}};
+			{\MatHazard{Zombie}{Terrify}{\emph{+1 wound until a General is slain}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (461.9,72.0)
-			{\textbf{Gorgon} -- Petrify\\\emph{Wounds Kin, then Class}};
+			{\MatHazard{Gorgon}{Petrify}{\emph{Wounds Kin, then Class}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (520.85,72.0)
-			{\textbf{Mana Wraith} -- Nullify\\\emph{Exhausts \& wounds Glyph(s)}};
+			{\MatHazard{Mana Wraith}{Nullify}{\emph{Exhausts \& wounds Glyph(s)}}};
 			
 			% ------------------------------------------------------------- legends (Left Sheet)
 			\node[anchor=north west, align=left, font=\footnotesize\itshape, text=black, inner sep=0] at (7.5,14.0)
@@ -157,23 +168,23 @@
 			\node[anchor=north west, align=left, font=\footnotesize, text=black, inner sep=0] at (7.5,19.2)
 			{\textbf{to lay a crawl out}\\[2pt]
 				\begin{tabular}{@{}l@{\hspace{5pt}}p{155mm}@{}}
-					\suit{$\bullet$} & Place the Burn Counter on the $\star$ pip above the first plain pocket; that pocket opens locked. \\
-					\suit{$\bullet$} & Deal 4 cards face up into the Hero aspects (Kin, Class, Glyph, Flask). \\
-					\suit{$\bullet$} & Deal 1 card face down across all 8 hallways, then 1 face up across all 8;
-					repeat until each hallway holds 6 cards. \\
-					\suit{$\bullet$} & When a King appears face up in a hallway, tilt it 90$^\circ$ to mark the Boss
-					suit. \\
+					\MatStep{Place the Burn Counter on the $\star$ pip above the first plain pocket; that pocket opens locked.} \\
+					\MatStep{Deal 4 cards face up into the Hero aspects (Kin, Class, Glyph, Flask).} \\
+					\MatStep{Deal 1 card face down across all 8 hallways, then 1 face up across all 8;
+					repeat until each hallway holds 6 cards.} \\
+					\MatStep{When a King appears face up in a hallway, tilt it 90$^\circ$ to mark the Boss
+					suit.} \\
 			\end{tabular}};
 			
 			\node[anchor=north east, align=right, font=\footnotesize, text=black, inner sep=0] at (271.9,19.2)
 			{\textbf{gold pays}\\[2pt]
 				\begin{tabular}{@{}r@{\hspace{8pt}}l@{}}
-					25$\times$1 & the boss (first revealed king) \\
-					5$\times$3 & a General (offsuit kings) \\
-					2$\times$12 & a Monster (boss's suit) \\
-					1$\times$36 & a rat (everything else) \\
+					\MatGold{25$\times$1}{the boss (first revealed king)} \\
+					\MatGold{5$\times$3}{a General (offsuit kings)} \\
+					\MatGold{2$\times$12}{a Monster (boss's suit)} \\
+					\MatGold{1$\times$36}{a rat (everything else)} \\
 					\midrule
-					100 & a bare tomb \\
+					\MatGold{100}{a bare tomb} \\
 			\end{tabular}};
 			
 			% --------------------------------------- status track header (Left Sheet)
@@ -200,47 +211,47 @@
 			}
 			\node[anchor=north, inner sep=0, font=\fontsize{6.3}{7.1}\selectfont, text=black] at (28.5,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{2.5pt}}l@{}}
-					\suit{$\spadesuit$} & \textbf{Dwarf} \suit{$\spadesuit$} Constitution \\
-					& \emph{one extra pocket} \\[0.8pt]
-					\suit{$\heartsuit$} & \textbf{Human} \suit{$\heartsuit$} Intuition \\
-					& \emph{Ignore lowest grave for Level} \\[0.8pt]
-					\suit{$\clubsuit$} & \textbf{Orc} \suit{$\clubsuit$} Aggression \\
-					& \emph{free slays to fullest grave} \\[0.8pt]
-					\suit{$\diamondsuit$} & \textbf{Elf} \suit{$\diamondsuit$} Perception \\
-					& \emph{Slay or dig thru As--10s}
+					\MatCue{$\spadesuit$}{Dwarf} Constitution \\
+					\MatCueNote{one extra pocket} \\[0.8pt]
+					\MatCue{$\heartsuit$}{Human} Intuition \\
+					\MatCueNote{Ignore lowest grave for Level} \\[0.8pt]
+					\MatCue{$\clubsuit$}{Orc} Aggression \\
+					\MatCueNote{free slays to fullest grave} \\[0.8pt]
+					\MatCue{$\diamondsuit$}{Elf} Perception \\
+					\MatCueNote{Slay or dig thru As--10s}
 			\end{tabular}};
 			\node[anchor=north, inner sep=0, font=\fontsize{6.8}{7.4}\selectfont, text=black] at (86.9,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{3.5pt}}l@{}}
-					\suit{$\spadesuit$} & \textbf{Fighter} \suit{$\spadesuit$} Powerstrike \\
-					& \emph{Skip 1 rank on slay} \\[0.8pt]
-					\suit{$\heartsuit$} & \textbf{Priest} \suit{$\heartsuit$} Bloodgift \\
-					& \emph{2x heal on dig and levelup} \\[0.8pt]
-					\suit{$\clubsuit$} & \textbf{Wizard} \suit{$\clubsuit$} Dualcast \\
-					& \emph{Flask slot holds 2nd Glyph} \\[0.8pt]
-					\suit{$\diamondsuit$} & \textbf{Thief} \suit{$\diamondsuit$} Pickpocket \\
-					& \emph{Stash a card in the lock: 2nd Flask}
+					\MatCue{$\spadesuit$}{Fighter} Powerstrike \\
+					\MatCueNote{Skip 1 rank on slay} \\[0.8pt]
+					\MatCue{$\heartsuit$}{Priest} Bloodgift \\
+					\MatCueNote{2x heal on dig and levelup} \\[0.8pt]
+					\MatCue{$\clubsuit$}{Wizard} Dualcast \\
+					\MatCueNote{Flask slot holds 2nd Glyph} \\[0.8pt]
+					\MatCue{$\diamondsuit$}{Thief} Pickpocket \\
+					\MatCueNote{Stash a card in the lock: 2nd Flask}
 			\end{tabular}};
 			\node[anchor=north, inner sep=0, font=\fontsize{6.8}{7.4}\selectfont, text=black] at (161.9,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{4pt}}l@{}}
-					\suit{$\spadesuit$} & \textbf{BYSSEPS} \suit{$\spadesuit$} \\
-					& \emph{Move run ignoring pocket limits} \\[0.8pt]
-					\suit{$\heartsuit$} & \textbf{CYDSTEPP} \suit{$\heartsuit$} \\
-					& \emph{Build on fog; move Boss} \\[0.8pt]
-					\suit{$\clubsuit$} & \textbf{PISORF} \suit{$\clubsuit$} \\
-					& \emph{Stack 2-card run in pocket} \\[0.8pt]
-					\suit{$\diamondsuit$} & \textbf{WEYTWUT} \suit{$\diamondsuit$} \\
-					& \emph{Swap any two face-up cards}
+					\MatCue{$\spadesuit$}{BYSSEPS} \\
+					\MatCueNote{Move run ignoring pocket limits} \\[0.8pt]
+					\MatCue{$\heartsuit$}{CYDSTEPP} \\
+					\MatCueNote{Build on fog; move Boss} \\[0.8pt]
+					\MatCue{$\clubsuit$}{PISORF} \\
+					\MatCueNote{Stack 2-card run in pocket} \\[0.8pt]
+					\MatCue{$\diamondsuit$}{WEYTWUT} \\
+					\MatCueNote{Swap any two face-up cards}
 			\end{tabular}};
 			\node[anchor=north, inner sep=0, font=\fontsize{6.6}{7.3}\selectfont, text=black] at (236.15,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{3pt}}l@{}}
-					\suit{$\spadesuit$} & \textbf{Miasma} \suit{$\spadesuit$} \\
-					& \emph{Re-fog up to 3 cards} \\[0.8pt]
-					\suit{$\heartsuit$} & \textbf{Potion} \suit{$\heartsuit$} \\
-					& \emph{Heal all track wounds} \\[0.8pt]
-					\suit{$\clubsuit$} & \textbf{Elixir} \suit{$\clubsuit$} \\
-					& \emph{Refresh \& heal your Glyph(s)} \\[0.8pt]
-					\suit{$\diamondsuit$} & \textbf{Remedy} \suit{$\diamondsuit$} \\
-					& \emph{Block next Monster hazard}
+					\MatCue{$\spadesuit$}{Miasma} \\
+					\MatCueNote{Re-fog up to 3 cards} \\[0.8pt]
+					\MatCue{$\heartsuit$}{Potion} \\
+					\MatCueNote{Heal all track wounds} \\[0.8pt]
+					\MatCue{$\clubsuit$}{Elixir} \\
+					\MatCueNote{Refresh \& heal your Glyph(s)} \\[0.8pt]
+					\MatCue{$\diamondsuit$}{Remedy} \\
+					\MatCueNote{Block next Monster hazard}
 			\end{tabular}};
 			
 			% ----------------------------------------- the Burn Counter (blank band 83..92)
