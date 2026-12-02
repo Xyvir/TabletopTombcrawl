@@ -834,12 +834,12 @@ export function hazardSuit(state: TombState, card: Card): Suit | null {
  * wears it. The names are the ones the monsters answer to, borrowed rather than invented.
  */
 export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string; power: string; text: string }> = {
-	spades: {
-		name: 'Bandit',
-		boss: 'Tomithy Longdall',
-		blurb: 'A scallywag looking to loot the tomb.',
-		power: 'Muggify',
-		text: 'slaying or stashing this shoves the card nearest the tracker into the first free pocket to its right, and locks the slot it leaves. Whiffed by a wound over that card, or by a track with no free pocket to its right.',
+	clubs: {
+		name: 'Zombie',
+		boss: 'Frank',
+		blurb: 'A walking corpse that feeds on the living.',
+		power: 'Terrify',
+		text: 'until a General has been slain, slaying or stashing this deals 1 extra wound.',
 	},
 	hearts: {
 		name: 'Gorgon',
@@ -848,12 +848,12 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
 		power: 'Petrify',
 		text: 'slaying or stashing this wounds your kin and class, one card each from the left, and stops at the class.',
 	},
-	clubs: {
-		name: 'Zombie',
-		boss: 'Frank',
-		blurb: 'A walking corpse that feeds on the living.',
-		power: 'Terrify',
-		text: 'until a General has been slain, slaying or stashing this deals 1 extra wound.',
+	spades: {
+		name: 'Bandit',
+		boss: 'Tomithy Longdall',
+		blurb: 'A scallywag looking to loot the tomb.',
+		power: 'Muggify',
+		text: 'slaying or stashing this shoves the card nearest the tracker into the first free pocket to its right, and locks the slot it leaves. Whiffed by a wound over that card, or by a track with no free pocket to its right.',
 	},
 	diamonds: {
 		name: 'Mana Wraith',
@@ -870,9 +870,9 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
  * moves and gold. The boss keeps its own name in the tooltip on its card.
  */
 export const TOMBS: Record<Suit, string> = {
-	spades: 'Barrow of Bandits',
-	hearts: 'Grotto of Gorgons',
 	clubs: 'Ziggurat of Zombies',
+	hearts: 'Grotto of Gorgons',
+	spades: 'Barrow of Bandits',
 	diamonds: 'Warren of Wraiths',
 };
 

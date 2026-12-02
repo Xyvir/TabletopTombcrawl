@@ -29,7 +29,7 @@ Two rules for this file:
 | **Boss** | The king that ends the run when slain, titled *<Name>, <Monster> Boss of <Suit>* — "Medusa, Gorgon Boss of Hearts". Boss is the post, not the card: the off-suit kings rank below her as Generals of theirs, and Medusa is never called a king. | the protected king |
 | **Court** | The boss suit's ace through queen. Carries the deal's hazard. | boss-suit minions |
 | **General** | A king of any other suit, named *<Boss>'s General of <Suit>* — "JORMUNGANDR's General of Clubs". Carries the deal's hazard too. | off-suit king |
-| **Rat** | Any card with no power: outside the boss suit and off the king's rank. The suit names its colour: **Black Rat** (spades), **Grey Rat** (clubs), **Brown Rat** (hearts), **Red Rat** (diamonds). Its rank measures it *Small* (ace–5), *Medium* (6–9) or *Large* (10–Q). A tooltip reads *A nondescript tomb rat.* and **No hazard.** | plain card |
+| **Rat** | Any card with no power: outside the boss suit and off the king's rank. The suit names its colour: **Grey Rat** (clubs), **Brown Rat** (hearts), **Black Rat** (spades), **Red Rat** (diamonds). Its rank measures it *Small* (ace–5), *Medium* (6–9) or *Large* (10–Q). A tooltip reads *A nondescript tomb rat.* and **No hazard.** | plain card |
 | **Hazard** | The deal's one monster power — muggify, terrify, petrify or nullify — worn by the court and the kings. Copy introduces it as *Hazard: <verb> — …*, with the verb capitalized after the label. `aura` and `affliction` stay the code's words. | monster power |
 | **Wound** | The unit of damage: one face-down card on the status track. Copy says wounds, never HP. The board marks it with a band-aid. | lost HP |
 | **Dig** | Turning over a face-down card in the tomb. Mends a wound. | reveal / flip |
@@ -79,13 +79,13 @@ The word is *the boss*, never *the boss king*: the throne is dealt as a king of 
 on it, and Medusa is a woman — the rank is the card's, the word is the post. Generals keep their rank: they are kings,
 and they say so.
 
-Monster names are per suit and never per card: Bandit (spades, muggify), Gorgon (hearts, petrify),
-Zombie (clubs, terrify), Mana Wraith (diamonds, nullify). The four hazards are punchy symmetric verbs, and the ones
+Monster names are per suit and never per card: Zombie (clubs, terrify), Gorgon (hearts, petrify),
+Bandit (spades, muggify), Mana Wraith (diamonds, nullify). The four hazards are punchy symmetric verbs, and the ones
 that name a rule are written as the verb it performs: a zombie terrifies, a gorgon petrifies, a bandit muggifies and a
 mana wraith nullifies. Where one is named on its own — a status line, a heading — it keeps its capital.
 
-The tomb you are in is named for its type and its monster, never for its boss: Barrow of Bandits (spades),
-Grotto of Gorgons (hearts), Ziggurat of Zombies (clubs), Warren of Wraiths (diamonds), and Dungeon of Darkness (?) for a
+The tomb you are in is named for its type and its monster, never for its boss: Ziggurat of Zombies (clubs), Grotto of Gorgons (hearts),
+Barrow of Bandits (spades), Warren of Wraiths (diamonds), and Dungeon of Darkness (?) for a
 deal whose suit is not known yet. The status bar carries that name; the boss keeps its own name in the tooltip
 on its card. Each one has a single descriptive line above its
 hazard — *A scallywag looking to loot the tomb.* — which is flavour and never a rule; the hazard
@@ -212,6 +212,7 @@ Copy that still uses the standard name, each a one-line change:
   the sequence, not the game.
 - **Loadout** is the configuration: the four party spots plus the crawl seed that proves them. The sheet's
   first tab says "By Hero"; a **puzzle** is the other kind of board — a pinned layout, not a deal.
+- **Pip order** is Clubs, Hearts, Spades, Diamonds — Attack, Defense, Agility, Magic. That is the JRPG stat feel (attack, defense, agility/speed, magic) with intentionally alternating suit colors (black, red, black, red: clubs, hearts, spades, diamonds). It governs the playmat chart, mat reminders, trellis axes and any other suit listing.
 - **Gold** is what the tomb pays, and it is a flat price per card: a rat one, a boss-suit minion two, a General
   five, and the boss twenty-five. A bare tomb is exactly a hundred, so the gold is read as a percentage
   without a percent sign beside it. Until the boss king is uncovered the tomb's suit is unknown and no card is

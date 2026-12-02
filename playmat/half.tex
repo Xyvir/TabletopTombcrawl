@@ -127,7 +127,7 @@
 			% reminder below gets the width of a whole card rather than half of
 			% one: that is the same trick the two-row cue band uses -- the bands
 			% are not bound to the half-wide pockets they sit above.
-			\foreach \gc/\sy in {56.625/{$\spadesuit$}, 123.125/{$\heartsuit$}, 189.625/{$\clubsuit$}, 256.125/{$\diamondsuit$}} {
+			\foreach \gc/\sy in {56.625/{$\clubsuit$}, 123.125/{$\heartsuit$}, 189.625/{$\spadesuit$}, 256.125/{$\diamondsuit$}} {
 				\draw[draw=black, line width=0.7pt, line join=round]
 				(\gc-11.0, 62.0)
 				-- (\gc-11.0, 52.0)
@@ -138,11 +138,11 @@
 			}
 
 			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (56.625,63.6)
-			{\MatHazard{Bandit}{Muggify}{\emph{Shoves a card into a pocket}}};
+			{\MatHazard{Zombie}{Terrify}{\emph{+1 wound until a General is slain}}};
 			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (123.125,63.6)
 			{\MatHazard{Gorgon}{Petrify}{\emph{Wounds Kin, then Class}}};
 			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (189.625,63.6)
-			{\MatHazard{Zombie}{Terrify}{\emph{+1 wound until a General is slain}}};
+			{\MatHazard{Bandit}{Muggify}{\emph{Shoves a card into a pocket}}};
 			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (256.125,63.6)
 			{\MatHazard{Mana Wraith}{Nullify}{\emph{Exhausts \& wounds Glyph(s)}}};
 
@@ -159,45 +159,45 @@
 
 			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (7.5,76.8) {%
 				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
-					\MatCue{$\spadesuit$}{Human} Intuition \\
-					\MatCueNote{Ignore lowest grave for Level} \\[0.9pt]
-					\MatCue{$\heartsuit$}{Dwarf} Constitution \\
-					\MatCueNote{one extra pocket} \\[0.9pt]
 					\MatCue{$\clubsuit$}{Orc} Aggression \\
 					\MatCueNote{free slays to fullest grave} \\[0.9pt]
+					\MatCue{$\heartsuit$}{Dwarf} Constitution \\
+					\MatCueNote{one extra pocket} \\[0.9pt]
+					\MatCue{$\spadesuit$}{Human} Intuition \\
+					\MatCueNote{Ignore lowest grave for Level} \\[0.9pt]
 					\MatCue{$\diamondsuit$}{Elf} Perception \\
 					\MatCueNote{Slay or dig thru As--10s}
 			\end{tabular}};
 			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (73.54,76.8) {%
 				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
-					\MatCue{$\spadesuit$}{Thief} Pickpocket \\
-					\MatCueNote{Stash a card in the ration slot: 2nd Flask} \\[0.9pt]
-					\MatCue{$\heartsuit$}{Priest} Bloodgift \\
-					\MatCueNote{2x mend on dig and levelup} \\[0.9pt]
 					\MatCue{$\clubsuit$}{Fighter} Powerstrike \\
 					\MatCueNote{Skip 1 rank on slay} \\[0.9pt]
+					\MatCue{$\heartsuit$}{Priest} Bloodgift \\
+					\MatCueNote{2x mend on dig and levelup} \\[0.9pt]
+					\MatCue{$\spadesuit$}{Thief} Pickpocket \\
+					\MatCueNote{Stash a card in the ration slot: 2nd Flask} \\[0.9pt]
 					\MatCue{$\diamondsuit$}{Wizard} Dualcast \\
 					\MatCueNote{Flask slot holds 2nd Glyph}
 			\end{tabular}};
 			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (139.58,76.8) {%
 				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
-					\MatCue{$\spadesuit$}{CYDSTEPP} \\
-					\MatCueNote{Build on fog; move Boss} \\[0.9pt]
-					\MatCue{$\heartsuit$}{PISORF} \\
-					\MatCueNote{Stack 2-card run in pocket} \\[0.9pt]
 					\MatCue{$\clubsuit$}{BYSSEPS} \\
 					\MatCueNote{Move run ignoring pocket limits} \\[0.9pt]
+					\MatCue{$\heartsuit$}{PISORF} \\
+					\MatCueNote{Stack 2-card run in pocket} \\[0.9pt]
+					\MatCue{$\spadesuit$}{CYDSTEPP} \\
+					\MatCueNote{Build on fog; move Boss} \\[0.9pt]
 					\MatCue{$\diamondsuit$}{WEYTWUT} \\
 					\MatCueNote{Swap any two face-up cards}
 			\end{tabular}};
 			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (205.62,76.8) {%
 				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
-					\MatCue{$\spadesuit$}{Remedy} \\
-					\MatCueNote{Block next Monster hazard} \\[0.9pt]
-					\MatCue{$\heartsuit$}{Potion} \\
-					\MatCueNote{Mend all track wounds} \\[0.9pt]
 					\MatCue{$\clubsuit$}{Miasma} \\
 					\MatCueNote{Re-fog up to 3 cards} \\[0.9pt]
+					\MatCue{$\heartsuit$}{Potion} \\
+					\MatCueNote{Mend all track wounds} \\[0.9pt]
+					\MatCue{$\spadesuit$}{Remedy} \\
+					\MatCueNote{Block next Monster hazard} \\[0.9pt]
 					\MatCue{$\diamondsuit$}{Elixir} \\
 				\MatCueNote{Refresh \& mend your Glyph(s)}
 			\end{tabular}};

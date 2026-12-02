@@ -55,7 +55,7 @@
 \newcommand{\DocSubtitle}[1]{{\color{faint}\sffamily\small #1}}
 \newcommand{\HeadMain}[1]{\sffamily\bfseries\scriptsize\color{rust} #1}
 \newcommand{\HeadNote}[1]{{\scriptsize\color{faint}(#1)}}
-\newcommand{\SuitCell}[2]{{\large\color{ink!65}#1}\\[0.5pt]{\color{faint}\sffamily\scriptsize #2}}
+\newcommand{\SuitCell}[2]{\begin{tabular}[t]{@{}c@{}}~\\[0pt]{\large\color{ink!65}#1}\\[0.5pt]{\color{faint}\sffamily\scriptsize #2}\end{tabular}}
 \newcommand{\Ability}[3]{\textbf{#1} \emph{(#2)}: #3}
 \newcommand{\Power}[2]{\textbf{#1}: #2}
 \newenvironment{tightlist}{\begin{itemize}[leftmargin=8pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt,label=\suit{$\bullet$}]}{\end{itemize}}
@@ -128,8 +128,10 @@
 			\node[anchor=north west, inner sep=0, align=left] at (7.5,7.5)
 			{{\sffamily\bfseries\large\color{black} TABLETOP TOMBCRAWL PLAYMAT}};
 			
+			\ifnum#2=0
 			\node[anchor=north east, inner sep=0, align=right, font=\footnotesize, text=black] at (271.9,8.2)
-			{a solo-play 52-card dungeon crawl};
+			{An ASCII-RPG Flavored FreeCell Variant};
+			\fi
 			
 			% ------------------------------------------------------------- graveyard (Right Sheet)
 			% Left & bottom bounding lines fading into the top and right margins
@@ -141,7 +143,7 @@
 			
 			% Gravestones (y = 30.5..59.5) with ~4 mm gap to reminder text (y = 63.9..72.0)
 			% (the bottom boundary sits at y = 83, level with the reminder row's bottom edge so the rule runs unbroken across the tape)
-			\foreach \gcx/\sy in {314.4/{$\spadesuit$}, 386.9/{$\heartsuit$}, 461.9/{$\clubsuit$}, 520.85/{$\diamondsuit$}} {
+			\foreach \gcx/\sy in {314.4/{$\clubsuit$}, 386.9/{$\heartsuit$}, 461.9/{$\spadesuit$}, 520.85/{$\diamondsuit$}} {
 				\draw[draw=black, line width=0.9pt, line join=round]
 				(\gcx-11.0, 45.0+14.5)
 				-- (\gcx-11.0, 45.0-3.5)
@@ -153,29 +155,30 @@
 			
 			% Monster - Hazard reminders below each gravestone
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (314.4,72.0)
-			{\MatHazard{Bandit}{Muggify}{\emph{Shoves a card from a slot to a pocket}}};
+			{\MatHazard{Zombie}{Terrify}{\emph{+1 wound until a General is slain}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (386.9,72.0)
 			{\MatHazard{Gorgon}{Petrify}{\emph{Wounds Kin, then Class}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (461.9,72.0)
-			{\MatHazard{Zombie}{Terrify}{\emph{+1 wound until a General is slain}}};
+			{\MatHazard{Bandit}{Muggify}{\emph{Shoves a card from a slot to a pocket}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (520.85,72.0)
 			{\MatHazard{Mana Wraith}{Nullify}{\emph{Exhausts \& wounds Glyph(s)}}};
 			
 			% ------------------------------------------------------------- legends (Left Sheet)
 			\node[anchor=north west, align=left, font=\footnotesize\itshape, text=black, inner sep=0] at (7.5,14.0)
-			{You will need a poker chip; a D12 is suggested for easier level tracking.};
+			{You will need a poker chip or coin for the burn tracker; a D12 is suggested for easier Hero Level tracking.};
 			
 			\node[anchor=north west, align=left, font=\footnotesize, text=black, inner sep=0] at (7.5,19.2)
-			{\textbf{to lay a crawl out}\\[2pt]
+			{\textbf{To lay out a crawl:}\\[2pt]
 				\begin{tabular}{@{}l@{\hspace{5pt}}p{155mm}@{}}
 					\MatStep{Deal 4 cards face up into the four card slots (Kin, Class, Glyph, Flask).} \\
 					\MatStep{DO NOT deal a card into the ration slot. (It always starts empty and locked.)} \\
 					\MatStep{Place the burn tracker on the $\star$ pip right of the ration slot.} \\
 					\MatStep{Deal 1 card face down across all 8 hallways, then 1 face up across all 8;
-					repeat until each hallway holds 6 cards.} \\
-					\MatStep{The first King that appears face up in a hallway, tilt it 90$^\circ$ to mark it as the Boss Monster.} \\
+						repeat until each hallway holds 6 cards.} \\
+					\MatStep{For the first King that appears face up in a hallway, tilt it 90$^\circ$ to mark it as the Boss Monster.} \\
 			\end{tabular}};
 			
+			\ifnum#2=0
 			\node[anchor=north east, align=right, font=\footnotesize, text=black, inner sep=0] at (271.9,19.2)
 			{\textbf{gold pays}\\[2pt]
 				\begin{tabular}{@{}r@{\hspace{8pt}}l@{}}
@@ -186,13 +189,12 @@
 					\midrule
 					\MatGold{100}{a bare tomb} \\
 			\end{tabular}};
+			\fi
 			
 			% --------------------------------------- status track header (Left Sheet)
 			% (moved up from the burn band so the band holds only the track itself)
 			\node[anchor=south west, inner sep=0, font=\footnotesize\bfseries\sffamily\color{black}]
-			at (7.5,45.8) {STATUS TRACK};
-			\node[anchor=south east, inner sep=0, font=\footnotesize, text=black] at (271.9,45.8)
-			{wounds land at the right and work inward};
+			at (7.5,45.8) {STATUS TRACK {\normalfont --- wounds land at the right and work inward}};
 			
 			% Col 1 reminder (soft left)
 			\draw[black, line width=0.6pt] (48.4,50.0) -- (48.4,83.0);
@@ -203,53 +205,53 @@
 			\draw[black, line width=0.6pt] (125.4,50.0) rectangle (198.4,83.0);
 			% Col 4 reminder (soft right)
 			\draw[black, line width=0.6pt] (200.4,50.0) -- (200.4,83.0);
-			\softlineH{200.4}{271.9}{50.0}{0.6}
-			\softlineH{200.4}{271.9}{83.0}{0.6}
+			\ifnum#2=0 \softlineH{200.4}{271.9}{50.0}{0.6}\fi
+			\ifnum#2=0 \softlineH{200.4}{271.9}{83.0}{0.6}\fi
 			
 			\foreach \rcx/\lab in {28.5/KIN, 86.9/CLASS, 161.9/GLYPH, 236.15/FLASK} {
 				\node[anchor=north, font=\scriptsize\bfseries\sffamily, text=black] at (\rcx,51.2) {\lab};
 			}
 			\node[anchor=north, inner sep=0, font=\fontsize{6.3}{7.1}\selectfont, text=black] at (28.5,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{2.5pt}}l@{}}
-					\MatCue{$\spadesuit$}{Human} Intuition \\
-					\MatCueNote{Ignore lowest grave for Level} \\[0.8pt]
-					\MatCue{$\heartsuit$}{Dwarf} Constitution \\
-					\MatCueNote{one extra pocket} \\[0.8pt]
 					\MatCue{$\clubsuit$}{Orc} Aggression \\
 					\MatCueNote{free slays to fullest grave} \\[0.8pt]
+					\MatCue{$\heartsuit$}{Dwarf} Constitution \\
+					\MatCueNote{one extra pocket} \\[0.8pt]
+					\MatCue{$\spadesuit$}{Human} Intuition \\
+					\MatCueNote{Ignore lowest grave for Level} \\[0.8pt]
 					\MatCue{$\diamondsuit$}{Elf} Perception \\
 					\MatCueNote{Slay or dig buried, thru As--10s}
 			\end{tabular}};
 			\node[anchor=north, inner sep=0, font=\fontsize{6.8}{7.4}\selectfont, text=black] at (86.9,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{3.5pt}}l@{}}
-					\MatCue{$\spadesuit$}{Thief} Pickpocket \\
-					\MatCueNote{Stash to unburnt ration: 2nd Flask} \\[0.8pt]
-					\MatCue{$\heartsuit$}{Priest} Bloodgift \\
-					\MatCueNote{2x mend on dig and levelup} \\[0.8pt]
 					\MatCue{$\clubsuit$}{Fighter} Powerstrike \\
 					\MatCueNote{Skip 1 rank on slay} \\[0.8pt]
+					\MatCue{$\heartsuit$}{Priest} Bloodgift \\
+					\MatCueNote{2x mend on dig and levelup} \\[0.8pt]
+					\MatCue{$\spadesuit$}{Thief} Pickpocket \\
+					\MatCueNote{Stash to unburnt ration: 2nd Flask} \\[0.8pt]
 					\MatCue{$\diamondsuit$}{Wizard} Dualcast \\
 					\MatCueNote{Flask holds a 2nd Glyph}
 			\end{tabular}};
 			\node[anchor=north, inner sep=0, font=\fontsize{6.8}{7.4}\selectfont, text=black] at (161.9,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{4pt}}l@{}}
-					\MatCue{$\spadesuit$}{CYDSTEPP} \\
-					\MatCueNote{Build card(s) on fog} \\[0.8pt]
-					\MatCue{$\heartsuit$}{PISORF} \\
-					\MatCueNote{Stack 2-card run in pocket} \\[0.8pt]
 					\MatCue{$\clubsuit$}{BYSSEPS} \\
 					\MatCueNote{Move run ignoring pocket limits} \\[0.8pt]
+					\MatCue{$\heartsuit$}{PISORF} \\
+					\MatCueNote{Stack 2-card run in pocket} \\[0.8pt]
+					\MatCue{$\spadesuit$}{CYDSTEPP} \\
+					\MatCueNote{Build card(s) on fog} \\[0.8pt]
 					\MatCue{$\diamondsuit$}{WEYTWUT} \\
 					\MatCueNote{Swap any two face-up cards}
 			\end{tabular}};
 			\node[anchor=north, inner sep=0, font=\fontsize{6.6}{7.3}\selectfont, text=black] at (236.15,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{3pt}}l@{}}
-					\MatCue{$\spadesuit$}{Remedy} \\
-					\MatCueNote{Block next Monster hazard} \\[0.8pt]
-					\MatCue{$\heartsuit$}{Potion} \\
-					\MatCueNote{Mend all track wounds} \\[0.8pt]
 					\MatCue{$\clubsuit$}{Miasma} \\
 					\MatCueNote{Re-fog up to 3 cards} \\[0.8pt]
+					\MatCue{$\heartsuit$}{Potion} \\
+					\MatCueNote{Mend all track wounds} \\[0.8pt]
+					\MatCue{$\spadesuit$}{Remedy} \\
+					\MatCueNote{Block next Monster hazard} \\[0.8pt]
 					\MatCue{$\diamondsuit$}{Elixir} \\
 					\MatCueNote{Refresh \& mend your Glyph(s)}
 			\end{tabular}};
@@ -299,8 +301,8 @@
 			
 			% Col 4 (soft right)
 			\draw[black, line width=0.75pt] (200.4,92.0) -- (200.4,92.0+\ch);
-			\softlineH{200.4}{271.9}{92.0}{0.75}
-			\softlineH{200.4}{271.9}{92.0+\ch}{0.75}
+			\ifnum#2=0 \softlineH{200.4}{271.9}{92.0}{0.75}\fi
+			\ifnum#2=0 \softlineH{200.4}{271.9}{92.0+\ch}{0.75}\fi
 			
 			% Col 5 (soft left)
 			\draw[black, line width=0.75pt] (348.4,92.0) -- (348.4,92.0+\ch);
@@ -316,7 +318,7 @@
 			\softlineH[dashed]{500.4}{541.3}{92.0}{0.75}
 			\softlineH[dashed]{500.4}{541.3}{92.0+\ch}{0.75}
 			
-			\foreach \scx/\lab in {28.5/KIN, 86.9/CLASS, 161.9/GLYPH, 236.15/FLASK, 314.4/RATION} {
+			\foreach \scx/\lab in {28.5/KIN SLOT, 86.9/CLASS SLOT, 161.9/GLYPH SLOT, 236.15/FLASK SLOT, 314.4/RATION} {
 				\node[anchor=north, font=\small\bfseries\sffamily, text=black] at (\scx,96.0) {\lab};
 			}
 			\foreach \px in {28.5, 86.9, 161.9, 236.15, 314.4, 386.9, 461.9, 520.85} {
@@ -336,12 +338,13 @@
 			\draw[black, line width=1.8pt, line cap=round] (\hxp-7.5,105.0) .. controls (\hxp-12.6,105.4) and (\hxp-14.0,101.0) .. (\hxp-11.7,96.5);
 			\draw[black, line width=1.8pt, line cap=round] (\hxp+7.5,105.0) .. controls (\hxp+12.6,105.4) and (\hxp+14.0,101.0) .. (\hxp+11.7,96.5);
 			\node[anchor=north, font=\footnotesize\itshape, text=black] at (\hxp,116.2) {dwarf only};
+			\node[anchor=north, align=center, font=\footnotesize\itshape, text=black] at (314.4,101.5) {thief only: stash an exposed card\\as a 2nd flask of its suit};
 			
 			% ------------------------------------------------------ the tomb
 			\node[anchor=south west, inner sep=0, font=\footnotesize\bfseries\sffamily\color{black}]
 			at (7.5,193.2) {THE TOMB};
 			\node[anchor=south east, inner sep=0, font=\footnotesize, text=black]
-			at (541.3,193.2) {eight columns, six cards deep};
+			at (541.3,193.2) {Start: eight columns, six cards deep};
 			
 			% First Hallway (Col 1, soft left)
 			\softlineH{48.4}{7.5}{194.8}{1.4}
@@ -357,7 +360,7 @@
 			}
 			
 			% Fourth Hallway (Col 4, soft right)
-			\softlineH{200.4}{271.9}{194.8}{1.4}
+			\ifnum#2=0 \softlineH{200.4}{271.9}{194.8}{1.4}\fi
 			\draw[black, line width=0.75pt] (200.4,194.8) -- (200.4,199.3);
 			\node[anchor=north west, font=\scriptsize\bfseries\sffamily, text=black] at (203.4,196.0) {Fourth Hallway};
 			
@@ -382,12 +385,12 @@
 	\setlength{\parskip}{1.0pt}
 	\noindent
 	\begin{minipage}[t]{0.68\linewidth}
-	\DocTitle{TABLETOP TOMBCRAWL}
-	\DocSubtitle{An ASCII-RPG Flavored FreeCell Variant}
+		\DocTitle{TABLETOP TOMBCRAWL RULESHEET}
+		\DocSubtitle{An ASCII-RPG Flavored FreeCell Variant}
 	\end{minipage}%
 	\hfill
 	\begin{minipage}[t]{0.30\linewidth}\raggedleft
-	{\sffamily\scriptsize\color{faint}Updated \today\\Designed by Tyler Mills}
+		{\sffamily\scriptsize\color{faint}Updated \today\\Designed by Tyler Mills}
 	\end{minipage}
 	
 	\vspace{3pt}
@@ -397,40 +400,40 @@
 		\setlength{\belowrulesep}{1.4pt}
 		\begin{tabularx}{\linewidth}{@{}c@{\hspace{5pt}}*{5}{!{\color{ink!18}\vrule}@{\hspace{5pt}}>{\raggedright\arraybackslash}X@{\hspace{4pt}}}}
 			\toprule
-			\HeadMain{SUIT} \HeadNote{theme} &
-			\HeadMain{MONSTER} \HeadNote{Kings \& Boss suit Hazards } &
-			\HeadMain{KIN} \HeadNote{passive trait} &
-			\HeadMain{CLASS} \HeadNote{passive skill} &
-			\HeadMain{GLYPH} \HeadNote{active spell; refreshes on level up} &
-			\HeadMain{FLASK} \HeadNote{active item} \\
-			\midrule
-			\SuitCell{$\spadesuit$}{Agility} &
-			\Ability{Bandit}{Muggify}{On trigger, shove the slot card nearest the tracker into the leftmost free pocket (if that card is uwounded and there's a free pocket).} &
-			\Ability{Human}{Intuition}{Ignore your lowest grave when calculating Level.} &
-			\Ability{Thief}{Pickpocket}{Once per game, stash an exposed non-King card in the  unburnt ration slot. it becomes a second flask according to its own suit.} &
-			\Power{CYDSTEPP}{Place a card or run onto a fogged card, or move the Boss to an empty hallway.} &
-			\Power{Remedy}{Ignore any Monster hazard on your next slay or stash.} \\
-			\midrule
-			\SuitCell{$\heartsuit$}{Defense} &
-			\Ability{Gorgon}{Petrify}{On trigger this wounds your kin, if unwounded. If kin is wounded it wounds your class. If both are wounded it does nothing.} &
-			\Ability{Dwarf}{Constitution}{Unlocks 8th track pocket.} &
-			\Ability{Priest}{Bloodgift}{Digging and leveling up mend 2 wounds instead of 1.} &
-			\Power{PISORF}{Stack a 2-card run into 1 empty pocket (counts as 2 cards and 2 Hearts).} &
-			\Power{Potion}{Mend all wounds on the Status Track.} \\
+			\parbox[b]{3.4em}{\centering \HeadMain{SUIT}\\ \HeadNote{theme}} &
+			\parbox[b]{\hsize}{\raggedright \HeadMain{MONSTER}\\ \HeadNote{Kings \& Boss suit Hazards}} &
+			\parbox[b]{\hsize}{\raggedright \HeadMain{KIN}\\ \HeadNote{passive trait when face up}} &
+			\parbox[b]{\hsize}{\raggedright \HeadMain{CLASS}\\ \HeadNote{passive skill when face up}} &
+			\parbox[b]{\hsize}{\raggedright \HeadMain{GLYPH}\\ \HeadNote{active spell; refresh on levelup}} &
+			\parbox[b]{\hsize}{\raggedright \HeadMain{FLASK}\\ \HeadNote{active item; one-time use}} \\
 			\midrule
 			\SuitCell{$\clubsuit$}{Attack} &
 			\Ability{Zombie}{Terrify}{On trigger this deals 1 extra wound. When any king is slain this hazard stops triggering.} &
 			\Ability{Orc}{Aggression}{Slaying into your fullest grave costs 0 wounds.} &
 			\Ability{Fighter}{Powerstrike}{Slay a card skipping 1 missing rank above a grave's top card.} &
-			\Power{BYSSEPS}{Move any valid run regardless of empty pocket limits.} &
+			\Power{BYSSEPS}{Move any valid run regardless of empty pocket limits  or move the Boss to an empty pocket or hallway.} &
 			\Power{Miasma}{Flip up to 3 face-up cards in a hallway face down into fog, bottom up (skipping already-fogged cards; excludes the Boss).} \\
 			\midrule
+			\SuitCell{$\heartsuit$}{Defense} &
+			\Ability{Gorgon}{Petrify}{On trigger this wounds your unwounded kin. If kin is wounded, instead wound your class. If both are wounded it does nothing.} &
+			\Ability{Dwarf}{Constitution}{Unlocks 8th track pocket.} &
+			\Ability{Priest}{Bloodgift}{Digging and leveling up mend 2 wounds instead of 1.} &
+			\Power{PISORF}{Stack a 2-card run into 1 empty pocket (counts as 2 cards and 2 Hearts).} &
+			\Power{Potion}{Mend all wounds on the Status Track.} \\
+			\midrule
+			\SuitCell{$\spadesuit$}{Agility} &
+			\Ability{Bandit}{Muggify}{On trigger, shove the slot card nearest the tracker (if unwounded) into the leftmost free pocket (if any).} &
+			\Ability{Human}{Intuition}{Ignore your lowest grave when calculating Level.} &
+			\Ability{Thief}{Pickpocket}{Once per game, stash an exposed non-King card in the  unburnt ration slot. it becomes a second flask according to its own suit.} &
+			\Power{CYDSTEPP}{Place a card or run onto a fogged card, or move the Boss to an empty pocket or hallway.} &
+			\Power{Remedy}{Ignore any Monster hazard on your next slay or stash.} \\
+			\midrule
 			\SuitCell{$\diamondsuit$}{Magic} &
-			\Ability{Mana Wraith}{Nullify}{On trigger your the Glyph is exhausted and wounded (both Glyphs for the Wizard).} &
+			\Ability{Mana Wraith}{Nullify}{On trigger your Glyph is exhausted and wounded (both for Wizard).} &
 			\Ability{Elf}{Perception}{Slay or dig any buried card covered only by face-up number cards (A--10).} &
 			\Ability{Wizard}{Dualcast}{Your flask slot holds a second Glyph instead.} &
-			\Power{WEYTWUT}{Swap any two face-up cards.} &
-			\Power{Elixir}{Refresh and mend your Glyph (affects only the Glyph itself).} \\
+			\Power{WEYTWUT}{Swap any two face-up cards in hallways or pockets (not hero slots or graves).} &
+			\Power{Elixir}{Refresh and mend your Glyph (both for Wizard).} \\
 			\bottomrule
 	\end{tabularx}}
 	
@@ -439,9 +442,7 @@
 	\begin{multicols}{3}
 		
 		\rh{Objective \& scoring}
-		Build your hero, explore the tomb, and survive long enough to slay the \kw{Boss} or empty all eight
-		hallways (\kw{Clear Tomb}). When either goal is met—or when no legal move remains—tally
-		your \kw{gold} to close the run:
+		Build your hero, explore the tomb, and survive long enough to slay the \kw{Boss} or fully clear the tomb. When either goal is met—or no legal moves remain—tally your \kw{gold} to score the run:
 		\begin{tightlist}
 			\item \kw{1 gold} per \kw{Rat} (Ace--Queen of the three non-boss suits; 36 cards).
 			\item \kw{2 gold} per \kw{Monster} (Ace--Queen of the Boss's suit; 12 cards).
@@ -452,90 +453,48 @@
 		\rh{Setup}
 		Shuffle a standard 52-card deck and deal as follows:
 		\begin{tightenum}
-			\item \kw{The Hero:} Deal the top four cards face up into the four left-most pockets of the \kw{Status
-				Track}, in order: \kw{Kin}, \kw{Class}, \kw{Glyph}, and \kw{Flask}.
-			\item \kw{The burn tracker:} Place the \kw{burn tracker} on the divider one space right of the ration
-				slot, separating your five slots from the plain pockets (a Dwarf unlocks an eighth). The first
-				plain pocket opens \kw{locked}: it is the \kw{ration slot}, and nothing may be stashed in it until the
-				tracker burns it.
-			\item \kw{The Hallways:} Deal the remaining 48 cards in rows \emph{across} the eight \kw{hallways} from
-			left to right—one row face down, the next face up—repeating until each column holds six cards (three
-			under \kw{fog}, ending with a face-up \kw{mouth} card).
+			\item \kw{Draft the Hero:} Deal the top four cards face up into the four leftmost pockets of the \kw{Status Track}, in order: \kw{Kin}, \kw{Class}, \kw{Glyph}, and \kw{Flask}.
+			\item \kw{The Burn Tracker:} Place the \kw{burn tracker} on the divider one space right of the ration slot, separating your five hero slots from the plain pockets.
+			\item \kw{The Hallways:} Deal the remaining 48 cards in rows \emph{across} the eight \kw{hallways} from left to right—alternating one row face down and one row face up—until each column holds six cards (three under \kw{fog}, ending with a face-up \kw{mouth} card).
 		\end{tightenum}
 		
 		\rh{The Boss, Generals \& Monsters}
-		The first King \emph{face up} in a hallway is the \kw{Boss}—turn it \kw{90 degrees} (sideways) to
-		mark it. The Boss's suit determines the primary \kw{Monster Type} infesting that tomb and which
-		\kw{hazard} (see chart above) is active. A King hidden under fog is not the Boss until uncovered,
-		and a King dealt onto your Hero is simply a Hero card—so a crawl can begin with no active Boss. The
-		remaining three Kings are \kw{Generals}. Unlike generic Rats, every \kw{Monster} (Ace--Queen of the
-		Boss's suit) and all four Kings (the Boss and its Generals) carry the deal's hazard.
+		The first \emph{face-up} King in a hallway is the \kw{Boss}—turn it \kw{90 degrees} (sideways) to mark it. Its suit sets the tomb's \kw{Monster Type} and active \kw{hazard} (see chart above). If no Kings are dealt face up in the hallways, the crawl begins with no active Boss until one is uncovered; Kings dealt to your Hero slots simply act as normal Hero cards and are not in play as royalty. Any remaining Kings are \kw{Generals}. Every \kw{Monster} (Ace--Queen of the Boss's suit) and all in-play Kings carry the deal's hazard, unlike generic Rats.
 		
-		\kw{Monsters Turned Sideways:} Slay every \kw{Monster} of the Boss's suit sideways into its grave,
-		as the Boss itself is turned. The hazard reminders are printed on the graves, so a grave holding a
-		turned card is the cue to trigger that suit's hazard.
+		\kw{Monsters Turned Sideways:} Just like the Boss, turn every slain \kw{Monster} of the Boss's suit sideways in its grave. Because the graves have printed hazard reminders, a sideways card serves as your cue to trigger that slain Monsters corresponding hazard.
 		
 		\columnbreak
-		\rh{The Boss's Special Protection}
-		\kw{Invulnerable:} You cannot slay the Boss until at least one General is in its grave.
-		\kw{Indomitable:} Outside of being slain, the Boss cannot be moved by hand (to a pocket or built on top
-		of another card). Only a movement Glyph can lift it from a hallway, and only \kw{CYDSTEPP} can set it in
-		an empty hallway.
+		\rh{The Boss's Special Protections}
+		\kw{Invulnerable:} You cannot slay the Boss until at least one General is in its grave. \\
+		\kw{Indomitable:} Outside of being slain, the Boss cannot be moved by hand. You must spend a Glyph to move it:\\ 
+		\kw{BYSSEPS} or \kw{CYDSTEPP} can move it into an empty pocket or empty hallway, \kw{PISORF} can tuck it into a pocket as part of a K--Q run, and \kw{WEYTWUT} can swap it.
 		
 		\rh{Status Track: health, combat \& card slots}
-		Your Status Track acts as both your inventory and your life bar:
+		Your Status Track serves as both your inventory and your life bar:
 		\begin{tightlist}
-			\item \kw{Hearts (HP):} Every \emph{face-up} card in the track is 1 Heart (a two-card PISORF stack counts
-			as 2 Hearts). Empty pockets are open storage, not Hearts.
-			\item \kw{Level \& Combat Wounds:} Your \kw{Level} is \textbf{1 + the lowest grave's top rank},
-			capped at \textbf{Level 12} (an empty grave is 0, so you start at Level 1; no level-ups occur after all
-			Jacks are slain). Slaying a card applies wounds equal to \textbf{Card Rank minus Your Level} (minimum
-			0)—you must have \textbf{at least 1 Heart left} afterward, or the slay is illegal.
-			\item \kw{Taking Wounds \& Mending:} Each wound flips the \emph{rightmost} face-up track card face
-			down, working inward (in a two-card PISORF pocket, choose which card turns). Face-down cards are \kw{locked}—they cannot
-			be moved, slain, or used. Mending flips wounded cards face up from the \emph{leftmost} wounded card
-			outward.
-			\item \kw{Leveling Up \& Abilities:} Kin and Class traits stay active while face up. Glyphs and Flasks
-			turn sideways (\kw{exhausted}) when used (Flasks stay spent; exhausted cards still count as Hearts and
-			can leave their pocket). Whenever your Level increases, \kw{mend 1 wound} (2 with a Priest) and turn
-			all exhausted Glyphs upright (\kw{refreshed}).
-			\item \kw{Burning (burn tracker):} Burn a slot to turn it into a pocket: its ability is spent for good,
-				the card in it is unblocked, and you \kw{mend 1 wound}. A wounded slot cannot be burned, a wounded
-				neighbour locks it too, and the tracker never steps back. The \kw{ration slot} is the first burn it
-				reaches.
+			\item \kw{Health (HP):} Every \emph{face-up} card on the track counts as 1 Health (a two-card PISORF stack counts as 2 Health). Empty pockets are open storage, only becoming Health when filled.
+			\item \kw{Leveling Up:} Your \kw{Level} equals \textbf{1 + the lowest grave's top rank} (an empty grave counts as 0, so you start at Level 1), capped at \textbf{Level 12}  (no more level-ups occur once all Jacks are slain). Whenever your Level increases, \kw{mend 1 wound} (2 with a Priest) and \kw{refresh} your exhausted Glyph(s) by turning them upright.
+			\item \kw{Combat Wounds:} Slaying a card inflicts wounds equal to \textbf{Card Rank minus Your Level} (minimum 0). Afterward, you must have \textbf{at least 1 Heart remaining}—unless you are slaying the final pocketed card for 0 wounds to clear the board.
+			\item \kw{Taking Wounds \& Mending:} Each wound flips the \emph{rightmost} face-up track card face down, working inward (in a two-card PISORF stack, choose which card flips). Face-down cards are \kw{locked} and cannot be moved, slain, or used. Mending flips wounded cards face up, starting from the \emph{leftmost} wounded card and working outward.
+			\item \kw{Hero Abilities:} Kin traits and Class abilities remain active while face up. Glyphs and Flasks turn sideways (\kw{exhausted}) when used, though Flasks remain spent for the run. Wounds and Exhausts are tracked independently: an exhausted card can still be wounded (flipped face down sideways), and still counts as a Heart while face up.
+			\item \kw{Burn Tracker:} At the start, Five hero slots sit to the left of the tracker (Kin, Class, Glyph, Flask, and the empty ration slot). The tracker marks the boundary between unburnt slots and open pockets—showing how many slots remain unburnt. Unburnt slots are \kw{locked} against normal stashing (except the ration slot via Thief's Pickpocket), and wounds block a slot from being burned, though exhaustion does not.
 		\end{tightlist}
 		
+		\columnbreak
 		\rh{Turn actions}
-		On your turn, perform any legal action in any order:
+		On your turn, perform any legal actions in any order:
 		\begin{tightlist}
-			\item \kw{Move (Build):} Place an exposed hallway \kw{mouth} card—or a valid descending,
-			alternating-color \kw{run} starting at a mouth—onto a mouth card of the opposite color and one rank
-			higher. A run may contain at most \textbf{empty pockets + 1} cards. Face-up pocket cards may move to a
-			valid hallway mouth, another empty pocket, or a grave.
-			\item \kw{Stash (Free Cell):} Move an exposed mouth card into an empty pocket. Stashed Boss's suits and
-			Kings trigger their hazard.
-			\item \kw{Dig:} When a hallway's mouth card is face down (fog), flip it face up and \kw{mend 1 wound}
-			(2 with a Priest). Nothing flips fog except digging (or Miasma). You may leave fogged cards un-dug
-			until you need the mend.
-			\item \kw{Use Glyph / Flask:} Turn a ready Glyph or Flask sideways (\kw{exhausted}) to apply its effect—either
-			on its own (e.g., WEYTWUT, Potion) or as part of a move or slay (e.g., BYSSEPS, Remedy).
-			\item \kw{Slay (Foundation Play):} Move an exposed mouth card or face-up pocket card onto its suit's
-			\kw{grave} (built Ace to King). You may play a card one rank above the grave's top card—or lower, slid
-			underneath, keeping skipped ranks playable later. Ranks your own Hero cards hold count as home, so a
-			drafted 3 and 4 let that suit's grave take a 5 straight off the 2. Slaying is the only way cards leave
-			play.
-			\item \kw{Burn (spend a slot):} Burn the slot beside the tracker: it becomes plain storage, its card is
-				free to be moved, stashed or sent home, the tracker steps one space left, and you \kw{mend 1 wound}.
-				The \kw{ration slot} burns the same way and pays the same mend.
-			\item \kw{Action Order:} When multiple effects trigger together, resolve in order: \textbf{(1)} exhaust
-			any Glyph/Flask used and pay wound costs, \textbf{(2)} move, dig, or slay the card(s), \textbf{(3)}
-			resolve triggered hazards, then check for a Level Up. The level up lands after the hazard has been paid.
+			\item \kw{Move (Build):} Place an exposed hallway \kw{mouth} card—or a valid descending, alternating-color \kw{run} starting at a mouth—onto a mouth card of the opposite color and one rank higher. A run may contain at most \textbf{empty pockets + 1} cards. Face-up pocket cards may move to a valid hallway mouth, another empty pocket, or be slain into a grave.
+			\item \kw{Stash (Free Cell):} Move an exposed mouth card into an empty pocket. Stashing a Boss-suit card or a King triggers its hazard.
+			\item \kw{Dig:} When a hallway's mouth card is face down fog, flip it face up and \kw{mend 1 wound} (2 with a Priest). Nothing clears fog except digging, and Miasma flask is the only way to fog cards. You may leave fogged cards un-dug until you need the mend.
+			\item \kw{Use an Active (Glyph / Flask):} Turn a non-exhausted Glyph or Flask sideways to apply its effect—either on its own (e.g., WEYTWUT, Potion) or alongside a move or slay (e.g., BYSSEPS, Remedy).
+			\item \kw{Slay (Foundation Play):} Move an exposed mouth card or face-up pocket card onto its suit's \kw{grave} (built Ace to King). You may play a card one rank above the grave's top card—or lower, tucked underneath, keeping skipped ranks playable later. Ranks held by your Hero cards count as home, so a drafted 3 and 4 allow that suit's grave to accept a 5 directly onto the 2. Slaying is the only way cards leave play.
+			\item \kw{Burn (Spend a Slot):} If the slot directly to the left is empty or unwounded, Step the burn tracker one space left to burn it, converting it permanently into an open pocket. Its ability is lost for the run, any card inside is freed to move, stash, or slay (turn it upright if exhausted), and you \kw{mend 1 wound}. The empty \kw{ration slot} burns first and grants the same mend.
+			\item \kw{Action Order:} When multiple effects trigger together, resolve them in order: \textbf{(1)} exhaust any Glyph or Flask used, \textbf{(2)} move, dig, or slay the card(s), \textbf{(3)} apply combat wounds and any triggered hazards (you must survive the total with at least 1 Health, and \textbf{(4)} check for a Level Up, triggering any mends or glyph refreshes.
 		\end{tightlist}
-
-		\rh{The Darkest Depths (no Boss)}
-		If the four Hero cards dealt are all four Kings, the tomb opens with no Boss: the Kings are your party,
-		every suit's hazard is live, and there is no crown to find. \kw{Clear Tomb} is the only goal, and every
-		slay is worth \textbf{2 gold}.
+		
+		\rh{Misdeal (Tomb Anarchy)}
+		If three or more Kings are dealt into the Hero slots, the tomb collapses in chaos. Gather all cards, reshuffle the deck, and deal again.
 		
 	\end{multicols}
 	\restoregeometry

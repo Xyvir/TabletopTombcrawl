@@ -424,10 +424,10 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		missing: string[];
 	};
 	/** Draw order: the corpus keys a party the same way, one letter per role. */
-	const SUITS = ['hearts', 'clubs', 'diamonds', 'spades'] as const;
+	const SUITS = ['clubs', 'hearts', 'spades', 'diamonds'] as const;
 	const SUIT_GLYPH: Record<string, string> = { hearts: '♥', clubs: '♣', diamonds: '♦', spades: '♠' };
-	/** The stash reminder's list: every suit's flask, down the line from hearts. */
-	const PICKPOCKET_CYCLE = ['hearts', 'clubs', 'diamonds', 'spades'] as Suit[];
+	/** The stash reminder's list: every suit's flask, down the line in pip order. */
+	const PICKPOCKET_CYCLE = ['clubs', 'hearts', 'spades', 'diamonds'] as Suit[];
 	let layoutOpen = $state(false);
 	/** Which sheet is open: the recommended crawls, the pinned puzzles, or the Depths and its 24 king orders. */
 	let sheetTab = $state<'loadouts' | 'puzzles' | 'depths'>('loadouts');
@@ -634,9 +634,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		return board ? displayCodeForLoadout(loadoutOf(board)) : '';
 	}
 
-	/** King-cut puzzles grouped by dungeon, Barrow first, unknown suits last. */
+	/** King-cut puzzles grouped by dungeon, Ziggurat first in pip order, unknown suits last. */
 	const puzzlesByTomb = $derived.by(() => {
-		const order = ['spades', 'hearts', 'clubs', 'diamonds', 'unknown'];
+		const order = ['clubs', 'hearts', 'spades', 'diamonds', 'unknown'];
 		const groups = new Map<string, Puzzle[]>();
 		for (const puzzle of PUZZLES) {
 		const suit = puzzleSuit(puzzle);
