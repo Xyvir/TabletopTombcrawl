@@ -258,6 +258,28 @@ button.titlecard:focus-visible {
 	color: #f4c96b;
 }
 
+/* The difficulty guess, drawn from how many of a board's openings still win. Muted on purpose: it is a
+   rough read, and the puzzle's own note is the promise. */
+.puzzle-table .pdiff {
+	display: inline-block;
+	margin-left: 0.3em;
+	padding: 0.05em 0.4em;
+	border-radius: 0.3rem;
+	font-size: 0.62rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgba(241, 232, 212, 0.55);
+	border: 1px dotted rgba(241, 232, 212, 0.28);
+}
+
+.puzzle-table .pdiff-easy {
+	color: rgba(186, 214, 160, 0.85);
+}
+
+.puzzle-table .pdiff-hard {
+	color: rgba(236, 160, 140, 0.9);
+}
+
 .puzzle-table .pcode {
 	display: inline-block;
 	margin-left: 0.45em;

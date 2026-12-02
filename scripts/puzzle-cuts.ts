@@ -25,6 +25,7 @@ import { createTombState, FREE_CELL_COUNT, type TombState } from '../src/tombcra
 import { decodeBoard, encodeBoard } from '../src/boardstate';
 import { PUZZLES } from '../src/puzzles';
 import { tryStep } from './replay';
+import { difficultyFor, openings, type PuzzleDifficulty } from './puzzle-metric';
 
 interface Solution {
 	seed: number;
@@ -62,6 +63,8 @@ interface Candidate {
 interface Pin extends Candidate {
 	/** The moves the proving line needed: the tomb's patience while the puzzle is played. */
 	time: number;
+	/** How hard it reads, from how many of its openings still win — see `puzzle-metric.ts`. */
+	difficulty: PuzzleDifficulty;
 }
 
 const DIR = 'solutions';
@@ -71,6 +74,8 @@ const RETIRED = 'puzzles/retired.json';
 const BUDGET = Number(process.env.BUDGET ?? 50_000);
 const PLAN_BUDGET = Number(process.env.PLAN_BUDGET ?? 200_000);
 const FALLBACK_BUDGET = Number(process.env.FALLBACK_BUDGET ?? 300_000);
+/** States one opening may spend proving it still wins, when the difficulty is measured. */
+const OPEN_BUDGET = Number(process.env.OPEN_BUDGET ?? 20_000);
 
 /** The cards sitting on a foundation, so a move's home is read off the board rather than its text. */
 function home(state: TombState): Set<string> {
@@ -204,7 +209,9 @@ for (const candidate of candidates.values()) {
 		retired.push(candidate);
 		continue;
 	}
-	pins.push({ ...candidate, note: renote(candidate.note, time), time });
+	const board = decodeBoard(candidate.layout);
+	const score = board ? openings(board, time, { window: 0, nodes: OPEN_BUDGET }) : { count: 0, tried: 0, best: time };
+	pins.push({ ...candidate, note: renote(candidate.note, time), time, difficulty: difficultyFor(score) });
 }
 
 // One board a deal, earliest first.
@@ -213,7 +220,7 @@ pins.sort((a, b) => a.seed - b.seed || a.id.localeCompare(b.id));
 const body = pins
 	.map(
 		(pin) =>
-			`\t{\n\t\tid: '${pin.id}',\n\t\tname: '${pin.name}',\n\t\tnote: '${pin.note}',\n\t\ttime: ${pin.time},\n\t\tlayout: '${pin.layout}'\n\t}`
+			`\t{\n\t\tid: '${pin.id}',\n\t\tname: '${pin.name}',\n\t\tnote: '${pin.note}',\n\t\ttime: ${pin.time},\n\t\tdifficulty: '${pin.difficulty}',\n\t\tlayout: '${pin.layout}'\n\t}`
 	)
 	.join(',\n');
 
@@ -225,7 +232,15 @@ const out = `/**
  * position the player is handed rather than a tail of the clear line the board was cut from. Boards that
  * no longer clear under the current rules are kept in \`puzzles/retired.json\` and re-proved on the next run.
  */
-export type Puzzle = { id: string; name: string; note: string; time: number; layout: string };
+export type Puzzle = {
+	id: string;
+	name: string;
+	note: string;
+	time: number;
+	/** A rough guess from the share of openings that still win, not a promise. */
+	difficulty: 'easy' | 'med' | 'hard';
+	layout: string;
+};
 
 export const PUZZLES: Puzzle[] = [
 ${body}

@@ -48,6 +48,13 @@
 		"seed": 1016058
 	},
 	{
+		"id": "2000147-first-king",
+		"name": "2000147 · first king",
+		"note": "time 18 · diamonds tomb",
+		"layout": "2000147:z..w.t...^x.J/C.Y.D.d.y...R~4",
+		"seed": 2000147
+	},
+	{
 		"id": "5000405-first-king-fogged",
 		"name": "5000405 · first king (fogged)",
 		"note": "time 27 · hearts tomb · KH QS fogged for the mend",

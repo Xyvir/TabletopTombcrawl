@@ -6,7 +6,15 @@
  * position the player is handed rather than a tail of the clear line the board was cut from. Boards that
  * no longer clear under the current rules are kept in `puzzles/retired.json` and re-proved on the next run.
  */
-export type Puzzle = { id: string; name: string; note: string; time: number; layout: string };
+export type Puzzle = {
+	id: string;
+	name: string;
+	note: string;
+	time: number;
+	/** A rough guess from the share of openings that still win, not a promise. */
+	difficulty: 'easy' | 'med' | 'hard';
+	layout: string;
+};
 
 export const PUZZLES: Puzzle[] = [
 	{
@@ -14,6 +22,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1007 · first king',
 		note: 'time 16 · diamonds tomb',
 		time: 16,
+		difficulty: 'easy',
 		layout: '1007:..q..^x...*z*t/L.O.y.P!.w.*u..~4'
 	},
 	{
@@ -21,6 +30,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1571 · first king',
 		note: 'time 12 · spades tomb',
 		time: 12,
+		difficulty: 'med',
 		layout: '1571:.*x....../Z.c.t.o.y.w.^z~4'
 	},
 	{
@@ -28,6 +38,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1010272 · first king',
 		note: 'time 44 · diamonds tomb',
 		time: 44,
+		difficulty: 'hard',
 		layout: '1010272:S.*yjf.*UK*Rab.*z..*nr^xs.w.*gX*F/q.v.h.d.t..l~4'
 	},
 	{
@@ -35,6 +46,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1010321 · first king',
 		note: 'time 21 · diamonds tomb',
 		time: 21,
+		difficulty: 'med',
 		layout: '1010321:..*J.*sb.z.*et*yq.^x.*j/S.v.k...w.~2'
 	},
 	{
@@ -42,6 +54,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1010359 · first king',
 		note: 'time 25 · diamonds tomb',
 		time: 25,
+		difficulty: 'med',
 		layout: '1010359:*wc*s..*y^x.z..*L..*aU/A.f.u.t!..*F.*v~4'
 	},
 	{
@@ -49,6 +62,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1010490 · first king',
 		note: 'time 20 · diamonds tomb',
 		time: 20,
+		difficulty: 'med',
 		layout: '1010490:y.....*wd*p^x.*zH.*WR*Yi/k.X.....~2'
 	},
 	{
@@ -56,6 +70,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1010943 · first king',
 		note: 'time 29 · diamonds tomb',
 		time: 29,
+		difficulty: 'med',
 		layout: '1010943:*q.^x..w.*lJ.*Pv*intr..*ER/G.X.h.z!.y..*o~4'
 	},
 	{
@@ -63,6 +78,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1011389 · first king',
 		note: 'time 23 · diamonds tomb',
 		time: 23,
+		difficulty: 'hard',
 		layout: '1011389:*C..*N.*yI*Utz.*mrw.u../s.f.X.^x...~3'
 	},
 	{
@@ -70,6 +86,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1012529 · first king',
 		note: 'time 21 · diamonds tomb',
 		time: 21,
+		difficulty: 'med',
 		layout: '1012529:.q..*r^x*nw.z...*t/v.O.*H!.X.u...*y~4'
 	},
 	{
@@ -77,6 +94,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1013673 · first king',
 		note: 'time 19 · diamonds tomb',
 		time: 19,
+		difficulty: 'easy',
 		layout: '1013673:*t..*u..*z..*y.^x/r.C.H.J..w..~4'
 	},
 	{
@@ -84,6 +102,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1015240 · first king',
 		note: 'time 17 · diamonds tomb',
 		time: 17,
+		difficulty: 'easy',
 		layout: '1015240:z..*v..w.*k^x.y.*IG/U.n.*b....~2'
 	},
 	{
@@ -91,6 +110,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1015355 · first king',
 		note: 'time 20 · diamonds tomb',
 		time: 20,
+		difficulty: 'med',
 		layout: '1015355:.*wa*rMy...^x..*qA./G.D.z.B...t~4'
 	},
 	{
@@ -98,6 +118,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1015580 · first king',
 		note: 'time 27 · clubs tomb',
 		time: 27,
+		difficulty: 'med',
 		layout: '1015580:NI.z.*Bcy.*vW*rLC.*Zxs..^w./K.j.p.U...~3'
 	},
 	{
@@ -105,6 +126,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1016085 · first king',
 		note: 'time 23 · clubs tomb',
 		time: 23,
+		difficulty: 'med',
 		layout: '1016085:*C..*eVm..x.*B..*u^wt/s.L.y.U!.n..*z~4'
 	},
 	{
@@ -112,6 +134,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1016097 · first king',
 		note: 'time 22 · diamonds tomb',
 		time: 22,
+		difficulty: 'easy',
 		layout: '1016097:*QF*j.*q.^x.TN..y.eb.*w/G.D.*t!.z...~3'
 	},
 	{
@@ -119,6 +142,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1016381 · first king',
 		note: 'time 28 · diamonds tomb',
 		time: 28,
+		difficulty: 'med',
 		layout: '1016381:w..*W^xM...mg.*CR*f.*Uy*u/B.r.*E.*h.*p.*z.*o~4'
 	},
 	{
@@ -126,6 +150,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1016400 · first king',
 		note: 'time 33 · diamonds tomb',
 		time: 33,
+		difficulty: 'hard',
 		layout: '1016400:z.*wA*i^x*oy.gdYV.QOI..l.*a.*H/u.X.*N...*r.*s~3'
 	},
 	{
@@ -133,6 +158,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1026478 · first king',
 		note: 'time 20 · diamonds tomb',
 		time: 20,
+		difficulty: 'easy',
 		layout: '1026478:..*kW*RG*M^x..*Y.z.e.w/B.b....q.*y~2'
 	},
 	{
@@ -140,6 +166,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '1028007 · first king',
 		note: 'time 16 · diamonds tomb',
 		time: 16,
+		difficulty: 'easy',
 		layout: '1028007:.v...t.*p.*w^xs.y/e.U..z...~2'
 	},
 	{
@@ -147,6 +174,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '2000872 · first king',
 		note: 'time 20 · spades tomb',
 		time: 20,
+		difficulty: 'hard',
 		layout: '2000872:.yv.b.f.w.n.^ztr.j/G.u.D.h.X.T.x~4'
 	}
 ];
