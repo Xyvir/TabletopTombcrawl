@@ -431,6 +431,11 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	let layoutOpen = $state(false);
 	/** Which sheet is open: the recommended crawls, the pinned puzzles, or the Depths and its 24 king orders. */
 	let sheetTab = $state<'loadouts' | 'puzzles' | 'depths'>('loadouts');
+	/**
+	 * The Depths are an easter egg: the tab is not on the sheet until a tilde has been pressed somewhere
+	 * that is not a text field. Nothing persists it — a reload puts the sheet back to its two tabs.
+	 */
+	let depthsUnlocked = $state(false);
 	/** The Depths order under the pointer, so the readout names its party. */
 	let depthsHover = $state<string | null>(null);
 	/** The 24 king orders the Depths can open with: kin, class, glyph, flask, one king each. */
@@ -977,6 +982,14 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				pendingReset = null;
 				pendingDeath = null;
 				pendingExit = false;
+			}
+			// Tilde (or a bare backtick) opens the Depths tab. A field being typed into keeps its own key.
+			if (event.key === '~' || event.key === '`') {
+				const target = event.target as HTMLElement | null;
+				const typing =
+					!!target &&
+					(target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+				if (!typing) depthsUnlocked = true;
 			}
 		};
 		window.addEventListener('keydown', onKey);
@@ -3121,10 +3134,23 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				>
 					<span class="titlemark">{@html titleMark}</span>
 				</button>
-				<!-- The rules sit under the name they belong to, in the footer's own pill rather than a second kind of button. -->
-				<a class="btn rules" href={RULES_URL} target="_blank" rel="noopener noreferrer" title="The printed rules, as a PDF">
-					Rules
-				</a>
+				<!--
+					The menu and the rules sit under the name they belong to, in the footer's own pill rather than a
+					second kind of button. Menu is the sheet's own way in, for a player who has not found the name.
+				-->
+				<div class="titlepills">
+					<button
+						type="button"
+						class="btn rules"
+						onclick={openLayout}
+						title="Choose a Hero: every arrangement the four roles can make, how far you have got with it, and the pinned puzzles"
+					>
+						Menu
+					</button>
+					<a class="btn rules" href={RULES_URL} target="_blank" rel="noopener noreferrer" title="The printed rules, as a PDF">
+						Rules
+					</a>
+				</div>
 				<!--
 					A touch sheet has no hover to ask a card what it is with, so the note the pointer would have
 					shown is pinned over the wordmark instead — the corner the logo and the Rules pill leave free
@@ -3733,15 +3759,17 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					>
 						Clear Puzzles
 					</button>
-					<button
-						type="button"
-						class="btn"
-						role="tab"
-						aria-selected={sheetTab === 'depths'}
-						onclick={() => switchSheet('depths')}
-					>
-						Darkest Depths (!)
-					</button>
+					{#if depthsUnlocked}
+						<button
+							type="button"
+							class="btn"
+							role="tab"
+							aria-selected={sheetTab === 'depths'}
+							onclick={() => switchSheet('depths')}
+						>
+							Darkest Depths (!)
+						</button>
+					{/if}
 				</div>
 				<div class="sheet-panels">
 					<div
@@ -3888,6 +3916,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					<div class="layout-body" role="group" aria-label="The recommended crawls" onmouseleave={() => (hovered = null)}>
 					<div class="trellis">
 						<span class="corner" style="grid-area: 1 / 1"></span>
+						<!-- The diagonal the sheet gets harder along, said at both ends of it. -->
+						<span class="axis-hint easier" aria-hidden="true">Easier</span>
 						{#each SUITS as suit, suitIndex (suit)}
 							<span
 								class="tick top"
@@ -3951,6 +3981,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 								{/each}
 							</span>
 						{/each}
+						<span class="axis-hint harder" aria-hidden="true">harder</span>
 						{#each SUITS as cls, clsIndex (cls)}
 							<!--
 								A Wizard's Dualcast makes the item aspect a second glyph, spelling from the suit of the card in it, so

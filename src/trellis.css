@@ -612,6 +612,40 @@ button.titlecard:focus-visible {
 	width: calc(var(--pip) * 0.9);
 }
 
+/*
+ * The sheet gets harder along one diagonal: the class columns run Fighter to Wizard and the kin rows
+ * Orc to Elf, so the top-left party is the gentlest crawl on the sheet and the bottom-right the
+ * harshest. Both ends of that diagonal are said, in the empty corners of the margins, and both are
+ * turned 45 degrees so the words read along the line they describe rather than across it.
+ */
+.trellis .axis-hint {
+	font-size: 0.5rem;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	line-height: 1;
+	color: rgba(255, 255, 255, 0.38);
+	white-space: nowrap;
+	user-select: none;
+	pointer-events: none;
+}
+
+.trellis .axis-hint.easier {
+	grid-area: 1 / 1;
+	align-self: start;
+	justify-self: start;
+	transform: translate(0.15rem, 0.15rem) rotate(45deg);
+	transform-origin: left top;
+}
+
+.trellis .axis-hint.harder {
+	grid-area: 6 / 6;
+	align-self: end;
+	justify-self: end;
+	padding-bottom: 0.1rem;
+	transform: rotate(45deg);
+	transform-origin: right bottom;
+}
+
 .block {
 	display: grid;
 	grid-template-columns: repeat(4, var(--pip));

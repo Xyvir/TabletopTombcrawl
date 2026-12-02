@@ -754,6 +754,13 @@ body:has(.card.dragging) .cells.tomb .chip {
 	background: rgba(255, 255, 255, 0.22);
 }
 
+/* Menu and Rules stand in one row under the name, Menu to the left of the rulebook. */
+.titlepills {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
 /*
  * The hover a touch sheet does not have, pinned over the wordmark: the tapped or dragged card's own
  * tooltip text, in the corner the logo and the Rules pill leave free. It sits above the header rather
