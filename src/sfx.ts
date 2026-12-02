@@ -205,7 +205,7 @@ export interface MoveSfx {
 	bossFound: boolean;
 	bossKilled: boolean;
 	tombEmptied: boolean;
-	/** A monster power fired (Dupify, Terrify, Petrify, Nullify). */
+	/** A monster power fired (Muggify, Terrify, Petrify, Nullify). */
 	afflicted: boolean;
 	/**
 	 * A wound mended and a card came back up: the chip's conversion bounty, a level up's repair, the glyph's

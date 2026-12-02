@@ -536,6 +536,10 @@ carry the longer name. Nothing mechanical moved: `banditMug` is `banditBurglariz
 
 Burglarize became **dupify** — to make someone a dupe: con, swindle. Only the display name moved: `MONSTERS.spades.power`, the playmat, `lingo.md` and the synergy rows. The code keeps its identifiers (`burglarizePocket`/`burglarizeTarget`/`burglarizeSlot`, `banditBurglarize`, the hazard flash kind `burglarize`), and dated notes, corpus lines and solution notes keep the old name as the record of what it was called then.
 
+### Muggify: the bandit hazard renamed again (adopted 2026-12-01)
+
+Dupify became **muggify** — visceral, silly, symmetric (-ify with terrify/petrify/nullify), and truer to the mechanic than burglarize (bandits mug on the track; they never enter a domicile). Only the display name moved, same files as the dupify pass. The code keeps its identifiers, and dated notes keep burglarize/dupify as history.
+
 ### The crawl opens with a locked pocket (adopted 2026-11-29)
 
 The deal opens its first free pocket **locked**: `CLAUSES.lockedPocket` sets `stone[DRAFT_CELL_COUNT]` and puts the
