@@ -2206,6 +2206,37 @@
 			"at": "2026-12-02T17:00:29.478Z"
 		},
 		{
+			"loadout": "dcsh",
+			"boss": "hearts",
+			"seed": 1139,
+			"moves": 123,
+			"difficulty": "med",
+			"goal": "clear",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"at": "2026-12-02"
+		},
+		{
 			"loadout": "dcss",
 			"boss": "diamonds",
 			"seed": 158582,
@@ -7239,6 +7270,14 @@
 			"at": "2026-12-02T17:00:29.478Z"
 		},
 		{
+			"loadout": "dcsh",
+			"difficulty": "med",
+			"seed": 1139,
+			"moves": 123,
+			"goal": "clear",
+			"at": "2026-12-02"
+		},
+		{
 			"loadout": "dcss",
 			"difficulty": "med",
 			"seed": 158582,
@@ -10448,6 +10487,14 @@
 				}
 			}
 		},
+		"dcsh": {
+			"med": {
+				"clear": {
+					"seed": 1139,
+					"moves": 123
+				}
+			}
+		},
 		"ddcd": {
 			"med": {
 				"boss": {
@@ -10576,13 +10623,6 @@
 				"seed": 299,
 				"score": null,
 				"at": "2026-11-15T02:19:01.737Z"
-			}
-		},
-		"dcsh": {
-			"med": {
-				"seed": 1139,
-				"score": null,
-				"at": "2026-11-28"
 			}
 		},
 		"hsss": {
@@ -10884,7 +10924,6 @@
 		"cshd",
 		"csch",
 		"dhhc",
-		"dcsh",
 		"ddhh",
 		"ddhc",
 		"ddcs",
