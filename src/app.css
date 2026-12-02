@@ -978,12 +978,14 @@ body:has(.card.dragging) .cells.tomb .chip {
  * Still air under reduced motion keeps the blue ring.
  */
 .cells.tomb .slot.shut.pickpocket {
-	background-image: none;
-	background-color: rgb(58, 102, 156);
 	border-color: rgba(120, 190, 255, 0.95);
 	box-shadow: 0 0 0 2px rgba(120, 190, 255, 0.9);
-	animation: tomb-pickpocket 1.5s ease-in-out infinite;
 	cursor: pointer;
+}
+.cells.tomb .slot.shut.pickpocket .lock-wash {
+	background-image: none;
+	background-color: rgb(58, 102, 156);
+	animation: tomb-pickpocket 1.5s ease-in-out infinite;
 }
 @keyframes tomb-pickpocket {
 	50% {
@@ -999,7 +1001,7 @@ body:has(.card.dragging) .cells.tomb .chip {
 	animation: tomb-armed 1.5s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-	.cells.tomb .slot.shut.pickpocket {
+	.cells.tomb .slot.shut.pickpocket .lock-wash {
 		animation: none;
 	}
 }
@@ -1414,15 +1416,31 @@ body:has(.card.dragging) .cells.tomb .chip {
  * the padlock instead of that cross.
  */
 .cells.tomb .slot.shut {
+	/* The granite and the padlock live on `.lock-wash`, so a burn can fade them off the face. */
+	background-image: none;
+	border-color: rgba(206, 210, 216, 0.42);
+	box-shadow:
+		inset 0 0 0 1px rgba(214, 218, 224, 0.26),
+		inset 0 0 16px rgba(8, 10, 14, 0.55);
+}
+
+/*
+ * The shut pocket's granite and padlock, on their own layer so they can fade: burning a shut slot
+ * turns it into a plain pocket, and the slab should lift off the face rather than blink out. The wash
+ * is the slot's first child and every card in a slot is positioned after it, so a card left shut in
+ * a pocket still reads on top of its granite.
+ */
+.slot .lock-wash {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	border-radius: inherit;
 	background-color: rgba(92, 96, 103, 0.7);
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfd4dc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.6' y='10.4' width='14.8' height='9.9' rx='2.2'/%3E%3Cpath d='M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8'/%3E%3Cpath d='M12 14.6v2.2'/%3E%3C/svg%3E");
 	background-repeat: no-repeat;
 	background-position: center;
 	background-size: 34% auto;
-	border-color: rgba(206, 210, 216, 0.42);
-	box-shadow:
-		inset 0 0 0 1px rgba(214, 218, 224, 0.26),
-		inset 0 0 16px rgba(8, 10, 14, 0.55);
 }
 
 /* The card itself is the pocket's prisoner: grey, flat and a shade darker than the card beside it. */

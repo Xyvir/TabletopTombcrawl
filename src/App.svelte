@@ -3313,6 +3313,19 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						tombHover = null;
 					}}
 				>
+					{#if shut}
+						<!--
+							The shut pocket's granite and padlock, on their own layer so they can fade: burning a
+							shut slot turns it into a plain pocket, and the slab should lift off the face rather than
+							blink out. It is the first child, and every image in a slot is positioned after it, so a
+							card left shut in a pocket still reads on top of its granite.
+						-->
+						<span
+							class="lock-wash"
+							out:fade={{ duration: reducedMotion() ? 0 : 260, easing: cubicOut }}
+							aria-hidden="true"
+						></span>
+					{/if}
 					{#if stack.length}
 						{#each stack as stacked, depth (shorthandCard(stacked))}
 							{@const faceDown = depth < down || pendingHealIds.includes(shorthandCard(stacked))}
@@ -3403,7 +3416,10 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 							granite and with no pips — there is no suit in it — laid over the padlock, so the slot
 							still says which one it is.
 						-->
-						<span class="sash">
+						<span
+							class="sash"
+							out:scale={{ start: 0.55, opacity: 0, duration: reducedMotion() ? 0 : 260, easing: cubicOut }}
+						>
 							<span class="role ration" aria-hidden="true">RATION</span>
 						</span>
 					{/if}
