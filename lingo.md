@@ -18,7 +18,7 @@ Two rules for this file:
 | --- | --- | --- |
 | **Status track** | The whole row of pockets: health, party and storage in one line. Directional — wounds fill from the right, the party sits at the left. | free cells + cells |
 | **Pocket** | One spot on the status track. Holds one card. The five party positions are **slots**; a slot becomes a pocket once it is burned, and the plain cells always were one. | one free cell |
-| **Slot** | One of the five party positions: kin, class, glyph, flask, ration. Carries one ability and holds a card — except the ration, which holds none. Burning it makes it a pocket. | a draft position |
+| **Slot** | One of the five party positions: kin, class, glyph, flask, ration. Carries one ability and holds a card — except the ration, which holds none. Burning it makes it a pocket. Collectively the five are the **hero slots**. | a draft position |
 | **Ration** | The fifth slot: the pocket the deal opens 🔒 locked, and the first burn the tracker reaches. It holds no card; burning it opens the pocket where it sits and pays the usual mend. | the locked pocket |
 | **Burn tracker** | The poker chip that divides slots from pockets. Its position is the state — one burn per step left, never back — so it tracks where the line is rather than counting burns. Copy never says counter. | the chip / the marker |
 | **Tomb** | The eight hallways where the cards lie, face-up and under fog. The play area. | the tableau |
@@ -43,8 +43,8 @@ table says crawl, and copy that means the eight hallways says tomb — "a card i
 One crawl *is* the whole game, which is why the word works as both the sit-down and the board. "New crawl" drafts a fresh party and a fresh seed,
 "Restart crawl" replays the one you have, and "End crawl" is how a crawl is left once the boss is down.
 
-The track is two things with the **burn tracker** between them: **slots** to its left, **pockets** to its
-right. Five slots — kin, class, glyph, flask, and the **ration**, which holds no card. Burning a slot turns it
+The track is two things with the **burn tracker** between them: **hero slots** to its left, **pockets** to its
+right. Five hero slots — kin, class, glyph, flask, and the **ration**, which holds no card. Burning a slot turns it
 into a pocket like any other, which is why the two words split: the slot is the party's claim, the pocket is
 what is left once it is spent. The tracker is a poker chip, and it only ever walks left, never back, so it
 tracks where the line is rather than counting how many burns there have been.

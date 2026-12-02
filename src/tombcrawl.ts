@@ -37,7 +37,7 @@ export const TOMB_RULES = {
 	/** Hearts a level up mends. The card game this borrows from healed fully. */
 	levelUpHeal: 1,
 	/**
-	 * Wounds one conversion mends. One is the whole of the endgame's supply: four hero aspects and the deal's
+	 * Wounds one conversion mends. One is the whole of the endgame's supply: four hero slots and the deal's
 	 * locked pocket, against the four kings' four hearts of bill. The locked pocket can be opened on any turn,
 	 * so the spare is a heal the player chooses when to take rather than one the opening throws away.
 	 */
@@ -152,7 +152,7 @@ export const CLAUSES = {
 	 */
 	wraithSlot: false,
 	/**
-	 * The burn is explicit: clicking the Burn Counter is the only way a hero aspect ever leaves its slot. It
+	 * The burn is explicit: clicking the Burn Counter is the only way a hero slot ever leaves its slot. It
 	 * spends the ability for good, leaves the card lying in the pocket as a plain card, walks the counter one
 	 * step left and mends a wound as a bonus. A drafted card is never picked up, parked, played out or sent
 	 * home, and no refill window opens — the counter is the burn, not a tracker for one made somewhere else.
@@ -396,7 +396,7 @@ export interface TombState {
 	 */
 	stone: boolean[];
 	/**
-	 * Where the Burn Counter stands: hero aspects lie to its left, plain pockets to its right. The deal sets it
+	 * Where the Burn Counter stands: hero slots lie to its left, plain pockets to its right. The deal sets it
 	 * just right of the party, or one step further when the deal's own pocket is locked, and only a conversion
 	 * moves it — a bandit never does.
 	 */
@@ -1174,7 +1174,7 @@ function runReachesBottom(state: TombState, from: CardLocation, run: Card[]): bo
 }
 
 /**
-  * The Burn Counter's boundary: hero aspects sit to its left, plain pockets to its right. Under the explicit
+     * The Burn Counter's boundary: hero slots sit to its left, plain pockets to its right. Under the explicit
  * burn the counter keeps its own mark and only a burn moves it — the deal sets it beside the party
 	 * (one step further when the first free pocket opens locked), and a bandit that empties a slot leaves it
 	 * where it stands. The legacy path derives it from the draft, since nothing else moved it.
@@ -1196,7 +1196,7 @@ export function convertibleCell(state: TombState): number {
 	return state.draft.reduce((highest, entry) => Math.max(highest, entry.cell), -1);
 }
 
-/** The hero aspect the chip has reached: the one a conversion would spend. */
+/** The hero slot the chip has reached: the one a conversion would spend. */
 export function conversionTarget(state: TombState): DraftCard | undefined {
 	const cell = convertibleCell(state);
 	return cell >= 0 ? draftAt(state, cell) : undefined;
@@ -1214,7 +1214,7 @@ export function burglarizePocket(state: TombState, slot: number): number | null 
 }
 
 /**
- 	 * The hero aspect Muggify would take: the one nearest the counter that still has a card and no wound over it. The
+ 	 * The hero slot Muggify would take: the one nearest the counter that still has a card and no wound over it. The
  * bandit does not spend it — it shoves the card into the first free pocket to the right and shuts the slot
  * it left — so the two things that call the shot are a wounded aspect and a track with nowhere to shove it.
  * Shared with the interface, which marks the card itself: unlike a conversion, the board moves.
@@ -1226,7 +1226,7 @@ export function burglarizeTarget(state: TombState): DraftCard | undefined {
 }
 
 /**
- * Whether the Burn Counter itself can be clicked: a live, unwounded hero aspect beside it, under the explicit rule.
+   * Whether the Burn Counter itself can be clicked: a live, unwounded hero slot beside it, under the explicit rule.
  * A wound locks the aspect — the conversion cannot spend a face-down card, and neither can a bandit.
  */
 export function canConvert(state: TombState): boolean {
@@ -1241,7 +1241,7 @@ export function canConvert(state: TombState): boolean {
 }
 
 /**
- * The burn, made by hand: click the Burn Counter and the hero aspect beside it is spent for good. Its
+   * The burn, made by hand: click the Burn Counter and the hero slot beside it is spent for good. Its
  * ability is gone, the slot turns into a plain pocket, the counter walks one step left and the track mends one
  * wound as a bonus. The card stays where it lies — a plain card in the pocket, free to go home like any
  * other — so the price is always an ability, never a heart.
@@ -1287,7 +1287,7 @@ export function convertChip(state: TombState): TombState | null {
 
 /**
  * A plain pocket (to the right of the chip) hands its card back like FreeCell does: it builds
- * onto a column, waits in another pocket, or goes home. A hero aspect may leave only once the chip
+   * onto a column, waits in another pocket, or goes home. A hero slot may leave only once the chip
  * reaches it, because conversions run in order — and a card played out that way is spent for good.
  * A wound locks either kind until it is healed.
  */
@@ -1299,7 +1299,7 @@ export function cellCardMovable(state: TombState, cell: number): boolean {
 	// Only a wound locks a cell: a spent card can still be picked up and played.
 	if (!card || cellTopWounded(state, cell)) return false;
 	if (!draftAt(state, cell)) return true;
-	// The explicit conversion: a hero aspect is not a card you can pick up at all. Click the chip, and the
+	// The explicit conversion: a hero slot is not a card you can pick up at all. Click the chip, and the
 	// plain card it leaves behind moves like every other card on the track.
 	if (CLAUSES.explicitConversion) return false;
 	return cell === convertibleCell(state);
@@ -2074,6 +2074,9 @@ function stoneGaze(state: TombState, card: Card): TombState {
  */
 export function afflictionTargets(state: TombState, card: Card): string[] {
 	if (!carriesPower(state, card) || !auraActive(state)) return [];
+	// A card locked in a hero slot cannot be slain or stashed, so hovering it warns on nothing —
+	// even when it wears the boss suit. Only plain tomb and pocket cards can set a hazard off.
+	if (state.draft.some((entry) => entry.id === cardId(card))) return [];
 	switch (hazardSuit(state, card)) {
 		case 'hearts': {
 			// Terrify marks the card it would turn face down, the same one a blow's own damage points at.

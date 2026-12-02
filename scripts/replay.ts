@@ -135,7 +135,7 @@ export function step(state: TombState, text: string): TombState | null {
 		if (!cast || cast.cell !== Number(m[2]) - 1) throw new Error(`no Miasma armed in cell ${m[2]}`);
 		return armedClick(state, column(Number(m[3]) - 1));
 	}
-	// burn Remedy (cell 4) — the Burn Counter, clicked: the hero aspect beside it is burned for one wound.
+	// burn Remedy (cell 4) — the Burn Counter, clicked: the hero slot beside it is burned for one wound.
 	// A locked pocket prints as "burn locked pocket (cell 3)", so the name may be two words.
 	// Archived lines still print the old verb, so both read.
 	if ((m = /^(?:burn|convert) (.+?) \(cell (\d+)\)$/.exec(text))) return convertChip(state);

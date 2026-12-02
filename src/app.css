@@ -579,7 +579,7 @@ img {
 }
 
 /*
- * The Burn Counter: a poker chip wedged in the gap between the last hero aspect and the first
+   * The Burn Counter: a poker chip wedged in the gap between the last hero slot and the first
  * plain pocket. Its track is the boundary between them, so it walks one slot left each time an
  * aspect converts. The last conversion leaves it at index 0 — the left edge of the party's first
  * slot — where it stays inert instead of vanishing, so the track keeps its own history on the board.
@@ -621,7 +621,7 @@ img {
 }
 
 /*
- * Under the explicit conversion the chip is a button, not a tracker: one click spends the hero aspect
+   * Under the explicit conversion the chip is a button, not a tracker: one click spends the hero slot
  * beside it. The token is small, so the ring is the only signal it gives — the tooltip names the aspect.
  */
 .cells.tomb .chip {

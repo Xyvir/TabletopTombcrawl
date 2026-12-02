@@ -46,7 +46,7 @@ import {
  * - `^` before a card marks the boss king. It is the one thing a board cannot imply: the dungeon's
  *   boss is whichever king the deal revealed first, and nothing about where the kings now stand
  *   remembers which one it was.
- * - `~` closes the string with the Burn Counter's mark — every cell left of it is still a hero aspect, every
+ * - `~` closes the string with the Burn Counter's mark — every cell left of it is still a hero slot, every
  *   cell to its right is a plain pocket. It has to be written: a conversion moves the chip without moving a
  *   card, so nothing on the board remembers where the boundary fell. `~-1` is the chip off the left edge.
  *

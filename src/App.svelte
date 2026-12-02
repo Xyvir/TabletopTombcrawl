@@ -1043,7 +1043,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	);
 	/**
 	 * The cards the hazard of the hovered monster is aimed at: the card a Zombie's terrify would turn, the
-	 * aspect a Bandit would shove, the cards a Gorgon would petrify, the glyphs a Mana Wraith would drain. An
+	 * card a Bandit would shove, the cards a Gorgon would petrify, the glyphs a Mana Wraith would drain. An
 	 * armed Remedy turns the whole aura off, and the warning goes with it, since the move it covers would
 	 * not do any of it.
 	 */
@@ -1091,7 +1091,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	const filledPockets = $derived(tomb ? tomb.game.cells.filter((card) => !!card).length : 0);
 	/** Empty free cells: each one is a single card away from being another heart. */
 	const openSlots = $derived(tomb ? emptyCells(tomb).length : 0);
-	/** Where the Burn Counter sits: the boundary between hero aspects and plain pockets. */
+	/** Where the Burn Counter sits: the boundary between hero slots and plain pockets. */
 	const chipAt = $derived(tomb ? chipBoundary(tomb) : 0);
 	/**
 	 * The conversion a drag would spend, marked on the chip itself: a card in hand with no grave open to it
@@ -3266,7 +3266,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					class:shut={shut}
 					class:wounded={!!wounded}
 					// The stain marks what a blow can reach: it follows a boss-suit card into a free cell as well as
-					// down its column. A hero aspect is none of that — it cannot be slain, and the chip is the only
+					// down its column. A hero slot is none of that — it cannot be slain, and the chip is the only
 					// thing that can spend it — so the party wears no shade at all, the boss king's included. A
 					// lavender aspect said "this one pays the tomb" about a card that never can.
 					class:boss={!entry && !!card && !!tomb && isBoss(tomb, card)}
@@ -3448,7 +3448,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			<!--
 				The chip keeps its place on the board after the last conversion: it comes to rest at the left
 				edge of the party's first slot (index 0 is that edge) and stays there, inert, rather than
-				vanishing — the board keeps saying which side of the track is still a hero.
+									vanishing — the board keeps saying which side of the track is still hero slots.
 			-->
 			{#if tomb}
 				{@const ready = canConvert(tomb)}
@@ -3467,16 +3467,16 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						: !chipCard
 						? 'Burn tracker: no slots are left. Every slot on the track is a plain pocket now, so there is nothing left to burn — the tracker rests at the left edge.'
 						: ready
-							? `Burn tracker: slots to the left, pockets to the right.\nClick to burn '${chipCard.name}': turn it into a pocket — its ability is gone for good — and mend one wound as a bonus. The card stays where it lies as a plain card, free to go home. A wounded slot cannot be burned.`
+							? `Burn tracker: hero slots to the left, pockets to the right.\nClick to burn '${chipCard.name}': turn it into a pocket — its ability is gone for good — and mend one wound as a bonus. The card stays where it lies as a plain card, free to go home. A wounded slot cannot be burned.`
 							: conversionPreview
 								? 'Playing this card out burns its slot: the tracker walks one step left.'
-								: 'Burn tracker: the slots to its left are your live abilities, and the pockets to its right are plain — they only hold a card. Each burn turns one slot into a pocket.'}
+								: 'Burn tracker: the hero slots to its left are your live abilities, and the pockets to its right are plain — they only hold a card. Each burn turns one slot into a pocket.'}
 					onclick={convertChipClick}
 					onpointerenter={() => (chipHover = true)}
 					onpointerleave={() => (chipHover = false)}
 				>
-					<!-- The chip's own warning: on its hover, and while a bandit under the pointer would spend the
-					     aspect beside it. Mounted always, so it fades like an hazard's mark rather than popping in. -->
+										<!-- The chip's own warning: on its hover, and while a bandit under the pointer would spend the
+				     hero slot beside it. Mounted always, so it fades like an hazard's mark rather than popping in. -->
 					<span class="alert" class:on={chipWarning} aria-hidden="true">!</span>
 				</button>
 			{/if}

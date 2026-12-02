@@ -85,7 +85,7 @@ export type SolverAction =
 	| { kind: 'weytwut'; cell: number; a: CardLocation; b: CardLocation }
 	/** Miasma aims at a hallway rather than a card, so its arm and its aim are one action too. */
 	| { kind: 'purity'; cell: number; column: number }
-	/** The Burn Counter, clicked: one hero aspect burned for one wound. */
+	/** The Burn Counter, clicked: one hero slot burned for one wound. */
 	| { kind: 'convert' }
 	/** Pickpocket, stashing an exposed card in the deal's locked pocket as a second flask. */
 	| { kind: 'pickpocket'; at: CardLocation };
