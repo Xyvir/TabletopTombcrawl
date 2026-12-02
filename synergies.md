@@ -3,17 +3,17 @@
 Every unordered pair a party can actually hold — 16 abilities and 4 hazards.
 
 - 16 abilities = 4 kin traits + 4 class skills + 4 glyphs + 4 flasks
-- 4 hazards = muggify (♠ Bandit), terrify (♥ Zombie), petrify (♣ Gorgon), nullify (♦ Mana Wraith)
+- 4 hazards = muggify (♠ Bandit), petrify (♥ Gorgon), terrify (♣ Zombie), nullify (♦ Mana Wraith)
 - 98 ability × ability + 64 ability × hazard = **162 pairs**
 - In each `Interaction` cell: say whether the pair is a synergy or an antisynergy, and note the
   board shape that makes it live. A pair that is inert on a given crawl is not a broken rule.
 
 ## Roster
 
-**Kin traits** — Aggression (Orc, ♠), Perception (Elf, ♥), Constitution (Dwarf, ♣), Intuition (Human, ♦)
-**Class skills** — Powerstrike (Fighter, ♠), Bloodgift (Priest, ♥), Dualcast (Wizard, ♣), Pickpocket (Thief, ♦)
-**Glyphs** — BYSSEPS (♠), CYDSTEPP (♥), PISORF (♣), WEYTWUT (♦)
-**Flasks** — Miasma (♠), Potion (♥), Elixir (♣), Remedy (♦)
+**Kin traits** — Aggression (Orc, ♣), Perception (Elf, ♦), Constitution (Dwarf, ♥), Intuition (Human, ♠)
+**Class skills** — Powerstrike (Fighter, ♣), Bloodgift (Priest, ♥), Dualcast (Wizard, ♦), Pickpocket (Thief, ♠)
+**Glyphs** — BYSSEPS (♣), CYDSTEPP (♠), PISORF (♥), WEYTWUT (♦)
+**Flasks** — Remedy (♠), Potion (♥), Miasma (♣), Elixir (♦)
 **Hazards** — muggify, terrify, petrify, nullify
 
 ## What is not a pair, and why

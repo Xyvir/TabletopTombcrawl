@@ -55,7 +55,7 @@
 \newcommand{\DocSubtitle}[1]{{\color{faint}\sffamily\small #1}}
 \newcommand{\HeadMain}[1]{\sffamily\bfseries\scriptsize\color{rust} #1}
 \newcommand{\HeadNote}[1]{{\scriptsize\color{faint}(#1)}}
-\newcommand{\SuitCell}[1]{{\large\color{ink!65}#1}}
+\newcommand{\SuitCell}[2]{{\large\color{ink!65}#1}\\[0.5pt]{\color{faint}\sffamily\scriptsize #2}}
 \newcommand{\Ability}[3]{\textbf{#1} \emph{(#2)}: #3}
 \newcommand{\Power}[2]{\textbf{#1}: #2}
 \newenvironment{tightlist}{\begin{itemize}[leftmargin=8pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt,label=\suit{$\bullet$}]}{\end{itemize}}
@@ -153,11 +153,11 @@
 			
 			% Monster - Hazard reminders below each gravestone
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (314.4,72.0)
-			{\MatHazard{Bandit}{Muggify}{\emph{Shoves a card into a pocket}\\\emph{Locks the slot it leaves}}};
+			{\MatHazard{Bandit}{Muggify}{\emph{Shoves a card from a slot to a pocket}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (386.9,72.0)
-			{\MatHazard{Zombie}{Terrify}{\emph{+1 wound until a General is slain}}};
-			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (461.9,72.0)
 			{\MatHazard{Gorgon}{Petrify}{\emph{Wounds Kin, then Class}}};
+			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (461.9,72.0)
+			{\MatHazard{Zombie}{Terrify}{\emph{+1 wound until a General is slain}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (520.85,72.0)
 			{\MatHazard{Mana Wraith}{Nullify}{\emph{Exhausts \& wounds Glyph(s)}}};
 			
@@ -168,18 +168,18 @@
 			\node[anchor=north west, align=left, font=\footnotesize, text=black, inner sep=0] at (7.5,19.2)
 			{\textbf{to lay a crawl out}\\[2pt]
 				\begin{tabular}{@{}l@{\hspace{5pt}}p{155mm}@{}}
-					\MatStep{Place the burn tracker on the $\star$ pip right of the ration slot.} \\
 					\MatStep{Deal 4 cards face up into the four card slots (Kin, Class, Glyph, Flask).} \\
+					\MatStep{DO NOT deal a card into the ration slot. (It always starts empty and locked.)} \\
+					\MatStep{Place the burn tracker on the $\star$ pip right of the ration slot.} \\
 					\MatStep{Deal 1 card face down across all 8 hallways, then 1 face up across all 8;
 					repeat until each hallway holds 6 cards.} \\
-					\MatStep{When a King appears face up in a hallway, tilt it 90$^\circ$ to mark the Boss
-					suit.} \\
+					\MatStep{The first King that appears face up in a hallway, tilt it 90$^\circ$ to mark it as the Boss Monster.} \\
 			\end{tabular}};
 			
 			\node[anchor=north east, align=right, font=\footnotesize, text=black, inner sep=0] at (271.9,19.2)
 			{\textbf{gold pays}\\[2pt]
 				\begin{tabular}{@{}r@{\hspace{8pt}}l@{}}
-					\MatGold{25$\times$1}{the boss (first revealed king)} \\
+					\MatGold{25$\times$1}{the Boss (first revealed king)} \\
 					\MatGold{5$\times$3}{a General (offsuit kings)} \\
 					\MatGold{2$\times$12}{a Monster (boss's suit)} \\
 					\MatGold{1$\times$36}{a rat (everything else)} \\
@@ -211,47 +211,47 @@
 			}
 			\node[anchor=north, inner sep=0, font=\fontsize{6.3}{7.1}\selectfont, text=black] at (28.5,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{2.5pt}}l@{}}
-					\MatCue{$\spadesuit$}{Dwarf} Constitution \\
-					\MatCueNote{one extra pocket} \\[0.8pt]
-					\MatCue{$\heartsuit$}{Human} Intuition \\
+					\MatCue{$\spadesuit$}{Human} Intuition \\
 					\MatCueNote{Ignore lowest grave for Level} \\[0.8pt]
+					\MatCue{$\heartsuit$}{Dwarf} Constitution \\
+					\MatCueNote{one extra pocket} \\[0.8pt]
 					\MatCue{$\clubsuit$}{Orc} Aggression \\
 					\MatCueNote{free slays to fullest grave} \\[0.8pt]
 					\MatCue{$\diamondsuit$}{Elf} Perception \\
-					\MatCueNote{Slay or dig thru As--10s}
+					\MatCueNote{Slay or dig buried, thru As--10s}
 			\end{tabular}};
 			\node[anchor=north, inner sep=0, font=\fontsize{6.8}{7.4}\selectfont, text=black] at (86.9,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{3.5pt}}l@{}}
-					\MatCue{$\spadesuit$}{Fighter} Powerstrike \\
-					\MatCueNote{Skip 1 rank on slay} \\[0.8pt]
+					\MatCue{$\spadesuit$}{Thief} Pickpocket \\
+					\MatCueNote{Stash to unburnt ration: 2nd Flask} \\[0.8pt]
 					\MatCue{$\heartsuit$}{Priest} Bloodgift \\
 					\MatCueNote{2x mend on dig and levelup} \\[0.8pt]
-					\MatCue{$\clubsuit$}{Wizard} Dualcast \\
-					\MatCueNote{Flask slot holds 2nd Glyph} \\[0.8pt]
-					\MatCue{$\diamondsuit$}{Thief} Pickpocket \\
-					\MatCueNote{Stash a card in the ration slot: 2nd Flask}
+					\MatCue{$\clubsuit$}{Fighter} Powerstrike \\
+					\MatCueNote{Skip 1 rank on slay} \\[0.8pt]
+					\MatCue{$\diamondsuit$}{Wizard} Dualcast \\
+					\MatCueNote{Flask holds a 2nd Glyph}
 			\end{tabular}};
 			\node[anchor=north, inner sep=0, font=\fontsize{6.8}{7.4}\selectfont, text=black] at (161.9,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{4pt}}l@{}}
-					\MatCue{$\spadesuit$}{BYSSEPS} \\
-					\MatCueNote{Move run ignoring pocket limits} \\[0.8pt]
-					\MatCue{$\heartsuit$}{CYDSTEPP} \\
-					\MatCueNote{Build on fog; move Boss} \\[0.8pt]
-					\MatCue{$\clubsuit$}{PISORF} \\
+					\MatCue{$\spadesuit$}{CYDSTEPP} \\
+					\MatCueNote{Build card(s) on fog} \\[0.8pt]
+					\MatCue{$\heartsuit$}{PISORF} \\
 					\MatCueNote{Stack 2-card run in pocket} \\[0.8pt]
+					\MatCue{$\clubsuit$}{BYSSEPS} \\
+					\MatCueNote{Move run ignoring pocket limits} \\[0.8pt]
 					\MatCue{$\diamondsuit$}{WEYTWUT} \\
 					\MatCueNote{Swap any two face-up cards}
 			\end{tabular}};
 			\node[anchor=north, inner sep=0, font=\fontsize{6.6}{7.3}\selectfont, text=black] at (236.15,55.2) {%
 				\begin{tabular}{@{}l@{\hspace{3pt}}l@{}}
-					\MatCue{$\spadesuit$}{Miasma} \\
-					\MatCueNote{Re-fog up to 3 cards} \\[0.8pt]
+					\MatCue{$\spadesuit$}{Remedy} \\
+					\MatCueNote{Block next Monster hazard} \\[0.8pt]
 					\MatCue{$\heartsuit$}{Potion} \\
 					\MatCueNote{Mend all track wounds} \\[0.8pt]
-					\MatCue{$\clubsuit$}{Elixir} \\
-					\MatCueNote{Refresh \& mend your Glyph(s)} \\[0.8pt]
-					\MatCue{$\diamondsuit$}{Remedy} \\
-					\MatCueNote{Block next Monster hazard}
+					\MatCue{$\clubsuit$}{Miasma} \\
+					\MatCueNote{Re-fog up to 3 cards} \\[0.8pt]
+					\MatCue{$\diamondsuit$}{Elixir} \\
+					\MatCueNote{Refresh \& mend your Glyph(s)}
 			\end{tabular}};
 			
 			% ----------------------------------------- the Burn Counter (blank band 83..92)
@@ -282,8 +282,7 @@
 			\fill[black] (349.4,87.5) circle (2.6);
 			\node[text=white, font=\fontsize{10}{10}\selectfont] at (349.4,87.5) {$\star$};
 			\node[anchor=west, inner sep=0, align=left, text width=190mm, font=\scriptsize, text=black] at (357.0,87.5)
-			{\textbf{Burn tracker:} starts on the star; each burn walks it left and mends one wound.\\
-			Hero slots to the left, pockets to the right; the first pocket is the ration slot.};
+			{\textbf{Burn tracker:} starts on the star;	Hero slots to the left, pockets to the right};
 			\fi
 			
 			% ----------------------------------------------------------- status track
@@ -382,8 +381,14 @@
 	\newgeometry{margin=7.5mm}
 	\setlength{\parskip}{1.0pt}
 	\noindent
+	\begin{minipage}[t]{0.68\linewidth}
 	\DocTitle{TABLETOP TOMBCRAWL}
 	\DocSubtitle{An ASCII-RPG Flavored FreeCell Variant}
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[t]{0.30\linewidth}\raggedleft
+	{\sffamily\scriptsize\color{faint}Updated \today\\Designed by Tyler Mills}
+	\end{minipage}
 	
 	\vspace{3pt}
 	{\fontsize{7.0}{8.1}\selectfont
@@ -392,40 +397,40 @@
 		\setlength{\belowrulesep}{1.4pt}
 		\begin{tabularx}{\linewidth}{@{}c@{\hspace{5pt}}*{5}{!{\color{ink!18}\vrule}@{\hspace{5pt}}>{\raggedright\arraybackslash}X@{\hspace{4pt}}}}
 			\toprule
-			\HeadMain{SUIT} &
-			\HeadMain{MONSTER} \HeadNote{Boss's suit \& Kings} &
-			\HeadMain{KIN} \HeadNote{passive while face up} &
-			\HeadMain{CLASS} \HeadNote{passive while face up} &
-			\HeadMain{GLYPH} \HeadNote{exhaust; refreshes on level up} &
-			\HeadMain{FLASK} \HeadNote{exhaust; spent once used} \\
+			\HeadMain{SUIT} \HeadNote{theme} &
+			\HeadMain{MONSTER} \HeadNote{Kings \& Boss suit Hazards } &
+			\HeadMain{KIN} \HeadNote{passive trait} &
+			\HeadMain{CLASS} \HeadNote{passive skill} &
+			\HeadMain{GLYPH} \HeadNote{active spell; refreshes on level up} &
+			\HeadMain{FLASK} \HeadNote{active item} \\
 			\midrule
-			\SuitCell{$\spadesuit$} &
-			\Ability{Bandit}{Muggify}{Slaying or stashing this shoves the card nearest the tracker into the first free pocket to its right and locks the slot it leaves (if the card is not wounded and there is a free pocket).} &
+			\SuitCell{$\spadesuit$}{Agility} &
+			\Ability{Bandit}{Muggify}{On trigger, shove the slot card nearest the tracker into the leftmost free pocket (if that card is uwounded and there's a free pocket).} &
+			\Ability{Human}{Intuition}{Ignore your lowest grave when calculating Level.} &
+			\Ability{Thief}{Pickpocket}{Once per game, stash an exposed non-King card in the  unburnt ration slot. it becomes a second flask according to its own suit.} &
+			\Power{CYDSTEPP}{Place a card or run onto a fogged card, or move the Boss to an empty hallway.} &
+			\Power{Remedy}{Ignore any Monster hazard on your next slay or stash.} \\
+			\midrule
+			\SuitCell{$\heartsuit$}{Defense} &
+			\Ability{Gorgon}{Petrify}{On trigger this wounds your kin, if unwounded. If kin is wounded it wounds your class. If both are wounded it does nothing.} &
 			\Ability{Dwarf}{Constitution}{Unlocks 8th track pocket.} &
+			\Ability{Priest}{Bloodgift}{Digging and leveling up mend 2 wounds instead of 1.} &
+			\Power{PISORF}{Stack a 2-card run into 1 empty pocket (counts as 2 cards and 2 Hearts).} &
+			\Power{Potion}{Mend all wounds on the Status Track.} \\
+			\midrule
+			\SuitCell{$\clubsuit$}{Attack} &
+			\Ability{Zombie}{Terrify}{On trigger this deals 1 extra wound. When any king is slain this hazard stops triggering.} &
+			\Ability{Orc}{Aggression}{Slaying into your fullest grave costs 0 wounds.} &
 			\Ability{Fighter}{Powerstrike}{Slay a card skipping 1 missing rank above a grave's top card.} &
 			\Power{BYSSEPS}{Move any valid run regardless of empty pocket limits.} &
 			\Power{Miasma}{Flip up to 3 face-up cards in a hallway face down into fog, bottom up (skipping already-fogged cards; excludes the Boss).} \\
 			\midrule
-			\SuitCell{$\heartsuit$} &
-			\Ability{Zombie}{Terrify}{Until a General has been slain, slaying or stashing this deals 1 extra wound.} &
-			\Ability{Human}{Intuition}{Ignore your lowest grave when calculating Level.} &
-			\Ability{Priest}{Bloodgift}{Digging and leveling up mend 2 wounds instead of 1.} &
-			\Power{CYDSTEPP}{Place a card or run onto a fogged card, or move the Boss to an empty hallway.} &
-			\Power{Potion}{Mend all wounds on the Status Track.} \\
-			\midrule
-			\SuitCell{$\clubsuit$} &
-			\Ability{Gorgon}{Petrify}{Slaying or stashing this wounds your Kin and Class, one card each from the left, and stops at the Class.} &
-			\Ability{Orc}{Aggression}{Slaying into your fullest grave costs 0 wounds.} &
-			\Ability{Wizard}{Dualcast}{Your flask slot holds a second Glyph instead.} &
-			\Power{PISORF}{Stack a 2-card run into 1 empty pocket (counts as 2 cards and 2 Hearts).} &
-			\Power{Elixir}{Refresh and mend your Glyph (affects only the Glyph itself).} \\
-			\midrule
-			\SuitCell{$\diamondsuit$} &
-			\Ability{Mana Wraith}{Nullify}{Slaying this nullifies your spell slot: the Glyph is exhausted and wounded (both Glyphs under Wizard's Dualcast).} &
+			\SuitCell{$\diamondsuit$}{Magic} &
+			\Ability{Mana Wraith}{Nullify}{On trigger your the Glyph is exhausted and wounded (both Glyphs for the Wizard).} &
 			\Ability{Elf}{Perception}{Slay or dig any buried card covered only by face-up number cards (A--10).} &
-			\Ability{Thief}{Pickpocket}{Once per game, stash an exposed card---hallway or pocket, never the party itself---in the ration slot; it becomes a second flask of its own suit. No king goes in.} &
+			\Ability{Wizard}{Dualcast}{Your flask slot holds a second Glyph instead.} &
 			\Power{WEYTWUT}{Swap any two face-up cards.} &
-			\Power{Remedy}{Ignore any Monster hazard on your next slay or stash.} \\
+			\Power{Elixir}{Refresh and mend your Glyph (affects only the Glyph itself).} \\
 			\bottomrule
 	\end{tabularx}}
 	

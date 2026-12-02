@@ -1708,7 +1708,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	/* ---------- tabletop tombcrawl ---------- */
 
 	/**
-	 * The boss reads as its name, its monster and the suit it lives in: "Medusa, Gorgon Boss of Clubs". The word is
+	 * The boss reads as its name, its monster and the suit it lives in: "Medusa, Gorgon Boss of Hearts". The word is
 	 * the post, not the card: Medusa is not a king, and the off-suit kings answer to her as Generals of their suits,
 	 * so the tomb's own king is the same rank of title one step up rather than a king among generals.
 	 */
@@ -1720,7 +1720,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		return `${monster.boss}, ${monster.name} Boss of ${suit[0].toUpperCase()}${suit.slice(1)}`;
 	}
 
-	/** The tomb's full name, for a status line with the room for it: "Ziggurat of Zombies (♥)". */
+	/** The tomb's full name, for a status line with the room for it: "Grotto of Gorgons (♥)". */
 	function tombFullTitle(state: TombState): string {
 		if (state.depthsOrder) return 'The Darkest Depths (!)';
 		const suit = state.bossSuit;
@@ -1729,7 +1729,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	}
 
 	/**
-	 * The same name by its monster alone, "Zombie (♥)": a phone's status line is a third of the width and the
+	 * The same name by its monster alone, "Gorgon (♥)": a phone's status line is a third of the width and the
 	 * full name is a phrase, so the stylesheet swaps to this one on the narrow screens. Both carry the boss's
 	 * own title in the tooltip.
 	 */
@@ -3760,7 +3760,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 							{#each DEPTHS_ORDERS as order (order.join(''))}
 								{@const key = order.map((suit) => suit[0]).join('')}
 								{@const names = order.map((suit, i) =>
-									abilityFor(ROLE_ORDER[i] === 'consumable' && order[1] === 'clubs' ? 'glyph' : ROLE_ORDER[i], suit).name
+									abilityFor(ROLE_ORDER[i] === 'consumable' && order[1] === 'diamonds' ? 'glyph' : ROLE_ORDER[i], suit).name
 								)}
 								<button
 									type="button"
@@ -3784,7 +3784,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 							<ul>
 								{#each ROLE_ORDER as role, i (role)}
 									{@const suit = depthsSuits[i]}
-									{@const shown = abilityFor(role === 'consumable' && depthsSuits[1] === 'clubs' ? 'glyph' : role, suit)}
+									{@const shown = abilityFor(role === 'consumable' && depthsSuits[1] === 'diamonds' ? 'glyph' : role, suit)}
 									<li>
 										<span class="role">{ROLE_WORD[role]}</span>
 										<span class="glyph" data-suit={suit}>{SUIT_GLYPH[suit]}</span>
@@ -3932,7 +3932,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 											if (!codeEditing) hovered = key;
 										}}
 												onclick={() => (entry ? startLayout(entry) : startPlaceholder(key))}
-																																					title={`${displayCodeForLoadout(key)} — ${abilityFor('kin', kin).name} · ${abilityFor('class', cls).name} · ${abilityFor('glyph', glyph).name} · ${abilityFor(cls === 'clubs' ? 'glyph' : 'consumable', item).name}: ${
+																																					title={`${displayCodeForLoadout(key)} — ${abilityFor('kin', kin).name} · ${abilityFor('class', cls).name} · ${abilityFor('glyph', glyph).name} · ${abilityFor(cls === 'diamonds' ? 'glyph' : 'consumable', item).name}: ${
 															entry
 																? `seed ${entry.seed}, boss slain in ${entry.moves} moves${entry.at ? `, found ${entry.at.slice(0, 10)}` : ''}`
 																: filler
@@ -3959,7 +3959,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 							-->
 							<span class="margin bottom" style={`grid-column: ${2 + clsIndex}; grid-row: 6`}>
 								{#each SUITS as item (item)}
-									{@const label = abilityFor(cls === 'clubs' ? 'glyph' : 'consumable', item)}
+									{@const label = abilityFor(cls === 'diamonds' ? 'glyph' : 'consumable', item)}
 									<span data-suit={item} title={label.text}>{label.name}</span>
 								{/each}
 							</span>
@@ -4004,7 +4004,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 										The pane reads the party back the way the board deals it, so a Wizard's item aspect spells
 										rather than carrying a potion: the role is still the item pocket, the ability is the glyph.
 								-->
-									{@const shown = abilityFor(role === 'consumable' && inspected.class === 'clubs' ? 'glyph' : role, suit)}
+									{@const shown = abilityFor(role === 'consumable' && inspected.class === 'diamonds' ? 'glyph' : role, suit)}
 									<li>
 										<span class="role">{ROLE_WORD[role]}</span>
 										<span class="glyph" data-suit={suit}>{SUIT_GLYPH[suit]}</span>

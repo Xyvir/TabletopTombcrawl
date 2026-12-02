@@ -79,10 +79,14 @@
 			\node[anchor=north west, inner sep=0, align=left] at (7.5,7.0)
 			{{\sffamily\bfseries\fontsize{11}{12.5}\selectfont TABLETOP TOMBCRAWL PLAYMAT}};
 
-			\node[anchor=north east, inner sep=0, align=right, font=\fontsize{6.6}{7.8}\selectfont, text=black]
+						\node[anchor=north east, inner sep=0, align=right, font=\fontsize{6.6}{7.8}\selectfont, text=black]
 			at (271.65,7.2)
 			{a solo-play 52-card dungeon crawl\\
-				half-size mat --- half a poker card (31.75 $\times$ 44.45\,mm) per footprint};
+			half-size mat --- half a poker card (31.75 $\times$ 44.45\,mm) per footprint};
+
+			\node[anchor=north east, inner sep=0, align=right, font=\fontsize{6}{7}\selectfont, text=faint]
+			at (271.65,13.6)
+			{Updated \today\ --- Designed by Tyler Mills};
 
 			\node[anchor=north west, inner sep=0, align=left, font=\fontsize{6.6}{7.8}\selectfont\itshape, text=black]
 			at (7.5,13.2)
@@ -134,11 +138,11 @@
 			}
 
 			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (56.625,63.6)
-			{\MatHazard{Bandit}{Muggify}{\emph{Shoves a card into a pocket}\\\emph{Locks the slot it leaves}}};
+			{\MatHazard{Bandit}{Muggify}{\emph{Shoves a card into a pocket}}};
 			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (123.125,63.6)
-			{\MatHazard{Zombie}{Terrify}{\emph{+1 wound until a General is slain}}};
-			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (189.625,63.6)
 			{\MatHazard{Gorgon}{Petrify}{\emph{Wounds Kin, then Class}}};
+			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (189.625,63.6)
+			{\MatHazard{Zombie}{Terrify}{\emph{+1 wound until a General is slain}}};
 			\node[anchor=north, align=center, inner sep=0, font=\fontsize{5.8}{6.9}\selectfont, text=black] at (256.125,63.6)
 			{\MatHazard{Mana Wraith}{Nullify}{\emph{Exhausts \& wounds Glyph(s)}}};
 
@@ -155,10 +159,10 @@
 
 			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (7.5,76.8) {%
 				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
-					\MatCue{$\spadesuit$}{Dwarf} Constitution \\
-					\MatCueNote{one extra pocket} \\[0.9pt]
-					\MatCue{$\heartsuit$}{Human} Intuition \\
+					\MatCue{$\spadesuit$}{Human} Intuition \\
 					\MatCueNote{Ignore lowest grave for Level} \\[0.9pt]
+					\MatCue{$\heartsuit$}{Dwarf} Constitution \\
+					\MatCueNote{one extra pocket} \\[0.9pt]
 					\MatCue{$\clubsuit$}{Orc} Aggression \\
 					\MatCueNote{free slays to fullest grave} \\[0.9pt]
 					\MatCue{$\diamondsuit$}{Elf} Perception \\
@@ -166,36 +170,36 @@
 			\end{tabular}};
 			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (73.54,76.8) {%
 				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
-					\MatCue{$\spadesuit$}{Fighter} Powerstrike \\
-					\MatCueNote{Skip 1 rank on slay} \\[0.9pt]
+					\MatCue{$\spadesuit$}{Thief} Pickpocket \\
+					\MatCueNote{Stash a card in the ration slot: 2nd Flask} \\[0.9pt]
 					\MatCue{$\heartsuit$}{Priest} Bloodgift \\
 					\MatCueNote{2x mend on dig and levelup} \\[0.9pt]
-					\MatCue{$\clubsuit$}{Wizard} Dualcast \\
-					\MatCueNote{Flask slot holds 2nd Glyph} \\[0.9pt]
-					\MatCue{$\diamondsuit$}{Thief} Pickpocket \\
-					\MatCueNote{Stash a card in the ration slot: 2nd Flask}
+					\MatCue{$\clubsuit$}{Fighter} Powerstrike \\
+					\MatCueNote{Skip 1 rank on slay} \\[0.9pt]
+					\MatCue{$\diamondsuit$}{Wizard} Dualcast \\
+					\MatCueNote{Flask slot holds 2nd Glyph}
 			\end{tabular}};
 			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (139.58,76.8) {%
 				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
-					\MatCue{$\spadesuit$}{BYSSEPS} \\
-					\MatCueNote{Move run ignoring pocket limits} \\[0.9pt]
-					\MatCue{$\heartsuit$}{CYDSTEPP} \\
+					\MatCue{$\spadesuit$}{CYDSTEPP} \\
 					\MatCueNote{Build on fog; move Boss} \\[0.9pt]
-					\MatCue{$\clubsuit$}{PISORF} \\
+					\MatCue{$\heartsuit$}{PISORF} \\
 					\MatCueNote{Stack 2-card run in pocket} \\[0.9pt]
+					\MatCue{$\clubsuit$}{BYSSEPS} \\
+					\MatCueNote{Move run ignoring pocket limits} \\[0.9pt]
 					\MatCue{$\diamondsuit$}{WEYTWUT} \\
 					\MatCueNote{Swap any two face-up cards}
 			\end{tabular}};
 			\node[anchor=north west, inner sep=0, font=\fontsize{6.0}{6.9}\selectfont, text=black] at (205.62,76.8) {%
 				\begin{tabular}{@{}l@{\hspace{2pt}}l@{}}
-					\MatCue{$\spadesuit$}{Miasma} \\
-					\MatCueNote{Re-fog up to 3 cards} \\[0.9pt]
+					\MatCue{$\spadesuit$}{Remedy} \\
+					\MatCueNote{Block next Monster hazard} \\[0.9pt]
 					\MatCue{$\heartsuit$}{Potion} \\
 					\MatCueNote{Mend all track wounds} \\[0.9pt]
-					\MatCue{$\clubsuit$}{Elixir} \\
-					\MatCueNote{Refresh \& mend your Glyph(s)} \\[0.9pt]
-					\MatCue{$\diamondsuit$}{Remedy} \\
-					\MatCueNote{Block next Monster hazard}
+					\MatCue{$\clubsuit$}{Miasma} \\
+					\MatCueNote{Re-fog up to 3 cards} \\[0.9pt]
+					\MatCue{$\diamondsuit$}{Elixir} \\
+				\MatCueNote{Refresh \& mend your Glyph(s)}
 			\end{tabular}};
 
 			% ------------------------------------------------------ burn counter

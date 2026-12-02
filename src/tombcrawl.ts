@@ -198,14 +198,18 @@ export interface Ability {
 
 /**
  * Who the four kin are, by the suit of the kin card. The pairing is thematic before it is mechanical:
- * orcs swing clubs, elves have the pointed diamonds on their ears, and dwarves go to work with a
- * spade. Behaviour is keyed on the kin's name, not on the suit, so a kin and its card can be re-paired
- * without touching a single rule.
+ * orcs swing clubs, elves have the pointed diamonds on their ears, humans scheme with a spade,
+ * and dwarves hold the line with a heart. Behaviour is keyed on the kin's name, not on the suit,
+ * so a kin and its card can be re-paired without touching a single rule.
  */
 const KIN: Record<Suit, Ability> = {
-	hearts: {
+	spades: {
 		name: 'Human',
 		text: 'Intuition: ignore your lowest grave when calculating your level.',
+	},
+	hearts: {
+		name: 'Dwarf',
+		text: 'Constitution: the crawl opens with one pocket more than the track allows.',
 	},
 	clubs: {
 		name: 'Orc',
@@ -215,43 +219,39 @@ const KIN: Record<Suit, Ability> = {
 		name: 'Elf',
 		text: 'Perception: slay or reveal any card in a hallway whose cover is nothing but exposed number cards. Fog and face cards turn the shot aside.',
 	},
-	spades: {
-		name: 'Dwarf',
-		text: 'Constitution: the crawl opens with one pocket more than the track allows.',
-	},
 };
 
 const CLASSES: Record<Suit, Ability> = {
 	spades: {
-		name: 'Fighter',
-		text: 'Powerstrike: send a card home skipping one missing rank.',
+		name: 'Thief',
+		text: "Pickpocket: once per game, stash an exposed hallway card in the ration slot — it becomes a second flask of its own suit. No king goes in. Click the ration slot, then the card, or drag the card straight onto it.",
 	},
 	hearts: {
 		name: 'Priest',
 		text: 'Bloodgift: every dig and every level up mends two wounds instead of one.',
 	},
 	clubs: {
-		name: 'Wizard',
-		text: 'Dualcast: your flask slot holds a second glyph instead of a flask, spelling from its own suit. Both refresh on a level up, and a Mana Wraith drains them both.',
+		name: 'Fighter',
+		text: 'Powerstrike: send a card home skipping one missing rank.',
 	},
 	diamonds: {
-		name: 'Thief',
-		text: "Pickpocket: once per game, stash an exposed hallway card in the ration slot — it becomes a second flask of its own suit. No king goes in. Click the ration slot, then the card, or drag the card straight onto it.",
+		name: 'Wizard',
+		text: 'Dualcast: your flask slot holds a second glyph instead of a flask, spelling from its own suit. Both refresh on a level up, and a Mana Wraith drains them both.',
 	},
 };
 
 const GLYPHS: Record<Suit, Ability> = {
 	spades: {
-		name: 'BYSSEPS',
-		text: 'Arm, then move a valid stack of any size, even one your pockets could not carry. Spent by that move.',
-	},
-	hearts: {
 		name: 'CYDSTEPP',
 		text: 'Arm to play a run your pockets could carry on top of a fogged card, as if it were an empty hallway. Also sets the boss down in an empty hallway, which spends it.',
 	},
-	clubs: {
+	hearts: {
 		name: 'PISORF',
 		text: 'Arm, then send a proper stack of two cards into one open pocket: two cards, two hearts.',
+	},
+	clubs: {
+		name: 'BYSSEPS',
+		text: 'Arm, then move a valid stack of any size, even one your pockets could not carry. Spent by that move.',
 	},
 	diamonds: {
 		name: 'WEYTWUT',
@@ -264,20 +264,20 @@ export const MIASMA_REFOG_CARDS = 3;
 
 const CONSUMABLES: Record<Suit, Ability> = {
 	spades: {
-		name: 'Miasma',
-		text: 'Arm, then turn the three bottommost unfogged cards of a hallway to fog. Fog already there does not count against the three, and the boss is not a card the spell can touch.',
+		name: 'Remedy',
+		text: 'Arm, spent after your next action. Ignore the boss-suit power for that action: a slay, or a card stashed in a pocket.',
 	},
 	hearts: {
 		name: 'Potion',
 		text: 'Drink to mend every wound on the status track at once.',
 	},
 	clubs: {
-		name: 'Elixir',
-		text: "Spend to refresh and mend your glyph — the glyph's own wound, not another card's.",
+		name: 'Miasma',
+		text: 'Arm, then turn the three bottommost unfogged cards of a hallway to fog. Fog already there does not count against the three, and the boss is not a card the spell can touch.',
 	},
 	diamonds: {
-		name: 'Remedy',
-		text: 'Arm, spent after your next action. Ignore the boss-suit power for that action: a slay, or a card stashed in a pocket.',
+		name: 'Elixir',
+		text: "Spend to refresh and mend your glyph — the glyph's own wound, not another card's.",
 	},
 };
 
@@ -302,10 +302,10 @@ export const ROLES_BY_DRAW_ORDER: DraftRole[] = ['kin', 'class', 'glyph', 'consu
  * Orc Fighter BYSSEPS Elixir. Within a role the letter is unique, so matching is case-insensitive.
  */
 const ASPECT_LETTER: Record<DraftRole, Record<Suit, string>> = {
-	kin: { hearts: 'H', clubs: 'O', diamonds: 'E', spades: 'D' },
-	class: { spades: 'F', hearts: 'P', clubs: 'W', diamonds: 'T' },
-	glyph: { spades: 'b', hearts: 'c', clubs: 'p', diamonds: 'w' },
-	consumable: { spades: 'm', hearts: 'p', clubs: 'e', diamonds: 'r' },
+	kin: { spades: 'H', hearts: 'D', clubs: 'O', diamonds: 'E' },
+	class: { spades: 'T', hearts: 'P', clubs: 'F', diamonds: 'W' },
+	glyph: { spades: 'c', hearts: 'p', clubs: 'b', diamonds: 'w' },
+	consumable: { spades: 'r', hearts: 'p', clubs: 'm', diamonds: 'e' },
 };
 
 /** The aspect letter a role brings when its card is a given suit. */
@@ -323,7 +323,7 @@ export function suitForAspectLetter(role: DraftRole, letter: string): Suit | nul
 	return null;
 }
 
-/** A suit-key loadout like `cssc` read as the aspect code the trellis shows, e.g. `OFbe`. */
+/** A suit-key loadout like `cccd` read as the aspect code the trellis shows, e.g. `OFbe`. */
 export function displayCodeForLoadout(loadout: string): string {
 	const letters = [...loadout];
 	return letters
@@ -812,7 +812,7 @@ export function isBossMinion(state: TombState, card: Card): boolean {
 
 /**
  * Cards that carry a monster power. The boss suit's court always does, and with `kingPowers` every king
- * does too, whatever suit the run dealt — a spade king in a heart tomb is a Zombie's king, and terrifies too.
+ * does too, whatever suit the run dealt — a spade king in a club tomb is a Zombie's king, and terrifies too.
  * The power always comes from the boss suit: one aura per deal, worn by the court and the lesser kings.
  */
 export function carriesPower(state: TombState, card: Card): boolean {
@@ -842,18 +842,18 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
 		text: 'slaying or stashing this shoves the card nearest the tracker into the first free pocket to its right, and locks the slot it leaves. Whiffed by a wound over that card, or by a track with no free pocket to its right.',
 	},
 	hearts: {
-		name: 'Zombie',
-		boss: 'Frank',
-		blurb: 'A walking corpse that feeds on the living.',
-		power: 'Terrify',
-		text: 'until a General has been slain, slaying or stashing this deals 1 extra wound.',
-	},
-	clubs: {
 		name: 'Gorgon',
 		boss: 'Medusa',
 		blurb: 'A gorgon whose gaze weighs down the living.',
 		power: 'Petrify',
 		text: 'slaying or stashing this wounds your kin and class, one card each from the left, and stops at the class.',
+	},
+	clubs: {
+		name: 'Zombie',
+		boss: 'Frank',
+		blurb: 'A walking corpse that feeds on the living.',
+		power: 'Terrify',
+		text: 'until a General has been slain, slaying or stashing this deals 1 extra wound.',
 	},
 	diamonds: {
 		name: 'Mana Wraith',
@@ -871,8 +871,8 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
  */
 export const TOMBS: Record<Suit, string> = {
 	spades: 'Barrow of Bandits',
-	hearts: 'Ziggurat of Zombies',
-	clubs: 'Grotto of Gorgons',
+	hearts: 'Grotto of Gorgons',
+	clubs: 'Ziggurat of Zombies',
 	diamonds: 'Warren of Wraiths',
 };
 
@@ -1426,7 +1426,7 @@ export function canSendHome(state: TombState, from: CardLocation, ignoreCover = 
  * warning both read rather than a number the bill adds.
  */
 export function stoneGazeApplies(state: TombState, card: Card): boolean {
-	return CLAUSES.stoneGaze && hazardSuit(state, card) === 'clubs' && auraActive(state);
+	return CLAUSES.stoneGaze && hazardSuit(state, card) === 'hearts' && auraActive(state);
 }
 
 export interface AttackPreview {
@@ -2015,7 +2015,7 @@ export function terrifyApplies(
 	/** Generals already home as the blow opens: a kill hands its own card to the grave before the aura is paid. */
 	generalsHome = kingsHome(state)
 ): boolean {
-	if (hazardSuit(state, card) !== 'hearts' || !auraActive(state)) return false;
+	if (hazardSuit(state, card) !== 'clubs' || !auraActive(state)) return false;
 	// The first General home breaks the tomb's fear for good — the blow that takes it still pays. An Orc gets the
 	// cleanest out in the game: Aggression can make that first General free, so the fear costs him one heart and
 	// the rest of the kings come free. The Depths has no Boss, so there every king counts as a General here.
@@ -2078,7 +2078,7 @@ export function afflictionTargets(state: TombState, card: Card): string[] {
 	// even when it wears the boss suit. Only plain tomb and pocket cards can set a hazard off.
 	if (state.draft.some((entry) => entry.id === cardId(card))) return [];
 	switch (hazardSuit(state, card)) {
-		case 'hearts': {
+		case 'clubs': {
 			// Terrify marks the card it would turn face down, the same one a blow's own damage points at.
 			const hit = terrifyApplies(state, card) ? woundTarget(state) : null;
 			return hit ? [cardId(hit)] : [];
@@ -2089,7 +2089,7 @@ export function afflictionTargets(state: TombState, card: Card): string[] {
 			const entry = burglarizeTarget(state);
 			return entry ? [entry.id] : [];
 		}
-		case 'clubs': {
+		case 'hearts': {
 			// Petrify turns one card, the leftmost passive still face up: the kin first, then the class
 			// once the kin is wounded. A stashed gorgon has no attack preview to show its heart, so this is
 			// the only warning that route gets.
@@ -2122,7 +2122,7 @@ function bossAura(
 ): TombState {
 	if (!carriesPower(state, card) || !auraActive(state)) return state;
 	switch (hazardSuit(state, card)) {
-		case 'hearts': {
+		case 'clubs': {
 			// Terrify lands on the party rather than on the carrier: a stash has no blow to price, so the wound
 			// is taken here, and a kill pays its own wounds after it (see `attackWith`). A kill has already sent
 			// the carrier home, so a king must not count as the king that broke its own tomb's fear.
@@ -2134,7 +2134,7 @@ function bossAura(
 			// the bandit went down to a blade or was only stashed. Nothing is priced into the kill for this, so
 			// both routes land here.
 			return CLAUSES.banditBurglarize ? burglarizeSlot(state) : state;
-		case 'clubs':
+		case 'hearts':
 			// Petrify turns the party's kin and class face down, left to right, and stops at the class.
 			// A kill pays its own wounds first and then gazes (see `attackWith`); a park has no bill to
 			// pay first, so it petrifies here.
@@ -2188,12 +2188,12 @@ export function afflictionSuit(before: TombState, after: TombState): Suit | null
 	if (!suit) return null;
 	switch (suit) {
 		// Terrify and Muggify leave evidence: a wound on top of the blow's own bill, or a slot turned locked.
-		case 'hearts':
+		case 'clubs':
 			return terrifyApplies(before, prior!) && newlyWounded(before, after).length > 0 ? suit : null;
 		case 'spades':
 			return after.draft.length < before.draft.length ? suit : null;
 		// Petrify leaves a passive face down when it has one left to stone.
-		case 'clubs':
+		case 'hearts':
 			return gazeCell(before) !== null ? suit : null;
 		// Nullify needs a glyph standing to drain.
 		case 'diamonds':

@@ -193,7 +193,7 @@ describe('boardstring', () => {
 
 	test("the Thief's stashed flask round-trips as a fifth draft entry", () => {
 		const dealt = createTombState(1803, FREE_CELL_COUNT.med);
-		const thief = withSyntheticLoadout(dealt, '*d**');
+		const thief = withSyntheticLoadout(dealt, '*s**');
 		expect(hasPassive(thief, 'Thief')).toBe(true);
 		// an exposed non-king hallway top: kings are the boss's business, never the stash's
 		const top = thief.game.tableau

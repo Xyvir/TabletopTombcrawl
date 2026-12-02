@@ -11,7 +11,7 @@
  *   untested  neither arm wins: the budget, not the rule, decided here — say nothing
  *
  * A variant can declare where it applies (`applies`), because most clauses live on one part of the
- * party: a Dwarf clause only meets the seeds whose kin is a spade, a Wizard clause only clubs class.
+ * party: a Dwarf clause only meets the seeds whose kin is a heart, a Wizard clause only diamonds class.
  * Entries outside that scope are skipped, never counted as kept.
  *
  * VARIANTS=variants/one-cap.json[,more] SHARD=<i> SHARDS=<n> BUDGET=<states> LIMIT=<n> OUT=<path>

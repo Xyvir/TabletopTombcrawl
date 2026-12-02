@@ -201,9 +201,9 @@ describe('synthetic loadouts', () => {
 
 		// and those cells now confer the pinned abilities
 		expect(pinned.draft.map((entry) => entry.suit)).toEqual(['spades', 'spades', 'spades', 'spades']);
-		expect(pinned.draft.map((entry) => entry.name)).toEqual(['Dwarf', 'Fighter', 'BYSSEPS', 'Miasma']);
-		expect(hasPassive(pinned, 'Dwarf')).toBe(true);
-		expect(hasPassive(pinned, 'Fighter')).toBe(true);
+		expect(pinned.draft.map((entry) => entry.name)).toEqual(['Human', 'Thief', 'CYDSTEPP', 'Remedy']);
+		expect(hasPassive(pinned, 'Human')).toBe(true);
+		expect(hasPassive(pinned, 'Thief')).toBe(true);
 	});
 
 	test('a wildcard leaves that role exactly as the deal drafted it', () => {
@@ -211,7 +211,7 @@ describe('synthetic loadouts', () => {
 		const pinned = withSyntheticLoadout(dealt, 'h***');
 
 		// the kin is the pin, and the class, glyph and item are the deal's own
-		expect(pinned.draft[0]).toMatchObject({ role: 'kin', suit: 'hearts', name: 'Human' });
+		expect(pinned.draft[0]).toMatchObject({ role: 'kin', suit: 'hearts', name: 'Dwarf' });
 		pinned.draft.slice(1).forEach((entry, index) => expect(entry).toEqual(dealt.draft[index + 1]));
 		expect(pinned.synthetic).toEqual({ kin: 'hearts' });
 
@@ -224,13 +224,13 @@ describe('synthetic loadouts', () => {
 		Object.assign(CLAUSES, LEGACY_CLAUSES);
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'class', id: '3H', suit: 'hearts', name: 'Priest', text: '' },
-			{ cell: 2, role: 'consumable', id: '2C', suit: 'clubs', name: 'Elixir', text: '' },
+			{ cell: 2, role: 'consumable', id: '2C', suit: 'clubs', name: 'Miasma', text: '' },
 		];
 		// a plain diamond waits in the last cell: feeding takes a card off the board, not another item
 		const state = withSyntheticLoadout(
 			makeTomb({ columns: [['5D']], cells: ['3H', null, '2C', '9D'], foundations: ['AC'], draft }),
-			// diamonds for the class, so the party is a Thief, and clubs for the item, so the pin is testable
-			'*d*c'
+			// spades for the class, so the party is a Thief, and clubs for the item, so the pin is testable
+			'*s*c'
 		);
 
 		// the item beside the chip goes to the crypt, which is the one trip that restocks its pocket
@@ -239,7 +239,7 @@ describe('synthetic loadouts', () => {
 
 		// a diamond fills the pocket, and it becomes the pinned clubs item, not its own suit's
 		const fed = tombMove(played, cascade(0), cell(2))!;
-		expect(fed.draft.find((entry) => entry.cell === 2)).toMatchObject({ suit: 'clubs', name: 'Elixir' });
+		expect(fed.draft.find((entry) => entry.cell === 2)).toMatchObject({ suit: 'clubs', name: 'Miasma' });
 	});
 });
 
@@ -484,7 +484,7 @@ describe('conversion order', () => {
 	});
 
 	test('an item sent home leaves its slot open for one action to restock', () => {
-		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: 'AS', suit: 'spades', name: 'BYSSEPS', text: '' }];
+		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: 'AS', suit: 'spades', name: 'CYDSTEPP', text: '' }];
 		const state = makeTomb({ columns: [['5D']], cells: ['AS', '3S'], draft });
 		expect(chipBoundary(state)).toBe(1);
 
@@ -497,14 +497,14 @@ describe('conversion order', () => {
 		// a spade on the next action restocks the slot, so the chip never passes it
 		const restocked = tombMove(home, cell(1), cell(0));
 		expect(restocked).not.toBe(null);
-		expect(restocked!.draft[0]).toMatchObject({ cell: 0, role: 'glyph', suit: 'spades', name: 'BYSSEPS', id: '3S' });
+		expect(restocked!.draft[0]).toMatchObject({ cell: 0, role: 'glyph', suit: 'spades', name: 'CYDSTEPP', id: '3S' });
 		expect(restocked!.itemWindow).toBe(null);
 		expect(chipBoundary(restocked!)).toBe(1);
 		expect(abilityUsable(restocked!, 0)).toBe(true);
 	});
 
 	test('any other action sends the chip past the emptied slot', () => {
-		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: 'AS', suit: 'spades', name: 'BYSSEPS', text: '' }];
+		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: 'AS', suit: 'spades', name: 'CYDSTEPP', text: '' }];
 		const state = makeTomb({ columns: [['5D'], ['4H']], cells: ['AS', '3S'], draft });
 		const home = attackWith(state, cell(0))!;
 		expect(chipBoundary(home)).toBe(1);
@@ -640,6 +640,7 @@ describe('nullify and muggify', () => {
 	});
 
 	test('parking a Gorgon in a free cell stones the kin, and leaves the class and item alone', () => {
+		// hearts are the Gorgon's suit now: a heart minion parks, and the gaze turns the kin
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'kin', id: '2C', suit: 'clubs', name: 'Orc', text: '' },
 			{ cell: 1, role: 'class', id: '3C', suit: 'clubs', name: 'Wizard', text: '' },
@@ -647,15 +648,15 @@ describe('nullify and muggify', () => {
 			{ cell: 3, role: 'consumable', id: '6S', suit: 'spades', name: 'Potion', text: '' },
 		];
 		const state = makeTomb({
-			columns: [['4C']],
+			columns: [['4H']],
 			cells: ['2C', '3C', '5S', '6S', '7C', '8C', null],
-			boss: 'KC',
+			boss: 'KH',
 			draft,
 		});
 		const before = hp(state);
 		const next = tombMove(state, cascade(0, 0), cell(6))!;
 
-		expect(shorthandCard(next.game.cells[6]!)).toBe('4C');
+		expect(shorthandCard(next.game.cells[6]!)).toBe('4H');
 		expect(next.exhausted[3]).toBe(false);
 		expect(next.draft).toHaveLength(4);
 		// one hazard takes one card: the kin turns, and the class waits for the next gorgon
@@ -985,11 +986,11 @@ describe('the level cap', () => {
 			.join('.');
 	const endgame = (columns: string[], pockets: string[], pocketCount = 7) =>
 		decodeBoard(`${pileText(columns)}/${pileText([...pockets, ...Array.from({ length: pocketCount - pockets.length }, () => '')])}`)!;
-	const KINGS = ['KC', 'KD', 'KS', '^KH'];
+	const KINGS = ['KD', 'KS', 'KH', '^KC'];
 	const QUEENS = ['QC', 'QD', 'QS', 'QH'];
 	const spread = (ids: string[]) => [...ids, ...Array.from({ length: 8 - ids.length }, () => '')];
-	/** Human · Fighter · BYSSEPS · Remedy: no heal of any kind, which is the point here. */
-	const NO_HEAL = ['3H', '3S', '3C', '3D'];
+	/** Dwarf · Thief · BYSSEPS · Remedy: no heal of any kind, which is the point here. */
+	const NO_HEAL = ['3H', '3S', '3C', '4S'];
 
 	test('the first king pays the fear on a dry board, and the third is one heart short', () => {
 		const state = endgame(spread(KINGS), NO_HEAL);
@@ -1013,13 +1014,13 @@ describe('the level cap', () => {
 		Object.assign(CLAUSES, LEGACY_CLAUSES);
 		// Dwarf · Fighter · BYSSEPS · Potion, and the queens still out: the Fighter skips a king past its
 		// missing queen, so the four queens can be parked as a wound bank while the kings come home.
-		const state = endgame([...KINGS, ...QUEENS], ['3S', '4S', '3C', 'AH'], 8);
+		const state = endgame([...KINGS, ...QUEENS], ['3H', '4C', '3C', 'AH'], 8);
 		expect(currentLevel(state)).toBe(12);
 		expect(emptyCells(state)).toHaveLength(4);
 		// the shipped track has three, which is one wound fewer than a read tomb's four kings cost
 		expect(emptyCells(endgame(spread(KINGS), NO_HEAL))).toHaveLength(3);
 
-		// the queens park as a flat bank — only the hearts queen pays the fear, every carrier pays it —
+		// the queens park as a flat bank — only the clubs queen pays the fear, every carrier pays it —
 		// and the first king pays the fear, so the fourth pocket is enough for all four
 		let board = state;
 		for (const column of [4, 5, 6, 7]) board = applyAction(board, { kind: 'move', from: cascade(column), to: cell(column) })!;
@@ -1073,7 +1074,7 @@ describe('the level cap', () => {
 				expect(converted.draft.map((entry) => entry.cell)).toEqual([0, 1, 2]);
 				expect(hp(converted)).toBe(4);
 				// the card never left its pocket: it is a plain card now, and it can be sent home
-				expect(shorthandCard(converted.game.cells[3]!)).toBe('3D');
+				expect(shorthandCard(converted.game.cells[3]!)).toBe('4S');
 				expect(cellCardMovable(converted, 3)).toBe(true);
 				// a king next, with no king home yet: the blow's heart lands on the plain card at the right edge and
 				// Terrify's on the aspect beside the chip, so the conversion is locked until a heal lifts it — the
@@ -1566,12 +1567,12 @@ describe('tombcrawl damage and free-cell HP', () => {
 			{ cell: 2, role: 'glyph', id: '2D', suit: 'diamonds', name: 'CYDSTEPP', text: '' },
 			{ cell: 3, role: 'consumable', id: '2C', suit: 'clubs', name: 'Elixir', text: '' },
 		];
-		// level four, so a four of clubs is free and the gaze adds nothing to the blow
+		// level four, so a four of hearts is free and the gaze adds nothing to the blow
 		const state = makeTomb({
-			columns: [['4C'], ['4H']],
+			columns: [['4H'], ['4C']],
 			cells: ['2S', '2H', '2D', '2C', '7C', '8C', null],
 			foundations: ['3S', '3H', '3D', '3C'],
-			boss: 'KC',
+			boss: 'KH',
 			draft,
 		});
 		expect(currentLevel(state)).toBe(4);
@@ -1595,10 +1596,10 @@ describe('tombcrawl damage and free-cell HP', () => {
 			{ cell: 1, role: 'class', id: '3C', suit: 'clubs', name: 'Wizard', text: '' },
 		];
 		const state = makeTomb({
-			columns: [['5C']],
+			columns: [['5H']],
 			cells: ['2C', '3C'],
 			foundations: ['4S', '4H', '4D', '4C'],
-			boss: 'KC',
+			boss: 'KH',
 			draft,
 			wounded: [0],
 		});
@@ -1617,10 +1618,10 @@ describe('tombcrawl damage and free-cell HP', () => {
 			{ cell: 1, role: 'class', id: '3C', suit: 'clubs', name: 'Wizard', text: '' },
 		];
 		const state = makeTomb({
-			columns: [['5C'], ['6H']],
+			columns: [['5H'], ['6C']],
 			cells: ['2C', '3C', '9C', '7C', '8C'],
 			foundations: ['4S', '4H', '4D', '4C'],
-			boss: 'KC',
+			boss: 'KH',
 			draft,
 			wounded: [0, 1],
 		});
@@ -1998,7 +1999,7 @@ describe('tombcrawl progression rules', () => {
 
 	test('terrify adds a wound on a kill and on a stash, whatever the level', () => {
 		// the five of hearts is a minion and no king is home: stashing it costs a heart
-		const state = makeTomb({ columns: [['5H'], ['3D']], cells: ['6S', '2D', '7C'], boss: 'KH' });
+		const state = makeTomb({ columns: [['5C'], ['3D']], cells: ['6S', '2D', '7C'], boss: 'KC' });
 		expect(currentLevel(state)).toBe(1);
 		expect(hp(state)).toBe(3);
 
@@ -2011,10 +2012,10 @@ describe('tombcrawl progression rules', () => {
 	test('a carrier the delver has out-levelled still adds its wound', () => {
 		// sixes home read level seven, and the five of hearts is below it: the same stash still costs a heart
 		const state = makeTomb({
-			columns: [['5H'], ['3D']],
+			columns: [['5C'], ['3D']],
 			cells: ['7S', '2D', '8C'],
 			foundations: ['6H', '6S', '6D', '6C'],
-			boss: 'KH',
+			boss: 'KC',
 		});
 		expect(currentLevel(state)).toBe(7);
 
@@ -2030,7 +2031,7 @@ describe('tombcrawl progression rules', () => {
 			columns: [['KS'], ['2C']],
 			cells: ['6S', '2D', '3C', '4C', '5C', '8C'],
 			foundations: ['QS', 'QH', 'QD', 'QC'],
-			boss: 'KH',
+			boss: 'KC',
 		});
 		expect(currentLevel(state)).toBe(12);
 		const preview = attackPreview(state, cascade(0, 0));
@@ -2047,7 +2048,7 @@ describe('tombcrawl progression rules', () => {
 			columns: [['KS'], ['KD']],
 			cells: ['6S', '2D', '3C', '4C', '5C', '8C'],
 			foundations: ['QS', 'QD', 'JH', 'JC'],
-			boss: 'KH',
+			boss: 'KC',
 		});
 		expect(currentLevel(state)).toBe(12);
 		expect(hp(state)).toBe(6);
@@ -2062,15 +2063,15 @@ describe('tombcrawl progression rules', () => {
 		expect(hp(applyAction(afterFirst, { kind: 'home', at: cascade(1) })!)).toBe(3);
 	});
 
-	test('an off-suit king wears the boss suit power: a spade king terrifies in a heart tomb', () => {
+	test('an off-suit king wears the boss suit power: a spade king terrifies in a club tomb', () => {
 		const state = makeTomb({
 			columns: [['2C', '8H'], ['KS']],
 			cells: ['6S', '2D', '4D', '5D'],
 			foundations: ['QS', 'QH', 'QD', 'QC'],
 			hidden: ['2C'],
-			boss: 'KH',
+			boss: 'KC',
 		});
-		expect(state.bossSuit).toBe('hearts');
+		expect(state.bossSuit).toBe('clubs');
 		const king = state.game.cards.find((card) => shorthandCard(card) === 'KS')!;
 		expect(carriesPower(state, king)).toBe(true);
 
@@ -2097,22 +2098,22 @@ describe('tombcrawl progression rules', () => {
 	});
 
 	test('a Dwarf’s Constitution opens an extra pocket', () => {
-		// seed 3 drafts a Dwarf: eight pockets on the only track
-		const med = createTombState(3, FREE_CELL_COUNT.med);
+		// seed 2 drafts a Dwarf: eight pockets on the only track
+		const med = createTombState(2, FREE_CELL_COUNT.med);
 		expect(med.draft[0].name).toBe('Dwarf');
 		expect(difficultyOf(med)).toBe('med');
 	});
 
-	test('an off-suit king carries the club tomb’s gaze', () => {
+	test('an off-suit king carries the heart tomb’s gaze', () => {
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'kin', id: '2C', suit: 'clubs', name: 'Orc', text: '' },
 			{ cell: 1, role: 'class', id: '3C', suit: 'clubs', name: 'Wizard', text: '' },
 		];
 		const state = makeTomb({
-			columns: [['KH']],
+			columns: [['KS']],
 			cells: ['2C', '3C', '4C', '6C', '7C', '8C', null],
 			foundations: ['QH', 'QS', 'QD', 'QC'],
-			boss: 'KC',
+			boss: 'KH',
 			draft,
 		});
 		const level = currentLevel(state);
@@ -2416,23 +2417,23 @@ describe('tombcrawl PISORF stacks', () => {
 	});
 
 	test('a parked pair sets off the gaze, once for the cast', () => {
-		// A Gorgon's tomb: a red king is a lesser gorgon and he is lying on a club queen, one of his own
-		// minions, so both cards carry Petrify — and the pair still stones the party once, not twice.
+		// A Gorgon's tomb: an off-suit king is a lesser gorgon and he is lying on a heart queen, one of his
+		// own minions, so both cards carry Petrify — and the pair still stones the party once, not twice.
 		const party: DraftCard[] = [
 			{ cell: 0, role: 'glyph', id: '5C', suit: 'clubs', name: 'PISORF', text: '' },
 			{ cell: 1, role: 'kin', id: '7C', suit: 'clubs', name: 'Orc', text: '' },
 			{ cell: 2, role: 'class', id: '8C', suit: 'clubs', name: 'Wizard', text: '' },
 		];
 		const gorgon = makeTomb({
-			columns: [['KH', 'QC'], ['KC'], ['9D'], ['4H']],
+			columns: [['KS', 'QH'], ['KC'], ['9D'], ['4H']],
 			cells: ['5C', '7C', '8C', '9C'],
-			boss: 'KC',
+			boss: 'KH',
 			draft: party,
 		});
 		const armed = useAbility(gorgon, 0)!;
 		const parked = armedClick(armedClick(armed, cascade(0, 0))!, cell(4))!;
 
-		expect(cellCards(parked, 4).map(shorthandCard)).toEqual(['KH', 'QC']);
+		expect(cellCards(parked, 4).map(shorthandCard)).toEqual(['KS', 'QH']);
 		// one wound, on the kin: a second carrier in the pair adds nothing, and the class waits its turn
 		expect(parked.wounded).toEqual([0, 1, 0, 0, 0, 0, 0]);
 	});
@@ -2613,7 +2614,7 @@ describe('tombcrawl item refresh', () => {
 	// The refill window the explicit conversion retired: switched back on here, it still works as described.
 	beforeEach(() => Object.assign(CLAUSES, LEGACY_CLAUSES));
 
-	const glyph: DraftCard[] = [{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'BYSSEPS', text: '' }];
+	const glyph: DraftCard[] = [{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'CYDSTEPP', text: '' }];
 	// The ace home lets the card beside the chip go home, which is the exit that restocks its slot.
 	// Four cards on the track, so the single point that kill costs lands on the right edge and leaves
 	// the card the test wants to feed still face up.
@@ -2657,7 +2658,7 @@ describe('tombcrawl item refresh', () => {
 		expect(refilled.itemWindow).toBe(null);
 		expect(shorthandCard(refilled.game.cells[0]!)).toBe('3S');
 		expect(refilled.draft).toHaveLength(1);
-		expect(refilled.draft[0]).toMatchObject({ cell: 0, role: 'glyph', suit: 'spades', name: 'BYSSEPS', id: '3S' });
+		expect(refilled.draft[0]).toMatchObject({ cell: 0, role: 'glyph', suit: 'spades', name: 'CYDSTEPP', id: '3S' });
 	});
 
 	test('a plain card parked in another free cell can be fed in too', () => {
@@ -2665,7 +2666,7 @@ describe('tombcrawl item refresh', () => {
 		const refilled = tombMove(played, cell(1), cell(0))!;
 
 		expect(shorthandCard(refilled.game.cells[0]!)).toBe('4S');
-		expect(refilled.draft[0]).toMatchObject({ cell: 0, role: 'glyph', suit: 'spades', name: 'BYSSEPS', id: '4S' });
+		expect(refilled.draft[0]).toMatchObject({ cell: 0, role: 'glyph', suit: 'spades', name: 'CYDSTEPP', id: '4S' });
 	});
 
 	test('the wrong suit is not a feed: it misses and the slot stays a plain free cell', () => {
@@ -2859,10 +2860,10 @@ describe('tombcrawl boss protection', () => {
 	test('a drafted dwarf no longer silences the boss aura', () => {
 		const draft: DraftCard[] = [{ cell: 0, role: 'kin', id: '9D', suit: 'diamonds', name: 'Dwarf', text: '' }];
 		const dwarf = makeTomb({
-			columns: [['9C']],
+			columns: [['9H']],
 			cells: ['9D', '3C'],
 			foundations: ['8S', '8H', '8D', '8C'],
-			boss: 'KC',
+			boss: 'KH',
 			draft,
 		});
 		// Petrify adds no rank of its own: the gaze turns the dwarf's own card face down
@@ -2966,16 +2967,16 @@ describe('nullify on the slot', () => {
 describe('tombcrawl monsters', () => {
 	test('every boss suit names its monster, its boss and its power', () => {
 		expect(MONSTERS.spades).toMatchObject({ name: 'Bandit', boss: 'Tomithy Longdall', power: 'Muggify' });
-		expect(MONSTERS.hearts).toMatchObject({ name: 'Zombie', boss: 'Frank', power: 'Terrify' });
-		expect(MONSTERS.clubs).toMatchObject({ name: 'Gorgon', boss: 'Medusa', power: 'Petrify' });
+		expect(MONSTERS.hearts).toMatchObject({ name: 'Gorgon', boss: 'Medusa', power: 'Petrify' });
+		expect(MONSTERS.clubs).toMatchObject({ name: 'Zombie', boss: 'Frank', power: 'Terrify' });
 		expect(MONSTERS.diamonds).toMatchObject({ name: 'Mana Wraith', boss: 'Tormented One', power: 'Nullify' });
 	});
 
 	test('every tomb is named for its monsters', () => {
 		expect(TOMBS).toEqual({
 			spades: 'Barrow of Bandits',
-			hearts: 'Ziggurat of Zombies',
-			clubs: 'Grotto of Gorgons',
+			hearts: 'Grotto of Gorgons',
+			clubs: 'Ziggurat of Zombies',
 			diamonds: 'Warren of Wraiths',
 		});
 	});
@@ -3027,7 +3028,7 @@ describe('tombcrawl endgame', () => {
 	});
 
 	test('the confirm opens no kill but the one the bill refuses', () => {
-		// the boss itself, still shielded by its Generals: nothing to do with hearts
+		// the boss itself, still shielded by its Generals: nothing to do with the tomb's hazard
 		const state = makeTomb({ columns: [['KC']], cells: ['2C', '3C'], boss: 'KC' });
 		expect(attackPreview(state, cascade(0)).fatal).toBe(false);
 		expect(attackWith(state, cascade(0), false, true)).toBe(null);
@@ -3036,14 +3037,14 @@ describe('tombcrawl endgame', () => {
 	test('the boss kill ends the game and scores the leftovers', () => {
 		const draft: DraftCard[] = [{ cell: 0, role: 'kin', id: '8C', suit: 'clubs', name: 'Elf', text: '' }];
 		const state = makeTomb({
-			columns: [['KH'], ['5H']],
+			columns: [['KC'], ['5H']],
 			cells: ['8C', '5D', '2D'],
-			foundations: ['QH', 'KS', 'KD', 'JC'],
+			foundations: ['QH', 'KS', 'KD', 'QC'],
 			// the boss costs a heart and Terrify's, and the third
 			// pocket is the spare the rules hold back
 			hidden: ['5H'],
 			draft,
-			boss: 'KH',
+			boss: 'KC',
 		});
 		const preview = attackPreview(state, cascade(0));
 		expect(preview.damage).toBe(1);
@@ -3389,19 +3390,19 @@ describe('the hazard preview', () => {
 	});
 
 	test('a zombie warns on the extra card terrify would turn, not on the fog', () => {
-		const state = makeTomb({ columns: [['2C', '3C'], ['5H']], cells: ['6S', '2D'], hidden: ['3C'], boss: 'KH' });
-		expect(afflictionTargets(state, cardIn(state, '5H'))).toEqual(['2D']);
+		const state = makeTomb({ columns: [['2C', '3C'], ['5C']], cells: ['6S', '2D'], hidden: ['3C'], boss: 'KC' });
+		expect(afflictionTargets(state, cardIn(state, '5C'))).toEqual(['2D']);
 	});
 
 	test('a carrier the delver has out-levelled still warns on its wound', () => {
 		const state = makeTomb({
-			columns: [['5H']],
+			columns: [['5C']],
 			cells: ['7S', '2D'],
 			foundations: ['6H', '6S', '6D', '6C'],
-			boss: 'KH',
+			boss: 'KC',
 		});
 		expect(currentLevel(state)).toBe(7);
-		expect(afflictionTargets(state, cardIn(state, '5H'))).toEqual(['2D']);
+		expect(afflictionTargets(state, cardIn(state, '5C'))).toEqual(['2D']);
 	});
 
 	test('a wraith warns on the glyph it would spend, and stops once the slot is face down', () => {
@@ -3415,30 +3416,30 @@ describe('the hazard preview', () => {
 
 	test('a gorgon warns on the one card it would stone, and stops at the class', () => {
 		const draft: DraftCard[] = [
-			{ cell: 0, role: 'kin', id: '2C', suit: 'clubs', name: 'Orc', text: '' },
-			{ cell: 1, role: 'class', id: '3C', suit: 'clubs', name: 'Wizard', text: '' },
-			{ cell: 2, role: 'glyph', id: '4C', suit: 'clubs', name: 'BYSSEPS', text: '' },
+			{ cell: 0, role: 'kin', id: '2H', suit: 'hearts', name: 'Orc', text: '' },
+			{ cell: 1, role: 'class', id: '3H', suit: 'hearts', name: 'Wizard', text: '' },
+			{ cell: 2, role: 'glyph', id: '4H', suit: 'hearts', name: 'BYSSEPS', text: '' },
 		];
-		const state = makeTomb({ columns: [['5C']], cells: ['2C', '3C', '4C'], boss: 'KC', draft });
+		const state = makeTomb({ columns: [['5H']], cells: ['2H', '3H', '4H'], boss: 'KH', draft });
 		// one hazard, one card: the kin answers for it, and the class is only next
-		expect(afflictionTargets(state, cardIn(state, '5C'))).toEqual(['2C']);
+		expect(afflictionTargets(state, cardIn(state, '5H'))).toEqual(['2H']);
 
 		// a cell already face down has nothing left to take, so the gaze only warns on the class
-		const spent = makeTomb({ columns: [['5C']], cells: ['2C', '3C', '4C'], boss: 'KC', draft, wounded: [0] });
-		expect(afflictionTargets(spent, cardIn(spent, '5C'))).toEqual(['3C']);
+		const spent = makeTomb({ columns: [['5H']], cells: ['2H', '3H', '4H'], boss: 'KH', draft, wounded: [0] });
+		expect(afflictionTargets(spent, cardIn(spent, '5H'))).toEqual(['3H']);
 	});
 
 	test('an armed Remedy silences the warning, since the blow would not set the power off', () => {
 		const draft: DraftCard[] = [
-			{ cell: 0, role: 'consumable', id: 'TH', suit: 'hearts', name: 'Remedy', text: '' },
-			{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'BYSSEPS', text: '' },
+			{ cell: 0, role: 'consumable', id: 'TC', suit: 'clubs', name: 'Remedy', text: '' },
+			{ cell: 1, role: 'glyph', id: 'TS', suit: 'spades', name: 'CYDSTEPP', text: '' },
 		];
-		const state = makeTomb({ columns: [['2C', '3C'], ['4H']], cells: ['TH', null], hidden: ['3C'], boss: 'KH', draft });
-		expect(afflictionTargets(state, cardIn(state, '4H'))).toEqual(['TH']);
+		const state = makeTomb({ columns: [['2C', '3C'], ['4C']], cells: ['TC', null], hidden: ['3C'], boss: 'KC', draft });
+		expect(afflictionTargets(state, cardIn(state, '4C'))).toEqual(['TC']);
 
 		const armed = useAbility(state, 0)!;
 		expect(armed.armed[0]?.kind).toBe('remedy');
-		expect(afflictionTargets(armed, cardIn(armed, '4H'))).toEqual([]);
+		expect(afflictionTargets(armed, cardIn(armed, '4C'))).toEqual([]);
 	});
 
 	test('a plain card warns on nothing, whatever tomb it stands in', () => {
@@ -3453,11 +3454,11 @@ describe('a stoned wizard’s dualcast turns back into an item', () => {
 		{ cell: 0, role: 'kin', id: '5H', suit: 'hearts', name: 'Human', text: '' },
 		{ cell: 1, role: 'class', id: 'KC', suit: 'clubs', name: 'Wizard', text: '' },
 		{ cell: 2, role: 'glyph', id: '3H', suit: 'hearts', name: 'CYDSTEPP', text: '' },
-		// a spade in the item slot: BYSSEPS while he stands, Miasma the moment he is face down
-		{ cell: 3, role: 'consumable', id: 'AS', suit: 'spades', name: 'BYSSEPS', text: '' },
+		// a club in the item slot: BYSSEPS while he stands, Miasma the moment he is face down
+		{ cell: 3, role: 'consumable', id: 'AC', suit: 'clubs', name: 'BYSSEPS', text: '' },
 	];
 	const board = (extra: Partial<Setup> = {}) =>
-		makeTomb({ columns: [['2H']], cells: ['5H', 'KC', '3H', 'AS'], draft, ...extra });
+		makeTomb({ columns: [['2H']], cells: ['5H', 'KC', '3H', 'AC'], draft, ...extra });
 
 	test('spells while he stands, and is the item again while he is face down', () => {
 		const standing = board();
@@ -3478,7 +3479,7 @@ describe('a stoned wizard’s dualcast turns back into an item', () => {
 		// the wizard is the leftmost wound on the track, so the first dig mends him and the pocket spells again
 		const stoned = makeTomb({
 			columns: [['2H']],
-			cells: ['5H', 'KC', '3H', 'AS'],
+			cells: ['5H', 'KC', '3H', 'AC'],
 			hidden: ['2H'],
 			draft,
 			wounded: [1],
@@ -3500,16 +3501,16 @@ describe('a stoned dwarf’s constitution pocket closes', () => {
 
 	test('a gaze on the kin shuts the pocket without moving what is in it', () => {
 		const state = makeTomb({
-			columns: [['4C'], ['8S']],
+			columns: [['4H'], ['8S']],
 			cells: ['KS', null, null, null, null, null, null, '8D'],
-			boss: 'KC',
+			boss: 'KH',
 			draft,
 			cellCount: 8,
 			constitution: true,
 		});
 		expect(stoneCell(state, 7)).toBe(false);
 
-		// a club minion stashed in a free cell stones the kin, and the pocket he opened shuts — no card is
+		// a heart minion stashed in a free cell stones the kin, and the pocket he opened shuts — no card is
 		// evicted, even though the row to its left is empty and a pocket is waiting for one
 		const parked = tombMove(state, cascade(0, 0), cell(5))!;
 		expect(parked.wounded[0]).toBe(1);
@@ -3529,15 +3530,15 @@ describe('a stoned dwarf’s constitution pocket closes', () => {
 
 	test('with nowhere to go it stays, a heart still in play, until the wound heals', () => {
 		const state = makeTomb({
-			columns: [['AC'], ['8S'], ['2H']],
+			columns: [['AH'], ['8S'], ['2H']],
 			cells: ['KS', '4H', '2H', '3H', '5H', '6H', '7H', 'AD'],
 			hidden: ['8S'],
-			boss: 'JC',
+			boss: 'JH',
 			draft,
 			cellCount: 8,
 			constitution: true,
 		});
-		// an ace of clubs wears the Gorgon's gaze, and a level-one ace is a free kill: no wounds to pay first
+		// an ace of hearts wears the Gorgon's gaze, and a level-one ace is a free kill: no wounds to pay first
 		const stoned = attackWith(state, cascade(0))!;
 		expect(stoned.wounded[0]).toBe(1);
 		expect(stoneCell(stoned, 7)).toBe(true);
@@ -3721,17 +3722,17 @@ describe('the Darkest Depths', () => {
 		for (const id of ['4S', '4H', '4C', '4D']) expect(isBossMinion(state, cardNamed(state, id))).toBe(true);
 	});
 
-	test('hearts terrify and clubs petrify only on their own suits', () => {
-		const hearts = depths({ columns: [['9H']] });
-		const nineHearts = cardNamed(hearts, '9H');
-		expect(currentLevel(hearts)).toBe(1);
-		expect(terrifyApplies(hearts, nineHearts)).toBe(true);
-		expect(stoneGazeApplies(hearts, nineHearts)).toBe(false);
-
+	test('clubs terrify and hearts petrify only on their own suits', () => {
 		const clubs = depths({ columns: [['9C']] });
 		const nineClubs = cardNamed(clubs, '9C');
-		expect(stoneGazeApplies(clubs, nineClubs)).toBe(true);
-		expect(terrifyApplies(clubs, nineClubs)).toBe(false);
+		expect(currentLevel(clubs)).toBe(1);
+		expect(terrifyApplies(clubs, nineClubs)).toBe(true);
+		expect(stoneGazeApplies(clubs, nineClubs)).toBe(false);
+
+		const hearts = depths({ columns: [['9H']] });
+		const nineHearts = cardNamed(hearts, '9H');
+		expect(stoneGazeApplies(hearts, nineHearts)).toBe(true);
+		expect(terrifyApplies(hearts, nineHearts)).toBe(false);
 	});
 
 	test('parking a bandit shoves the nearest aspect and names the spades hazard', () => {

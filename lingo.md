@@ -26,7 +26,7 @@ Two rules for this file:
 | **Crawl** | One whole board: the tomb, the status track and the graveyard. The run, start to finish. "Restart crawl", "Crawl #12345". | the deal / the game |
 | **Graveyard** | The four piles a card goes to when it is slain. Where the dead lie. | foundations |
 | **Grave** | One suit's pile in the graveyard. Four graves, one per suit, filling in rank order. | one foundation |
-| **Boss** | The king that ends the run when slain, titled *<Name>, <Monster> Boss of <Suit>* — "Medusa, Gorgon Boss of Clubs". Boss is the post, not the card: the off-suit kings rank below her as Generals of theirs, and Medusa is never called a king. | the protected king |
+| **Boss** | The king that ends the run when slain, titled *<Name>, <Monster> Boss of <Suit>* — "Medusa, Gorgon Boss of Hearts". Boss is the post, not the card: the off-suit kings rank below her as Generals of theirs, and Medusa is never called a king. | the protected king |
 | **Court** | The boss suit's ace through queen. Carries the deal's hazard. | boss-suit minions |
 | **General** | A king of any other suit, named *<Boss>'s General of <Suit>* — "JORMUNGANDR's General of Clubs". Carries the deal's hazard too. | off-suit king |
 | **Rat** | Any card with no power: outside the boss suit and off the king's rank. The suit names its colour: **Black Rat** (spades), **Grey Rat** (clubs), **Brown Rat** (hearts), **Red Rat** (diamonds). Its rank measures it *Small* (ace–5), *Medium* (6–9) or *Large* (10–Q). A tooltip reads *A nondescript tomb rat.* and **No hazard.** | plain card |
@@ -79,13 +79,13 @@ The word is *the boss*, never *the boss king*: the throne is dealt as a king of 
 on it, and Medusa is a woman — the rank is the card's, the word is the post. Generals keep their rank: they are kings,
 and they say so.
 
-Monster names are per suit and never per card: Bandit (spades, muggify), Zombie (hearts, terrify),
-Gorgon (clubs, petrify), Mana Wraith (diamonds, nullify). The four hazards are punchy symmetric verbs, and the ones
+Monster names are per suit and never per card: Bandit (spades, muggify), Gorgon (hearts, petrify),
+Zombie (clubs, terrify), Mana Wraith (diamonds, nullify). The four hazards are punchy symmetric verbs, and the ones
 that name a rule are written as the verb it performs: a zombie terrifies, a gorgon petrifies, a bandit muggifies and a
 mana wraith nullifies. Where one is named on its own — a status line, a heading — it keeps its capital.
 
 The tomb you are in is named for its type and its monster, never for its boss: Barrow of Bandits (spades),
-Ziggurat of Zombies (hearts), Grotto of Gorgons (clubs), Warren of Wraiths (diamonds), and Dungeon of Darkness (?) for a
+Grotto of Gorgons (hearts), Ziggurat of Zombies (clubs), Warren of Wraiths (diamonds), and Dungeon of Darkness (?) for a
 deal whose suit is not known yet. The status bar carries that name; the boss keeps its own name in the tooltip
 on its card. Each one has a single descriptive line above its
 hazard — *A scallywag looking to loot the tomb.* — which is flavour and never a rule; the hazard

@@ -1008,7 +1008,7 @@ body:has(.card.dragging) .cells.tomb .chip {
 
 /*
  * The stash reminder on the Thief's open lock: what each suit becomes, listed down the line
- * from hearts — ♥ Potion ♥, ♠ Miasma ♠, ♦ Remedy ♦, ♣ Elixir ♣ — all in the sash's white.
+ * from hearts — ♥ Potion ♥, ♠ Remedy ♠, ♦ Elixir ♦, ♣ Miasma ♣ — all in the sash's white.
  */
 .slot .pp-cycle {
 	position: absolute;
@@ -2041,7 +2041,7 @@ body:has(.card.dragging) .cells.tomb .chip {
 	color: #c79bff;
 }
 
-/* The bar names the tomb in full — "Ziggurat of Zombies (♥)" — wherever the line has the room for it. A
+/* The bar names the tomb in full — "Grotto of Gorgons (♥)" — wherever the line has the room for it. A
    phone's status line is a third of the width and the name is a phrase, so the narrow screens fall back
    to the monster's own name; the tooltip carries the boss's title either way. */
 .tombhud .tomb-short {

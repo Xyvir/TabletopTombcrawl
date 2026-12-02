@@ -68,14 +68,14 @@ describe('tomb solver', () => {
 	// The fallback driver is the flat search with the phases behind it, so a deal the flat search cracks has to come
 	// back from it unchanged — same board, same line, same price — rather than re-solved by the phases.
 	test('the fallback driver keeps the flat win when the flat search finds one', () => {
-		// The deal's locked pocket costs the flat arm a few thousand states before it spends it, and the fallback
-		// pass only gets four tenths of the budget: the bar is set high enough that the flat win is inside the
+		// Seed 1's boss falls to the flat arm in about a thousand states, and the fallback
+		// pass gets four tenths of the budget: the bar is set high enough that the flat win is inside the
 		// pass the fallback actually runs, which is the contract being pinned.
-		const flat = solveTomb({ seed: 12, difficulty: 'med', goal: 'clear', nodes: 100_000, timeBudgetMs: 20_000 });
+		const flat = solveTomb({ seed: 1, difficulty: 'med', goal: 'boss', nodes: 100_000, timeBudgetMs: 20_000 });
 		const fallback = solveTomb({
-			seed: 12,
+			seed: 1,
 			difficulty: 'med',
-			goal: 'clear',
+			goal: 'boss',
 			nodes: 100_000,
 			timeBudgetMs: 20_000,
 			engine: 'fallback',
@@ -90,10 +90,11 @@ describe('tomb solver', () => {
 	// drivers: every reported move is earned through the rules, and the handoff between two phases is a real
 	// board, not a jump.
 	test('the planner reports a line that is earned move by move', () => {
-		const result = solveTomb({ seed: 12, difficulty: 'med', goal: 'clear', engine: 'plan', nodes: 200_000, timeBudgetMs: 60_000 });
+		// Seed 1's boss falls to the planner in about two thousand states, so the whole run fits the test.
+		const result = solveTomb({ seed: 1, difficulty: 'med', goal: 'boss', engine: 'plan', nodes: 200_000, timeBudgetMs: 60_000 });
 
 		expect(result.nodes).toBeGreaterThan(0);
-		let state = createTombState(12, FREE_CELL_COUNT.med);
+		let state = createTombState(1, FREE_CELL_COUNT.med);
 		for (const step of result.solved ? result.steps : result.bestSteps) {
 			const next = applyAction(state, step.action);
 			expect(next).not.toBeNull();

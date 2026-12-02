@@ -8,7 +8,7 @@
  *
  * PIN=<four letters> pins the party instead of taking the deal's, so one seed can be measured under
  * all four kin (or any class, glyph and item) on an identical board. A `*` keeps the deal's card for
- * that role, so `h***` compares the Human alone against `c***` and the rest. See `withSyntheticLoadout`.
+ * that role, so `s***` compares the Human alone against `h***` and the rest. See `withSyntheticLoadout`.
  *
  * FROM=<first seed> TO=<last seed> SHARD=<i> SHARDS=<n> BUDGET=<states> PIN=<letters> OUT=<path>
  */
