@@ -6451,6 +6451,39 @@
 				}
 			],
 			"at": "2026-12-02T16:36:12.377Z"
+		},
+		{
+			"loadout": "ssss",
+			"boss": "diamonds",
+			"seed": 600906,
+			"moves": 161,
+			"difficulty": "med",
+			"goal": "boss",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"at": "2026-12-03",
+			"source": "human",
+			"note": "hand-played boss kill, no full clear: KD parked in cell 5 at move 73 and sent home at 153, the last four burns spending the party for the court"
 		}
 	],
 	"proved": [
@@ -8829,6 +8862,14 @@
 			"moves": 120,
 			"goal": "boss",
 			"at": "2026-12-02T16:36:12.377Z"
+		},
+		{
+			"loadout": "ssss",
+			"difficulty": "med",
+			"seed": 600906,
+			"moves": 161,
+			"goal": "boss",
+			"at": "2026-12-03"
 		}
 	],
 	"found": {
@@ -10480,6 +10521,14 @@
 				}
 			}
 		},
+		"ssss": {
+			"med": {
+				"boss": {
+					"seed": 600906,
+					"moves": 161
+				}
+			}
+		},
 		"chhd": {
 			"med": {
 				"boss": {
@@ -10778,13 +10827,6 @@
 				"at": "2026-11-24"
 			}
 		},
-		"ssss": {
-			"med": {
-				"seed": 600906,
-				"score": null,
-				"at": "2026-11-23"
-			}
-		},
 		"sdhh": {
 			"med": {
 				"seed": 32809,
@@ -10882,7 +10924,6 @@
 		"sdhh",
 		"sdsh",
 		"sdss",
-		"sshh",
-		"ssss"
+		"sshh"
 	]
 }
