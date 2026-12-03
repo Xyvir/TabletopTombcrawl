@@ -3174,9 +3174,17 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				{@const stack = foundationStack(i)}
 				<!-- Foundations are indexed in suit order, so an empty grave still knows which suit it will hold. -->
 				{@const suit = card?.suit ?? SuitList[i]}
-				{@const lifts = !!card && levelUp.has(card.suit)}
 				<!-- thirteen cards is every rank of the suit: the pile has no gaps and nothing can follow -->
 				{@const full = stack.length === 13}
+				<!--
+					An empty grave waits on its ace, and that ace lifts the level exactly as a pile's next rank
+					does, so the mark cannot hang on a card being there — it rides the slot, which is what lets a
+					blank stone glow as clearly as a full pile. The completing card need not be out in the open
+					either: an Elf's Perception slays or digs a card under number cover, so the grave that card would
+					lift has to light while it is still buried, or the one party that can take it is the one party
+					told nothing about it. A full pile has nothing left to bring home.
+				-->
+				{@const lifts = !full && levelUp.has(suit)}
 				<!--
 					The ranks this pile has passed over because the party holds them: a drafted card never comes
 					home, so the grave builds above it, and the pile is further along than its face says. An empty
