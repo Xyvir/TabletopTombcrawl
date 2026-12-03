@@ -1,0 +1,8810 @@
+[
+	{
+		"seed": 2,
+		"source": "med-2.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": {
+			"count": 2,
+			"tried": 6
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "2:.*v.*w...../G.C.z...^x..y~2"
+	},
+	{
+		"seed": 5,
+		"source": "med-5.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5:.....x.w./@....^z...y~1"
+	},
+	{
+		"seed": 5,
+		"source": "med-5.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 9,
+		"source": "med-9.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "9:..z....*w.^x/A.P.I.y.*u..~3"
+	},
+	{
+		"seed": 9,
+		"source": "med-9.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 17,
+		"source": "med-17.json",
+		"via": "slice",
+		"ply": 50,
+		"fog": 0,
+		"fogged": [],
+		"cards": 34,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "17:*VC*Arb.*sp.*ef.*ZF*uRyvq.zt.*U^x*gl*haX.m.w/o.c.D!.n.d.*i.*j~4"
+	},
+	{
+		"seed": 17,
+		"source": "med-17.json",
+		"via": "slice",
+		"ply": 50,
+		"fog": 1,
+		"fogged": [
+			"JH"
+		],
+		"cards": 34,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 17,
+		"source": "med-17.json",
+		"via": "slice",
+		"ply": 50,
+		"fog": 2,
+		"fogged": [
+			"JH",
+			"QS"
+		],
+		"cards": 34,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 30,
+		"source": "med-30.json",
+		"via": "slice",
+		"ply": 92,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "30:.x..Y.C..*d^y*w.*b/a.Q.F.*g!.*z.*E.*s.*e~4"
+	},
+	{
+		"seed": 30,
+		"source": "med-30.json",
+		"via": "slice",
+		"ply": 92,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 59,
+		"source": "med-59.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "59:....*w..y./@.@.x.^z...~2"
+	},
+	{
+		"seed": 59,
+		"source": "med-59.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 68,
+		"source": "med-68.json",
+		"via": "slice",
+		"ply": 132,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "68:*y^z.....H..w/@.x..D...~1"
+	},
+	{
+		"seed": 68,
+		"source": "med-68.json",
+		"via": "slice",
+		"ply": 132,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 73,
+		"source": "med-73.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 0,
+		"fogged": [],
+		"cards": 16,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "73:yv..z.*TL.x.*H^wu.X.j/f.*P.*b.r.n..~3"
+	},
+	{
+		"seed": 73,
+		"source": "med-73.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 1,
+		"fogged": [
+			"QH"
+		],
+		"cards": 16,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 73,
+		"source": "med-73.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 2,
+		"fogged": [
+			"QH",
+			"KC"
+		],
+		"cards": 16,
+		"openings": {
+			"count": 3,
+			"tried": 14
+		},
+		"time": 25,
+		"verdict": "considered",
+		"layout": "73:yv..z.*TL.x.*H*^w*u.X.j/f.*P.*b.r.n..~3"
+	},
+	{
+		"seed": 83,
+		"source": "med-83.json",
+		"via": "slice",
+		"ply": 101,
+		"fog": 0,
+		"fogged": [],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "83:..*v.y...*t.*q^z/A.H.@.w.L.*x.*u~3"
+	},
+	{
+		"seed": 83,
+		"source": "med-83.json",
+		"via": "slice",
+		"ply": 101,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 89,
+		"source": "med-89.json",
+		"via": "slice",
+		"ply": 71,
+		"fog": 0,
+		"fogged": [],
+		"cards": 17,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "89:w.*q^xA....*Oz.*Xi*th.F/N.g.*K.*Z..*r.*y~3"
+	},
+	{
+		"seed": 89,
+		"source": "med-89.json",
+		"via": "slice",
+		"ply": 71,
+		"fog": 1,
+		"fogged": [
+			"9D"
+		],
+		"cards": 17,
+		"openings": {
+			"count": 6,
+			"tried": 13
+		},
+		"time": 26,
+		"verdict": "considered",
+		"layout": "89:w.*q^xA....*Oz.*Xi*t*h.F/N.g.*K.*Z..*r.*y~3"
+	},
+	{
+		"seed": 100,
+		"source": "med-100.json",
+		"via": "slice",
+		"ply": 85,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "100:*b^y..*Wd*k.r..*I.m.x/w.Y.c.*P!.*z.*u.~4"
+	},
+	{
+		"seed": 100,
+		"source": "med-100.json",
+		"via": "slice",
+		"ply": 85,
+		"fog": 1,
+		"fogged": [
+			"8D"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 126,
+		"source": "med-126.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 0,
+		"fogged": [],
+		"cards": 17,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "126:*el*G.qk.y..V.^xs.w./z.g.*j!.*T.*m.*n.*u~4"
+	},
+	{
+		"seed": 126,
+		"source": "med-126.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 1,
+		"fogged": [
+			"TD"
+		],
+		"cards": 17,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 126,
+		"source": "med-126.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 2,
+		"fogged": [
+			"TC",
+			"JH"
+		],
+		"cards": 17,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 129,
+		"source": "med-129.json",
+		"via": "slice",
+		"ply": 110,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": {
+			"count": 3,
+			"tried": 11
+		},
+		"time": 20,
+		"verdict": "considered",
+		"layout": "129:t.l.*V^zu.Z..x..w/L.j.v.h!.p.y.d~4"
+	},
+	{
+		"seed": 154,
+		"source": "med-154.json",
+		"via": "slice",
+		"ply": 83,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": {
+			"count": 4,
+			"tried": 6
+		},
+		"time": 21,
+		"verdict": "considered",
+		"layout": "154:*Wm*zY*K^w...*d..../o.E.y.G!.x..p~4"
+	},
+	{
+		"seed": 158,
+		"source": "med-158.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "158:.*o^xv..*wz..../H.s.....y~1"
+	},
+	{
+		"seed": 158,
+		"source": "med-158.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 1,
+		"fogged": [
+			"QS"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 158,
+		"source": "med-158.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 2,
+		"fogged": [
+			"QS",
+			"KD"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 162,
+		"source": "med-162.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "162:.......*v^x/n..y.w...z~1"
+	},
+	{
+		"seed": 162,
+		"source": "med-162.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 163,
+		"source": "med-163.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "163:y...*r^xs.v.../O.K.*X!.*z....w~3"
+	},
+	{
+		"seed": 163,
+		"source": "med-163.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 1,
+		"fogged": [
+			"QC"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 163,
+		"source": "med-163.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 2,
+		"fogged": [
+			"QC",
+			"KD"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 194,
+		"source": "med-194.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "194:^z...y...x./@.O.w.....~1"
+	},
+	{
+		"seed": 194,
+		"source": "med-194.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 219,
+		"source": "med-219.json",
+		"via": "slice",
+		"ply": 78,
+		"fog": 0,
+		"fogged": [],
+		"cards": 20,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "219:*vB*l^xsp.*Wki..y..t.*z.w/u.A.X.K!.o..*J.*r~4"
+	},
+	{
+		"seed": 219,
+		"source": "med-219.json",
+		"via": "slice",
+		"ply": 78,
+		"fog": 1,
+		"fogged": [
+			"JD"
+		],
+		"cards": 20,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 219,
+		"source": "med-219.json",
+		"via": "slice",
+		"ply": 78,
+		"fog": 2,
+		"fogged": [
+			"JD",
+			"QC"
+		],
+		"cards": 20,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 220,
+		"source": "med-220.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "220:...^y.x...*s/P.J.Y...w.z~2"
+	},
+	{
+		"seed": 220,
+		"source": "med-220.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 222,
+		"source": "med-222.json",
+		"via": "slice",
+		"ply": 70,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": {
+			"count": 7,
+			"tried": 15
+		},
+		"time": 18,
+		"verdict": "considered",
+		"layout": "222:.x...*w.*CU*m.bD.*k^z/@.@.M.B..y.*j~2"
+	},
+	{
+		"seed": 230,
+		"source": "med-230.json",
+		"via": "slice",
+		"ply": 97,
+		"fog": 0,
+		"fogged": [],
+		"cards": 17,
+		"openings": {
+			"count": 8,
+			"tried": 37
+		},
+		"time": 23,
+		"verdict": "considered",
+		"layout": "230:^w.tk.z.*vX.dYV.*sO../A.Q.x.U!..y.L~4"
+	},
+	{
+		"seed": 241,
+		"source": "med-241.json",
+		"via": "slice",
+		"ply": 120,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 9,
+			"tried": 13
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "241:y..*u.^z.x.w../r.h.@.l...~3"
+	},
+	{
+		"seed": 242,
+		"source": "med-242.json",
+		"via": "slice",
+		"ply": 96,
+		"fog": 0,
+		"fogged": [],
+		"cards": 12,
+		"openings": {
+			"count": 1,
+			"tried": 16
+		},
+		"time": 19,
+		"verdict": "pinned",
+		"layout": "242:xs.^w.*u..z.*ty.*o./M.j.Z.*O...~4"
+	},
+	{
+		"seed": 247,
+		"source": "med-247.json",
+		"via": "slice",
+		"ply": 42,
+		"fog": 0,
+		"fogged": [],
+		"cards": 34,
+		"openings": {
+			"count": 5,
+			"tried": 15
+		},
+		"time": 58,
+		"verdict": "considered",
+		"layout": "247:F.*Zr*Kv*nh.*mi.w.*PI*Qf*z.*qX*lt.*S^x*Dj*uge.*d/o.Y.A.s.*y.*p.*a~4"
+	},
+	{
+		"seed": 251,
+		"source": "med-251.json",
+		"via": "slice",
+		"ply": 108,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "251:..L.w...y./@.@.x.^z....~2"
+	},
+	{
+		"seed": 251,
+		"source": "med-251.json",
+		"via": "slice",
+		"ply": 108,
+		"fog": 1,
+		"fogged": [
+			"3S"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 254,
+		"source": "med-254.json",
+		"via": "slice",
+		"ply": 152,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "254:.wu..z.^x.y../f.J.*V!....*q~3"
+	},
+	{
+		"seed": 254,
+		"source": "med-254.json",
+		"via": "slice",
+		"ply": 152,
+		"fog": 1,
+		"fogged": [
+			"QH"
+		],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 254,
+		"source": "med-254.json",
+		"via": "slice",
+		"ply": 152,
+		"fog": 2,
+		"fogged": [
+			"QH",
+			"KC"
+		],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 284,
+		"source": "med-284.json",
+		"via": "slice",
+		"ply": 142,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "284:...y.^x.z../s..w....u~1"
+	},
+	{
+		"seed": 284,
+		"source": "med-284.json",
+		"via": "slice",
+		"ply": 142,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 287,
+		"source": "med-287.json",
+		"via": "slice",
+		"ply": 118,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "287:...^y..x.w./*v.S.z....~1"
+	},
+	{
+		"seed": 287,
+		"source": "med-287.json",
+		"via": "slice",
+		"ply": 118,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 288,
+		"source": "med-288.json",
+		"via": "slice",
+		"ply": 88,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "288:*OY*n^z....w..AhRf./x.k..o.*i.*t.*y~1"
+	},
+	{
+		"seed": 288,
+		"source": "med-288.json",
+		"via": "slice",
+		"ply": 88,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 288,
+		"source": "med-288.json",
+		"via": "slice",
+		"ply": 88,
+		"fog": 2,
+		"fogged": [
+			"KS",
+			"7C"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 297,
+		"source": "med-297.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "297:...z.*t^w.x../V.u.....y~1"
+	},
+	{
+		"seed": 297,
+		"source": "med-297.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 309,
+		"source": "med-309.json",
+		"via": "slice",
+		"ply": 120,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "309:.....y.w.*z^x/n.N.*O!....~3"
+	},
+	{
+		"seed": 309,
+		"source": "med-309.json",
+		"via": "slice",
+		"ply": 120,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 7,
+		"openings": {
+			"count": 4,
+			"tried": 6
+		},
+		"time": 13,
+		"verdict": "considered",
+		"layout": "309:.....y.w.*z*^x/n.N.*O!....~3"
+	},
+	{
+		"seed": 328,
+		"source": "med-328.json",
+		"via": "slice",
+		"ply": 74,
+		"fog": 0,
+		"fogged": [],
+		"cards": 22,
+		"openings": {
+			"count": 5,
+			"tried": 12
+		},
+		"time": 29,
+		"verdict": "considered",
+		"layout": "328:*Xlg....*on^zt.*Sq*Rd*x..*fMw/T.c.K.@.y.h.*v*p~4"
+	},
+	{
+		"seed": 330,
+		"source": "med-330.json",
+		"via": "slice",
+		"ply": 74,
+		"fog": 0,
+		"fogged": [],
+		"cards": 35,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "330:^w.y.rmjeY.*Pb*Mg*WicaX.E.khfZUS.*Cvx.sq/o.Q.B!.n!.F.u.z~4"
+	},
+	{
+		"seed": 330,
+		"source": "med-330.json",
+		"via": "slice",
+		"ply": 74,
+		"fog": 1,
+		"fogged": [
+			"6S"
+		],
+		"cards": 35,
+		"openings": {
+			"count": 3,
+			"tried": 7
+		},
+		"time": 53,
+		"verdict": "considered",
+		"layout": "330:^w.y.rmjeY.*Pb*Mg*Wica*X.E.khfZUS.*Cvx.sq/o.Q.B!.n!.F.u.z~4"
+	},
+	{
+		"seed": 332,
+		"source": "med-332.json",
+		"via": "slice",
+		"ply": 134,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "332:.w.^y...../u.z.D.*x.*v...~2"
+	},
+	{
+		"seed": 332,
+		"source": "med-332.json",
+		"via": "slice",
+		"ply": 134,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 340,
+		"source": "med-340.json",
+		"via": "slice",
+		"ply": 70,
+		"fog": 0,
+		"fogged": [],
+		"cards": 22,
+		"openings": {
+			"count": 5,
+			"tried": 13
+		},
+		"time": 31,
+		"verdict": "considered",
+		"layout": "340:*s^z*wk.rlg.*Fj*Ro..*YW..y.O/H.I.X.p.*x.*t.*u~4"
+	},
+	{
+		"seed": 352,
+		"source": "med-352.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "352:w....x.z..^y/u.J.M.E....~4"
+	},
+	{
+		"seed": 352,
+		"source": "med-352.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 382,
+		"source": "med-382.json",
+		"via": "slice",
+		"ply": 104,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "382:x....^y.../J.s.l!.*w.*z.B.*V~3"
+	},
+	{
+		"seed": 382,
+		"source": "med-382.json",
+		"via": "slice",
+		"ply": 104,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 391,
+		"source": "med-391.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 0,
+		"fogged": [],
+		"cards": 24,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "391:*Pf*dIwt.omj.y.n.v.rl.^xspkh./E.Y...*z.*W.*Z~2"
+	},
+	{
+		"seed": 391,
+		"source": "med-391.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 1,
+		"fogged": [
+			"QD"
+		],
+		"cards": 24,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 391,
+		"source": "med-391.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 2,
+		"fogged": [
+			"QD",
+			"KC"
+		],
+		"cards": 24,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 407,
+		"source": "med-407.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "407:^z...x..../@..y.g...w~1"
+	},
+	{
+		"seed": 407,
+		"source": "med-407.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 410,
+		"source": "med-410.json",
+		"via": "slice",
+		"ply": 108,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "410:.^y.*z.*u..w../s.F.I.N..x.~4"
+	},
+	{
+		"seed": 410,
+		"source": "med-410.json",
+		"via": "slice",
+		"ply": 108,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 419,
+		"source": "med-419.json",
+		"via": "slice",
+		"ply": 89,
+		"fog": 0,
+		"fogged": [],
+		"cards": 18,
+		"openings": {
+			"count": 4,
+			"tried": 6
+		},
+		"time": 30,
+		"verdict": "considered",
+		"layout": "419:z.*s..*Ok*I.^w.*al*iC*y../f.g.x.*A.*r.*u.*q~4"
+	},
+	{
+		"seed": 507,
+		"source": "med-507.json",
+		"via": "slice",
+		"ply": 82,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": {
+			"count": 4,
+			"tried": 8
+		},
+		"time": 20,
+		"verdict": "considered",
+		"layout": "507:*yp*Sa*x..*cN*z...k../L.M.w....*u~2"
+	},
+	{
+		"seed": 508,
+		"source": "med-508.json",
+		"via": "slice",
+		"ply": 127,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "508:...x..y../....^z.w.~0"
+	},
+	{
+		"seed": 508,
+		"source": "med-508.json",
+		"via": "slice",
+		"ply": 127,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 510,
+		"source": "med-510.json",
+		"via": "slice",
+		"ply": 101,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 3,
+			"tried": 12
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "510:x.y..*p.wt.../@.@.@.^z.S.n.~3"
+	},
+	{
+		"seed": 632,
+		"source": "med-632.json",
+		"via": "slice",
+		"ply": 109,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "632:..w...x..^y/m.S....z..~2"
+	},
+	{
+		"seed": 632,
+		"source": "med-632.json",
+		"via": "slice",
+		"ply": 109,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 656,
+		"source": "med-656.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "656:zur.yv.w.f.*X^x.b.n.j/T.J.*C....~3"
+	},
+	{
+		"seed": 656,
+		"source": "med-656.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 1,
+		"fogged": [
+			"JS"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 656,
+		"source": "med-656.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 2,
+		"fogged": [
+			"JS",
+			"QH"
+		],
+		"cards": 15,
+		"openings": {
+			"count": 1,
+			"tried": 9
+		},
+		"time": 22,
+		"verdict": "pinned",
+		"layout": "656:z*u*r.yv.w.f.*X^x.b.n.j/T.J.*C....~3"
+	},
+	{
+		"seed": 663,
+		"source": "med-663.json",
+		"via": "slice",
+		"ply": 92,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "663:*k^x.hca.*Ly..*z..w./m.A..*s..*p.*Q.~2"
+	},
+	{
+		"seed": 663,
+		"source": "med-663.json",
+		"via": "slice",
+		"ply": 92,
+		"fog": 1,
+		"fogged": [
+			"7H"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 663,
+		"source": "med-663.json",
+		"via": "slice",
+		"ply": 92,
+		"fog": 2,
+		"fogged": [
+			"7H",
+			"8C"
+		],
+		"cards": 14,
+		"openings": {
+			"count": 5,
+			"tried": 13
+		},
+		"time": 21,
+		"verdict": "considered",
+		"layout": "663:*k^x.h*c*a.*Ly..*z..w./m.A..*s..*p.*Q.~2"
+	},
+	{
+		"seed": 682,
+		"source": "med-682.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "682:z.w.....*u^x./r.a.y....~2"
+	},
+	{
+		"seed": 682,
+		"source": "med-682.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 7,
+		"openings": {
+			"count": 2,
+			"tried": 8
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "682:z.w.....*u*^x./r.a.y....~2"
+	},
+	{
+		"seed": 688,
+		"source": "med-688.json",
+		"via": "slice",
+		"ply": 109,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "688:^w....x.y../n.N.V.*A...*z~4"
+	},
+	{
+		"seed": 688,
+		"source": "med-688.json",
+		"via": "slice",
+		"ply": 109,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 710,
+		"source": "med-710.json",
+		"via": "slice",
+		"ply": 70,
+		"fog": 0,
+		"fogged": [],
+		"cards": 25,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "710:*DKw...*jh*Yr*buomg.^z...*yp/G.M.a!.*i!.xv.*q*n.*t.*l~4"
+	},
+	{
+		"seed": 710,
+		"source": "med-710.json",
+		"via": "slice",
+		"ply": 70,
+		"fog": 1,
+		"fogged": [
+			"9C"
+		],
+		"cards": 25,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 710,
+		"source": "med-710.json",
+		"via": "slice",
+		"ply": 70,
+		"fog": 2,
+		"fogged": [
+			"9C",
+			"TH"
+		],
+		"cards": 25,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 713,
+		"source": "med-713.json",
+		"via": "slice",
+		"ply": 110,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "713:.z.....y.^w/J.h...x..*t~1"
+	},
+	{
+		"seed": 713,
+		"source": "med-713.json",
+		"via": "slice",
+		"ply": 110,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 723,
+		"source": "med-723.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "723:.*v^y..w.z.../a.e.Q...x..~3"
+	},
+	{
+		"seed": 723,
+		"source": "med-723.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 756,
+		"source": "med-756.json",
+		"via": "slice",
+		"ply": 64,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": {
+			"count": 7,
+			"tried": 23
+		},
+		"time": 28,
+		"verdict": "considered",
+		"layout": "756:C.*l^wgW.*RIF..z..*Yo*Q.*y/t.A.N.*e!..*x.*K~4"
+	},
+	{
+		"seed": 767,
+		"source": "med-767.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "767:.i.q.wu.m.*e^x..z/X.y.....~1"
+	},
+	{
+		"seed": 767,
+		"source": "med-767.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 1,
+		"fogged": [
+			"QH"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 767,
+		"source": "med-767.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 2,
+		"fogged": [
+			"QH",
+			"KC"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 818,
+		"source": "med-818.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "818:^x.*y......z/E.L.h....w~3"
+	},
+	{
+		"seed": 818,
+		"source": "med-818.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 855,
+		"source": "med-855.json",
+		"via": "slice",
+		"ply": 107,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "855:..w.y.^x.z../r.q.*I!....~3"
+	},
+	{
+		"seed": 855,
+		"source": "med-855.json",
+		"via": "slice",
+		"ply": 107,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 887,
+		"source": "med-887.json",
+		"via": "slice",
+		"ply": 82,
+		"fog": 0,
+		"fogged": [],
+		"cards": 21,
+		"openings": {
+			"count": 2,
+			"tried": 11
+		},
+		"time": 28,
+		"verdict": "considered",
+		"layout": "887:*j^zt.k.*sw.Y.*JU*ocrmg.../D.Q.E.i!.x.*v.*y~4"
+	},
+	{
+		"seed": 904,
+		"source": "med-904.json",
+		"via": "slice",
+		"ply": 96,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": {
+			"count": 2,
+			"tried": 9
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "904:*u.^z..w..../t.C.@.y.x..~3"
+	},
+	{
+		"seed": 907,
+		"source": "med-907.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 0,
+		"fogged": [],
+		"cards": 22,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "907:*sB*dg^xvpn.o.y..*SX*j.r.w./H.U.m.z.*f.*t.*q~3"
+	},
+	{
+		"seed": 907,
+		"source": "med-907.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 1,
+		"fogged": [
+			"TS"
+		],
+		"cards": 22,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 907,
+		"source": "med-907.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 2,
+		"fogged": [
+			"TS",
+			"JD"
+		],
+		"cards": 22,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 912,
+		"source": "med-912.json",
+		"via": "slice",
+		"ply": 104,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": {
+			"count": 6,
+			"tried": 13
+		},
+		"time": 20,
+		"verdict": "considered",
+		"layout": "912:*Ta.y..^x.*wmlj.z.*E./P.g.*k!....~3"
+	},
+	{
+		"seed": 916,
+		"source": "med-916.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "916:w..x...y../@.@....^z.Q~2"
+	},
+	{
+		"seed": 916,
+		"source": "med-916.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 975,
+		"source": "med-975.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 0,
+		"fogged": [],
+		"cards": 21,
+		"openings": {
+			"count": 10,
+			"tried": 12
+		},
+		"time": 37,
+		"verdict": "considered",
+		"layout": "975:*vi*n^x.z.J..pk.fZ.*Pa*wR*y./S.Q.*C.*I!.*u...*X~4"
+	},
+	{
+		"seed": 980,
+		"source": "med-980.json",
+		"via": "slice",
+		"ply": 119,
+		"fog": 0,
+		"fogged": [],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "980:...v..*n^wur../T.q.s.x.y..*z~3"
+	},
+	{
+		"seed": 980,
+		"source": "med-980.json",
+		"via": "slice",
+		"ply": 119,
+		"fog": 1,
+		"fogged": [
+			"JS"
+		],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 980,
+		"source": "med-980.json",
+		"via": "slice",
+		"ply": 119,
+		"fog": 2,
+		"fogged": [
+			"JS",
+			"QH"
+		],
+		"cards": 11,
+		"openings": {
+			"count": 3,
+			"tried": 8
+		},
+		"time": 18,
+		"verdict": "considered",
+		"layout": "980:...v..*n^w*u*r../T.q.s.x.y..*z~3"
+	},
+	{
+		"seed": 1007,
+		"source": "solutions/1007.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": 16,
+		"verdict": "pinned",
+		"layout": "1007:..q..^x...*z*t/L.O.y.P!.w.*u..~4"
+	},
+	{
+		"seed": 1007,
+		"source": "med-1007.json",
+		"via": "slice",
+		"ply": 107,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": {
+			"count": 2,
+			"tried": 4
+		},
+		"time": 17,
+		"verdict": "considered",
+		"layout": "1007:...*uo*s^x..../L.O.y!.P!.w..z~4"
+	},
+	{
+		"seed": 1023,
+		"source": "med-1023.json",
+		"via": "slice",
+		"ply": 78,
+		"fog": 0,
+		"fogged": [],
+		"cards": 23,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1023:w.*CL*b^xyv.ki.Q.*UR.*Y.z.lg/X.o.*B!.*e!.*c.*s.*M~4"
+	},
+	{
+		"seed": 1023,
+		"source": "med-1023.json",
+		"via": "slice",
+		"ply": 78,
+		"fog": 1,
+		"fogged": [
+			"QS"
+		],
+		"cards": 23,
+		"openings": {
+			"count": 3,
+			"tried": 6
+		},
+		"time": 33,
+		"verdict": "considered",
+		"layout": "1023:w.*CL*b^xy*v.ki.Q.*UR.*Y.z.lg/X.o.*B!.*e!.*c.*s.*M~4"
+	},
+	{
+		"seed": 1107,
+		"source": "med-1107.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1107:^x.*s....*t..z/b.....y.w~1"
+	},
+	{
+		"seed": 1107,
+		"source": "med-1107.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1139,
+		"source": "solutions/1139.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": 15,
+		"verdict": "retired",
+		"layout": "1139:..x*s..p...z/t.A.v.u..^y.w~4"
+	},
+	{
+		"seed": 1139,
+		"source": "solutions/1139.json",
+		"via": "cut",
+		"ply": 104,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": null,
+		"time": 19,
+		"verdict": "pinned",
+		"layout": "1139:b.^y.*C...P.w.z/t.A.v!.u.I.e.x~4"
+	},
+	{
+		"seed": 1178,
+		"source": "med-1178.json",
+		"via": "slice",
+		"ply": 138,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1178:n.r.*f^x.w..yv..z/b....j..~1"
+	},
+	{
+		"seed": 1178,
+		"source": "med-1178.json",
+		"via": "slice",
+		"ply": 138,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1178,
+		"source": "med-1178.json",
+		"via": "slice",
+		"ply": 138,
+		"fog": 2,
+		"fogged": [
+			"QS",
+			"KH"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1203,
+		"source": "med-1203.json",
+		"via": "slice",
+		"ply": 133,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1203:....x.../*b...z.^y..w~1"
+	},
+	{
+		"seed": 1203,
+		"source": "med-1203.json",
+		"via": "slice",
+		"ply": 133,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1266,
+		"source": "med-1266.json",
+		"via": "slice",
+		"ply": 91,
+		"fog": 0,
+		"fogged": [],
+		"cards": 18,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1266:w.*pH*vk*Fz..T.^y..xs.*ra/D.E.h.Y..*Q.~2"
+	},
+	{
+		"seed": 1266,
+		"source": "med-1266.json",
+		"via": "slice",
+		"ply": 91,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 18,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1266,
+		"source": "med-1266.json",
+		"via": "slice",
+		"ply": 91,
+		"fog": 2,
+		"fogged": [
+			"KS",
+			"TC"
+		],
+		"cards": 18,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1274,
+		"source": "med-1274.json",
+		"via": "slice",
+		"ply": 105,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1274:..y.*t.w.^x../r.L.*Y!....z~3"
+	},
+	{
+		"seed": 1274,
+		"source": "med-1274.json",
+		"via": "slice",
+		"ply": 105,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1294,
+		"source": "med-1294.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1294:.x...y...*s^z*v/@..w....D~1"
+	},
+	{
+		"seed": 1294,
+		"source": "med-1294.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 7,
+		"openings": {
+			"count": 2,
+			"tried": 12
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "1294:.x...y...*s*^z*v/@..w....D~1"
+	},
+	{
+		"seed": 1299,
+		"source": "med-1299.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1299:.z.w.y..^x../Y.q.*E!.T...~4"
+	},
+	{
+		"seed": 1299,
+		"source": "med-1299.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 8,
+		"openings": {
+			"count": 5,
+			"tried": 8
+		},
+		"time": 16,
+		"verdict": "considered",
+		"layout": "1299:.*z.w.y..^x../Y.q.*E!.T...~4"
+	},
+	{
+		"seed": 1372,
+		"source": "med-1372.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1372:^z......w.*y/@.@.P.x...~2"
+	},
+	{
+		"seed": 1372,
+		"source": "med-1372.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": {
+			"count": 1,
+			"tried": 10
+		},
+		"time": 9,
+		"verdict": "considered",
+		"layout": "1372:*^z......w.*y/@.@.P.x...~2"
+	},
+	{
+		"seed": 1446,
+		"source": "med-1446.json",
+		"via": "slice",
+		"ply": 122,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1446:.y..w...^x./r.z.....~2"
+	},
+	{
+		"seed": 1446,
+		"source": "med-1446.json",
+		"via": "slice",
+		"ply": 122,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1466,
+		"source": "med-1466.json",
+		"via": "slice",
+		"ply": 89,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1466:.*w^y..x....z/R.q.f....t~3"
+	},
+	{
+		"seed": 1466,
+		"source": "med-1466.json",
+		"via": "slice",
+		"ply": 89,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1497,
+		"source": "med-1497.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1497:..^z.*F.H.*I.w./@.y.x....~1"
+	},
+	{
+		"seed": 1497,
+		"source": "med-1497.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 7,
+		"openings": {
+			"count": 3,
+			"tried": 13
+		},
+		"time": 12,
+		"verdict": "considered",
+		"layout": "1497:..*^z.*F.H.*I.w./@.y.x....~1"
+	},
+	{
+		"seed": 1517,
+		"source": "med-1517.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1517:..w..y..^z./@.@.@.x.X..~3"
+	},
+	{
+		"seed": 1517,
+		"source": "med-1517.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 5,
+		"openings": {
+			"count": 1,
+			"tried": 9
+		},
+		"time": 10,
+		"verdict": "considered",
+		"layout": "1517:..*w..y..^z./@.@.@.x.X..~3"
+	},
+	{
+		"seed": 1545,
+		"source": "med-1545.json",
+		"via": "slice",
+		"ply": 127,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1545:..*u....^z./y.w..x....~0"
+	},
+	{
+		"seed": 1545,
+		"source": "med-1545.json",
+		"via": "slice",
+		"ply": 127,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1553,
+		"source": "med-1553.json",
+		"via": "slice",
+		"ply": 102,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": {
+			"count": 1,
+			"tried": 8
+		},
+		"time": 10,
+		"verdict": "considered",
+		"layout": "1553:.....*E^zw../@.@.@.y.x...~3"
+	},
+	{
+		"seed": 1571,
+		"source": "solutions/1571.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": 12,
+		"verdict": "pinned",
+		"layout": "1571:.*x....../Z.c.t.o.y.w.^z~4"
+	},
+	{
+		"seed": 1619,
+		"source": "med-1619.json",
+		"via": "slice",
+		"ply": 122,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1619:.*w..^z....y/@.@.e.a.x...~2"
+	},
+	{
+		"seed": 1619,
+		"source": "med-1619.json",
+		"via": "slice",
+		"ply": 122,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 3,
+			"tried": 12
+		},
+		"time": 10,
+		"verdict": "considered",
+		"layout": "1619:.*w..*^z....y/@.@.e.a.x...~2"
+	},
+	{
+		"seed": 1642,
+		"source": "med-1642.json",
+		"via": "slice",
+		"ply": 141,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1642:.w...z...^x/A.C.S..y..~3"
+	},
+	{
+		"seed": 1642,
+		"source": "med-1642.json",
+		"via": "slice",
+		"ply": 141,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1650,
+		"source": "med-1650.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 0,
+		"fogged": [],
+		"cards": 16,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1650:*mR*y.^x.zfZU.*G...*T./h.c.Q.*t.*W..*w~4"
+	},
+	{
+		"seed": 1650,
+		"source": "med-1650.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 1,
+		"fogged": [
+			"6C"
+		],
+		"cards": 16,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1650,
+		"source": "med-1650.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 2,
+		"fogged": [
+			"6C",
+			"7D"
+		],
+		"cards": 16,
+		"openings": {
+			"count": 4,
+			"tried": 5
+		},
+		"time": 26,
+		"verdict": "considered",
+		"layout": "1650:*mR*y.^x.zf*Z*U.*G...*T./h.c.Q.*t.*W..*w~4"
+	},
+	{
+		"seed": 1662,
+		"source": "med-1662.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1662:.z.*u...*p.wt./s.....y.*^x~1"
+	},
+	{
+		"seed": 1662,
+		"source": "med-1662.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 1,
+		"fogged": [
+			"QD"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1662,
+		"source": "med-1662.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 2,
+		"fogged": [
+			"QD",
+			"KC"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1721,
+		"source": "med-1721.json",
+		"via": "slice",
+		"ply": 128,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": {
+			"count": 10,
+			"tried": 12
+		},
+		"time": 13,
+		"verdict": "considered",
+		"layout": "1721:..y...*x^z.w./Y.@.@.Z.n..~3"
+	},
+	{
+		"seed": 1738,
+		"source": "med-1738.json",
+		"via": "slice",
+		"ply": 96,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1738:y.t.^z...../N.X.r!..*w.*x.*p~3"
+	},
+	{
+		"seed": 1738,
+		"source": "med-1738.json",
+		"via": "slice",
+		"ply": 96,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1767,
+		"source": "med-1767.json",
+		"via": "slice",
+		"ply": 118,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": {
+			"count": 1,
+			"tried": 9
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "1767:^z.*t.....*u./@.@.G...x.y.w~2"
+	},
+	{
+		"seed": 1786,
+		"source": "med-1786.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1786:...*u^z...w./@...y...x~1"
+	},
+	{
+		"seed": 1786,
+		"source": "med-1786.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1801,
+		"source": "med-1801.json",
+		"via": "slice",
+		"ply": 71,
+		"fog": 0,
+		"fogged": [],
+		"cards": 18,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1801:*F^yw.z...D.O.f.*Mx*CU/l.E.t.*R.*V.*g.*v~4"
+	},
+	{
+		"seed": 1801,
+		"source": "med-1801.json",
+		"via": "slice",
+		"ply": 71,
+		"fog": 1,
+		"fogged": [
+			"6C"
+		],
+		"cards": 18,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1801,
+		"source": "med-1801.json",
+		"via": "slice",
+		"ply": 71,
+		"fog": 2,
+		"fogged": [
+			"6C",
+			"KD"
+		],
+		"cards": 18,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1839,
+		"source": "med-1839.json",
+		"via": "slice",
+		"ply": 74,
+		"fog": 0,
+		"fogged": [],
+		"cards": 17,
+		"openings": {
+			"count": 1,
+			"tried": 5
+		},
+		"time": 27,
+		"verdict": "considered",
+		"layout": "1839:*H^x..y..*kw..*TK*zu*A./J.U.*G!.*r.*l.*s.*a~4"
+	},
+	{
+		"seed": 1894,
+		"source": "med-1894.json",
+		"via": "slice",
+		"ply": 142,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1894:z.^w.y...../A.G.j....x~3"
+	},
+	{
+		"seed": 1894,
+		"source": "med-1894.json",
+		"via": "slice",
+		"ply": 142,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 7,
+		"openings": {
+			"count": 1,
+			"tried": 8
+		},
+		"time": 12,
+		"verdict": "considered",
+		"layout": "1894:*z.^w.y...../A.G.j....x~3"
+	},
+	{
+		"seed": 2026,
+		"source": "med-2026.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": {
+			"count": 1,
+			"tried": 9
+		},
+		"time": 10,
+		"verdict": "considered",
+		"layout": "2026:..w..^z.*x../@.@.@.y.N..~3"
+	},
+	{
+		"seed": 2028,
+		"source": "med-2028.json",
+		"via": "slice",
+		"ply": 92,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2028:*s^x...zu..yvpkh..t/b.I....w.~2"
+	},
+	{
+		"seed": 2028,
+		"source": "med-2028.json",
+		"via": "slice",
+		"ply": 92,
+		"fog": 1,
+		"fogged": [
+			"9D"
+		],
+		"cards": 13,
+		"openings": {
+			"count": 3,
+			"tried": 12
+		},
+		"time": 18,
+		"verdict": "considered",
+		"layout": "2028:*s^x...zu..yvpk*h..t/b.I....w.~2"
+	},
+	{
+		"seed": 2029,
+		"source": "med-2029.json",
+		"via": "slice",
+		"ply": 91,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": {
+			"count": 10,
+			"tried": 17
+		},
+		"time": 20,
+		"verdict": "considered",
+		"layout": "2029:XR.*u^z.o.n.*H.*w..y/f.k.@.d.W..*x~3"
+	},
+	{
+		"seed": 2037,
+		"source": "med-2037.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2037:.*y^z.*D...../@.x.w.....~1"
+	},
+	{
+		"seed": 2037,
+		"source": "med-2037.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2047,
+		"source": "med-2047.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2047:....x.w..^y/z....l..*R~0"
+	},
+	{
+		"seed": 2047,
+		"source": "med-2047.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2056,
+		"source": "med-2056.json",
+		"via": "slice",
+		"ply": 110,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": {
+			"count": 2,
+			"tried": 5
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "2056:...^w.*vy.../i.G.x!.R!.z...*t~4"
+	},
+	{
+		"seed": 2120,
+		"source": "med-2120.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2120:.^y....w..x/*Q.*e.U....z~3"
+	},
+	{
+		"seed": 2120,
+		"source": "med-2120.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2124,
+		"source": "med-2124.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": {
+			"count": 4,
+			"tried": 10
+		},
+		"time": 10,
+		"verdict": "considered",
+		"layout": "2124:..w.^z..x../@.@.@.@..e.y~4"
+	},
+	{
+		"seed": 2134,
+		"source": "med-2134.json",
+		"via": "slice",
+		"ply": 83,
+		"fog": 0,
+		"fogged": [],
+		"cards": 22,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2134:*Xe*u^xs.N..y.tolgd.V.k.w/z.Y.P.c!.*m.*B.*U~4"
+	},
+	{
+		"seed": 2134,
+		"source": "med-2134.json",
+		"via": "slice",
+		"ply": 83,
+		"fog": 1,
+		"fogged": [
+			"QC"
+		],
+		"cards": 22,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2134,
+		"source": "med-2134.json",
+		"via": "slice",
+		"ply": 83,
+		"fog": 2,
+		"fogged": [
+			"QC",
+			"KD"
+		],
+		"cards": 22,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2137,
+		"source": "med-2137.json",
+		"via": "slice",
+		"ply": 97,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2137:*G^z.*F..*P..../.w....y.x~0"
+	},
+	{
+		"seed": 2137,
+		"source": "med-2137.json",
+		"via": "slice",
+		"ply": 97,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 7,
+		"openings": {
+			"count": 3,
+			"tried": 9
+		},
+		"time": 12,
+		"verdict": "considered",
+		"layout": "2137:*G*^z.*F..*P..../.w....y.x~0"
+	},
+	{
+		"seed": 2139,
+		"source": "med-2139.json",
+		"via": "slice",
+		"ply": 131,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2139:.^z.w...../@.@.y.x....~2"
+	},
+	{
+		"seed": 2139,
+		"source": "med-2139.json",
+		"via": "slice",
+		"ply": 131,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2165,
+		"source": "solutions/2165.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": 16,
+		"verdict": "retired",
+		"layout": "2165:.*x...z..w./U.q.c.A.^ys.t.~4"
+	},
+	{
+		"seed": 2170,
+		"source": "med-2170.json",
+		"via": "slice",
+		"ply": 93,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2170:...^x.*H.z.fa.*ruy/w.k.*g.*Z!.*E..*s~4"
+	},
+	{
+		"seed": 2170,
+		"source": "med-2170.json",
+		"via": "slice",
+		"ply": 93,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2170,
+		"source": "med-2170.json",
+		"via": "slice",
+		"ply": 93,
+		"fog": 2,
+		"fogged": [
+			"KH",
+			"QH"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2171,
+		"source": "med-2171.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2171:...w..x.y./@..L.^z.I.*t.*p~1"
+	},
+	{
+		"seed": 2171,
+		"source": "med-2171.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2172,
+		"source": "med-2172.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": {
+			"count": 7,
+			"tried": 13
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "2172:.t....*y^xv../u.K.b.w...z.~3"
+	},
+	{
+		"seed": 2174,
+		"source": "med-2174.json",
+		"via": "slice",
+		"ply": 90,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 2,
+			"tried": 7
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "2174:w.*y.^x.*t..../F.O.z!.k...~4"
+	},
+	{
+		"seed": 2176,
+		"source": "med-2176.json",
+		"via": "slice",
+		"ply": 79,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": {
+			"count": 1,
+			"tried": 24
+		},
+		"time": 24,
+		"verdict": "pinned",
+		"layout": "2176:rm.*jK*hJ*X^zt.x.q.yv.u.p.w/U.o.n....~3"
+	},
+	{
+		"seed": 2202,
+		"source": "med-2202.json",
+		"via": "slice",
+		"ply": 110,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2202:.*v....*z..*y/U....w..^x~1"
+	},
+	{
+		"seed": 2207,
+		"source": "med-2207.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2207:.*s.z...*M^w.VT.y/E.*c.*m.*u*o.*x.t.*e~3"
+	},
+	{
+		"seed": 2207,
+		"source": "med-2207.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2207,
+		"source": "med-2207.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 2,
+		"fogged": [
+			"5S",
+			"6D"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2225,
+		"source": "med-2225.json",
+		"via": "slice",
+		"ply": 94,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 2,
+			"tried": 12
+		},
+		"time": 12,
+		"verdict": "considered",
+		"layout": "2225:.x.*XKH...*y^z../@.@.w.N...~2"
+	},
+	{
+		"seed": 2240,
+		"source": "med-2240.json",
+		"via": "slice",
+		"ply": 128,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2240:......w./X.z...^x..y~2"
+	},
+	{
+		"seed": 2240,
+		"source": "med-2240.json",
+		"via": "slice",
+		"ply": 128,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2243,
+		"source": "med-2243.json",
+		"via": "slice",
+		"ply": 112,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2243:..*u.*H^z..x../w.y.....~0"
+	},
+	{
+		"seed": 2243,
+		"source": "med-2243.json",
+		"via": "slice",
+		"ply": 112,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2261,
+		"source": "med-2261.json",
+		"via": "slice",
+		"ply": 64,
+		"fog": 0,
+		"fogged": [],
+		"cards": 18,
+		"openings": {
+			"count": 7,
+			"tried": 14
+		},
+		"time": 27,
+		"verdict": "considered",
+		"layout": "2261:*t^w.YV.x.*yJ*z....*jqQ/u.M.S.d.*H.*W.*s.~4"
+	},
+	{
+		"seed": 2269,
+		"source": "med-2269.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2269:^w..z.x....y/D.m.p....~3"
+	},
+	{
+		"seed": 2269,
+		"source": "med-2269.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2288,
+		"source": "med-2288.json",
+		"via": "slice",
+		"ply": 109,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": {
+			"count": 5,
+			"tried": 11
+		},
+		"time": 12,
+		"verdict": "considered",
+		"layout": "2288:*u.*w.^z...y../@.@.@.P.R.x.~3"
+	},
+	{
+		"seed": 2306,
+		"source": "med-2306.json",
+		"via": "slice",
+		"ply": 100,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2306:.*QY...*f.x.KH.^w/z.k.n.*e!.*y.*E.*v~4"
+	},
+	{
+		"seed": 2306,
+		"source": "med-2306.json",
+		"via": "slice",
+		"ply": 100,
+		"fog": 1,
+		"fogged": [
+			"7C"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2306,
+		"source": "med-2306.json",
+		"via": "slice",
+		"ply": 100,
+		"fog": 2,
+		"fogged": [
+			"2S",
+			"3H"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2332,
+		"source": "med-2332.json",
+		"via": "slice",
+		"ply": 74,
+		"fog": 0,
+		"fogged": [],
+		"cards": 21,
+		"openings": {
+			"count": 3,
+			"tried": 14
+		},
+		"time": 30,
+		"verdict": "considered",
+		"layout": "2332:.y.*nv*zol..*Hd*B^xh.t..*pJ/D.w.M.Q.*T.*u.*m~4"
+	},
+	{
+		"seed": 2340,
+		"source": "med-2340.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2340:z.y.*s^x..w.../A.C.e.Y!...~4"
+	},
+	{
+		"seed": 2340,
+		"source": "med-2340.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 9,
+		"openings": {
+			"count": 6,
+			"tried": 8
+		},
+		"time": 16,
+		"verdict": "considered",
+		"layout": "2340:z.y.*s*^x..w.../A.C.e.Y!...~4"
+	},
+	{
+		"seed": 2353,
+		"source": "med-2353.json",
+		"via": "slice",
+		"ply": 42,
+		"fog": 0,
+		"fogged": [],
+		"cards": 36,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2353:*Cr*eY.*pf*kN*sx..*Q.*XU*o.*H^y*bzu.mg.*Kj*aW*wqnic/A.M.Z.T.v..*S~4"
+	},
+	{
+		"seed": 2353,
+		"source": "med-2353.json",
+		"via": "slice",
+		"ply": 42,
+		"fog": 1,
+		"fogged": [
+			"8C"
+		],
+		"cards": 36,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2353,
+		"source": "med-2353.json",
+		"via": "slice",
+		"ply": 42,
+		"fog": 2,
+		"fogged": [
+			"8C",
+			"9H"
+		],
+		"cards": 36,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2368,
+		"source": "med-2368.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2368:...y.^z...w/@.D.x....~1"
+	},
+	{
+		"seed": 2368,
+		"source": "med-2368.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2370,
+		"source": "med-2370.json",
+		"via": "slice",
+		"ply": 111,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2370:x..y..*u^z.../@..O.H..w..~1"
+	},
+	{
+		"seed": 2370,
+		"source": "med-2370.json",
+		"via": "slice",
+		"ply": 111,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2372,
+		"source": "med-2372.json",
+		"via": "slice",
+		"ply": 107,
+		"fog": 0,
+		"fogged": [],
+		"cards": 16,
+		"openings": {
+			"count": 6,
+			"tried": 25
+		},
+		"time": 20,
+		"verdict": "considered",
+		"layout": "2372:db.w.x.*YSPJ.mj.*V^z..y/@.@.@.D.A.G..~3"
+	},
+	{
+		"seed": 2381,
+		"source": "med-2381.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2381:^y..x.w...z./p.L.I!.*s.*v..~3"
+	},
+	{
+		"seed": 2381,
+		"source": "med-2381.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2384,
+		"source": "med-2384.json",
+		"via": "slice",
+		"ply": 122,
+		"fog": 0,
+		"fogged": [],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2384:.^wt.....y.z/U.S.c.B!.v.x.*r~4"
+	},
+	{
+		"seed": 2384,
+		"source": "med-2384.json",
+		"via": "slice",
+		"ply": 122,
+		"fog": 1,
+		"fogged": [
+			"QD"
+		],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2384,
+		"source": "med-2384.json",
+		"via": "slice",
+		"ply": 122,
+		"fog": 2,
+		"fogged": [
+			"QD",
+			"KC"
+		],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2392,
+		"source": "med-2392.json",
+		"via": "slice",
+		"ply": 118,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2392:y...x....^w/r.t.R....*z~3"
+	},
+	{
+		"seed": 2392,
+		"source": "med-2392.json",
+		"via": "slice",
+		"ply": 118,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2403,
+		"source": "med-2403.json",
+		"via": "slice",
+		"ply": 70,
+		"fog": 0,
+		"fogged": [],
+		"cards": 21,
+		"openings": {
+			"count": 5,
+			"tried": 12
+		},
+		"time": 26,
+		"verdict": "considered",
+		"layout": "2403:q.mg...*xei.*rI*Lu*a^zt../D.Y.y.d.ol.w.*j~4"
+	},
+	{
+		"seed": 2404,
+		"source": "med-2404.json",
+		"via": "slice",
+		"ply": 109,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2404:*k^xs.uo.y.z.w.../j.d.....~2"
+	},
+	{
+		"seed": 2404,
+		"source": "med-2404.json",
+		"via": "slice",
+		"ply": 109,
+		"fog": 1,
+		"fogged": [
+			"QC"
+		],
+		"cards": 10,
+		"openings": {
+			"count": 2,
+			"tried": 11
+		},
+		"time": 16,
+		"verdict": "considered",
+		"layout": "2404:*k^x*s.uo.y.z.w.../j.d.....~2"
+	},
+	{
+		"seed": 2412,
+		"source": "med-2412.json",
+		"via": "slice",
+		"ply": 72,
+		"fog": 0,
+		"fogged": [],
+		"cards": 25,
+		"openings": {
+			"count": 12,
+			"tried": 18
+		},
+		"time": 40,
+		"verdict": "considered",
+		"layout": "2412:*Rj*kd*ue.*yiX.*OqS..x..*tm.*sc*W^z/r.A.w.a.*F..*L~2"
+	},
+	{
+		"seed": 2434,
+		"source": "med-2434.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": {
+			"count": 7,
+			"tried": 11
+		},
+		"time": 12,
+		"verdict": "considered",
+		"layout": "2434:*y..x.....w/@.@.@.d.^z..i.~3"
+	},
+	{
+		"seed": 2435,
+		"source": "med-2435.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2435:..w.x.^z.../@.@.y..C...~2"
+	},
+	{
+		"seed": 2435,
+		"source": "med-2435.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2462,
+		"source": "med-2462.json",
+		"via": "slice",
+		"ply": 84,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2462:db.^x.*s.*IWz...y.*uQ*g/O.A.*S!.*r*l.*Y.*w..*R~3"
+	},
+	{
+		"seed": 2462,
+		"source": "med-2462.json",
+		"via": "slice",
+		"ply": 84,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 19,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2462,
+		"source": "med-2462.json",
+		"via": "slice",
+		"ply": 84,
+		"fog": 2,
+		"fogged": [
+			"KS",
+			"6H"
+		],
+		"cards": 19,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2481,
+		"source": "med-2481.json",
+		"via": "slice",
+		"ply": 79,
+		"fog": 0,
+		"fogged": [],
+		"cards": 22,
+		"openings": {
+			"count": 7,
+			"tried": 16
+		},
+		"time": 31,
+		"verdict": "considered",
+		"layout": "2481:p.^zu..X.m.V.*Ev*en*ikhc.sq/r.M.@.o.y.x.w~3"
+	},
+	{
+		"seed": 2497,
+		"source": "med-2497.json",
+		"via": "slice",
+		"ply": 106,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2497:...zt...y./a.u.U.o!.^w..v.x~4"
+	},
+	{
+		"seed": 2497,
+		"source": "med-2497.json",
+		"via": "slice",
+		"ply": 106,
+		"fog": 1,
+		"fogged": [
+			"QD"
+		],
+		"cards": 10,
+		"openings": {
+			"count": 3,
+			"tried": 10
+		},
+		"time": 16,
+		"verdict": "considered",
+		"layout": "2497:...z*t...y./a.u.U.o!.^w..v.x~4"
+	},
+	{
+		"seed": 2502,
+		"source": "med-2502.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 2,
+			"tried": 10
+		},
+		"time": 13,
+		"verdict": "considered",
+		"layout": "2502:*J..*Z^z*w..x.*D../y.......K~0"
+	},
+	{
+		"seed": 2531,
+		"source": "med-2531.json",
+		"via": "slice",
+		"ply": 112,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2531:^x......w.y/S.i.Q.p!...z.~4"
+	},
+	{
+		"seed": 2531,
+		"source": "med-2531.json",
+		"via": "slice",
+		"ply": 112,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 8,
+		"openings": {
+			"count": 3,
+			"tried": 12
+		},
+		"time": 13,
+		"verdict": "considered",
+		"layout": "2531:*^x......w.y/S.i.Q.p!...z.~4"
+	},
+	{
+		"seed": 2577,
+		"source": "med-2577.json",
+		"via": "slice",
+		"ply": 92,
+		"fog": 0,
+		"fogged": [],
+		"cards": 12,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2577:^y.w.x..I.PK..t/r.s..z..*p.*l~2"
+	},
+	{
+		"seed": 2577,
+		"source": "med-2577.json",
+		"via": "slice",
+		"ply": 92,
+		"fog": 1,
+		"fogged": [
+			"3H"
+		],
+		"cards": 12,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2577,
+		"source": "med-2577.json",
+		"via": "slice",
+		"ply": 92,
+		"fog": 2,
+		"fogged": [
+			"3H",
+			"4S"
+		],
+		"cards": 12,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2579,
+		"source": "med-2579.json",
+		"via": "slice",
+		"ply": 111,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2579:v..w.t.r.*z^x../X.y.j....~3"
+	},
+	{
+		"seed": 2579,
+		"source": "med-2579.json",
+		"via": "slice",
+		"ply": 111,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 9,
+		"openings": {
+			"count": 7,
+			"tried": 13
+		},
+		"time": 15,
+		"verdict": "considered",
+		"layout": "2579:v..w.t.r.*z*^x../X.y.j....~3"
+	},
+	{
+		"seed": 2607,
+		"source": "med-2607.json",
+		"via": "slice",
+		"ply": 108,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": {
+			"count": 4,
+			"tried": 10
+		},
+		"time": 10,
+		"verdict": "considered",
+		"layout": "2607:....y..w.^z/@.@.@.@.x..K.~4"
+	},
+	{
+		"seed": 2611,
+		"source": "med-2611.json",
+		"via": "slice",
+		"ply": 69,
+		"fog": 0,
+		"fogged": [],
+		"cards": 18,
+		"openings": {
+			"count": 16,
+			"tried": 39
+		},
+		"time": 25,
+		"verdict": "considered",
+		"layout": "2611:^z.yC.*HA.*uV*wQN..*mn.x./J.k.h...*t.*D~3"
+	},
+	{
+		"seed": 2642,
+		"source": "med-2642.json",
+		"via": "slice",
+		"ply": 77,
+		"fog": 0,
+		"fogged": [],
+		"cards": 16,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2642:*Bu*o.z..N..X.w.*e^y/f.s.I.V.*p.*x.*v~4"
+	},
+	{
+		"seed": 2642,
+		"source": "med-2642.json",
+		"via": "slice",
+		"ply": 77,
+		"fog": 1,
+		"fogged": [
+			"QH"
+		],
+		"cards": 16,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2707,
+		"source": "med-2707.json",
+		"via": "slice",
+		"ply": 133,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2707:....^z..*w./@.y.x....~1"
+	},
+	{
+		"seed": 2707,
+		"source": "med-2707.json",
+		"via": "slice",
+		"ply": 133,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2750,
+		"source": "med-2750.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2750:..w.y.^x...*z/G.b......~2"
+	},
+	{
+		"seed": 2750,
+		"source": "med-2750.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 1,
+			"tried": 6
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "2750:..*w.y.^x...*z/G.b......~2"
+	},
+	{
+		"seed": 2775,
+		"source": "med-2775.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": {
+			"count": 12,
+			"tried": 19
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "2775:y.*u.*Y^z...w.*dx./@.@..D..M.~2"
+	},
+	{
+		"seed": 2807,
+		"source": "med-2807.json",
+		"via": "slice",
+		"ply": 70,
+		"fog": 0,
+		"fogged": [],
+		"cards": 17,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2807:*yk..b..M.SV..*j^xLG/R.E.N!.q.z.*c.*w~4"
+	},
+	{
+		"seed": 2807,
+		"source": "med-2807.json",
+		"via": "slice",
+		"ply": 70,
+		"fog": 1,
+		"fogged": [
+			"2H"
+		],
+		"cards": 17,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2807,
+		"source": "med-2807.json",
+		"via": "slice",
+		"ply": 70,
+		"fog": 2,
+		"fogged": [
+			"2H",
+			"3S"
+		],
+		"cards": 17,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2862,
+		"source": "med-2862.json",
+		"via": "slice",
+		"ply": 135,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2862:...L.w...*y^z/@.T....x.~1"
+	},
+	{
+		"seed": 2862,
+		"source": "med-2862.json",
+		"via": "slice",
+		"ply": 135,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2878,
+		"source": "med-2878.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2878:x.Y.B.*bW*N^w.E...y/G.M.A.*L!.*z...*p~4"
+	},
+	{
+		"seed": 2878,
+		"source": "med-2878.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2878,
+		"source": "med-2878.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 2,
+		"fogged": [
+			"KC",
+			"6H"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2917,
+		"source": "med-2917.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2917:.....y.w./@.@.@.x.^z...~3"
+	},
+	{
+		"seed": 2917,
+		"source": "med-2917.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2926,
+		"source": "med-2926.json",
+		"via": "slice",
+		"ply": 99,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2926:x...^w..../Z.u.v.z...*y~3"
+	},
+	{
+		"seed": 2926,
+		"source": "med-2926.json",
+		"via": "slice",
+		"ply": 99,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2951,
+		"source": "med-2951.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2951:.^x..z..y..w/s.b.p.v...u~4"
+	},
+	{
+		"seed": 2951,
+		"source": "med-2951.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 2955,
+		"source": "med-2955.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2955:z.*y..^x..w../p.C.d.Y!...~4"
+	},
+	{
+		"seed": 2955,
+		"source": "med-2955.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 8,
+		"openings": {
+			"count": 2,
+			"tried": 7
+		},
+		"time": 15,
+		"verdict": "considered",
+		"layout": "2955:*z.*y..^x..w../p.C.d.Y!...~4"
+	},
+	{
+		"seed": 2960,
+		"source": "med-2960.json",
+		"via": "slice",
+		"ply": 87,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2960:w.^z...*Xjm..*ZJ./x.k.R.*p..*y.*r~4"
+	},
+	{
+		"seed": 2960,
+		"source": "med-2960.json",
+		"via": "slice",
+		"ply": 87,
+		"fog": 1,
+		"fogged": [
+			"TH"
+		],
+		"cards": 13,
+		"openings": {
+			"count": 3,
+			"tried": 11
+		},
+		"time": 20,
+		"verdict": "considered",
+		"layout": "2960:w.^z...*Xj*m..*ZJ./x.k.R.*p..*y.*r~4"
+	},
+	{
+		"seed": 2987,
+		"source": "med-2987.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 5,
+			"tried": 11
+		},
+		"time": 13,
+		"verdict": "considered",
+		"layout": "2987:.*u.y.w.*s.z../n.q..^x...~2"
+	},
+	{
+		"seed": 2989,
+		"source": "med-2989.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "2989:...*w..*t^z../..x....y~0"
+	},
+	{
+		"seed": 2989,
+		"source": "med-2989.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3026,
+		"source": "med-3026.json",
+		"via": "slice",
+		"ply": 82,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3026:D..*v^x.u.m..p.hc/W.I.j.L..w.*y.*z~4"
+	},
+	{
+		"seed": 3026,
+		"source": "med-3026.json",
+		"via": "slice",
+		"ply": 82,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3026,
+		"source": "med-3026.json",
+		"via": "slice",
+		"ply": 82,
+		"fog": 2,
+		"fogged": [
+			"8C",
+			"9D"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3137,
+		"source": "med-3137.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3137:....w.^z.y./@.@.@.P.x..~3"
+	},
+	{
+		"seed": 3137,
+		"source": "med-3137.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 5,
+		"openings": {
+			"count": 1,
+			"tried": 9
+		},
+		"time": 9,
+		"verdict": "considered",
+		"layout": "3137:....*w.^z.y./@.@.@.P.x..~3"
+	},
+	{
+		"seed": 3138,
+		"source": "med-3138.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": {
+			"count": 1,
+			"tried": 9
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "3138:.*P^z.....*G.y/@.@.x.w....~2"
+	},
+	{
+		"seed": 3151,
+		"source": "med-3151.json",
+		"via": "slice",
+		"ply": 137,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3151:.*v..*s.*x.../...w..y.^z~0"
+	},
+	{
+		"seed": 3180,
+		"source": "med-3180.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3180:wt..z..*y^x.../E.D.j.s!...~4"
+	},
+	{
+		"seed": 3180,
+		"source": "med-3180.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 1,
+		"fogged": [
+			"QD"
+		],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3180,
+		"source": "med-3180.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 2,
+		"fogged": [
+			"QD",
+			"KC"
+		],
+		"cards": 9,
+		"openings": {
+			"count": 2,
+			"tried": 6
+		},
+		"time": 18,
+		"verdict": "considered",
+		"layout": "3180:*w*t..z..*y^x.../E.D.j.s!...~4"
+	},
+	{
+		"seed": 3219,
+		"source": "med-3219.json",
+		"via": "slice",
+		"ply": 107,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": {
+			"count": 2,
+			"tried": 7
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "3219:*y..*M.*T^z*J..../x.w.....~0"
+	},
+	{
+		"seed": 3247,
+		"source": "med-3247.json",
+		"via": "slice",
+		"ply": 118,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": {
+			"count": 5,
+			"tried": 11
+		},
+		"time": 13,
+		"verdict": "considered",
+		"layout": "3247:*t^z.w.x...../G.@.@.@.D.O.b.y~4"
+	},
+	{
+		"seed": 3289,
+		"source": "med-3289.json",
+		"via": "slice",
+		"ply": 137,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3289:....w..^z./@.@.x.y....~2"
+	},
+	{
+		"seed": 3289,
+		"source": "med-3289.json",
+		"via": "slice",
+		"ply": 137,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3316,
+		"source": "med-3316.json",
+		"via": "slice",
+		"ply": 102,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3316:z.y.*s.w.^x.../R.O.P!....~3"
+	},
+	{
+		"seed": 3316,
+		"source": "med-3316.json",
+		"via": "slice",
+		"ply": 102,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3343,
+		"source": "med-3343.json",
+		"via": "slice",
+		"ply": 120,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3343:.*s.y.....w/..x....^z~0"
+	},
+	{
+		"seed": 3343,
+		"source": "med-3343.json",
+		"via": "slice",
+		"ply": 120,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3460,
+		"source": "med-3460.json",
+		"via": "slice",
+		"ply": 119,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3460:^z.....*w../@.@.x...y.~2"
+	},
+	{
+		"seed": 3460,
+		"source": "med-3460.json",
+		"via": "slice",
+		"ply": 119,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3552,
+		"source": "med-3552.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3552:w.....^x..z/I.W...y..~2"
+	},
+	{
+		"seed": 3552,
+		"source": "med-3552.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3563,
+		"source": "med-3563.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3563:*t.w.....x./..y....^z~0"
+	},
+	{
+		"seed": 3563,
+		"source": "med-3563.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3570,
+		"source": "med-3570.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3570:z.s.*y...*q^x.wu./P.e.K....~3"
+	},
+	{
+		"seed": 3570,
+		"source": "med-3570.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3570,
+		"source": "med-3570.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 2,
+		"fogged": [
+			"QH",
+			"KC"
+		],
+		"cards": 10,
+		"openings": {
+			"count": 4,
+			"tried": 9
+		},
+		"time": 18,
+		"verdict": "considered",
+		"layout": "3570:z.s.*y...*q^x.*w*u./P.e.K....~3"
+	},
+	{
+		"seed": 3617,
+		"source": "med-3617.json",
+		"via": "slice",
+		"ply": 120,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3617:..*y^x..z.w../g.T.....~2"
+	},
+	{
+		"seed": 3617,
+		"source": "med-3617.json",
+		"via": "slice",
+		"ply": 120,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 4,
+			"tried": 7
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "3617:..*y*^x..z.w../g.T.....~2"
+	},
+	{
+		"seed": 3647,
+		"source": "med-3647.json",
+		"via": "slice",
+		"ply": 111,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3647:.*ox.^y.....s/z.L.B.*p!.w..*v~4"
+	},
+	{
+		"seed": 3647,
+		"source": "med-3647.json",
+		"via": "slice",
+		"ply": 111,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3699,
+		"source": "med-3699.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3699:^w...x.*z.../M.J.s.y...~3"
+	},
+	{
+		"seed": 3699,
+		"source": "med-3699.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 7,
+		"openings": {
+			"count": 1,
+			"tried": 9
+		},
+		"time": 13,
+		"verdict": "pinned",
+		"layout": "3699:*^w...x.*z.../M.J.s.y...~3"
+	},
+	{
+		"seed": 3730,
+		"source": "med-3730.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 0,
+		"fogged": [],
+		"cards": 22,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3730:*lj*Yf*d.g.o.z.^w..y.vpkhc/E.r.D!.x.*t.n.*s~4"
+	},
+	{
+		"seed": 3730,
+		"source": "med-3730.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 1,
+		"fogged": [
+			"8S"
+		],
+		"cards": 22,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3730,
+		"source": "med-3730.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 2,
+		"fogged": [
+			"8S",
+			"9S"
+		],
+		"cards": 22,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3738,
+		"source": "med-3738.json",
+		"via": "slice",
+		"ply": 104,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3738:y.^w....../z.X.I!.f...*x~4"
+	},
+	{
+		"seed": 3738,
+		"source": "med-3738.json",
+		"via": "slice",
+		"ply": 104,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3752,
+		"source": "med-3752.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3752:...^z.x..*w./@.y...C..~1"
+	},
+	{
+		"seed": 3752,
+		"source": "med-3752.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3765,
+		"source": "med-3765.json",
+		"via": "slice",
+		"ply": 97,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3765:y.^w....z../d.K.J.x!...*v~4"
+	},
+	{
+		"seed": 3765,
+		"source": "med-3765.json",
+		"via": "slice",
+		"ply": 97,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3776,
+		"source": "med-3776.json",
+		"via": "slice",
+		"ply": 108,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": {
+			"count": 6,
+			"tried": 11
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "3776:.*w..y.*v.^z../Q.d.@.@.P.x.E~4"
+	},
+	{
+		"seed": 3864,
+		"source": "med-3864.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3864:j.w.f.*X^xv.b.ur.n.y/z.T.....~2"
+	},
+	{
+		"seed": 3864,
+		"source": "med-3864.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 1,
+		"fogged": [
+			"QS"
+		],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3864,
+		"source": "med-3864.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 2,
+		"fogged": [
+			"QS",
+			"KD"
+		],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3892,
+		"source": "med-3892.json",
+		"via": "slice",
+		"ply": 139,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3892:.z..*w^x..y../L.X.....~2"
+	},
+	{
+		"seed": 3892,
+		"source": "med-3892.json",
+		"via": "slice",
+		"ply": 139,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 4,
+			"tried": 7
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "3892:.z..*w*^x..y../L.X.....~2"
+	},
+	{
+		"seed": 3901,
+		"source": "med-3901.json",
+		"via": "slice",
+		"ply": 122,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3901:x.....w../@.@..^z..y..~2"
+	},
+	{
+		"seed": 3901,
+		"source": "med-3901.json",
+		"via": "slice",
+		"ply": 122,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 3911,
+		"source": "med-3911.json",
+		"via": "slice",
+		"ply": 112,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3911:..x.*w..../@.@...^z.y.~2"
+	},
+	{
+		"seed": 3911,
+		"source": "med-3911.json",
+		"via": "slice",
+		"ply": 112,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4000,
+		"source": "med-4000.json",
+		"via": "slice",
+		"ply": 84,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": {
+			"count": 12,
+			"tried": 14
+		},
+		"time": 19,
+		"verdict": "considered",
+		"layout": "4000:.*Nr^z.D.A..C.*yY*f./x.U.@.K...w~3"
+	},
+	{
+		"seed": 4006,
+		"source": "med-4006.json",
+		"via": "slice",
+		"ply": 110,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4006:^z.....w..x/@.Z.y....~1"
+	},
+	{
+		"seed": 4006,
+		"source": "med-4006.json",
+		"via": "slice",
+		"ply": 110,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4021,
+		"source": "med-4021.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 2,
+			"tried": 16
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "4021:w..x.*B^z*X.*P.../@..L...y.~1"
+	},
+	{
+		"seed": 4028,
+		"source": "med-4028.json",
+		"via": "slice",
+		"ply": 110,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 7,
+			"tried": 13
+		},
+		"time": 13,
+		"verdict": "considered",
+		"layout": "4028:..w.^z..y../U.l.x.s...u~4"
+	},
+	{
+		"seed": 4078,
+		"source": "med-4078.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4078:...^z...y./@.x.w....~1"
+	},
+	{
+		"seed": 4078,
+		"source": "med-4078.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4080,
+		"source": "med-4080.json",
+		"via": "slice",
+		"ply": 68,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": {
+			"count": 9,
+			"tried": 21
+		},
+		"time": 29,
+		"verdict": "considered",
+		"layout": "4080:.*t.*e^w*mhu.*xL.v.*opQ.z.*b/c.M.W.V...y~4"
+	},
+	{
+		"seed": 4112,
+		"source": "med-4112.json",
+		"via": "slice",
+		"ply": 79,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4112:*uXR.lge..z.*OD.^w.x.*vF/I.U.y.o.*t*r..~4"
+	},
+	{
+		"seed": 4112,
+		"source": "med-4112.json",
+		"via": "slice",
+		"ply": 79,
+		"fog": 1,
+		"fogged": [
+			"5D"
+		],
+		"cards": 19,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4112,
+		"source": "med-4112.json",
+		"via": "slice",
+		"ply": 79,
+		"fog": 2,
+		"fogged": [
+			"5D",
+			"6S"
+		],
+		"cards": 19,
+		"openings": {
+			"count": 17,
+			"tried": 23
+		},
+		"time": 32,
+		"verdict": "considered",
+		"layout": "4112:*u*X*R.lge..z.*OD.^w.x.*vF/I.U.y.o.*t*r..~4"
+	},
+	{
+		"seed": 4115,
+		"source": "med-4115.json",
+		"via": "slice",
+		"ply": 96,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4115:.x..*Nt^zu.y.O../B.Q.p.*w.*s.*m.*Y~3"
+	},
+	{
+		"seed": 4115,
+		"source": "med-4115.json",
+		"via": "slice",
+		"ply": 96,
+		"fog": 1,
+		"fogged": [
+			"QH"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4115,
+		"source": "med-4115.json",
+		"via": "slice",
+		"ply": 96,
+		"fog": 2,
+		"fogged": [
+			"QH",
+			"KS"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4123,
+		"source": "med-4123.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4123:.^x.y....z./c.T..w...~2"
+	},
+	{
+		"seed": 4123,
+		"source": "med-4123.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4137,
+		"source": "med-4137.json",
+		"via": "slice",
+		"ply": 97,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": {
+			"count": 9,
+			"tried": 14
+		},
+		"time": 16,
+		"verdict": "considered",
+		"layout": "4137:.*x.....*rs.^zt/u.@.@.Y..v.w.y~3"
+	},
+	{
+		"seed": 4140,
+		"source": "med-4140.json",
+		"via": "slice",
+		"ply": 104,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": {
+			"count": 7,
+			"tried": 13
+		},
+		"time": 19,
+		"verdict": "considered",
+		"layout": "4140:*NI*k^x.cZU.*p.z.w.y../W.s......~2"
+	},
+	{
+		"seed": 4147,
+		"source": "med-4147.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4147:^x..z.....y/M.H.*w....~3"
+	},
+	{
+		"seed": 4147,
+		"source": "med-4147.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4151,
+		"source": "med-4151.json",
+		"via": "slice",
+		"ply": 60,
+		"fog": 0,
+		"fogged": [],
+		"cards": 31,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4151:^x.y.kicZ.t.*Pm*epH.*lw*YU*qz.*g.*rF*aVh/s.Q.d.R.C.u.o~4"
+	},
+	{
+		"seed": 4151,
+		"source": "med-4151.json",
+		"via": "slice",
+		"ply": 60,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 31,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4151,
+		"source": "med-4151.json",
+		"via": "slice",
+		"ply": 60,
+		"fog": 2,
+		"fogged": [
+			"KS",
+			"6C"
+		],
+		"cards": 31,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4157,
+		"source": "med-4157.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4157:.....*e^x..z/E.M.y.*r.*m.*w.*u~1"
+	},
+	{
+		"seed": 4157,
+		"source": "med-4157.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4205,
+		"source": "med-4205.json",
+		"via": "slice",
+		"ply": 127,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4205:.w.z.^y..../n.x.....*v~0"
+	},
+	{
+		"seed": 4205,
+		"source": "med-4205.json",
+		"via": "slice",
+		"ply": 127,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4213,
+		"source": "med-4213.json",
+		"via": "slice",
+		"ply": 93,
+		"fog": 0,
+		"fogged": [],
+		"cards": 23,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4213:mj.o.^zus.*Snw..k.ica.geYW/Q.r..x.*v.*q.*y~2"
+	},
+	{
+		"seed": 4213,
+		"source": "med-4213.json",
+		"via": "slice",
+		"ply": 93,
+		"fog": 1,
+		"fogged": [
+			"6H"
+		],
+		"cards": 23,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4213,
+		"source": "med-4213.json",
+		"via": "slice",
+		"ply": 93,
+		"fog": 2,
+		"fogged": [
+			"6H",
+			"7C"
+		],
+		"cards": 23,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4216,
+		"source": "med-4216.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": {
+			"count": 1,
+			"tried": 9
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "4216:y.*P^z...*I.../@.@.....w.x~2"
+	},
+	{
+		"seed": 4219,
+		"source": "med-4219.json",
+		"via": "slice",
+		"ply": 106,
+		"fog": 0,
+		"fogged": [],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4219:.u..^wt.z..y.x/r.P.o.*Y!...*p~4"
+	},
+	{
+		"seed": 4219,
+		"source": "med-4219.json",
+		"via": "slice",
+		"ply": 106,
+		"fog": 1,
+		"fogged": [
+			"QD"
+		],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4219,
+		"source": "med-4219.json",
+		"via": "slice",
+		"ply": 106,
+		"fog": 2,
+		"fogged": [
+			"QD",
+			"KC"
+		],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4223,
+		"source": "med-4223.json",
+		"via": "slice",
+		"ply": 140,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4223:z....w.x..^y/*T.*Z.n.B...~4"
+	},
+	{
+		"seed": 4223,
+		"source": "med-4223.json",
+		"via": "slice",
+		"ply": 140,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4234,
+		"source": "med-4234.json",
+		"via": "slice",
+		"ply": 91,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 4,
+			"tried": 7
+		},
+		"time": 16,
+		"verdict": "considered",
+		"layout": "4234:*A..*I^z....*Hy*x./@.@.@.P..w.~3"
+	},
+	{
+		"seed": 4237,
+		"source": "med-4237.json",
+		"via": "slice",
+		"ply": 106,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": {
+			"count": 3,
+			"tried": 6
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "4237:y...*z.^x.../n.u.w!.a...~4"
+	},
+	{
+		"seed": 4245,
+		"source": "med-4245.json",
+		"via": "slice",
+		"ply": 106,
+		"fog": 0,
+		"fogged": [],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4245:ljeb.*W^z.x..w..y./@.@.U.L...~2"
+	},
+	{
+		"seed": 4245,
+		"source": "med-4245.json",
+		"via": "slice",
+		"ply": 106,
+		"fog": 1,
+		"fogged": [
+			"7S"
+		],
+		"cards": 11,
+		"openings": {
+			"count": 8,
+			"tried": 13
+		},
+		"time": 18,
+		"verdict": "considered",
+		"layout": "4245:lje*b.*W^z.x..w..y./@.@.U.L...~2"
+	},
+	{
+		"seed": 4251,
+		"source": "med-4251.json",
+		"via": "slice",
+		"ply": 102,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4251:..y.qki.*O^x...*ewz/v.g.*m!..*j.*l.*u~3"
+	},
+	{
+		"seed": 4251,
+		"source": "med-4251.json",
+		"via": "slice",
+		"ply": 102,
+		"fog": 1,
+		"fogged": [
+			"9H"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4251,
+		"source": "med-4251.json",
+		"via": "slice",
+		"ply": 102,
+		"fog": 2,
+		"fogged": [
+			"9H",
+			"TC"
+		],
+		"cards": 15,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4268,
+		"source": "med-4268.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4268:w..x.....^z/@.@.@.y..H.M~3"
+	},
+	{
+		"seed": 4268,
+		"source": "med-4268.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 1,
+			"tried": 11
+		},
+		"time": 10,
+		"verdict": "pinned",
+		"layout": "4268:*w..x.....^z/@.@.@.y..H.M~3"
+	},
+	{
+		"seed": 4269,
+		"source": "med-4269.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4269:*BZy..^x.z....*iK/j.E.*v.*l!.*q.*w.*r~4"
+	},
+	{
+		"seed": 4269,
+		"source": "med-4269.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4269,
+		"source": "med-4269.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 2,
+		"fogged": [
+			"KH",
+			"7D"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4270,
+		"source": "med-4270.json",
+		"via": "slice",
+		"ply": 143,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4270:....^z.x../@.y.w....~1"
+	},
+	{
+		"seed": 4270,
+		"source": "med-4270.json",
+		"via": "slice",
+		"ply": 143,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4275,
+		"source": "med-4275.json",
+		"via": "slice",
+		"ply": 76,
+		"fog": 0,
+		"fogged": [],
+		"cards": 17,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4275:.x.*q.*wh*Qa*v.s.^y.X.*u/M.g.F.A..t.*z~4"
+	},
+	{
+		"seed": 4275,
+		"source": "med-4275.json",
+		"via": "slice",
+		"ply": 76,
+		"fog": 1,
+		"fogged": [
+			"7H"
+		],
+		"cards": 17,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4275,
+		"source": "med-4275.json",
+		"via": "slice",
+		"ply": 76,
+		"fog": 2,
+		"fogged": [
+			"7H",
+			"9D"
+		],
+		"cards": 17,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4286,
+		"source": "med-4286.json",
+		"via": "slice",
+		"ply": 78,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4286:z.*hD*w^x.y.a.q..i.*NMZ/n.s.L.*e!.*p.*u.*m~4"
+	},
+	{
+		"seed": 4286,
+		"source": "med-4286.json",
+		"via": "slice",
+		"ply": 78,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 19,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4286,
+		"source": "med-4286.json",
+		"via": "slice",
+		"ply": 78,
+		"fog": 2,
+		"fogged": [
+			"KD",
+			"AS"
+		],
+		"cards": 19,
+		"openings": {
+			"count": 4,
+			"tried": 7
+		},
+		"time": 28,
+		"verdict": "considered",
+		"layout": "4286:z.*h*D*w*^x.y.a.q..i.*NMZ/n.s.L.*e!.*p.*u.*m~4"
+	},
+	{
+		"seed": 4289,
+		"source": "med-4289.json",
+		"via": "slice",
+		"ply": 71,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4289:o...ymj.*we*D^x.*QcN.z./l.M.*W!.*h.*u.*v.*L~4"
+	},
+	{
+		"seed": 4289,
+		"source": "med-4289.json",
+		"via": "slice",
+		"ply": 71,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 19,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4289,
+		"source": "med-4289.json",
+		"via": "slice",
+		"ply": 71,
+		"fog": 2,
+		"fogged": [
+			"KD",
+			"8H"
+		],
+		"cards": 19,
+		"openings": {
+			"count": 7,
+			"tried": 12
+		},
+		"time": 28,
+		"verdict": "considered",
+		"layout": "4289:o...ymj.*w*e*D*^x.*QcN.z./l.M.*W!.*h.*u.*v.*L~4"
+	},
+	{
+		"seed": 4316,
+		"source": "med-4316.json",
+		"via": "slice",
+		"ply": 128,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4316:*u^x.......w/S.y.*E!.....z~3"
+	},
+	{
+		"seed": 4316,
+		"source": "med-4316.json",
+		"via": "slice",
+		"ply": 128,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 7,
+		"openings": {
+			"count": 2,
+			"tried": 6
+		},
+		"time": 12,
+		"verdict": "considered",
+		"layout": "4316:*u*^x.......w/S.y.*E!.....z~3"
+	},
+	{
+		"seed": 4317,
+		"source": "med-4317.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4317:..y.^zt....s/u.T.Q.@.W..x.*w~4"
+	},
+	{
+		"seed": 4317,
+		"source": "med-4317.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 1,
+		"fogged": [
+			"QD"
+		],
+		"cards": 10,
+		"openings": {
+			"count": 5,
+			"tried": 12
+		},
+		"time": 15,
+		"verdict": "considered",
+		"layout": "4317:..y.^z*t....s/u.T.Q.@.W..x.*w~4"
+	},
+	{
+		"seed": 4333,
+		"source": "med-4333.json",
+		"via": "slice",
+		"ply": 117,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4333:.w.*t^y.x..../c.C....z.~2"
+	},
+	{
+		"seed": 4333,
+		"source": "med-4333.json",
+		"via": "slice",
+		"ply": 117,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4351,
+		"source": "med-4351.json",
+		"via": "slice",
+		"ply": 130,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4351:..^y.xs...w.z/D.J..C.*k.*o.~2"
+	},
+	{
+		"seed": 4351,
+		"source": "med-4351.json",
+		"via": "slice",
+		"ply": 130,
+		"fog": 1,
+		"fogged": [
+			"QC"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4351,
+		"source": "med-4351.json",
+		"via": "slice",
+		"ply": 130,
+		"fog": 2,
+		"fogged": [
+			"QC",
+			"KD"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4362,
+		"source": "med-4362.json",
+		"via": "slice",
+		"ply": 128,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4362:^y..x.w.z.../*W.i.l.E!....~4"
+	},
+	{
+		"seed": 4362,
+		"source": "med-4362.json",
+		"via": "slice",
+		"ply": 128,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4373,
+		"source": "med-4373.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 0,
+		"fogged": [],
+		"cards": 16,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4373:w.z.vqnhc.*F^ys.W.x.u./X.k.j....~3"
+	},
+	{
+		"seed": 4373,
+		"source": "med-4373.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 1,
+		"fogged": [
+			"8C"
+		],
+		"cards": 16,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4373,
+		"source": "med-4373.json",
+		"via": "slice",
+		"ply": 95,
+		"fog": 2,
+		"fogged": [
+			"8C",
+			"9D"
+		],
+		"cards": 16,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4390,
+		"source": "med-4390.json",
+		"via": "slice",
+		"ply": 108,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4390:.*fJ*U^xv.n..y.zur../j.o.*t..*w..~3"
+	},
+	{
+		"seed": 4390,
+		"source": "med-4390.json",
+		"via": "slice",
+		"ply": 108,
+		"fog": 1,
+		"fogged": [
+			"QS"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4390,
+		"source": "med-4390.json",
+		"via": "slice",
+		"ply": 108,
+		"fog": 2,
+		"fogged": [
+			"QS",
+			"KD"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4404,
+		"source": "med-4404.json",
+		"via": "slice",
+		"ply": 94,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": {
+			"count": 10,
+			"tried": 17
+		},
+		"time": 25,
+		"verdict": "considered",
+		"layout": "4404:yv.*qA.rlje.K..uo.*n.*M/X.@.w.^z.x.*s.I~2"
+	},
+	{
+		"seed": 4418,
+		"source": "med-4418.json",
+		"via": "slice",
+		"ply": 77,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": {
+			"count": 3,
+			"tried": 13
+		},
+		"time": 26,
+		"verdict": "considered",
+		"layout": "4418:x.v.YV...A.*yq*eH*tk.r/D.Q.M.f.z.^w.*n~4"
+	},
+	{
+		"seed": 4431,
+		"source": "med-4431.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4431:^x......y./X.i.N.z..w.~3"
+	},
+	{
+		"seed": 4431,
+		"source": "med-4431.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4445,
+		"source": "med-4445.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4445:...x.^z.../@.@.H.N..w.y~2"
+	},
+	{
+		"seed": 4445,
+		"source": "med-4445.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4457,
+		"source": "med-4457.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4457:...^x....*v/z.y....w.~1"
+	},
+	{
+		"seed": 4457,
+		"source": "med-4457.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4486,
+		"source": "med-4486.json",
+		"via": "slice",
+		"ply": 88,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4486:.B..*n.w..*vP.*N^x/a.g.*u!.*e..*z.*y.~3"
+	},
+	{
+		"seed": 4486,
+		"source": "med-4486.json",
+		"via": "slice",
+		"ply": 88,
+		"fog": 1,
+		"fogged": [
+			"4S"
+		],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4502,
+		"source": "med-4502.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4502:^x.r.w..yv...*n/j.i.g....z~3"
+	},
+	{
+		"seed": 4502,
+		"source": "med-4502.json",
+		"via": "slice",
+		"ply": 123,
+		"fog": 1,
+		"fogged": [
+			"QS"
+		],
+		"cards": 10,
+		"openings": {
+			"count": 1,
+			"tried": 9
+		},
+		"time": 15,
+		"verdict": "pinned",
+		"layout": "4502:^x.r.w..y*v...*n/j.i.g....z~3"
+	},
+	{
+		"seed": 4538,
+		"source": "med-4538.json",
+		"via": "slice",
+		"ply": 103,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": {
+			"count": 2,
+			"tried": 11
+		},
+		"time": 21,
+		"verdict": "considered",
+		"layout": "4538:s.y.o.*k^wt..../A.x.Y.m!.vp.z.*r~4"
+	},
+	{
+		"seed": 4541,
+		"source": "med-4541.json",
+		"via": "slice",
+		"ply": 102,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4541:^z.yv.*u.x..*ns..w/T.j.V.i!.*r..*o~4"
+	},
+	{
+		"seed": 4541,
+		"source": "med-4541.json",
+		"via": "slice",
+		"ply": 102,
+		"fog": 1,
+		"fogged": [
+			"QS"
+		],
+		"cards": 14,
+		"openings": {
+			"count": 8,
+			"tried": 14
+		},
+		"time": 24,
+		"verdict": "considered",
+		"layout": "4541:^z.y*v.*u.x..*ns..w/T.j.V.i!.*r..*o~4"
+	},
+	{
+		"seed": 4563,
+		"source": "med-4563.json",
+		"via": "slice",
+		"ply": 130,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4563:..*x^z.w..../@.@.y..P..~2"
+	},
+	{
+		"seed": 4563,
+		"source": "med-4563.json",
+		"via": "slice",
+		"ply": 130,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": {
+			"count": 1,
+			"tried": 10
+		},
+		"time": 9,
+		"verdict": "considered",
+		"layout": "4563:..*x*^z.w..../@.@.y..P..~2"
+	},
+	{
+		"seed": 4574,
+		"source": "med-4574.json",
+		"via": "slice",
+		"ply": 86,
+		"fog": 0,
+		"fogged": [],
+		"cards": 23,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4574:x.*i.q.*Hn*ZS^zp..khfaX.y.u/P.g.*R.*W!.*e.*m.*w~4"
+	},
+	{
+		"seed": 4574,
+		"source": "med-4574.json",
+		"via": "slice",
+		"ply": 86,
+		"fog": 1,
+		"fogged": [
+			"JD"
+		],
+		"cards": 23,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4574,
+		"source": "med-4574.json",
+		"via": "slice",
+		"ply": 86,
+		"fog": 2,
+		"fogged": [
+			"JD",
+			"KS"
+		],
+		"cards": 23,
+		"openings": {
+			"count": 4,
+			"tried": 6
+		},
+		"time": 32,
+		"verdict": "considered",
+		"layout": "4574:x.*i.q.*Hn*ZS*^z*p..khfaX.y.u/P.g.*R.*W!.*e.*m.*w~4"
+	},
+	{
+		"seed": 4580,
+		"source": "med-4580.json",
+		"via": "slice",
+		"ply": 76,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4580:..^z..E.y.gS.*VF/x.c.N.T.*m.*w.*p~4"
+	},
+	{
+		"seed": 4580,
+		"source": "med-4580.json",
+		"via": "slice",
+		"ply": 76,
+		"fog": 1,
+		"fogged": [
+			"5H"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4580,
+		"source": "med-4580.json",
+		"via": "slice",
+		"ply": 76,
+		"fog": 2,
+		"fogged": [
+			"5H",
+			"9C"
+		],
+		"cards": 14,
+		"openings": {
+			"count": 6,
+			"tried": 13
+		},
+		"time": 21,
+		"verdict": "considered",
+		"layout": "4580:..^z..E.y.*g*S.*VF/x.c.N.T.*m.*w.*p~4"
+	},
+	{
+		"seed": 4593,
+		"source": "med-4593.json",
+		"via": "slice",
+		"ply": 104,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": {
+			"count": 2,
+			"tried": 7
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "4593:.*F....*y^z.*L./@.x.w.....~1"
+	},
+	{
+		"seed": 4658,
+		"source": "med-4658.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4658:.y.*W^xs.a.q.i.wu.e/v.m.z....~1"
+	},
+	{
+		"seed": 4658,
+		"source": "med-4658.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 1,
+		"fogged": [
+			"QC"
+		],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4658,
+		"source": "med-4658.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 2,
+		"fogged": [
+			"QC",
+			"KD"
+		],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4704,
+		"source": "med-4704.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4704:.^w.B..l.Q.*gy.z/x.M.h!..*u.*t.*r~3"
+	},
+	{
+		"seed": 4704,
+		"source": "med-4704.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 13,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4726,
+		"source": "med-4726.json",
+		"via": "slice",
+		"ply": 128,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4726:w....*u..x./@.@.y.P.^z..~2"
+	},
+	{
+		"seed": 4726,
+		"source": "med-4726.json",
+		"via": "slice",
+		"ply": 128,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 1,
+			"tried": 9
+		},
+		"time": 10,
+		"verdict": "considered",
+		"layout": "4726:*w....*u..x./@.@.y.P.^z..~2"
+	},
+	{
+		"seed": 4728,
+		"source": "med-4728.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4728:..x...w../y.p.@.@...r.*^z~4"
+	},
+	{
+		"seed": 4728,
+		"source": "med-4728.json",
+		"via": "slice",
+		"ply": 125,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 4,
+			"tried": 8
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "4728:..*x...w../y.p.@.@...r.*^z~4"
+	},
+	{
+		"seed": 4743,
+		"source": "med-4743.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4743:y..^z.....w/@.@.x..D...~2"
+	},
+	{
+		"seed": 4743,
+		"source": "med-4743.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4747,
+		"source": "med-4747.json",
+		"via": "slice",
+		"ply": 93,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4747:.....^z../@.@.y..h.w.x~2"
+	},
+	{
+		"seed": 4747,
+		"source": "med-4747.json",
+		"via": "slice",
+		"ply": 93,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4752,
+		"source": "med-4752.json",
+		"via": "slice",
+		"ply": 112,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4752:...x...^z.y/@.@...N..w~2"
+	},
+	{
+		"seed": 4752,
+		"source": "med-4752.json",
+		"via": "slice",
+		"ply": 112,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4761,
+		"source": "med-4761.json",
+		"via": "slice",
+		"ply": 109,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4761:*u^zA...w..../.y....x..~0"
+	},
+	{
+		"seed": 4761,
+		"source": "med-4761.json",
+		"via": "slice",
+		"ply": 109,
+		"fog": 1,
+		"fogged": [
+			"AC"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4761,
+		"source": "med-4761.json",
+		"via": "slice",
+		"ply": 109,
+		"fog": 2,
+		"fogged": [
+			"AC",
+			"KS"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4772,
+		"source": "med-4772.json",
+		"via": "slice",
+		"ply": 80,
+		"fog": 0,
+		"fogged": [],
+		"cards": 20,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4772:geY.w.*pOF.xvq..^y.zu.ni/b.E.Q.m!...o~4"
+	},
+	{
+		"seed": 4772,
+		"source": "med-4772.json",
+		"via": "slice",
+		"ply": 80,
+		"fog": 1,
+		"fogged": [
+			"7C"
+		],
+		"cards": 20,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4772,
+		"source": "med-4772.json",
+		"via": "slice",
+		"ply": 80,
+		"fog": 2,
+		"fogged": [
+			"7C",
+			"8H"
+		],
+		"cards": 20,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4812,
+		"source": "med-4812.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 3,
+			"tried": 9
+		},
+		"time": 12,
+		"verdict": "considered",
+		"layout": "4812:.......^z/L.R.H.I.y.x.w~4"
+	},
+	{
+		"seed": 4815,
+		"source": "med-4815.json",
+		"via": "slice",
+		"ply": 111,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4815:..y..z..u.^w/j.x.s.r.*t..*q~4"
+	},
+	{
+		"seed": 4815,
+		"source": "med-4815.json",
+		"via": "slice",
+		"ply": 111,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4821,
+		"source": "med-4821.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4821:..^y.z..../c.R.w..*x..~2"
+	},
+	{
+		"seed": 4821,
+		"source": "med-4821.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4884,
+		"source": "med-4884.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4884:..*s^z..y.../@...x...w.~1"
+	},
+	{
+		"seed": 4884,
+		"source": "med-4884.json",
+		"via": "slice",
+		"ply": 124,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4892,
+		"source": "med-4892.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4892:.y.*s...w../....x.^z.~0"
+	},
+	{
+		"seed": 4892,
+		"source": "med-4892.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4917,
+		"source": "med-4917.json",
+		"via": "slice",
+		"ply": 108,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4917:...*x..w../I.u.L.V.^y..*z~4"
+	},
+	{
+		"seed": 4917,
+		"source": "med-4917.json",
+		"via": "slice",
+		"ply": 108,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 4980,
+		"source": "med-4980.json",
+		"via": "slice",
+		"ply": 140,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4980:.w.x...../...^z..y.~0"
+	},
+	{
+		"seed": 4980,
+		"source": "med-4980.json",
+		"via": "slice",
+		"ply": 140,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5002,
+		"source": "med-5002.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5002:x......./@.@.@.^z..y..w~3"
+	},
+	{
+		"seed": 5002,
+		"source": "med-5002.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5139,
+		"source": "med-5139.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5139:y.^z....x..w/@.@..B.N..~2"
+	},
+	{
+		"seed": 5139,
+		"source": "med-5139.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5164,
+		"source": "med-5164.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": {
+			"count": 9,
+			"tried": 16
+		},
+		"time": 16,
+		"verdict": "considered",
+		"layout": "5164:*vfZ.w.y...^z..x/@.@.@.Q...Y~3"
+	},
+	{
+		"seed": 5174,
+		"source": "med-5174.json",
+		"via": "slice",
+		"ply": 120,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5174:..^x..z...w/y.C.*N.....~3"
+	},
+	{
+		"seed": 5174,
+		"source": "med-5174.json",
+		"via": "slice",
+		"ply": 120,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5206,
+		"source": "med-5206.json",
+		"via": "slice",
+		"ply": 119,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5206:w..v.x.^y.../q.u.T.U!...s.z~4"
+	},
+	{
+		"seed": 5206,
+		"source": "med-5206.json",
+		"via": "slice",
+		"ply": 119,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5222,
+		"source": "med-5222.json",
+		"via": "slice",
+		"ply": 119,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5222:^z.x...y.../H.N.F.q...*w~4"
+	},
+	{
+		"seed": 5222,
+		"source": "med-5222.json",
+		"via": "slice",
+		"ply": 119,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 8,
+		"openings": {
+			"count": 4,
+			"tried": 10
+		},
+		"time": 13,
+		"verdict": "considered",
+		"layout": "5222:*^z.x...y.../H.N.F.q...*w~4"
+	},
+	{
+		"seed": 5260,
+		"source": "med-5260.json",
+		"via": "slice",
+		"ply": 105,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5260:....y.*x^w../Y.r....z.~1"
+	},
+	{
+		"seed": 5260,
+		"source": "med-5260.json",
+		"via": "slice",
+		"ply": 105,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5290,
+		"source": "med-5290.json",
+		"via": "slice",
+		"ply": 117,
+		"fog": 0,
+		"fogged": [],
+		"cards": 11,
+		"openings": {
+			"count": 3,
+			"tried": 12
+		},
+		"time": 17,
+		"verdict": "considered",
+		"layout": "5290:ysp..*l^wt....z./D.G.m.x...~3"
+	},
+	{
+		"seed": 5340,
+		"source": "med-5340.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 0,
+		"fogged": [],
+		"cards": 16,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5340:.z.*M^y*V..x.O.G.*cJ*H/e.w.B.*a!.*p...*j~4"
+	},
+	{
+		"seed": 5340,
+		"source": "med-5340.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 16,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5369,
+		"source": "med-5369.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5369:..^x..w.../y.T.z.R!.*u!...~5"
+	},
+	{
+		"seed": 5369,
+		"source": "med-5369.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5379,
+		"source": "med-5379.json",
+		"via": "slice",
+		"ply": 104,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5379:...w.x.../...^y.z..~0"
+	},
+	{
+		"seed": 5379,
+		"source": "med-5379.json",
+		"via": "slice",
+		"ply": 104,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5429,
+		"source": "med-5429.json",
+		"via": "slice",
+		"ply": 120,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5429:.^w..z.x.y../X.a.P.*Q!...~4"
+	},
+	{
+		"seed": 5429,
+		"source": "med-5429.json",
+		"via": "slice",
+		"ply": 120,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5445,
+		"source": "med-5445.json",
+		"via": "slice",
+		"ply": 93,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": {
+			"count": 4,
+			"tried": 12
+		},
+		"time": 18,
+		"verdict": "considered",
+		"layout": "5445:*J^z.ObW.A.*GT*ytU..../@.@.@.@.B.w.x~4"
+	},
+	{
+		"seed": 5461,
+		"source": "med-5461.json",
+		"via": "slice",
+		"ply": 89,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5461:....*W^z..y.w/@.@.x....P.~2"
+	},
+	{
+		"seed": 5461,
+		"source": "med-5461.json",
+		"via": "slice",
+		"ply": 89,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 2,
+			"tried": 11
+		},
+		"time": 10,
+		"verdict": "considered",
+		"layout": "5461:....*W*^z..y.w/@.@.x....P.~2"
+	},
+	{
+		"seed": 5501,
+		"source": "med-5501.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5501:.w.....x.*y/@.@..O....^z~2"
+	},
+	{
+		"seed": 5501,
+		"source": "med-5501.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 5,
+		"openings": {
+			"count": 1,
+			"tried": 9
+		},
+		"time": 9,
+		"verdict": "considered",
+		"layout": "5501:.*w.....x.*y/@.@..O....^z~2"
+	},
+	{
+		"seed": 5523,
+		"source": "med-5523.json",
+		"via": "slice",
+		"ply": 118,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5523:*s^z..x....*v./..w...y.~0"
+	},
+	{
+		"seed": 5523,
+		"source": "med-5523.json",
+		"via": "slice",
+		"ply": 118,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5537,
+		"source": "med-5537.json",
+		"via": "slice",
+		"ply": 107,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": {
+			"count": 4,
+			"tried": 9
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "5537:x.w..^z..../h.v.@.@.@.H.y~5"
+	},
+	{
+		"seed": 5609,
+		"source": "med-5609.json",
+		"via": "slice",
+		"ply": 136,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5609:.^z....w..y/@.D.x....~1"
+	},
+	{
+		"seed": 5609,
+		"source": "med-5609.json",
+		"via": "slice",
+		"ply": 136,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5708,
+		"source": "med-5708.json",
+		"via": "slice",
+		"ply": 101,
+		"fog": 0,
+		"fogged": [],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5708:.x....wt.*q./S.u.Y.V.^y..z.*s~4"
+	},
+	{
+		"seed": 5708,
+		"source": "med-5708.json",
+		"via": "slice",
+		"ply": 101,
+		"fog": 1,
+		"fogged": [
+			"QD"
+		],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5708,
+		"source": "med-5708.json",
+		"via": "slice",
+		"ply": 101,
+		"fog": 2,
+		"fogged": [
+			"QD",
+			"KC"
+		],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5711,
+		"source": "med-5711.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 4,
+			"tried": 6
+		},
+		"time": 15,
+		"verdict": "considered",
+		"layout": "5711:....^w.*y..*z/L.u.J.p!...x~4"
+	},
+	{
+		"seed": 5774,
+		"source": "med-5774.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": {
+			"count": 2,
+			"tried": 9
+		},
+		"time": 16,
+		"verdict": "considered",
+		"layout": "5774:z.^w.....*y.x/C.G.g.c!...*v.~4"
+	},
+	{
+		"seed": 5775,
+		"source": "med-5775.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5775:*s^x....z.../W.y.w.....~1"
+	},
+	{
+		"seed": 5775,
+		"source": "med-5775.json",
+		"via": "slice",
+		"ply": 113,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5791,
+		"source": "med-5791.json",
+		"via": "slice",
+		"ply": 117,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5791:y..^x...../M.z..w...~2"
+	},
+	{
+		"seed": 5791,
+		"source": "med-5791.json",
+		"via": "slice",
+		"ply": 117,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5858,
+		"source": "med-5858.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5858:.^w....z../s.t.r...y.*x~3"
+	},
+	{
+		"seed": 5858,
+		"source": "med-5858.json",
+		"via": "slice",
+		"ply": 129,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5893,
+		"source": "med-5893.json",
+		"via": "slice",
+		"ply": 102,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5893:r.*z.y.v....*n^xs/f.m.*w!....~3"
+	},
+	{
+		"seed": 5893,
+		"source": "med-5893.json",
+		"via": "slice",
+		"ply": 102,
+		"fog": 1,
+		"fogged": [
+			"QC"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5893,
+		"source": "med-5893.json",
+		"via": "slice",
+		"ply": 102,
+		"fog": 2,
+		"fogged": [
+			"QC",
+			"KD"
+		],
+		"cards": 10,
+		"openings": {
+			"count": 3,
+			"tried": 8
+		},
+		"time": 19,
+		"verdict": "considered",
+		"layout": "5893:r.*z.y.v....*n*^x*s/f.m.*w!....~3"
+	},
+	{
+		"seed": 5970,
+		"source": "med-5970.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "5970:...*y^z...x./@.G.w.....~1"
+	},
+	{
+		"seed": 5970,
+		"source": "med-5970.json",
+		"via": "slice",
+		"ply": 114,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 32086,
+		"source": "med-32086.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "32086:z...*x^w.ys.../k.Z.K...u.~3"
+	},
+	{
+		"seed": 32086,
+		"source": "med-32086.json",
+		"via": "slice",
+		"ply": 98,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 9,
+		"openings": {
+			"count": 2,
+			"tried": 15
+		},
+		"time": 16,
+		"verdict": "considered",
+		"layout": "32086:z...*x*^w.ys.../k.Z.K...u.~3"
+	},
+	{
+		"seed": 32809,
+		"source": "solutions/32809.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": 15,
+		"verdict": "retired",
+		"layout": "32809:^w..z...../*X.*V.m.G.x.*u.y.*t~4"
+	},
+	{
+		"seed": 150782,
+		"source": "med-150782.json",
+		"via": "slice",
+		"ply": 109,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": {
+			"count": 4,
+			"tried": 7
+		},
+		"time": 12,
+		"verdict": "considered",
+		"layout": "150782:z..y....*t.*w^x/R.A.....~2"
+	},
+	{
+		"seed": 152244,
+		"source": "med-152244.json",
+		"via": "slice",
+		"ply": 86,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "152244:.x.s.....^w/J.y.Z...z.t~3"
+	},
+	{
+		"seed": 152244,
+		"source": "med-152244.json",
+		"via": "slice",
+		"ply": 86,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 8,
+		"openings": {
+			"count": 1,
+			"tried": 11
+		},
+		"time": 13,
+		"verdict": "considered",
+		"layout": "152244:.*x.s.....^w/J.y.Z...z.t~3"
+	},
+	{
+		"seed": 153828,
+		"source": "med-153828.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "153828:..z..*w^x.../s.G.y....~2"
+	},
+	{
+		"seed": 153828,
+		"source": "med-153828.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 1,
+			"tried": 7
+		},
+		"time": 10,
+		"verdict": "considered",
+		"layout": "153828:..z..*w*^x.../s.G.y....~2"
+	},
+	{
+		"seed": 154307,
+		"source": "med-154307.json",
+		"via": "slice",
+		"ply": 80,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 2,
+			"tried": 8
+		},
+		"time": 13,
+		"verdict": "considered",
+		"layout": "154307:......*y^xz./p.K.Q.o.w..~4"
+	},
+	{
+		"seed": 158582,
+		"source": "med-158582.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "158582:.*s^x..*uz..../Z.o.n.*y..*q.*w~2"
+	},
+	{
+		"seed": 158582,
+		"source": "med-158582.json",
+		"via": "slice",
+		"ply": 81,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 10,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 158865,
+		"source": "med-158865.json",
+		"via": "slice",
+		"ply": 78,
+		"fog": 0,
+		"fogged": [],
+		"cards": 9,
+		"openings": {
+			"count": 1,
+			"tried": 8
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "158865:.*z..*q^x..../t.u.v..r.w.*y~2"
+	},
+	{
+		"seed": 800079,
+		"source": "med-800079.json",
+		"via": "slice",
+		"ply": 110,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "800079:.*y^xw......z/U.q.....~2"
+	},
+	{
+		"seed": 800079,
+		"source": "med-800079.json",
+		"via": "slice",
+		"ply": 110,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 1,
+			"tried": 5
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "800079:.*y^x*w......z/U.q.....~2"
+	},
+	{
+		"seed": 1000155,
+		"source": "med-1000155.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1000155:y.*z...^x...w/Y.l.....~2"
+	},
+	{
+		"seed": 1000155,
+		"source": "med-1000155.json",
+		"via": "slice",
+		"ply": 115,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 1,
+			"tried": 6
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "1000155:*y.*z...^x...w/Y.l.....~2"
+	},
+	{
+		"seed": 1000437,
+		"source": "solutions/1000437.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": 24,
+		"verdict": "retired",
+		"layout": "1000437:w.Y..c.*U.g.z.ys/G.J.W.t!.o!.^x.k~5"
+	},
+	{
+		"seed": 1000673,
+		"source": "med-1000673.json",
+		"via": "slice",
+		"ply": 117,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1000673:*v^x.....w../g.y....z.~1"
+	},
+	{
+		"seed": 1000673,
+		"source": "med-1000673.json",
+		"via": "slice",
+		"ply": 117,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1000999,
+		"source": "solutions/1000999.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 11,
+		"openings": null,
+		"time": 17,
+		"verdict": "retired",
+		"layout": "1000999:.*w...*i.W../n.f.M.H!.z.x.^y.*Q~4"
+	},
+	{
+		"seed": 1001323,
+		"source": "med-1001323.json",
+		"via": "slice",
+		"ply": 107,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": {
+			"count": 2,
+			"tried": 7
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "1001323:.^w..*s..../A.y.J.z.x..~3"
+	},
+	{
+		"seed": 1001614,
+		"source": "med-1001614.json",
+		"via": "slice",
+		"ply": 99,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": {
+			"count": 6,
+			"tried": 11
+		},
+		"time": 18,
+		"verdict": "considered",
+		"layout": "1001614:..q...*s^x..z/I.Q.Y.y.u.*w.~4"
+	},
+	{
+		"seed": 1001625,
+		"source": "med-1001625.json",
+		"via": "slice",
+		"ply": 107,
+		"fog": 0,
+		"fogged": [],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1001625:*y...w.z.^x../R.u.i....~3"
+	},
+	{
+		"seed": 1001625,
+		"source": "med-1001625.json",
+		"via": "slice",
+		"ply": 107,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 7,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1002074,
+		"source": "med-1002074.json",
+		"via": "slice",
+		"ply": 84,
+		"fog": 0,
+		"fogged": [],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1002074:.w..^z..t.s.y/l.Z..q.*X.*x.*o~2"
+	},
+	{
+		"seed": 1002074,
+		"source": "med-1002074.json",
+		"via": "slice",
+		"ply": 84,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1002929,
+		"source": "med-1002929.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1002929:.x......^z/@...w..y.~1"
+	},
+	{
+		"seed": 1002929,
+		"source": "med-1002929.json",
+		"via": "slice",
+		"ply": 126,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1003252,
+		"source": "med-1003252.json",
+		"via": "slice",
+		"ply": 90,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1003252:mk.*o^z..x.ur..n./t.y.w.v.s.*q.~1"
+	},
+	{
+		"seed": 1003252,
+		"source": "med-1003252.json",
+		"via": "slice",
+		"ply": 90,
+		"fog": 1,
+		"fogged": [
+			"TC"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1003252,
+		"source": "med-1003252.json",
+		"via": "slice",
+		"ply": 90,
+		"fog": 2,
+		"fogged": [
+			"TC",
+			"TH"
+		],
+		"cards": 14,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1005740,
+		"source": "med-1005740.json",
+		"via": "slice",
+		"ply": 104,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1005740:......^z.w/@...y...x~1"
+	},
+	{
+		"seed": 1005740,
+		"source": "med-1005740.json",
+		"via": "slice",
+		"ply": 104,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1005920,
+		"source": "med-1005920.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 0,
+		"fogged": [],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1005920:....y...w/A...^x...z~1"
+	},
+	{
+		"seed": 1005920,
+		"source": "med-1005920.json",
+		"via": "slice",
+		"ply": 121,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 5,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1007167,
+		"source": "med-1007167.json",
+		"via": "slice",
+		"ply": 112,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1007167:w..^x...*y.z./E.I.....~2"
+	},
+	{
+		"seed": 1007167,
+		"source": "med-1007167.json",
+		"via": "slice",
+		"ply": 112,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 1,
+			"tried": 6
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "1007167:*w..^x...*y.z./E.I.....~2"
+	},
+	{
+		"seed": 1010272,
+		"source": "solutions/1010272.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 24,
+		"openings": null,
+		"time": 44,
+		"verdict": "pinned",
+		"layout": "1010272:S.*yjf.*UK*Rab.*z..*nr^xs.w.*gX*F/q.v.h.d.t..l~4"
+	},
+	{
+		"seed": 1010321,
+		"source": "solutions/1010321.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": null,
+		"time": 21,
+		"verdict": "pinned",
+		"layout": "1010321:..*J.*sb.z.*et*yq.^x.*j/S.v.k...w.~2"
+	},
+	{
+		"seed": 1010359,
+		"source": "solutions/1010359.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": 25,
+		"verdict": "pinned",
+		"layout": "1010359:*wc*s..*y^x.z..*L..*aU/A.f.u.t!..*F.*v~4"
+	},
+	{
+		"seed": 1010490,
+		"source": "solutions/1010490.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": null,
+		"time": 20,
+		"verdict": "pinned",
+		"layout": "1010490:y.....*wd*p^x.*zH.*WR*Yi/k.X.....~2"
+	},
+	{
+		"seed": 1010943,
+		"source": "solutions/1010943.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": null,
+		"time": 29,
+		"verdict": "pinned",
+		"layout": "1010943:*q.^x..w.*lJ.*Pv*intr..*ER/G.X.h.z!.y..*o~4"
+	},
+	{
+		"seed": 1011389,
+		"source": "solutions/1011389.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": 23,
+		"verdict": "pinned",
+		"layout": "1011389:*C..*N.*yI*Utz.*mrw.u../s.f.X.^x...~3"
+	},
+	{
+		"seed": 1012529,
+		"source": "solutions/1012529.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": null,
+		"time": 21,
+		"verdict": "pinned",
+		"layout": "1012529:.q..*r^x*nw.z...*t/v.O.*H!.X.u...*y~4"
+	},
+	{
+		"seed": 1013673,
+		"source": "solutions/1013673.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": 19,
+		"verdict": "pinned",
+		"layout": "1013673:*t..*u..*z..*y.^x/r.C.H.J..w..~4"
+	},
+	{
+		"seed": 1015240,
+		"source": "solutions/1015240.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 11,
+		"openings": null,
+		"time": 17,
+		"verdict": "pinned",
+		"layout": "1015240:z..*v..w.*k^x.y.*IG/U.n.*b....~2"
+	},
+	{
+		"seed": 1015355,
+		"source": "solutions/1015355.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 13,
+		"openings": null,
+		"time": 20,
+		"verdict": "pinned",
+		"layout": "1015355:.*wa*rMy...^x..*qA./G.D.z.B...t~4"
+	},
+	{
+		"seed": 1015580,
+		"source": "solutions/1015580.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": null,
+		"time": 27,
+		"verdict": "pinned",
+		"layout": "1015580:NI.z.*Bcy.*vW*rLC.*Zxs..^w./K.j.p.U...~3"
+	},
+	{
+		"seed": 1016058,
+		"source": "solutions/1016058.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 39,
+		"openings": null,
+		"time": 69,
+		"verdict": "retired",
+		"layout": "1016058:*Agca.*qN*EQ*sz.IG.*hK*VZ.*Me*kd.*n^x.W.*Oi*vY*fwtol/U.H.y.*m.*p.*S.u~2"
+	},
+	{
+		"seed": 1016085,
+		"source": "solutions/1016085.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": 23,
+		"verdict": "pinned",
+		"layout": "1016085:*C..*eVm..x.*B..*u^wt/s.L.y.U!.n..*z~4"
+	},
+	{
+		"seed": 1016097,
+		"source": "solutions/1016097.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 15,
+		"openings": null,
+		"time": 22,
+		"verdict": "pinned",
+		"layout": "1016097:*QF*j.*q.^x.TN..y.eb.*w/G.D.*t!.z...~3"
+	},
+	{
+		"seed": 1016381,
+		"source": "solutions/1016381.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": null,
+		"time": 28,
+		"verdict": "pinned",
+		"layout": "1016381:w..*W^xM...mg.*CR*f.*Uy*u/B.r.*E.*h.*p.*z.*o~4"
+	},
+	{
+		"seed": 1016400,
+		"source": "solutions/1016400.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 22,
+		"openings": null,
+		"time": 33,
+		"verdict": "pinned",
+		"layout": "1016400:z.*wA*i^x*oy.gdYV.QOI..l.*a.*H/u.X.*N...*r.*s~3"
+	},
+	{
+		"seed": 1023617,
+		"source": "med-1023617.json",
+		"via": "slice",
+		"ply": 135,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1023617:y......^x./V.q.t.K!.w..z~4"
+	},
+	{
+		"seed": 1023617,
+		"source": "med-1023617.json",
+		"via": "slice",
+		"ply": 135,
+		"fog": 1,
+		"fogged": [
+			"KH"
+		],
+		"cards": 8,
+		"openings": {
+			"count": 3,
+			"tried": 7
+		},
+		"time": 13,
+		"verdict": "considered",
+		"layout": "1023617:*y......^x./V.q.t.K!.w..z~4"
+	},
+	{
+		"seed": 1023958,
+		"source": "med-1023958.json",
+		"via": "slice",
+		"ply": 117,
+		"fog": 0,
+		"fogged": [],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "1023958:.....w../..z.^x..y.~0"
+	},
+	{
+		"seed": 1023958,
+		"source": "med-1023958.json",
+		"via": "slice",
+		"ply": 117,
+		"fog": 1,
+		"fogged": [
+			"KC"
+		],
+		"cards": 4,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 1024331,
+		"source": "med-1024331.json",
+		"via": "slice",
+		"ply": 100,
+		"fog": 0,
+		"fogged": [],
+		"cards": 8,
+		"openings": {
+			"count": 5,
+			"tried": 6
+		},
+		"time": 14,
+		"verdict": "considered",
+		"layout": "1024331:..z...*y^x.w./R.G.*e!.q!...~4"
+	},
+	{
+		"seed": 1026478,
+		"source": "solutions/1026478.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 14,
+		"openings": null,
+		"time": 20,
+		"verdict": "pinned",
+		"layout": "1026478:..*kW*RG*M^x..*Y.z.e.w/B.b....q.*y~2"
+	},
+	{
+		"seed": 1028007,
+		"source": "solutions/1028007.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 10,
+		"openings": null,
+		"time": 16,
+		"verdict": "pinned",
+		"layout": "1028007:.v...t.*p.*w^xs.y/e.U..z...~2"
+	},
+	{
+		"seed": 2000147,
+		"source": "2000147.json",
+		"via": "slice",
+		"ply": 128,
+		"fog": 0,
+		"fogged": [],
+		"cards": 11,
+		"openings": null,
+		"time": null,
+		"verdict": "retired",
+		"layout": "2000147:z..w.t...^x.J/C.Y.D.d.y...R~4"
+	},
+	{
+		"seed": 2000147,
+		"source": "2000147.json",
+		"via": "slice",
+		"ply": 128,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 11,
+		"openings": {
+			"count": 3,
+			"tried": 16
+		},
+		"time": 16,
+		"verdict": "considered",
+		"layout": "2000147:*z..w.t...^x.J/C.Y.D.d.y...R~4"
+	},
+	{
+		"seed": 2000872,
+		"source": "solutions/2000872.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 17,
+		"openings": null,
+		"time": 20,
+		"verdict": "pinned",
+		"layout": "2000872:.yv.b.f.w.n.^ztr.j/G.u.D.h.X.T.x~4"
+	},
+	{
+		"seed": 3000180,
+		"source": "med-3000180.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "3000180:z..y..*w^x.../c.i.....~2"
+	},
+	{
+		"seed": 3000180,
+		"source": "med-3000180.json",
+		"via": "slice",
+		"ply": 116,
+		"fog": 1,
+		"fogged": [
+			"KD"
+		],
+		"cards": 6,
+		"openings": {
+			"count": 4,
+			"tried": 7
+		},
+		"time": 11,
+		"verdict": "considered",
+		"layout": "3000180:z..y..*w*^x.../c.i.....~2"
+	},
+	{
+		"seed": 4000286,
+		"source": "med-4000286.json",
+		"via": "slice",
+		"ply": 94,
+		"fog": 0,
+		"fogged": [],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": "4000286:..x.*s^z..../@.R..w...y~1"
+	},
+	{
+		"seed": 4000286,
+		"source": "med-4000286.json",
+		"via": "slice",
+		"ply": 94,
+		"fog": 1,
+		"fogged": [
+			"KS"
+		],
+		"cards": 6,
+		"openings": null,
+		"time": null,
+		"verdict": "no proof",
+		"layout": null
+	},
+	{
+		"seed": 5000405,
+		"source": "solutions/5000405.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": 19,
+		"openings": null,
+		"time": 27,
+		"verdict": "retired",
+		"layout": "5000405:t.n.x..*Ga*kI*^y..*H*v*fA./X.z..w.s.*l.*u.*d~2"
+	},
+	{
+		"seed": 13000038,
+		"source": "solutions/13000038.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": null,
+		"openings": null,
+		"time": null,
+		"verdict": "retired",
+		"layout": "13000038:^z.w.*y....x./k.@.@.@.X.T.~4"
+	},
+	{
+		"seed": 13000083,
+		"source": "solutions/13000083.json",
+		"via": "cut",
+		"ply": null,
+		"fog": 0,
+		"fogged": [],
+		"cards": null,
+		"openings": null,
+		"time": null,
+		"verdict": "retired",
+		"layout": "13000083:.o.ys.x.r.*k^z../N.q.T.H.v.w.*u~4"
+	}
+]
