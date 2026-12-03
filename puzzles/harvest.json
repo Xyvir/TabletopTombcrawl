@@ -1942,8 +1942,8 @@
 	},
 	{
 		"seed": 1139,
-		"source": "solutions/1139.json",
-		"via": "cut",
+		"source": "1139.json",
+		"via": "slice",
 		"ply": 104,
 		"fog": 0,
 		"fogged": [],
