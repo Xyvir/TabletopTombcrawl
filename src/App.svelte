@@ -650,7 +650,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		groups.set(suit, list);
 		}
 		// Easiest first inside a tomb, so the sheet reads as a ramp rather than a list of ids.
-		const reach = { easy: 0, med: 1, hard: 2 };
+		const reach = { easy: 0, med: 1, hard: 2, 'very hard': 3 };
 		for (const list of groups.values())
 			list.sort((a, b) => reach[a.difficulty] - reach[b.difficulty] || a.id.localeCompare(b.id));
 		return [...groups.entries()].sort(
@@ -3866,7 +3866,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 										{@const mark = puzzleMarks.get(puzzle.id)}
 										<tr>
 											<th scope="row">
-												<span class="pname">{puzzle.name} <span class="pcode">{puzzleCode(puzzle)}</span> <span class="pdiff pdiff-{puzzle.difficulty}">{puzzle.difficulty}</span></span>
+												<span class="pname">{puzzle.name} <span class="pcode">{puzzleCode(puzzle)}</span> <span class="pdiff pdiff-{puzzle.difficulty.replace(' ', '-')}">{puzzle.difficulty}</span></span>
 												<span class="pnote">{puzzle.note}</span>
 												{#if mark}
 													<span class="presult">you: cleared in {mark.time}</span>

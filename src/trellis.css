@@ -280,6 +280,12 @@ button.titlecard:focus-visible {
 	color: rgba(236, 160, 140, 0.9);
 }
 
+/* One way in: the red of hard, taken down to its ember. */
+.puzzle-table .pdiff-very-hard {
+	color: rgba(214, 96, 92, 0.95);
+	border-color: rgba(214, 96, 92, 0.4);
+}
+
 .puzzle-table .pcode {
 	display: inline-block;
 	margin-left: 0.45em;

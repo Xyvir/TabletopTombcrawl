@@ -10,7 +10,7 @@ import { generateMoves, solveTomb } from '../src/solver';
 import type { TombState } from '../src/tombcrawl';
 
 export type Board = TombState;
-export type PuzzleDifficulty = 'easy' | 'med' | 'hard';
+export type PuzzleDifficulty = 'easy' | 'med' | 'hard' | 'very hard';
 
 export const bare = (state: Board) =>
 	state.game.cards.every((card) => card.location.fixture === 'foundation');
@@ -117,9 +117,15 @@ export function openings(
  * short line is easy even when it is narrow, and a line long enough to demand a plan is never easy, however many
  * ways in it has. The breakpoints are read off the pinned sheet, where the share runs from 0.10 to 0.82 and the
  * best line from 12 plies to 44.
+ *
+ * `very hard` is the one-way-in board: exactly one opening still wins. That is narrower than the 0.25 share the
+ * hard band allows, and it is a different promise — a hard board can be ground out by poking at it, a very hard
+ * one has to be found. A board proved in a single move also reports one win, so the six-opening floor keeps a
+ * trivial board out of the band.
  */
 export function difficultyFor({ count, tried, best }: Openings): PuzzleDifficulty {
 	const share = tried ? count / tried : 0;
+	if (count === 1 && tried >= 6) return 'very hard';
 	if (share <= 0.25 || best >= 32) return 'hard';
 	if (share >= 0.5 && best <= 24) return 'easy';
 	return 'med';

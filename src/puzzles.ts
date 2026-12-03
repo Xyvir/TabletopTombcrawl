@@ -12,11 +12,27 @@ export type Puzzle = {
 	note: string;
 	time: number;
 	/** A rough guess from the share of openings that still win, not a promise. */
-	difficulty: 'easy' | 'med' | 'hard';
+	difficulty: 'easy' | 'med' | 'hard' | 'very hard';
 	layout: string;
 };
 
 export const PUZZLES: Puzzle[] = [
+	{
+		id: '242-first-king',
+		name: '242 · first king',
+		note: 'time 19 · clubs tomb · one way in',
+		time: 19,
+		difficulty: 'very hard',
+		layout: '242:xs.^w.*u..z.*ty.*o./M.j.Z.*O...~4'
+	},
+	{
+		id: '656-first-king-fogged',
+		name: '656 · first king (fogged)',
+		note: 'time 22 · diamonds tomb · two fogged · one way in',
+		time: 22,
+		difficulty: 'very hard',
+		layout: '656:z*u*r.yv.w.f.*X^x.b.n.j/T.J.*C....~3'
+	},
 	{
 		id: '1007-first-king',
 		name: '1007 · first king',
@@ -26,12 +42,52 @@ export const PUZZLES: Puzzle[] = [
 		layout: '1007:..q..^x...*z*t/L.O.y.P!.w.*u..~4'
 	},
 	{
+		id: '1139-first-king',
+		name: '1139 · first king',
+		note: 'time 19 · hearts tomb',
+		time: 19,
+		difficulty: 'med',
+		layout: '1139:b.^y.*C...P.w.z/t.A.v!.u.I.e.x~4'
+	},
+	{
 		id: '1571-first-king',
 		name: '1571 · first king',
 		note: 'time 12 · spades tomb',
 		time: 12,
 		difficulty: 'med',
 		layout: '1571:.*x....../Z.c.t.o.y.w.^z~4'
+	},
+	{
+		id: '2176-first-king',
+		name: '2176 · first king',
+		note: 'time 24 · spades tomb · one way in',
+		time: 24,
+		difficulty: 'very hard',
+		layout: '2176:rm.*jK*hJ*X^zt.x.q.yv.u.p.w/U.o.n....~3'
+	},
+	{
+		id: '3699-first-king-fogged',
+		name: '3699 · first king (fogged)',
+		note: 'time 13 · clubs tomb · fogged · one way in',
+		time: 13,
+		difficulty: 'very hard',
+		layout: '3699:*^w...x.*z.../M.J.s.y...~3'
+	},
+	{
+		id: '4268-first-king-fogged',
+		name: '4268 · first king (fogged)',
+		note: 'time 10 · spades tomb · fogged · one way in',
+		time: 10,
+		difficulty: 'very hard',
+		layout: '4268:*w..x.....^z/@.@.@.y..H.M~3'
+	},
+	{
+		id: '4502-first-king-fogged',
+		name: '4502 · first king (fogged)',
+		note: 'time 15 · diamonds tomb · fogged · one way in',
+		time: 15,
+		difficulty: 'very hard',
+		layout: '4502:^x.r.w..y*v...*n/j.i.g....z~3'
 	},
 	{
 		id: '1010272-first-king',
@@ -174,7 +230,7 @@ export const PUZZLES: Puzzle[] = [
 		name: '2000872 · first king',
 		note: 'time 20 · spades tomb',
 		time: 20,
-		difficulty: 'hard',
+		difficulty: 'very hard',
 		layout: '2000872:.yv.b.f.w.n.^ztr.j/G.u.D.h.X.T.x~4'
 	}
 ];

@@ -238,7 +238,7 @@ export type Puzzle = {
 	note: string;
 	time: number;
 	/** A rough guess from the share of openings that still win, not a promise. */
-	difficulty: 'easy' | 'med' | 'hard';
+	difficulty: 'easy' | 'med' | 'hard' | 'very hard';
 	layout: string;
 };
 

@@ -1052,5 +1052,41 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "2176-first-king",
+		"name": "2176 · first king",
+		"note": "spades tomb · one way in",
+		"layout": "2176:rm.*jK*hJ*X^zt.x.q.yv.u.p.w/U.o.n....~3"
+	},
+	{
+		"id": "242-first-king",
+		"name": "242 · first king",
+		"note": "clubs tomb · one way in",
+		"layout": "242:xs.^w.*u..z.*ty.*o./M.j.Z.*O...~4"
+	},
+	{
+		"id": "4268-first-king-fogged",
+		"name": "4268 · first king (fogged)",
+		"note": "spades tomb · fogged · one way in",
+		"layout": "4268:*w..x.....^z/@.@.@.y..H.M~3"
+	},
+	{
+		"id": "3699-first-king-fogged",
+		"name": "3699 · first king (fogged)",
+		"note": "clubs tomb · fogged · one way in",
+		"layout": "3699:*^w...x.*z.../M.J.s.y...~3"
+	},
+	{
+		"id": "4502-first-king-fogged",
+		"name": "4502 · first king (fogged)",
+		"note": "diamonds tomb · fogged · one way in",
+		"layout": "4502:^x.r.w..y*v...*n/j.i.g....z~3"
+	},
+	{
+		"id": "656-first-king-fogged",
+		"name": "656 · first king (fogged)",
+		"note": "diamonds tomb · two fogged · one way in",
+		"layout": "656:z*u*r.yv.w.f.*X^x.b.n.j/T.J.*C....~3"
 	}
 ]
