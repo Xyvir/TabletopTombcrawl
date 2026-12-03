@@ -35,7 +35,8 @@ button.titlecard:focus-visible {
 	place-items: start center;
 	padding: var(--gap);
 	padding-top: max(var(--gap), 4dvh);
-	background: rgba(5, 7, 10, 0.74);
+	/* The scrim is the felt's own dark, not a blue-black: the sheet sits on the table, not over it. */
+	background: rgba(3, 15, 8, 0.72);
 	backdrop-filter: blur(3px);
 }
 
@@ -45,10 +46,15 @@ button.titlecard:focus-visible {
 	max-width: 96vw;
 	overflow: auto;
 	padding: 1rem 1.15rem 1.1rem;
-	border: 1px solid rgba(241, 232, 212, 0.16);
+	/*
+	 * A dark felt of the table's own green rather than the blue-black it used to be: the sheet is a
+	 * thing laid on the table, so it takes the felt's hue a few shades down and the same warm cream
+	 * for its ink and its dimmed neutrals. Gold (cleared) and mint (boss killed) keep their meanings.
+	 */
+	border: 1px solid rgba(241, 232, 212, 0.18);
 	border-radius: 0.6rem;
-	background: linear-gradient(180deg, rgba(27, 31, 39, 0.985), rgba(15, 18, 24, 0.985));
-	box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6);
+	background: linear-gradient(180deg, rgba(23, 57, 34, 0.985), rgba(8, 28, 15, 0.985));
+	box-shadow: 0 26px 70px rgba(0, 9, 3, 0.62);
 	color: #f1e8d4;
 }
 
@@ -80,12 +86,12 @@ button.titlecard:focus-visible {
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	padding: 0.25em 0.7em;
-	color: rgba(255, 255, 255, 0.62);
+	color: rgba(241, 232, 212, 0.62);
 }
 
 .layout-card .tiers .btn[aria-pressed='true'] {
-	background: #1a8f45;
-	border-color: #2bb35c;
+	background: #17773c;
+	border-color: #3cb96a;
 	color: #fff;
 }
 
@@ -141,7 +147,7 @@ button.titlecard:focus-visible {
 	padding: 0.4rem 0.3rem 0.3rem;
 	border: 1px solid rgba(241, 232, 212, 0.16);
 	border-radius: 0.4rem;
-	background: rgba(255, 255, 255, 0.04);
+	background: rgba(241, 232, 212, 0.04);
 	cursor: pointer;
 	color: #f1e8d4;
 }
@@ -150,7 +156,7 @@ button.titlecard:focus-visible {
 .depths-order.hovered,
 .depths-order:focus-visible {
 	border-color: rgba(241, 232, 212, 0.55);
-	background: rgba(255, 255, 255, 0.1);
+	background: rgba(241, 232, 212, 0.1);
 	outline: none;
 }
 
@@ -341,7 +347,7 @@ button.titlecard:focus-visible {
 	padding: 0.4em 0.55em;
 	border: 1px solid rgba(241, 232, 212, 0.16);
 	border-radius: 0.3rem;
-	background: rgba(0, 0, 0, 0.28);
+	background: rgba(2, 14, 7, 0.42);
 	color: #f1e8d4;
 	font-size: 0.8rem;
 	letter-spacing: 0;
@@ -382,7 +388,7 @@ button.titlecard:focus-visible {
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
 	line-height: 1;
-	color: rgba(255, 255, 255, 0.42);
+	color: rgba(241, 232, 212, 0.42);
 	user-select: none;
 }
 
@@ -411,7 +417,7 @@ button.titlecard:focus-visible {
 	gap: 1px;
 	font-size: calc(var(--pip) * 0.78);
 	line-height: 1.05;
-	color: rgba(255, 255, 255, 0.52);
+	color: rgba(241, 232, 212, 0.52);
 	user-select: none;
 }
 
@@ -419,11 +425,11 @@ button.titlecard:focus-visible {
 	font-size: 0.56rem;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
-	color: rgba(255, 255, 255, 0.6);
+	color: rgba(241, 232, 212, 0.6);
 }
 
 .trellis .tick .glyph {
-	color: rgba(255, 255, 255, 0.55);
+	color: rgba(241, 232, 212, 0.55);
 }
 
 .trellis .tick.top {
@@ -486,7 +492,7 @@ button.titlecard:focus-visible {
 	padding: 0.55rem 0.7rem 0.65rem;
 	border: 1px solid rgba(241, 232, 212, 0.14);
 	border-radius: 0.45rem;
-	background: rgba(255, 255, 255, 0.045);
+	background: rgba(241, 232, 212, 0.045);
 }
 
 .layout-preview .code-edit {
@@ -495,7 +501,7 @@ button.titlecard:focus-visible {
 	padding: 0.1rem 0.3rem;
 	border: 1px solid rgba(241, 232, 212, 0.4);
 	border-radius: 0.3rem;
-	background: rgba(0, 0, 0, 0.4);
+	background: rgba(2, 14, 7, 0.5);
 	color: #f1e8d4;
 	font-family: Georgia, 'Times New Roman', serif;
 	font-size: 0.78rem;
@@ -542,11 +548,11 @@ button.titlecard:focus-visible {
 	font-size: 0.58rem;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: rgba(255, 255, 255, 0.42);
+	color: rgba(241, 232, 212, 0.42);
 }
 
 .layout-preview .glyph {
-	color: rgba(255, 255, 255, 0.8);
+	color: rgba(241, 232, 212, 0.8);
 }
 
 .layout-preview .glyph.red {
@@ -569,7 +575,7 @@ button.titlecard:focus-visible {
 	padding-top: 0.5rem;
 	border-top: 1px solid rgba(241, 232, 212, 0.12);
 	font-size: 0.68rem;
-	color: rgba(255, 255, 255, 0.78);
+	color: rgba(241, 232, 212, 0.78);
 }
 
 /* One label column for every row, so the four values line up under each other. */
@@ -584,18 +590,18 @@ button.titlecard:focus-visible {
 	font-size: 0.58rem;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: rgba(255, 255, 255, 0.45);
+	color: rgba(241, 232, 212, 0.45);
 }
 
 .layout-preview .goal .none {
-	color: rgba(255, 255, 255, 0.35);
+	color: rgba(241, 232, 212, 0.35);
 }
 
 /* A proof found on a different seed than the one this square deals, said quietly. */
 .layout-preview .goal .aside {
 	margin-left: 0.4rem;
 	font-size: 0.6rem;
-	color: rgba(255, 255, 255, 0.4);
+	color: rgba(241, 232, 212, 0.4);
 }
 
 /*
@@ -651,7 +657,7 @@ button.titlecard:focus-visible {
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
 	line-height: 1;
-	color: rgba(255, 255, 255, 0.38);
+	color: rgba(241, 232, 212, 0.38);
 	white-space: nowrap;
 	user-select: none;
 	pointer-events: none;
@@ -681,7 +687,7 @@ button.titlecard:focus-visible {
 	gap: 2px;
 	padding: 2px;
 	border-radius: 3px;
-	background: rgba(255, 255, 255, 0.045);
+	background: rgba(241, 232, 212, 0.045);
 }
 
 .pip {
@@ -690,7 +696,7 @@ button.titlecard:focus-visible {
 	padding: 0;
 	border: 1px solid transparent;
 	border-radius: 2px;
-	background: rgba(255, 255, 255, 0.07);
+	background: rgba(241, 232, 212, 0.07);
 	cursor: pointer;
 	transition: transform 90ms ease, filter 120ms ease;
 }
@@ -707,21 +713,22 @@ button.titlecard:focus-visible {
 
 /* no seed found for this party yet */
 .pip.missing {
-	background: rgba(255, 255, 255, 0.025);
-	border: 1px dashed rgba(255, 255, 255, 0.13);
+	background: rgba(241, 232, 212, 0.025);
+	border: 1px dashed rgba(241, 232, 212, 0.13);
 	cursor: not-allowed;
 }
 
 /* a seed matches this party but no win is known: the crawl is real, the square is unfilled */
 .pip.placeholder {
-	background: rgba(255, 255, 255, 0.17);
-	border-color: rgba(255, 255, 255, 0.34);
+	background: rgba(241, 232, 212, 0.17);
+	border-color: rgba(241, 232, 212, 0.34);
 }
 
-/* a seed is known but the boss is still alive */
+/* a seed is known but the boss is still alive: the one cool note, pulled toward sea-green so it reads as
+   a step on the way to mint rather than as the old blue panel in miniature */
 .pip.playable {
-	background: rgba(126, 170, 255, 0.32);
-	border-color: rgba(126, 170, 255, 0.5);
+	background: rgba(132, 188, 202, 0.34);
+	border-color: rgba(150, 205, 216, 0.52);
 }
 
 /* the boss on this party has been killed */
@@ -739,7 +746,7 @@ button.titlecard:focus-visible {
 
 /* the party being played right now */
 .pip.mine {
-	outline: 2px solid rgba(255, 255, 255, 0.85);
+	outline: 2px solid rgba(241, 232, 212, 0.85);
 	outline-offset: 1px;
 }
 
@@ -751,7 +758,7 @@ button.titlecard:focus-visible {
 	font-size: 0.63rem;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
-	color: rgba(255, 255, 255, 0.58);
+	color: rgba(241, 232, 212, 0.58);
 }
 
 .legend span {
@@ -779,18 +786,18 @@ button.titlecard:focus-visible {
 }
 
 .legend i.playable {
-	background: rgba(126, 170, 255, 0.32);
-	border-color: rgba(126, 170, 255, 0.5);
+	background: rgba(132, 188, 202, 0.34);
+	border-color: rgba(150, 205, 216, 0.52);
 }
 
 .legend i.placeholder {
-	background: rgba(255, 255, 255, 0.17);
-	border-color: rgba(255, 255, 255, 0.34);
+	background: rgba(241, 232, 212, 0.17);
+	border-color: rgba(241, 232, 212, 0.34);
 }
 
 .legend i.missing {
-	background: rgba(255, 255, 255, 0.025);
-	border-color: rgba(255, 255, 255, 0.13);
+	background: rgba(241, 232, 212, 0.025);
+	border-color: rgba(241, 232, 212, 0.13);
 	border-style: dashed;
 }
 
