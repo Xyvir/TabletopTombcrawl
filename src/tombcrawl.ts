@@ -475,7 +475,9 @@ export function randomTombSeed(): number {
 
 /**
  * The first king the dungeon shows: face-down kings (and undealt cards) are not revealed, and a king
- * drafted into a free cell is yours rather than the dungeon's boss.
+ * still held by a hero slot is the party's rather than the dungeon's boss. The burn is its own moment
+ * (`convertChip`): the first king it sets loose can take the throne where it lies, because a boss may
+ * stand in a pocket as readily as a hallway.
  */
 function firstRevealedKing(cards: Card[], hidden: string[]): Card | null {
 	return (
@@ -1282,7 +1284,16 @@ export function convertChip(state: TombState): TombState | null {
 		}),
 		currentLevel(state)
 	);
-	return spendArmedItem(next);
+	// The burn sets a king loose: with no boss shown yet, the first one out of a hero slot takes the
+	// throne where it lies. A boss may stand in a pocket as readily as a hallway — a glyph can set it
+	// there — so the card is not made to reach the board first. Read the card, not the aspect: a
+	// synthetic loadout pins the ability's suit, while the boss is the card's own suit.
+	const released = cardAt(next.game, { fixture: 'cell', data: [cell] });
+	const crowned =
+		released?.rank === 'king' && !next.bossId && !next.depthsOrder
+			? cloneWith(next, { bossId: cardId(released), bossSuit: released.suit })
+			: next;
+	return spendArmedItem(crowned);
 }
 
 /**
@@ -1756,7 +1767,8 @@ function settle(state: TombState, levelBefore: number): TombState {
 		})
 	);
 
-	// The Depths never crown a boss: every king in the tomb is already in the party.
+	// A king that reaches a hallway crowns the boss while none has shown. The Depths never crown a
+	// boss: every king in the tomb is already in the party.
 	if (!next.bossId && !next.depthsOrder) {
 		const boss = firstRevealedKing(next.game.cards, next.hidden);
 		if (boss) {

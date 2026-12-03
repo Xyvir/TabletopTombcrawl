@@ -130,7 +130,7 @@
 			
 			\ifnum#2=0
 			\node[anchor=north east, inner sep=0, align=right, font=\footnotesize, text=black] at (271.9,8.2)
-			{An ASCII-RPG Flavored FreeCell Variant};
+			{An ASCII-RPG Flavored FreeCell Variant\\Designed by Tyler Mills};
 			\fi
 			
 			% ------------------------------------------------------------- graveyard (Right Sheet)
@@ -138,8 +138,8 @@
 			\softlineVup{282.0}{83.0}{10.0}{0.75}
 			\softlineH{282.0}{541.3}{83.0}{0.75}
 			
-			\node[anchor=south west, inner sep=0, text=black] at (285.0,78.0)
-			{{\sffamily\bfseries\footnotesize GRAVEYARD} {\footnotesize -- build graves A--K; Hero Level = lowest grave + 1 (max 12)}};
+			\node[anchor=south west, inner sep=0, text=black] at (285.0,81.0)
+			{{\sffamily\bfseries\footnotesize GRAVEYARD} {\footnotesize -- build graves A to K; skipping ranks in Hero slots | Hero Level = lowest grave + 1 (max 12)}};
 			
 			% Gravestones (y = 30.5..59.5) with ~4 mm gap to reminder text (y = 63.9..72.0)
 			% (the bottom boundary sits at y = 83, level with the reminder row's bottom edge so the rule runs unbroken across the tape)
@@ -165,17 +165,17 @@
 			
 			% ------------------------------------------------------------- legends (Left Sheet)
 			\node[anchor=north west, align=left, font=\footnotesize\itshape, text=black, inner sep=0] at (7.5,14.0)
-			{You will need a poker chip or coin for the burn tracker; a D12 is suggested for easier Hero Level tracking.};
+			{You will need- a 52 playing card deck; a poker chip or coin for the burn tracker; a D12 is suggested for easier Hero Level tracking.};
 			
 			\node[anchor=north west, align=left, font=\footnotesize, text=black, inner sep=0] at (7.5,19.2)
 			{\textbf{To lay out a crawl:}\\[2pt]
 				\begin{tabular}{@{}l@{\hspace{5pt}}p{155mm}@{}}
-					\MatStep{Deal 4 cards face up into the four card slots (Kin, Class, Glyph, Flask).} \\
+					\MatStep{Deal 4 cards face up into the four Hero slots (Kin, Class, Glyph, Flask).} \\
 					\MatStep{DO NOT deal a card into the ration slot. (It always starts empty and locked.)} \\
 					\MatStep{Place the burn tracker on the $\star$ pip right of the ration slot.} \\
 					\MatStep{Deal 1 card face down across all 8 hallways, then 1 face up across all 8;
 						repeat until each hallway holds 6 cards.} \\
-					\MatStep{For the first King that appears face up in a hallway, tilt it 90$^\circ$ to mark it as the Boss Monster.} \\
+					\MatStep{For the first King that appears face up in a hallway, tilt it 90$^\circ$ (landscape) to mark it as the Boss Monster.} \\
 			\end{tabular}};
 			
 			\ifnum#2=0
@@ -194,7 +194,7 @@
 			% --------------------------------------- status track header (Left Sheet)
 			% (moved up from the burn band so the band holds only the track itself)
 			\node[anchor=south west, inner sep=0, font=\footnotesize\bfseries\sffamily\color{black}]
-			at (7.5,45.8) {STATUS TRACK {\normalfont --- wounds land at the right and work inward}};
+			at (7.5,45.8) {STATUS TRACK {\normalfont --- HP is equal to all faceup cards; wounds land at the right and work inward}};
 			
 			% Col 1 reminder (soft left)
 			\draw[black, line width=0.6pt] (48.4,50.0) -- (48.4,83.0);
@@ -318,7 +318,7 @@
 			\softlineH[dashed]{500.4}{541.3}{92.0}{0.75}
 			\softlineH[dashed]{500.4}{541.3}{92.0+\ch}{0.75}
 			
-			\foreach \scx/\lab in {28.5/KIN SLOT, 86.9/CLASS SLOT, 161.9/GLYPH SLOT, 236.15/FLASK SLOT, 314.4/RATION} {
+			\foreach \scx/\lab in {28.5/KIN SLOT, 86.9/CLASS SLOT, 161.9/GLYPH SLOT, 236.15/FLASK SLOT, 314.4/RATION SLOT} {
 				\node[anchor=north, font=\small\bfseries\sffamily, text=black] at (\scx,96.0) {\lab};
 			}
 			\foreach \px in {28.5, 86.9, 161.9, 236.15, 314.4, 386.9, 461.9, 520.85} {
@@ -338,13 +338,13 @@
 			\draw[black, line width=1.8pt, line cap=round] (\hxp-7.5,105.0) .. controls (\hxp-12.6,105.4) and (\hxp-14.0,101.0) .. (\hxp-11.7,96.5);
 			\draw[black, line width=1.8pt, line cap=round] (\hxp+7.5,105.0) .. controls (\hxp+12.6,105.4) and (\hxp+14.0,101.0) .. (\hxp+11.7,96.5);
 			\node[anchor=north, font=\footnotesize\itshape, text=black] at (\hxp,116.2) {dwarf only};
-			\node[anchor=north, align=center, font=\footnotesize\itshape, text=black] at (314.4,101.5) {thief only: stash an exposed card\\as a 2nd flask of its suit};
+			\node[anchor=north, align=center, font=\footnotesize\itshape, text=black] at (314.4,101.5) {starts empty \& locked \\ \\ thief only: stash an exposed card\\as a 2nd flask of its suit};
 			
 			% ------------------------------------------------------ the tomb
 			\node[anchor=south west, inner sep=0, font=\footnotesize\bfseries\sffamily\color{black}]
 			at (7.5,193.2) {THE TOMB};
 			\node[anchor=south east, inner sep=0, font=\footnotesize, text=black]
-			at (541.3,193.2) {Start: eight columns, six cards deep};
+			at (541.3,193.2) {Tomb Start: eight columns, six cards deep, alternating facedown and faceup};
 			
 			% First Hallway (Col 1, soft left)
 			\softlineH{48.4}{7.5}{194.8}{1.4}
@@ -418,7 +418,7 @@
 			\Ability{Gorgon}{Petrify}{On trigger this wounds your unwounded kin. If kin is wounded, instead wound your class. If both are wounded it does nothing.} &
 			\Ability{Dwarf}{Constitution}{Unlocks 8th track pocket.} &
 			\Ability{Priest}{Bloodgift}{Digging and leveling up mend 2 wounds instead of 1.} &
-			\Power{PISORF}{Stack a 2-card run into 1 empty pocket (counts as 2 cards and 2 Hearts).} &
+			\Power{PISORF}{Stack a 2-card run into 1 empty pocket (counts as 2 cards and 2 Health).} &
 			\Power{Potion}{Mend all wounds on the Status Track.} \\
 			\midrule
 			\SuitCell{$\spadesuit$}{Agility} &
@@ -441,7 +441,7 @@
 	\fontsize{7.25}{8.35}\selectfont
 	\begin{multicols}{3}
 		
-		\rh{Objective \& scoring}
+		\rh{Objective \& Scoring}
 		Build your hero, explore the tomb, and survive long enough to slay the \kw{Boss} or fully clear the tomb. When either goal is met—or no legal moves remain—tally your \kw{gold} to score the run:
 		\begin{tightlist}
 			\item \kw{1 gold} per \kw{Rat} (Ace--Queen of the three non-boss suits; 36 cards).
@@ -453,50 +453,60 @@
 		\rh{Setup}
 		Shuffle a standard 52-card deck and deal as follows:
 		\begin{tightenum}
-			\item \kw{Draft the Hero:} Deal the top four cards face up into the four leftmost pockets of the \kw{Status Track}, in order: \kw{Kin}, \kw{Class}, \kw{Glyph}, and \kw{Flask}.
-			\item \kw{The Burn Tracker:} Place the \kw{burn tracker} on the divider one space right of the ration slot, separating your five hero slots from the plain pockets.
-			\item \kw{The Hallways:} Deal the remaining 48 cards in rows \emph{across} the eight \kw{hallways} from left to right—alternating one row face down and one row face up—until each column holds six cards (three under \kw{fog}, ending with a face-up \kw{mouth} card).
+			\item \kw{Draft the Hero:} by dealing the top four cards face up into the four leftmost pockets of the \kw{Status Track}, in order: \kw{Kin}, \kw{Class}, \kw{Glyph}, and \kw{Flask}. Leave the \kw{Ration} slot bare.
+			\item \kw{Place the Burn Tracker:} on the star pip to the right of the \kw{ration slot}, separating your five hero slots from the plain pockets.
+			\item \kw{Fill the Hallways:} by dealing the remaining 48 cards in rows \emph{across} the eight \kw{hallways} from left to right—alternating one row face down (\kw{fog}) and one row face up—until each column holds six cards (three \kw{fogged}, each ending with a face-up \kw{mouth} card).
 		\end{tightenum}
 		
-		\rh{The Boss, Generals \& Monsters}
-		The first \emph{face-up} King in a hallway is the \kw{Boss}—turn it \kw{90 degrees} (sideways) to mark it. Its suit sets the tomb's \kw{Monster Type} and active \kw{hazard} (see chart above). If no Kings are dealt face up in the hallways, the crawl begins with no active Boss until one is uncovered; Kings dealt to your Hero slots simply act as normal Hero cards and are not in play as royalty. Any remaining Kings are \kw{Generals}. Every \kw{Monster} (Ace--Queen of the Boss's suit) and all in-play Kings carry the deal's hazard, unlike generic Rats.
+		\rh{The Monster Army}
+		As you deal, the first \emph{face-up} King in a hallway is the \kw{Boss}—turn it \kw{90 degrees} (sideways) to mark it. Its suit sets the deal's \kw{Monster Type} and active \kw{hazard} (see chart above). If no King starts face up, there is no active \kw{Boss} until one is uncovered; Kings dealt to Hero slots don't start as \kw{Bosses} or \kw{Generals} until their slot is burnt.
 		
-		\kw{Monsters Turned Sideways:} Just like the Boss, turn every slain \kw{Monster} of the Boss's suit sideways in its grave. Because the graves have printed hazard reminders, a sideways card serves as your cue to trigger that slain Monsters corresponding hazard.
+		Other in-play Kings are \kw{Generals}, and Aces--Queens of the Boss's suit are \kw{Monsters}. The \kw{Boss}, \kw{Generals}, and \kw{Monsters} all carry the deal's \kw{hazard}; all other hallway cards are \kw{Rats} and carry no hazard. Turn slain \kw{Monsters} \kw{sideways} in their graves (like the \kw{Boss}) to cue the grave's hazard.
 		
-		\columnbreak
-		\rh{The Boss's Special Protections}
-		\kw{Invulnerable:} You cannot slay the Boss until at least one General is in its grave. \\
-		\kw{Indomitable:} Outside of being slain, the Boss cannot be moved by hand. You must spend a Glyph to move it:\\ 
-		\kw{BYSSEPS} or \kw{CYDSTEPP} can move it into an empty pocket or empty hallway, \kw{PISORF} can tuck it into a pocket as part of a K--Q run, and \kw{WEYTWUT} can swap it.
-		
-		\rh{Status Track: health, combat \& card slots}
-		Your Status Track serves as both your inventory and your life bar:
+		\rh{Boss Immunities}
+		\kw{Invulnerable:} You cannot slay the \kw{Boss} until at least one \kw{General} is in its grave. \\
+		\kw{Indomitable:} Never move the \kw{Boss} by hand. Glyphs can move it via their normal effects, or:
 		\begin{tightlist}
-			\item \kw{Health (HP):} Every \emph{face-up} card on the track counts as 1 Health (a two-card PISORF stack counts as 2 Health). Empty pockets are open storage, only becoming Health when filled.
-			\item \kw{Leveling Up:} Your \kw{Level} equals \textbf{1 + the lowest grave's top rank} (an empty grave counts as 0, so you start at Level 1), capped at \textbf{Level 12}  (no more level-ups occur once all Jacks are slain). Whenever your Level increases, \kw{mend 1 wound} (2 with a Priest) and \kw{refresh} your exhausted Glyph(s) by turning them upright.
-			\item \kw{Combat Wounds:} Slaying a card inflicts wounds equal to \textbf{Card Rank minus Your Level} (minimum 0). Afterward, you must have \textbf{at least 1 Heart remaining}—unless you are slaying the final pocketed card for 0 wounds to clear the board.
-			\item \kw{Taking Wounds \& Mending:} Each wound flips the \emph{rightmost} face-up track card face down, working inward (in a two-card PISORF stack, choose which card flips). Face-down cards are \kw{locked} and cannot be moved, slain, or used. Mending flips wounded cards face up, starting from the \emph{leftmost} wounded card and working outward.
-			\item \kw{Hero Abilities:} Kin traits and Class abilities remain active while face up. Glyphs and Flasks turn sideways (\kw{exhausted}) when used, though Flasks remain spent for the run. Wounds and Exhausts are tracked independently: an exhausted card can still be wounded (flipped face down sideways), and still counts as a Heart while face up.
-			\item \kw{Burn Tracker:} At the start, Five hero slots sit to the left of the tracker (Kin, Class, Glyph, Flask, and the empty ration slot). The tracker marks the boundary between unburnt slots and open pockets—showing how many slots remain unburnt. Unburnt slots are \kw{locked} against normal stashing (except the ration slot via Thief's Pickpocket), and wounds block a slot from being burned, though exhaustion does not.
+			\item \kw{BYSSEPS} or \kw{CYDSTEPP}: Also move it into an empty pocket or hallway.
+			\item \kw{PISORF}: Tuck it into a pocket in a K--Q run.
+			\item \kw{WEYTWUT}: Swap it normally.
 		\end{tightlist}
 		
+		
 		\columnbreak
-		\rh{Turn actions}
+		\rh{Status Track: Health, Combat \& Card Slots}
+		Your \kw{Status Track} serves as both your inventory and your life bar:
+		\begin{tightlist}\setlength{\itemsep}{4pt}
+			\item \kw{Hero Abilities:} \kw{Kin} traits and \kw{Class} abilities stay active while face up. \kw{Glyphs} and \kw{Flasks} start \kw{portrait} (upright and ready) and turn \kw{landscape} (\kw{exhausted}, on their side) when used, though \kw{Flasks} stay spent for the run. Wounds and Exhausts track independently: an \kw{exhausted} card can still be wounded (flipped face down in \kw{landscape}) and still counts as a Health while face up.
+			\item \kw{Burn Tracker:} At the start, five hero slots sit to the left of the tracker (\kw{Kin}, \kw{Class}, \kw{Glyph}, \kw{Flask}, and the empty \kw{ration slot}). The tracker marks the boundary between unburnt slots and open pockets—showing how many slots remain unburnt. Unburnt slots are \kw{locked} against normal stashing (except the \kw{ration slot} via \kw{Thief}'s \kw{Pickpocket}), and wounds block a slot from being burned, though exhaustion does not.
+			\item \kw{Health (HP):} Every \emph{face-up} card on the track counts as 1 Health (a two-card \kw{PISORF} stack counts as 2 Health). Empty pockets are open storage, only becoming Health when filled.
+			\item \kw{Taking Wounds \& Mending:} Each wound flips the \emph{rightmost} face-up track card face down, working inward (in a two-card \kw{PISORF} stack, choose which card flips). Face-down cards are \kw{locked} and cannot be moved, slain, or used. Mending flips wounded cards face up, starting from the \emph{leftmost} wounded card and working outward.
+			\item \kw{Combat Wounds:} Slaying a card inflicts wounds equal to \textbf{Card Rank minus Your Level} (minimum 0). Afterward, you must have \textbf{at least 1 Health remaining}—unless you are slaying the final pocketed card for 0 wounds to clear the board.
+			\item \kw{Monster Hazards:} Every Boss-suit card and King triggers the deal's active \kw{hazard} whenever you \kw{slay} or \kw{stash} it (see chart above). Hazards resolve alongside combat wounds before checking for a \kw{Level Up}.
+			\item \kw{Leveling Up:} Your \kw{Level} equals \textbf{1 + the lowest grave's top rank} (an empty grave counts as 0, so you start at Level 1), capped at \textbf{Level 12} (no more level-ups occur once all Jacks are slain). Whenever your \kw{Level} increases, \kw{mend 1 wound} (2 with a \kw{Priest}) and \kw{refresh} your \kw{exhausted} \kw{Glyph}(s) by turning them \kw{portrait}.
+		\end{tightlist}
+		
+		
+		\columnbreak
+		\rh{Turn Actions}
 		On your turn, perform any legal actions in any order:
 		\begin{tightlist}
-			\item \kw{Move (Build):} Place an exposed hallway \kw{mouth} card—or a valid descending, alternating-color \kw{run} starting at a mouth—onto a mouth card of the opposite color and one rank higher. A run may contain at most \textbf{empty pockets + 1} cards. Face-up pocket cards may move to a valid hallway mouth, another empty pocket, or be slain into a grave.
-			\item \kw{Stash (Free Cell):} Move an exposed mouth card into an empty pocket. Stashing a Boss-suit card or a King triggers its hazard.
-			\item \kw{Dig:} When a hallway's mouth card is face down fog, flip it face up and \kw{mend 1 wound} (2 with a Priest). Nothing clears fog except digging, and Miasma flask is the only way to fog cards. You may leave fogged cards un-dug until you need the mend.
-			\item \kw{Use an Active (Glyph / Flask):} Turn a non-exhausted Glyph or Flask sideways to apply its effect—either on its own (e.g., WEYTWUT, Potion) or alongside a move or slay (e.g., BYSSEPS, Remedy).
-			\item \kw{Slay (Foundation Play):} Move an exposed mouth card or face-up pocket card onto its suit's \kw{grave} (built Ace to King). You may play a card one rank above the grave's top card—or lower, tucked underneath, keeping skipped ranks playable later. Ranks held by your Hero cards count as home, so a drafted 3 and 4 allow that suit's grave to accept a 5 directly onto the 2. Slaying is the only way cards leave play.
-			\item \kw{Burn (Spend a Slot):} If the slot directly to the left is empty or unwounded, Step the burn tracker one space left to burn it, converting it permanently into an open pocket. Its ability is lost for the run, any card inside is freed to move, stash, or slay (turn it upright if exhausted), and you \kw{mend 1 wound}. The empty \kw{ration slot} burns first and grants the same mend.
-			\item \kw{Action Order:} When multiple effects trigger together, resolve them in order: \textbf{(1)} exhaust any Glyph or Flask used, \textbf{(2)} move, dig, or slay the card(s), \textbf{(3)} apply combat wounds and any triggered hazards (you must survive the total with at least 1 Health, and \textbf{(4)} check for a Level Up, triggering any mends or glyph refreshes.
+			\item \kw{Move (Build):} Place an exposed hallway \kw{mouth} card—or a valid descending, alternating-color \kw{run} starting at a \kw{mouth}—onto a \kw{mouth} card of the opposite color and one rank higher. A \kw{run} may contain at most \textbf{empty pockets + 1} cards. Face-up pocket cards may move to a valid hallway \kw{mouth}, another empty pocket, or be slain into a \kw{grave}.
+			\item \kw{Stash (Free Cell):} Move an exposed \kw{mouth} card into an empty pocket. Stashing a Boss-suit card or a King triggers its \kw{hazard}.
+			\item \kw{Slay (Foundation Play):} Move an exposed \kw{mouth} card or face-up pocket card onto its suit's \kw{grave} (built Ace to King). You may play a card one rank above the \kw{grave}'s top card—or lower, tucked underneath, keeping skipped ranks playable later. Ranks held by your Hero cards count as home, so a drafted 3 and 4 allow that suit's \kw{grave} to accept a 5 directly onto the 2. Slaying a Boss-suit card or King triggers its \kw{hazard}.
+			\item \kw{Dig:} When a hallway's \kw{mouth} card is face down \kw{fog}, flip it face up and \kw{mend 1 wound} (2 with a \kw{Priest}). Nothing clears \kw{fog} except digging, and \kw{Miasma} flask is the only way to \kw{fog} cards. You may leave \kw{fogged} cards un-dug until you need the mend.
+			\item \kw{Use an Active (Glyph / Flask):} Turn a face-up \kw{portrait} (ready) \kw{Glyph} or \kw{Flask} \kw{landscape} (\kw{exhuasted}) to apply its effect—either on its own (e.g., \kw{WEYTWUT}, \kw{Potion}) or alongside a move or slay (e.g., \kw{BYSSEPS}, \kw{Remedy}).
+			\item \kw{Burn (Spend a Slot):} If the slot directly to the left is empty or unwounded, step the \kw{Burn Tracker} one space left to burn it, converting it permanently into an open pocket. Its ability is lost for the run, any card inside is freed to move, stash, or slay (return it to \kw{portrait} if \kw{exhausted}), and you \kw{mend 1 wound}. The empty \kw{ration slot} burns first and grants the same mend.
 		\end{tightlist}
+		
+		\rh{Action Order}
+		When multiple effects trigger together, resolve them in order: \\ \textbf{(1)} exhaust any \kw{Glyph} or \kw{Flask} used, \textbf{(2)} move, dig, or slay the card(s), \textbf{(3)} apply combat wounds and any triggered hazards (you must survive the total with at least 1 Health), and \textbf{(4)} check for a \kw{Level Up}, triggering any mends or \kw{Glyph} refreshes.
 		
 		\rh{Misdeal (Tomb Anarchy)}
 		If three or more Kings are dealt into the Hero slots, the tomb collapses in chaos. Gather all cards, reshuffle the deck, and deal again.
 		
 	\end{multicols}
+	
 	\restoregeometry
 	
 	% ================================================================ PAGE 2 (LEFT MAT)

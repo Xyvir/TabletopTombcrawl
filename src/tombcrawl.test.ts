@@ -1483,6 +1483,43 @@ describe('tombcrawl deal and draft', () => {
 		expect(next.bossSuit).toBe(null);
 	});
 
+	test('burning a hero slot with a king crowns the boss when none has shown', () => {
+		const draft: DraftCard[] = [{ cell: 0, role: 'kin', id: 'KS', suit: 'spades', name: 'Human', text: '' }];
+		const state = makeTomb({ columns: [['2C']], cells: ['KS'], draft });
+		expect(state.bossId).toBe(null);
+
+		const burnt = convertChip(state)!;
+		expect(burnt.draft).toHaveLength(0);
+		// The king stays where it lay: a boss may stand in a pocket as readily as a hallway.
+		expect(shorthandCard(burnt.game.cells[0]!)).toBe('KS');
+		expect(burnt.bossId).toBe('KS');
+		expect(burnt.bossSuit).toBe('spades');
+	});
+
+	test('a burnt king wears its own suit, not the one a synthetic loadout pinned', () => {
+		const draft: DraftCard[] = [{ cell: 0, role: 'kin', id: 'KS', suit: 'spades', name: 'Human', text: '' }];
+		const state = withSyntheticLoadout(makeTomb({ columns: [['2C']], cells: ['KS'], draft }), 'h***');
+		const burnt = convertChip(state)!;
+		expect(burnt.bossId).toBe('KS');
+		expect(burnt.bossSuit).toBe('spades');
+	});
+
+	test('a second king burnt free joins the first boss rather than taking the throne', () => {
+		const draft: DraftCard[] = [
+			{ cell: 0, role: 'kin', id: 'KS', suit: 'spades', name: 'Human', text: '' },
+			{ cell: 1, role: 'consumable', id: 'KD', suit: 'diamonds', name: 'Potion', text: '' },
+		];
+		// The chip reaches the flask first, so the diamond king is the one the party lets go first.
+		const state = makeTomb({ columns: [['2C']], cells: ['KS', 'KD'], draft });
+		const first = convertChip(state)!;
+		expect(first.bossId).toBe('KD');
+		expect(first.bossSuit).toBe('diamonds');
+
+		const second = convertChip(first)!;
+		expect(second.bossId).toBe('KD');
+		expect(second.bossSuit).toBe('diamonds');
+	});
+
 	test('the first king dug out of the fog becomes the boss', () => {
 		const state = makeTomb({ columns: [['KS', '2C'], ['3D']], hidden: ['KS'] });
 		expect(state.bossId).toBe(null);
