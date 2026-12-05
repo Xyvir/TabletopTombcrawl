@@ -55,7 +55,7 @@
 \newcommand{\DocSubtitle}[1]{{\color{faint}\sffamily\small #1}}
 \newcommand{\HeadMain}[1]{\sffamily\bfseries\scriptsize\color{rust} #1}
 \newcommand{\HeadNote}[1]{{\scriptsize\color{faint}(#1)}}
-\newcommand{\SuitCell}[2]{\begin{tabular}[t]{@{}c@{}}~\\[0pt]{\large\color{ink!65}#1}\\[0.5pt]{\color{faint}\sffamily\scriptsize #2}\end{tabular}}
+\newcommand{\SuitCell}[3][0pt]{\begin{tabular}[t]{@{}c@{}}~\\[#1]{\large\color{ink!65}#2}\\[0.5pt]{\color{faint}\sffamily\scriptsize #3}\end{tabular}}
 \newcommand{\Ability}[3]{\textbf{#1} \emph{(#2)}: #3}
 \newcommand{\Power}[2]{\textbf{#1}: #2}
 \newenvironment{tightlist}{\begin{itemize}[leftmargin=8pt,itemsep=0.15pt,topsep=0.3pt,parsep=0pt,label=\suit{$\bullet$}]}{\end{itemize}}
@@ -159,7 +159,7 @@
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (386.9,72.0)
 			{\MatHazard{Gorgon}{Petrify}{\emph{Wounds Kin, then Class}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (461.9,72.0)
-			{\MatHazard{Bandit}{Muggify}{\emph{Shoves a card; if no pocket, wounds it}}};
+			{\MatHazard{Bandit}{Muggify}{\emph{Evicts a slot card; if no pocket, wounds it}}};
 			\node[anchor=south, align=center, inner sep=0, font=\fontsize{6.5}{7.8}\selectfont, text=black] at (520.85,72.0)
 			{\MatHazard{Mana Wraith}{Nullify}{\emph{Exhausts \& wounds Glyph(s)}}};
 			
@@ -170,7 +170,8 @@
 			\node[anchor=north west, align=left, font=\footnotesize, text=black, inner sep=0] at (7.5,19.2)
 			{\textbf{To lay out a crawl:}\\[2pt]
 				\begin{tabular}{@{}l@{\hspace{5pt}}p{155mm}@{}}
-					\MatStep{Deal 4 cards face up into the four Hero slots (Kin, Class, Glyph, Flask).} \\
+					\MatStep{Deal 4 cards face up into the four Hero
+						slots (Kin, Class, Glyph, Flask).} \\
 					\MatStep{DO NOT deal a card into the ration slot. (It always starts empty and locked.)} \\
 					\MatStep{Place the burn tracker on the $\star$ pip right of the ration slot.} \\
 					\MatStep{Deal 1 card face down across all 8 hallways, then 1 face up across all 8;
@@ -422,13 +423,13 @@
 			\Power{Potion}{Mend all wounds on the Status Track.} \\
 			\midrule
 			\SuitCell{$\spadesuit$}{Agility} &
-			\Ability{Bandit}{Muggify}{On trigger, shove the slot card nearest the tracker (if unwounded) into the leftmost free pocket (if any); if there is nowhere to shove, wound that card instead.} &
+			\Ability{Bandit}{Muggify}{On trigger, if the slot card nearest the tracker is not wounded, shove it into the leftmost empty pocket (else wound it if full).} &
 			\Ability{Human}{Intuition}{Ignore your lowest grave when calculating Level.} &
 			\Ability{Thief}{Pickpocket}{Once per game, stash an exposed non-King card in the  unburnt ration slot. it becomes a second flask according to its own suit.} &
 			\Power{CYDSTEPP}{Place a card or run onto a fogged card, or move the Boss to an empty pocket or hallway.} &
 			\Power{Remedy}{Ignore any Monster hazard on your next slay or stash.} \\
 			\midrule
-			\SuitCell{$\diamondsuit$}{Magic} &
+			\SuitCell[-6pt]{$\diamondsuit$}{Magic} &
 			\Ability{Mana Wraith}{Nullify}{On trigger your Glyph is exhausted and wounded (both for Wizard).} &
 			\Ability{Elf}{Perception}{Slay or dig any buried card covered only by face-up number cards (A--10).} &
 			\Ability{Wizard}{Dualcast}{Your flask slot holds a second Glyph instead.} &
