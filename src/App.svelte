@@ -596,6 +596,33 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	const inspectedEntry = $derived(entriesByLayout.get(inspectedKey));
 	/** The best no-win crawl on the square being read out, if it has one. */
 	const inspectedPlaceholder = $derived(placeholderFor(inspectedKey));
+	/** The seed the pane is reading: the corpus winner's, or the placeholder's. A square with neither has no tomb. */
+	const inspectedSeed = $derived(inspectedEntry?.seed ?? inspectedPlaceholder?.seed ?? null);
+	/** The monster a boss suit fills a tomb with, and the hazard that suit's cards carry. */
+	function monsterOfSuit(suit: string | null | undefined) {
+		if (!suit || !(suit in MONSTERS)) return null;
+		const known = suit as SuitName;
+		return { suit: known, name: MONSTERS[known].name, power: MONSTERS[known].power };
+	}
+	/**
+	 * The boss suit a seed deals face up in a hallway, kept per seed: the pane re-reads it on every hover,
+	 * and a deal is only worth doing once. Null when every king starts in a hero slot, where the boss is
+	 * whichever slot is burnt first.
+	 */
+	const bossBySeed = new Map<number, SuitName | null>();
+	function dealtBoss(seed: number) {
+		if (!bossBySeed.has(seed)) bossBySeed.set(seed, createTombState(seed, FREE_CELL_COUNT[layoutDifficulty]).bossSuit);
+		return bossBySeed.get(seed) ?? null;
+	}
+	/**
+	 * The monster this square's tomb holds. A solved row knows the boss it was played against — a king
+	 * burnt out of a hero slot counts, and one seed in the corpus deals none face up — so the record wins;
+	 * a placeholder has only its seed, read from the deal.
+	 */
+	const inspectedMonster = $derived.by(() => {
+		if (inspectedEntry) return monsterOfSuit(inspectedEntry.boss);
+		return inspectedSeed === null ? null : monsterOfSuit(dealtBoss(inspectedSeed));
+	});
 
 	/** A party's four drafted suits in role order, letters only, e.g. `hcds`. */
 	function loadoutOf(state: TombState | null): string {
@@ -4063,6 +4090,25 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 										{inspectedPlaceholder.seed}{#if inspectedPlaceholder.score !== null}<span class="aside">{inspectedPlaceholder.score}/500</span>{/if}
 									{:else}
 										<span class="none">no seed yet</span>
+									{/if}
+								</span>
+								<!-- Which monster fills this seed's tomb, and the hazard its cards carry: the seed number alone
+								     does not say it, and the trellis is otherwise silent about the deal behind a square. -->
+								<span class="goal">
+									<span class="label">the tomb</span>
+									{#if inspectedMonster}
+										<span class="glyph" data-suit={inspectedMonster.suit}>{SUIT_GLYPH[inspectedMonster.suit]}</span>
+										{inspectedMonster.name}
+									{:else}
+										<span class="none">{inspectedSeed === null ? 'no seed yet' : 'no king in a hallway'}</span>
+									{/if}
+								</span>
+								<span class="goal">
+									<span class="label">hazard</span>
+									{#if inspectedMonster}
+										{inspectedMonster.power}
+									{:else}
+										<span class="none">none</span>
 									{/if}
 								</span>
 								<span class="goal">
