@@ -223,6 +223,12 @@ plan-only sweep over 202 fresh seeds (400001–600000) for the 107 keys still mi
 (600001–800000) for the 88 keys still missing took it to **186 of 256**. A fourth plan-only sweep over 134 fresh seeds
 (800001–1000000) for the 70 keys still missing took it to **190 of 256** — only 4 wins, so the easy keys are thinning.
 
+A fifth round re-read the sheet after Muggify's wound rule ("Muggify wounds the card it cannot shove") demoted 44
+spades keys, 209 to 165 of 256. Plan over the 91 placeholder seeds won **23**, two-phase 1 (`ddds` 153579) and flat
+none; fresh deals from 2500001 on plan won **7**, from 2600001 won 2, and plan on clear over 2700001+ won none —
+**198 of 256**, 58 placeholders left, 42 of them in loadouts holding a spade. The survivors are a rule-aware search's
+problem, not a bigger budget on the same seeds.
+
 **Neither arm reaches the two hand-played lines.** At 600k states: 154116 par 457 (phases) and 440 (fallback), 2769
 par 407 and 160, against a human par 0 in 131 and 145 moves. The diagnostic is the handoff, not the search: a search
 left to organize buys a dug tomb and nothing else — fog 0 at 69 moves with the level at 3 and the par still at 491 —
