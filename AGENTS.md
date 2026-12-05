@@ -540,6 +540,32 @@ Burglarize became **dupify** — to make someone a dupe: con, swindle. Only the 
 
 Dupify became **muggify** — visceral, silly, symmetric (-ify with terrify/petrify/nullify), and truer to the mechanic than burglarize (bandits mug on the track; they never enter a domicile). Only the display name moved, same files as the dupify pass. The code keeps its identifiers, and dated notes keep burglarize/dupify as history.
 
+### Muggify wounds the card it cannot shove (adopted 2026-12-03)
+
+Muggify has one target and two prices: the card in the hero slot nearest the tracker. If there is a free pocket
+to its right the bandit **shoves it**, exactly as it shipped. If there is nowhere to shove, it **wounds the card
+instead** — one wound, in place, no move and no tracker step. A wound over that card is the only out, since
+nothing is left to shove or cut, and it leaves the next mug dormant on that slot until the wound is mended.
+
+Every other hazard does something to a specific spot on the board; this one now does too — evict or wound, never
+nothing. It also puts the full-track dodge on the endgame's own currency. Filling every pocket used to make the
+bandit whiff, so a player could kill all four kings with the track full and keep every burn for the finish; now
+that plan takes a wound on the nearest aspect, which then sits dormant until mended — one wound, not one per
+carrier — and that single wound is exactly the heal a clear is short of. The two burn
+shapes were built and measured first and dropped: the narrow one (burn a shut slot) still left the full track
+free — 37 of 68 solved spades squares priced — and the wide one (burn with no room) closed it but priced 54 of
+68, because it charges every carrier, not just the kings.
+
+The mark stays on the card either way (`afflictionTargets` -> `burglarizeTarget`), because the card is what is
+touched; the chip's `!` is the hand burn alone again. A wounded aspect marks nothing, so the preview and the
+rule agree about the out.
+
+Measured: with the rule on, 215 of 304 stored transcripts replay — **84 lines** (all spades tombs) no longer
+play, while five fail either way (2707, 3289, 4205, 4502, 507). On the five spades puzzle boards at 150k it keeps
+four at their old lengths (1571 12, 2176 24, 4268 10, 153314 13) and loses 2000872 to the extra wound; that board
+does not clear at 600k on flat, plan or fallback, and fogging one top card rescues it (QS fogged, 23 moves; 7S,
+8S, KC and 9S also clear at 22), so `2000872-first-king-fogged` is the pinned board and the unfogged one retires.
+
 ### The crawl opens with a locked pocket (adopted 2026-11-29)
 
 The deal opens its first free pocket **locked**: `CLAUSES.lockedPocket` sets `stone[DRAFT_CELL_COUNT]` and puts the

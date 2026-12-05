@@ -777,7 +777,7 @@ describe('nullify and muggify', () => {
 		expect(next.wounded.reduce((total, count) => total + count, 0)).toBe(4);
 	});
 
-	test('a full track whiffs: there is nowhere to shove the aspect', () => {
+	test('a full track takes a wound instead: the aspect cannot be shoved', () => {
 		const draft: DraftCard[] = [{ cell: 0, role: 'consumable', id: 'TC', suit: 'clubs', name: 'Potion', text: '' }];
 		const state = makeTomb({
 			columns: [['5S']],
@@ -788,13 +788,13 @@ describe('nullify and muggify', () => {
 		});
 		const next = attackWith(state, cascade(0, 0))!;
 
-		// every pocket is full, so the bandit takes nothing at all and the aspect keeps its ability
+		// every pocket is full, so the card stays where it lies — and is cut for its trouble
 		expect(next.draft).toHaveLength(1);
 		expect(shorthandCard(next.game.cells[0]!)).toBe('TC');
 		expect(lockedCell(next, 0)).toBe(false);
-		// the kill's own wounds still landed: 5S at level 1 deals four, all still showing
-		expect(next.wounded.reduce((total, count) => total + count, 0)).toBe(4);
-		expect(hp(next)).toBe(3);
+		expect(next.wounded[0]).toBe(1);
+		// the kill's own wounds still landed on top: 5S at level 1 deals four
+		expect(next.wounded.reduce((total, count) => total + count, 0)).toBe(5);
 	});
 
 	test('a blow that completes a rank does not spare the bandit', () => {
@@ -3396,15 +3396,15 @@ describe('the hazard preview', () => {
 		expect(burglarizeTarget(later)?.id).toBe('TS');
 		expect(afflictionTargets(later, cardIn(later, '5S'))).toEqual(['TS']);
 
-		// with no free pocket to its right the bandit has nowhere to shove it, so nothing is marked
+		// with no free pocket to its right the card is still the target: it is cut where it stands
 		const full = makeTomb({
 			columns: [['5S']],
 			cells: ['TD', 'TS', '2C', '3C', '4C', '6C', '7C'],
 			boss: 'KS',
 			draft: glyph,
 		});
-		expect(burglarizeTarget(full)).toBeUndefined();
-		expect(afflictionTargets(full, cardIn(full, '5S'))).toEqual([]);
+		expect(burglarizeTarget(full)?.id).toBe('TS');
+		expect(afflictionTargets(full, cardIn(full, '5S'))).toEqual(['TS']);
 	});
 
 	test('a wounded slot is locked, so the bandit warns on nothing and takes nothing', () => {
@@ -3424,6 +3424,32 @@ describe('the hazard preview', () => {
 		const next = attackWith(state, cascade(0, 0))!;
 		expect(next.draft).toHaveLength(1);
 		expect(shorthandCard(next.game.cells[0]!)).toBe('TC');
+	});
+
+	test('with nowhere to shove, the bandit wounds the card it would have moved', () => {
+		const draft: DraftCard[] = [
+			{ cell: 0, role: 'kin', id: 'KC', suit: 'clubs', name: 'Elf', text: '' },
+			{ cell: 1, role: 'class', id: 'KD', suit: 'diamonds', name: 'Fighter', text: '' },
+			{ cell: 2, role: 'glyph', id: 'KH', suit: 'hearts', name: 'BYSSEPS', text: '' },
+			{ cell: 3, role: 'consumable', id: 'TC', suit: 'clubs', name: 'Potion', text: '' },
+		];
+		// Every pocket to the right is filled, so the card cannot be shoved: it is cut where it lies.
+		const full = makeTomb({
+			columns: [['2S']],
+			cells: ['KC', 'KD', 'KH', 'TC', '2C', '3C', '4C'],
+			boss: 'KS',
+			draft,
+		});
+		expect(burglarizeTarget(full)?.id).toBe('TC');
+		expect(afflictionTargets(full, cardIn(full, '2S'))).toEqual(['TC']);
+
+		const cut = attackWith(full, cascade(0, 0))!;
+		// the hazard takes the aspect; the blow's own bill still lands on the right edge of the track
+		expect(cut.wounded[3]).toBe(1);
+		expect(cut.wounded[6]).toBe(1);
+		expect(cut.chip).toBe(4);
+		expect(cut.draft).toHaveLength(4);
+		expect(shorthandCard(cut.game.cells[3]!)).toBe('TC');
 	});
 
 	test('a zombie warns on the extra card terrify would turn, not on the fog', () => {

@@ -90,6 +90,14 @@ export const PUZZLES: Puzzle[] = [
 		layout: '4502:^x.r.w..y*v...*n/j.i.g....z~3'
 	},
 	{
+		id: '153314-first-king',
+		name: '153314 · first king',
+		note: 'time 13 · spades tomb',
+		time: 13,
+		difficulty: 'med',
+		layout: '153314:.....*y*s../R.q.S.U!.x.w.^z~4'
+	},
+	{
 		id: '1010272-first-king',
 		name: '1010272 · first king',
 		note: 'time 44 · diamonds tomb',
@@ -226,11 +234,11 @@ export const PUZZLES: Puzzle[] = [
 		layout: '1028007:.v...t.*p.*w^xs.y/e.U..z...~2'
 	},
 	{
-		id: '2000872-first-king',
-		name: '2000872 · first king',
-		note: 'time 20 · spades tomb',
-		time: 20,
-		difficulty: 'very hard',
-		layout: '2000872:.yv.b.f.w.n.^ztr.j/G.u.D.h.X.T.x~4'
+		id: '2000872-first-king-fogged',
+		name: '2000872 · first king (fogged)',
+		note: 'time 23 · spades tomb · fogged',
+		time: 23,
+		difficulty: 'med',
+		layout: '2000872:.y*v.b.f.w.n.^ztr.j/G.u.D.h.X.T.x~4'
 	}
 ];

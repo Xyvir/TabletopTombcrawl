@@ -102,11 +102,18 @@ export const CLAUSES = {
 	/**
 	 * Muggify: a bandit shoves the aspect nearest the counter into the first free pocket to its right and locks the slot
 	 * it leaves, closed to everything but the chip. The card is not spent and the chip does not
-	 * move, so the price is the ability, not the heart. Two things call it off: the aspect itself wounded, and a
-	 * track with no pocket to shove it into. There is no level-up exception: the level up arrives with the kill,
-	 * but the bandit reaches the slot on the same blow.
+	 * move, so the price is the ability, not the heart. A wound over the aspect calls it off, and there is
+	 * no level-up exception: the level up arrives with the kill, but the bandit reaches the slot on the same blow.
 	 */
 	banditBurglarize: true,
+	/**
+	 * Muggify's second price, adopted 2026-12-03: the hazard reaches the card nearest the counter whether or not
+	 * the track has a pocket to put it in. With nowhere to shove, the bandit **wounds that card instead** — one
+	 * wound, in place, no move and no chip. So a full track stops being a free way to switch the hazard off: it
+	 * spends the endgame's heals, which is the currency that finish is short of. A wound over the card is still
+	 * the out — there is nothing left to shove or cut — and the next mug is dormant until that wound is mended.
+	 */
+	banditWoundWhenFull: true,
 	/**
 	 * The deal opens with the first free pocket locked: the chip stands one step right of the party, beside a
 	 * shut slot, and its first spend opens that slot for the mend alone. It costs one of the track's free
@@ -855,7 +862,7 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
 		boss: 'Tomithy Longdall',
 		blurb: 'A scallywag looking to loot the tomb.',
 		power: 'Muggify',
-		text: 'slaying or stashing this shoves the card nearest the tracker into the first free pocket to its right, and locks the slot it leaves. Whiffed by a wound over that card, or by a track with no free pocket to its right.',
+		text: 'slaying or stashing this shoves the card nearest the tracker into the first free pocket to its right, and locks the slot it leaves. With nowhere to shove, it wounds that card instead. Whiffed by a wound over that card.',
 	},
 	diamonds: {
 		name: 'Mana Wraith',
@@ -1216,15 +1223,15 @@ export function burglarizePocket(state: TombState, slot: number): number | null 
 }
 
 /**
- 	 * The hero slot Muggify would take: the one nearest the counter that still has a card and no wound over it. The
- * bandit does not spend it — it shoves the card into the first free pocket to the right and shuts the slot
- * it left — so the two things that call the shot are a wounded aspect and a track with nowhere to shove it.
- * Shared with the interface, which marks the card itself: unlike a conversion, the board moves.
+ 	 * The hero slot Muggify reaches: the one nearest the counter that still holds an unwounded card. What happens
+ * to that card depends on the track — shoved into the first free pocket to its right, or, with nowhere to put
+ * it, wounded where it stands — so the card is the target either way. Shared with the interface, which marks
+ * the card itself: unlike a conversion, the card is what is touched.
  */
 export function burglarizeTarget(state: TombState): DraftCard | undefined {
 	const slot = state.draft.reduce((highest, entry) => Math.max(highest, entry.cell), -1);
 	if (slot < 0 || !state.game.cells[slot] || cellTopWounded(state, slot)) return undefined;
-	return burglarizePocket(state, slot) === null ? undefined : draftAt(state, slot);
+	return draftAt(state, slot);
 }
 
 /**
@@ -1260,7 +1267,7 @@ export function conversionHeals(state: TombState): string[] {
 
 // Lineage, for maintainers only: this is Desktop Dungeons' item conversion — an item spent for the
 // crawl's good, here a wound mended. Player-facing copy never says so; it just says burn.
-export function convertChip(state: TombState): TombState | null {
+export function convertChip(state: TombState, mend = true): TombState | null {
 	if (!canConvert(state)) return null;
 	const cell = convertibleCell(state);
 	const entry = draftAt(state, cell);
@@ -1269,7 +1276,8 @@ export function convertChip(state: TombState): TombState | null {
 	// A locked pocket is spent with the slot: it is plain from here on, whether the deal or a bandit shut it.
 	const stone = [...state.stone];
 	stone[cell] = false;
-	const { wounded } = heal(state, TOMB_RULES.conversionHeal);
+	// A hazard's own burn is paid without the mend: it is a price, not a trade.
+	const wounded = mend ? heal(state, TOMB_RULES.conversionHeal).wounded : state.wounded;
 	// Nothing goes home, so no level can lift here; settle still runs because it is where the party's own
 	// state is read once the slot is gone — a converted Dwarf closes the pocket his Constitution opened.
 	const next = settle(
@@ -2015,6 +2023,20 @@ function burglarizeSlot(state: TombState): TombState {
 }
 
 /**
+ * Muggify, on a kill or a stash: shove the card nearest the counter into the first free pocket to its right and
+ * lock the slot it leaves. With nowhere to shove, wound the card instead (`banditWoundWhenFull`) — the hazard
+ * reaches that slot either way. A wound over the card is the one out, since there is nothing left to shove or
+ * cut; a mob that has already cut that card leaves the next mug dormant until the wound is mended.
+ */
+function banditHazard(state: TombState): TombState {
+	const entry = burglarizeTarget(state);
+	if (!entry) return state;
+	if (burglarizePocket(state, entry.cell) !== null) return burglarizeSlot(state);
+	if (!CLAUSES.banditWoundWhenFull) return state;
+	return dropKnockedArm(woundCell(state, entry.cell));
+}
+
+/**
  * Terrify: the blow a carrier dies to lands one wound more. The fear breaks when the tomb loses its
  * first General: the blow that takes it pays, and every king after is a plain kill. (The Boss is
  * Invulnerable until a General falls, so in a deal with a boss the first king home is always a
@@ -2080,9 +2102,8 @@ function stoneGaze(state: TombState, card: Card): TombState {
 /**
  * The cards an hazard is aimed at right now, for the board to warn on while the carrier is under the
  	 * pointer: the card Terrify would turn down, the kin and class Petrify would wound, the glyphs Nullify
- 	 * would drain. Muggify is the exception — it moves the aspect into a pocket and shuts the slot it leaves,
- 	 * so the card itself is marked (`burglarizeTarget`) and the chip stays quiet. An armed
- * Remedy turns the whole aura off, so it warns on nothing at all: nothing would happen.
+ 	 * would drain. Muggify marks the card it reaches (`burglarizeTarget`), whether that card is about to be
+ * shoved or cut. An armed Remedy turns the whole aura off, so it warns on nothing at all: nothing would happen.
  */
 export function afflictionTargets(state: TombState, card: Card): string[] {
 	if (!carriesPower(state, card) || !auraActive(state)) return [];
@@ -2096,8 +2117,8 @@ export function afflictionTargets(state: TombState, card: Card): string[] {
 			return hit ? [cardId(hit)] : [];
 		}
 		case 'spades': {
-			// Muggify shoves the nearest aspect one pocket right and shuts the slot it leaves: the card itself is
-			// what moves, so the card is what the warning marks.
+			// Muggify reaches the card nearest the counter whether it shoves it or cuts it: the card is what is
+			// touched, so the card is what the warning marks.
 			const entry = burglarizeTarget(state);
 			return entry ? [entry.id] : [];
 		}
@@ -2142,10 +2163,10 @@ function bossAura(
 			return terrifyApplies(state, card, home) ? cloneWith(state, { wounded: wound(state, 1).wounded }) : state;
 		}
 		case 'spades':
-			// Muggify shoves the aspect nearest the counter a pocket to the right and shuts the slot it leaves, whether
-			// the bandit went down to a blade or was only stashed. Nothing is priced into the kill for this, so
-			// both routes land here.
-			return CLAUSES.banditBurglarize ? burglarizeSlot(state) : state;
+			// Muggify reaches the aspect nearest the counter whether the bandit went down to a blade or was only
+			// stashed: it shoves the card if there is a pocket, and cuts it if there is not. Nothing is priced
+			// into the kill's bill for this, so the hazard lands before it, like the other auras.
+			return CLAUSES.banditBurglarize ? banditHazard(state) : state;
 		case 'hearts':
 			// Petrify turns the party's kin and class face down, left to right, and stops at the class.
 			// A kill pays its own wounds first and then gazes (see `attackWith`); a park has no bill to

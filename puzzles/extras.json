@@ -1088,5 +1088,11 @@
 		"name": "656 · first king (fogged)",
 		"note": "diamonds tomb · two fogged · one way in",
 		"layout": "656:z*u*r.yv.w.f.*X^x.b.n.j/T.J.*C....~3"
+	},
+	{
+		"id": "2000872-first-king-fogged",
+		"name": "2000872 · first king (fogged)",
+		"note": "spades tomb · fogged",
+		"layout": "2000872:.y*v.b.f.w.n.^ztr.j/G.u.D.h.X.T.x~4"
 	}
 ]

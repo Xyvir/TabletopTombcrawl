@@ -1129,8 +1129,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	/**
 	 * The chip's own `!`, mounted on the token and nowhere else. Hovering the chip is the whole question —
 	 * what would a conversion spend, and what does it mend — so the mark answers on the hover and the mend
-	 * lights up on the track beside it. A bandit no longer puts it there: Muggify moves the aspect itself, so the
-	 * card wears the hazard's mark and the chip stays quiet. A wounded aspect locks the conversion, and there is
+	 * lights up on the track beside it. A bandit never puts it there: Muggify reaches a card, so the card
+	 * wears the hazard's mark and the chip stays quiet. A wounded aspect locks the conversion, and there is
 	 * nothing to warn about then.
 	 */
 	const chipWarning = $derived.by(() => !!tomb && chipHover && canConvert(tomb));
