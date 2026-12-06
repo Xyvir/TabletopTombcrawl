@@ -2484,6 +2484,49 @@ describe('tombcrawl PISORF stacks', () => {
 	});
 });
 
+describe('the deal’s locked ration slot', () => {
+	const slot = DRAFT_CELL_COUNT;
+	/** Four spells in the party, and the deal's fifth slot standing empty and shut. */
+	function table(): TombState {
+		return makeTomb({
+			columns: [['7H', '6S'], ['9D'], ['8C']],
+			cells: ['5C', '4D', '3S', '2H'],
+			stone: [slot],
+			draft: [
+				{ cell: 0, role: 'glyph', id: '5C', suit: 'clubs', name: 'PISORF', text: '' },
+				{ cell: 1, role: 'glyph', id: '4D', suit: 'diamonds', name: 'WEYTWUT', text: '' },
+				{ cell: 2, role: 'glyph', id: '3S', suit: 'spades', name: 'CYDSTEPP', text: '' },
+				{ cell: 3, role: 'glyph', id: '2H', suit: 'hearts', name: 'BYSSEPS', text: '' },
+			],
+		});
+	}
+
+	test('PISORF cannot stack a pair into it, by click or by drag', () => {
+		const state = table();
+		const armed = useAbility(state, 0)!;
+		expect(armedClick(armedClick(armed, cascade(0, 0))!, cell(slot))).toBe(null);
+		expect(armedDrop(armed, cascade(0, 0), cell(slot))).toBe(null);
+		expect(cellCards(state, slot)).toEqual([]);
+		expect(dealLock(state, slot)).toBe(true);
+	});
+
+	test('WEYTWUT and CYDSTEPP take no aim at the empty lock', () => {
+		const state = table();
+		const weytwut = useAbility(state, 1)!;
+		expect(armedClick(armedClick(weytwut, cascade(1, 0))!, cell(slot))).toBe(null);
+		const cydstepp = useAbility(state, 2)!;
+		expect(armedClick(armedClick(cydstepp, cascade(2, 0))!, cell(slot))).toBe(null);
+	});
+
+	test('a plain move and the sack both leave it shut', () => {
+		const state = table();
+		expect(tombMove(state, cascade(1, 0), cell(5))).not.toBe(null); // an open pocket takes the card
+		expect(tombMove(state, cascade(1, 0), cell(slot))).toBe(null);
+		const sack = useAbility(state, 3)!;
+		expect(tombMove(sack, cascade(1, 0), cell(slot))).toBe(null);
+	});
+});
+
 describe('tombcrawl abilities', () => {
 	test('clicking the armed card again disarms it', () => {
 		const draft: DraftCard[] = [{ cell: 0, role: 'glyph', id: '2S', suit: 'spades', name: 'PISORF', text: '' }];

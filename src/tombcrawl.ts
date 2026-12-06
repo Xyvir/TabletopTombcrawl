@@ -2815,9 +2815,11 @@ export function armedClick(state: TombState, location: CardLocation): TombState 
 		if (armed.first) {
 			if (location.fixture !== 'cell') return null;
 			const to = location.data[0];
-			if (state.game.cells[to] || to === armed.cell) return null;
 			const upper = state.game.cards.find((candidate) => cardId(candidate) === armed.first);
-			const pair = upper ? pisorfPair(state, upper.location) : null;
+			// The landing has to be an open free cell: the deal's ration slot is empty but shut, and a
+			// bandit's or Constitution's pocket is the same kind of no. `pisorfCanStack` is that gate.
+			if (!upper || to === armed.cell || !pisorfCanStack(state, upper.location, to)) return null;
+			const pair = pisorfPair(state, upper.location);
 			if (!pair) return null;
 			// The pair lands in the order it stood: the card that was on top of the column stays on top of
 			// the cell. Laid the other way up, the slot offers the card that was *under* it — and if that
