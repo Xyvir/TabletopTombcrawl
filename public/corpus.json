@@ -1369,6 +1369,37 @@
 			"at": "2026-12-02T16:48:30.948Z"
 		},
 		{
+			"loadout": "csch",
+			"boss": "diamonds",
+			"seed": 155187,
+			"moves": 136,
+			"difficulty": "med",
+			"goal": "boss",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"at": "2026-12-06"
+		},
+		{
 			"loadout": "cscs",
 			"boss": "diamonds",
 			"seed": 9,
@@ -6587,6 +6618,14 @@
 			"at": "2026-12-02T16:48:30.948Z"
 		},
 		{
+			"loadout": "csch",
+			"difficulty": "med",
+			"seed": 155187,
+			"moves": 136,
+			"goal": "boss",
+			"at": "2026-12-06"
+		},
+		{
 			"loadout": "cscs",
 			"difficulty": "med",
 			"seed": 9,
@@ -8284,6 +8323,14 @@
 				}
 			}
 		},
+		"csch": {
+			"med": {
+				"boss": {
+					"seed": 155187,
+					"moves": 136
+				}
+			}
+		},
 		"ddds": {
 			"med": {
 				"boss": {
@@ -9900,13 +9947,6 @@
 				"at": "2026-11-17T04:48:07.637Z"
 			}
 		},
-		"csch": {
-			"med": {
-				"seed": 155187,
-				"score": null,
-				"at": "2026-11-23"
-			}
-		},
 		"dsdh": {
 			"med": {
 				"seed": 44793,
@@ -10151,7 +10191,6 @@
 		"cdds",
 		"cshh",
 		"cshd",
-		"csch",
 		"dhss",
 		"dchh",
 		"dcds",
