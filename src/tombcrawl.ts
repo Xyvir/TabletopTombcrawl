@@ -416,8 +416,10 @@ export interface TombState {
 	 */
 	wounded: number[];
 	won: boolean;
-	/** The crawl ended on a blow the party could not afford: the card still went home, the delver did not. */
+	/** The crawl ended on a blow the party could not afford: the card stays where it lies and the delver falls. */
 	died: boolean;
+	/** The card a fatal blow was aimed at — the one that stayed in the tomb, because the blow never landed. */
+	fellTo: string | null;
 	/** Golf total, set when the player leaves through the exit. */
 	score: number | null;
 	/** Armed abilities, one per slot: at most two, with at most one aiming spell. */
@@ -625,6 +627,7 @@ export function createTombState(
 		wounded: new Array(cellCount).fill(0),
 		won: false,
 		died: false,
+		fellTo: null,
 		score: null,
 		constitution,
 		stone,
@@ -2391,9 +2394,10 @@ export function tombMove(state: TombState, from: CardLocation, to: CardLocation)
 /**
  * Send a card home, paying the HP cost and applying the boss aura.
  *
- * `allowFatal` is the confirm behind a blow the party cannot afford: the card still goes home, and the
- * crawl ends with it if the bill takes every heart. It never opens any other refused kill — the boss
- * gate, a face-down card and a grave out of reach are still refused outright.
+ * `allowFatal` is the confirm behind a blow the party cannot afford: the card does not go home, the
+ * party spends every heart it has left on the attempt, and the crawl ends on the board it stood on. It
+ * never opens any other refused kill — the boss gate, a face-down card and a grave out of reach are
+ * still refused outright.
  */
 export function attackWith(
 	state: TombState,
@@ -2402,9 +2406,16 @@ export function attackWith(
 	allowFatal = false
 ): TombState | null {
 	const preview = attackPreview(state, from, reachThroughCover);
-	if (!preview.legal && !(allowFatal && preview.fatal)) return null;
 	const card = cardAt(state.game, from);
 	if (!card) return null;
+	if (!preview.legal) {
+		if (!(allowFatal && preview.fatal)) return null;
+		// A bill the track cannot pay is not a kill: the card stays where it lies and the party spends
+		// every heart it has left on the attempt. Nothing goes home, so the board — and the par read off
+		// it — is the one the delver stood on when the monster won.
+		const spent = cloneWith(state, { wounded: wound(state, hp(state)).wounded });
+		return cloneWith(spent, { won: true, died: true, fellTo: cardId(card), score: tombScore(spent) });
+	}
 
 	const levelBefore = currentLevel(state);
 	const wasCell = from.fixture === 'cell';
@@ -2452,12 +2463,8 @@ export function attackWith(
 	// closes — the slot is plain from then on, which is what the chip counting it as converted means.
 
 	const settled = dropKnockedArm(spendArmedItem(settle(next, levelBefore)));
-	// The last heart is gone: the crawl ends here. Read off the board rather than the preview, so a
-	// killing blow that levels up is saved by the heal it earns. `fatal` is the bill the preview priced,
-	// Terrify's extra heart included, so a blow that empties the track is exactly the one it refused;
-	// a party card played home leaving no hearts behind is the end of a clear, not a death.
-	if (preview.fatal && hp(settled) === 0)
-		return cloneWith(settled, { won: true, died: true, score: tombScore(settled) });
+	// Every fatal bill was turned away above: a blow the track can pay leaves the delver standing, even
+	// when the last heart of a clear goes home with the card.
 	// An item sent home leaves its slot waiting for one action: a card of its suit (any card at all, with a
 	// Thief's Pickpocket) restocks the item and the chip stays put. A kill is the exit that earns the wide
 	// window: the item was spent on a blow, so the pocket may be rebuilt from anything. Any other action

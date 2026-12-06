@@ -336,6 +336,7 @@ export function decodeBoard(text: string): TombState | null {
 		wounded,
 		won: false,
 		died: false,
+		fellTo: null,
 		score: null,
 		armed: [],
 		itemWindow: null,

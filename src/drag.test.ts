@@ -68,6 +68,7 @@ function makeState({
 		wounded: Array.from({ length: 7 }, (_, index) => (wounded.includes(index) ? 1 : 0)),
 		won: false,
 		died: false,
+		fellTo: null,
 		score: null,
 		armed: [],
 		itemWindow: null,

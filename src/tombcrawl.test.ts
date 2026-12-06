@@ -158,6 +158,7 @@ function makeTomb({
 		wounded: Array.from({ length: cellCount }, (_, i) => (wounded.includes(i) ? 1 : 0)),
 		won: false,
 		died: false,
+		fellTo: null,
 		constitution,
 		stone: Array.from({ length: cellCount }, (_, i) => stone.includes(i)),
 		// The chip is implied by the party: one past the furthest slot that is still an aspect or a stone.
@@ -3099,12 +3100,19 @@ describe('tombcrawl endgame', () => {
 		// an ordinary double click is still refused: the blow costs more than the track can spare
 		expect(attackWith(state, cascade(0))).toBe(null);
 
-		// taken deliberately, the card goes home and the party does not
+		// taken deliberately, the card stays where it lies and the party spends every heart: a fatal
+		// blow is not a kill, so the par recorded is the one the board stood on
 		const died = attackWith(state, cascade(0), false, true)!;
 		expect(died.won).toBe(true);
 		expect(died.died).toBe(true);
+		expect(died.fellTo).toBe(shorthandCard(state.game.tableau[0][0]));
+		expect(died.game.tableau[0]).toHaveLength(state.game.tableau[0].length);
+		expect(died.game.cards.filter((card) => card.location.fixture === 'foundation')).toHaveLength(
+			state.game.cards.filter((card) => card.location.fixture === 'foundation').length
+		);
 		expect(hp(died)).toBe(0);
 		expect(died.score).toBe(tombScore(died));
+		expect(describeStep(state, died)).toBe(`fall to ${shorthandCard(state.game.tableau[0][0])}`);
 	});
 
 	test('the confirm opens no kill but the one the bill refuses', () => {

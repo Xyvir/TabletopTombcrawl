@@ -8,7 +8,7 @@
 	"boss": "diamonds",
 	"source": "human",
 	"at": "2026-12-06",
-	"note": "hand-played boss kill to par 0: 7D stashed in the locked pocket at move 5 for a second Elixir, the flask drunk at 95 and burned for a mend at 127, the party burned for the last homes",
+	"note": "hand-played boss kill at move 123 (KD): 7D stashed in the locked pocket at move 5 for a second Elixir, the flask drunk at 95 and burned for a mend at 127, and the crawl ends by falling to KC on the last heart",
 	"lines": [
 		"home AH -> hearts foundation",
 		"home 2H -> hearts foundation",
@@ -145,6 +145,6 @@
 		"home 6H -> hearts foundation",
 		"home 7D -> diamonds foundation",
 		"burn Orc (cell 1)",
-		"home KC -> clubs foundation"
+		"fall to KC"
 	]
 }

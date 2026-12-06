@@ -2630,7 +2630,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 
 	/**
 	 * A blow the party cannot afford is not simply refused: double-clicking it offers the last move of
-	 * the crawl behind a yes or no, and taking it lands the card while the delver falls.
+	 * the crawl behind a yes or no, and taking it spends the last hearts where the card lies.
 	 */
 	function askDeath(location: CardLocation) {
 		if (!tomb || tomb.won) return;
@@ -4173,7 +4173,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	{/if}
 
 	{#if pendingDeath && tomb}
-		<!-- The one move that ends the crawl on purpose: the blow still lands, and the reckoning says how. -->
+		<!-- The one move that ends the crawl on purpose: the blow does not land, and the reckoning says how. -->
 		<div class="win confirm" role="dialog" aria-modal="true" aria-labelledby="death-ask">
 			<p id="death-ask">You will die, are you sure?</p>
 			<p class="confirm-note">

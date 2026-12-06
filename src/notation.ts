@@ -62,6 +62,10 @@ export function describeStep(before: TombState, after: TombState): string | null
 	const now = new Map(after.game.cards.map((card) => [shorthandCard(card), card]));
 	const old = (card: Card) => was.get(shorthandCard(card));
 
+	// A fatal blow sends nothing home, so the only trace of it on the board is the fall itself. It is
+	// read before the move branches because nothing moved.
+	if (after.died && !before.died && after.fellTo) return `fall to ${after.fellTo}`;
+
 	// A card that reached a foundation: the loudest thing that can happen in a move.
 	const homed = [...now.values()].filter(
 		(card) => card.location.fixture === 'foundation' && old(card)?.location.fixture !== 'foundation'

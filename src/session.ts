@@ -48,6 +48,8 @@ export interface StateSnapshot {
 	wounded: number[];
 	won: boolean;
 	died: boolean;
+	/** The card a fatal blow was aimed at; absent on records written before a fall was recorded. */
+	fellTo?: string | null;
 	score: number | null;
 	armed: TombState['armed'];
 	itemWindow: { cell: number; role: DraftCard['role']; suit: Card['suit']; takes: RestockTakes } | null;
@@ -105,6 +107,7 @@ export function snapshotState(state: TombState): StateSnapshot {
 		wounded: [...state.wounded],
 		won: state.won,
 		died: state.died,
+		fellTo: state.fellTo,
 		score: state.score,
 		armed: state.armed.map((arm) => ({ ...arm })),
 		itemWindow: state.itemWindow ? { ...state.itemWindow } : null,
@@ -155,6 +158,7 @@ export function restoreState(snapshot: StateSnapshot): TombState {
 		wounded: [...snapshot.wounded],
 		won: snapshot.won,
 		died: snapshot.died,
+		fellTo: snapshot.fellTo ?? null,
 		score: snapshot.score,
 		armed: (snapshot.armed ?? []).map((arm) => ({ ...arm })),
 		itemWindow: snapshot.itemWindow ? { ...snapshot.itemWindow } : null,

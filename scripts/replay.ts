@@ -117,11 +117,13 @@ export function step(state: TombState, text: string): TombState | null {
 		const [, id, suit] = m;
 		const at = locOf(state, id);
 		if (SUIT_NAMES[id.slice(-1).toLowerCase()] !== suit) throw new Error(`${id} is not a ${suit} card`);
-		// A home that spends the last heart is the app's one confirmed blow: double-clicking it asks the
-		// question and the player said yes, which the transcript prints like any other home. The reader
-		// takes it the same way, so a line played out of hearts still replays rather than stalling on
-		// the last move; every other refused home is still refused.
-		return attackWith(state, at) ?? (attackPreview(state, at).fatal ? attackWith(state, at, false, true) : null);
+		return attackWith(state, at);
+	}
+
+	// fall   to KC: the confirmed fatal blow, which sends nothing home and ends the crawl where it stands.
+	if ((m = /^fall to (\w+)$/.exec(text))) {
+		const at = locOf(state, m[1]);
+		return attackPreview(state, at).fatal ? attackWith(state, at, false, true) : null;
 	}
 
 	// dig   8D col 8 row 5
