@@ -244,9 +244,11 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	/** The card under the pointer: a kill you are aiming at shows what it would cost first. */
 	let tombHover = $state<CardLocation | null>(null);
 	/**
-	 * The note a card's tooltip would show, pinned over the wordmark for touch sheets: a finger has no
-	 * hover to ask with, so the card the player touches (or lifts) says what it is in the corner the
-	 * logo and the Rules pill leave free. An empty press on the felt takes it away again.
+	 * The note a card's tooltip would show, pinned where the shape can spare the room: a finger has no
+	 * hover to ask with and a mouse's title only lands after a wait, so the card the player presses (or
+	 * lifts) says what it is. A wide board stands the note in the air left of the field; every narrower
+	 * shape pins it over the wordmark, in the corner the logo and the Rules pill leave free. An empty
+	 * press on the felt takes it away again.
 	 */
 	let infoNote = $state<string | null>(null);
 	let tombLast: { id: string; time: number } | null = null;
@@ -2117,9 +2119,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		shake(event.currentTarget as HTMLElement);
 	}
 
-	/** Pin the tooltip the pointer would have shown: only a touch sheet needs it, and only a card has one. */
+	/** Pin the note the pointer would have shown, wherever the shape has room to keep it: a card's own. */
 	function showInfo(event: Event) {
-		if (!coarsePointer) return;
 		const title = (event.currentTarget as HTMLElement | null)?.getAttribute('title');
 		if (title) infoNote = title;
 	}
@@ -3182,11 +3183,12 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					</a>
 				</div>
 				<!--
-					A touch sheet has no hover to ask a card what it is with, so the note the pointer would have
-					shown is pinned over the wordmark instead — the corner the logo and the Rules pill leave free
-					on a phone — and an empty press on the felt takes it away.
+					A finger has no hover to ask a card what it is with, so the note the pointer would have shown is
+					pinned where the shape has room for it: in the air left of a wide field, and over the wordmark
+					in every narrower one — the corner the logo and the Rules pill leave free on a phone. An empty
+					press on the felt takes it away.
 				-->
-				{#if coarsePointer && infoNote}
+				{#if infoNote}
 					<!-- Keyed so a second card's note is re-measured rather than keeping the first one's size. -->
 					{#key infoNote}
 						<div class="infopane" role="status" use:fitNote>{infoNote}</div>

@@ -8,6 +8,8 @@
 	--col-w: min(11.2vw, 104px, max(48px, calc((100dvh - 145px) / 6.9)));
 	--gap: min(0.9vw, 10px);
 	--card-h: calc(var(--col-w) * 1.4);
+	/* The field's own width: eight columns and the gaps between them, which is the air a wide note steps into. */
+	--tableau-w: calc(8 * var(--col-w) + 7 * var(--gap));
 	--radius: min(1.1vw, 8px);
 	/*
 	 * One hue a suit, shared by the party's ribbons and by the trellis that names the four aspects.
@@ -762,8 +764,9 @@ body:has(.card.dragging) .cells.tomb .chip {
 }
 
 /*
- * The hover a touch sheet does not have, pinned over the wordmark: the tapped or dragged card's own
- * tooltip text, in the corner the logo and the Rules pill leave free. It sits above the header rather
+ * The hover a sheet does not have, pinned where the shape can spare the room: the pressed or dragged
+ * card's own tooltip text, over the wordmark in the corner the logo and the Rules pill leave free, and
+ * in the air left of the field on a wide board (see the wide query). It sits above the header rather
  * than in the flow, so it costs the board no room and the wordmark is under it and not gone — the note
  * is a reading of the card, not a second screen. `pre-line` because the tooltips are written as lines.
  */
@@ -1130,6 +1133,28 @@ body:has(.card.dragging) .cells.tomb .chip {
 	/* the stat line starts level with the leftmost drafted card, not with the page's own edge */
 	.board.tomb .tombhud {
 		padding-left: calc(var(--title-w) + var(--gap));
+	}
+
+	/*
+	 * A wide board has air beside the field, so the note takes it instead of the wordmark: the title, the
+	 * Menu and the Rules stay readable while a card is being read. The header row is the pane's own
+	 * measure — the titleblock gives up its positioning context, so `top: 100%` is the row's foot rather
+	 * than the mark's — and the note hangs from it by the status line and the gaps either side, which is
+	 * exactly the top of the columns. The width is the slack the centred field leaves on its left, so the
+	 * note fills the empty corner without ever reaching a card.
+	 */
+	.top.tomb {
+		position: relative;
+	}
+
+	.board.tomb .titleblock {
+		position: static;
+	}
+
+	.top.tomb .infopane {
+		top: calc(100% + var(--gap) * 2 + 0.8rem);
+		left: 0;
+		max-width: min(calc((100% - var(--tableau-w)) / 2 - var(--gap)), 460px);
 	}
 }
 
