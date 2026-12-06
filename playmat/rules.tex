@@ -1,9 +1,10 @@
-% Tabletop Tombcrawl — a three-page landscape print-and-play set:
-%   page 1  the rules
-%   page 2  the playmat (left half: hero reminder row, hero status track, hallways 1-4)
-%   page 3  the playmat (right half: all 4 graves, storage/dwarf track, hallways 5-8)
+% Tabletop Tombcrawl — a four-page landscape print-and-play set:
+%   page 1  the orientation page (prose intro + an overview map of the mat)
+%   page 2  the rules
+%   page 3  the playmat (left half: hero reminder row, hero status track, hallways 1-4)
+%   page 4  the playmat (right half: all 4 graves, storage/dwarf track, hallways 5-8)
 %
-% Tape Page 2 (right edge) to Page 3 (left edge) longways to form an 8.5 x 22 in mat
+% Tape Page 3 (right edge) to Page 4 (left edge) longways to form an 8.5 x 22 in mat
 % with enlarged card spaces (+15% width, soft-faded outer edges).
 
 \documentclass[10pt]{article}
@@ -16,7 +17,7 @@
 \usepackage{xcolor}
 \usepackage{microtype}
 \usepackage{tikz}
-\usetikzlibrary{calc}
+\usetikzlibrary{calc,arrows.meta}
 \usepackage{multicol}
 \usepackage{enumitem}
 \usepackage{array}
@@ -379,9 +380,206 @@
 	\end{tikzpicture}%
 }
 
+% --------------------------------------------------- orientation-page macro
+% The welcome page: plain prose on the left, a boxed overview map of the mat
+% on the right, and leaders connecting each concept to its board region.
+
+\newcommand{\intropage}{%
+	\begin{tikzpicture}[remember picture, overlay]
+		\begin{scope}[shift={($(current page.north west)$)}, x=1mm, y=-1mm]
+			\hyphenpenalty=10000 % the page is ragged-right; never split a word on it
+			
+			% ------------------------------------------------------------- title
+			\node[anchor=north west, inner sep=0, align=left] at (8,8) {%
+				{\color{rust}\sffamily\bfseries\fontsize{25}{27}\selectfont WELCOME TO THE TOMB}\\[4pt]
+				{\color{faint}\sffamily\footnotesize How to play Tabletop Tombcrawl \,\textbullet\, An ASCII-RPG flavored FreeCell variant}%
+			};
+			\node[anchor=north east, inner sep=0, align=right, font=\sffamily\scriptsize, text=faint] at (268,9)
+			{Start here.\\The full rulesheet is the page after this one.};
+			\draw[rust!55, line width=0.9pt] (8,26.5) -- (268,26.5);
+			
+			% ---------------------------------------------------- the prose column
+			\node[anchor=north west, inner sep=0, align=left, text width=124mm,
+			font=\fontsize{8.2}{10.0}\selectfont, text=ink] at (8,31) {%
+				This layout is familiar. Eight columns, a handful of freecells, four foundations, runs that descend
+				in alternating colors: Tombcrawl is FreeCell with a dungeon built underneath it. Deal four cards as your
+				hero's kit, then explore a tomb of monsters, rats, and fog. The goal is the same: bring all four
+				suits home to the foundations. But the journey has changed: half the tomb is face down, your free
+				cells are your health, and the cards fight back as they are homed. Win by slaying the Boss (the
+				first King uncovered in a hallway) or by clearing the tomb.%
+			};
+			
+			\node[name=ipTrack, anchor=north west, inner sep=0, align=left, text width=124mm,
+			font=\fontsize{8.2}{10.0}\selectfont, text=ink] at (8,57.5) {%
+				{\color{rust}\sffamily\bfseries\footnotesize YOUR TOP ROW IS YOUR LOADOUT, HEALTH AND YOUR FREE CELLS}\par\vspace{1.4pt}
+				Four drafted cards sit there (Kin, Class, Glyph, Flask) beside an empty ration slot, and the open
+				pockets wait to the right of the burn tracker: two of them, or three with a Dwarf. Every face-up card
+				on the row is one point of health, and wounds flip the rightmost cards down and work inward. Burning a
+				slot turns it into a permanent pocket and mends a wound. That trade --- room to move, paid for in abilities
+				--- is the meat of the puzzle.%
+			};
+			
+			\node[name=ipGrave, anchor=north west, inner sep=0, align=left, text width=124mm,
+			font=\fontsize{8.2}{10.0}\selectfont, text=ink] at (8,84.5) {%
+				{\color{rust}\sffamily\bfseries\footnotesize HOME HAS TO BE EARNED}\par\vspace{1.4pt}
+				A grave takes its suit one rank above its top card, or a lower rank tucked underneath. A rank your hero
+				already holds counts as home, so a drafted 3 and 4 let that suit's grave take a 5 onto its 2. Every slay
+				wounds you for the card's rank minus your level (leaving at least one health), and your level equals one
+				plus the top rank of your lowest grave --- starting at 1 when empty, up to 12. All four suits have to
+				climb together before a King can come home.%
+			};
+			
+			\node[name=ipFog, anchor=north west, inner sep=0, align=left, text width=124mm,
+			font=\fontsize{8.2}{10.0}\selectfont, text=ink] at (8,111.5) {%
+				{\color{rust}\sffamily\bfseries\footnotesize HALF THE TOMB IS FACE DOWN}\par\vspace{1.4pt}
+				Each hallway holds six cards, three of them fogged. Only the exposed card at the bottom of a hallway
+				--- the mouth --- can be moved, stashed, or slain, and only digging clears the fog behind it. A dig
+				also mends a wound, so fog is the tomb's own supply of healing: spend it when you need the mend, not
+				when you first meet it.%
+			};
+			
+			\node[name=ipMove, anchor=north west, inner sep=0, align=left, text width=124mm,
+			font=\fontsize{8.2}{10.0}\selectfont, text=ink] at (8,134.5) {%
+				{\color{rust}\sffamily\bfseries\footnotesize THE REST IS THE FREECELL YOU KNOW}\par\vspace{1.4pt}
+				Runs still stack in descending, alternating color, and a run may carry at most one card per empty
+				pocket plus one. Hallways are the tableau, pockets are the free cells, graves are the foundations.
+				One habit does not carry over: the Boss, his Generals, and his suit's monsters set off the tomb's
+				hazard every time they are slain or stashed.%
+			};
+			
+			% -------------------------------------------------------- a turn, boxed
+			\draw[fill=rust!5, draw=rust!45, line width=0.5pt, rounded corners=2pt] (8,159) rectangle (132,197.5);
+			\node[anchor=north west, inner sep=0, align=left, text width=116mm,
+			font=\fontsize{8.0}{9.8}\selectfont, text=ink] at (12.5,164) {%
+				{\color{rust}\sffamily\bfseries\footnotesize A TURN, ROUGHLY}\par\vspace{1.6pt}
+				Hallways and pockets rearrange as freely as in FreeCell, and a turn is as many moves as you like.
+				The moves that change the board: slay a card home (its rank minus your level in wounds), dig the fog
+				(mends a wound), stash to a pocket, or spend a Glyph, Flask, or ability. Wounds and hazards land
+				before the level-up, and a level-up mends a wound and refreshes your Glyph.\\[4pt]
+				{\color{faint}\footnotesize A crawl needs a 52-card deck, a chip for the burn tracker, and a D12 for your level.}%
+			};
+			
+			% ------------------------------------------------ the mat overview map
+			% Zone 1: Graveyard box (right-aligned over the 4 rightmost Status Track slots,
+			% leaving open whitespace above KIN..FLASK to mirror the full playmat)
+			\draw[draw=ink!35, fill=ink!2, line width=0.55pt, rounded corners=2pt] (204.2,31) rectangle (268,53);
+			\node[anchor=north west, inner sep=0, font=\sffamily\bfseries\fontsize{5.4}{6}\selectfont, text=rust]
+			at (206.4,32.8) {GRAVEYARD {\normalfont\sffamily\fontsize{4.9}{5.5}\selectfont\color{faint}(Foundations)}};
+			\node[anchor=north east, inner sep=0, font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=faint]
+			at (265.8,32.9) {build A $\rightarrow$ K};
+			\foreach \gx/\sy in {212.4/{$\clubsuit$}, 228.4/{$\heartsuit$}, 242.3/{$\spadesuit$}, 256.2/{$\diamondsuit$}} {
+				\draw[fill=white, draw=ink!80, line width=0.75pt, line join=round]
+				(\gx-4.8,50.2) -- (\gx-4.8,43.2) arc[start angle=180, end angle=360, radius=4.8] -- (\gx+4.8,50.2) -- cycle;
+				\node[text=ink, font=\fontsize{10}{10}\selectfont] at (\gx,45.3) {\sy};
+			}
+			
+			% Zone 2: Status Track box
+			\draw[draw=ink!35, fill=ink!2, line width=0.55pt, rounded corners=2pt] (148,56.5) rectangle (268,85.5);
+			\node[anchor=north west, inner sep=0, font=\sffamily\bfseries\fontsize{5.4}{6}\selectfont, text=rust]
+			at (150.8,58.3) {STATUS TRACK {\normalfont\sffamily\fontsize{5.0}{5.5}\selectfont\color{faint}(special abilities \& free cells)}};
+			\node[anchor=north east, inner sep=0, font=\sffamily\fontsize{5.0}{5.5}\selectfont, text=faint]
+			at (265.2,58.4) {face-up cards = HP \;\textbullet\; burn tracker};
+			
+			% Subtitles denoting each side of the starting burn marker (x = 220.4)
+			\node[anchor=east, inner sep=0, font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=faint]
+			at (217.8,62.5) {$\leftarrow$ Hero slots};
+			\node[anchor=west, inner sep=0, font=\sffamily\fontsize{4.9}{5.5}\selectfont, text=faint]
+			at (223.0,62.5) {Pockets $\rightarrow$};
+			
+			% Left 4 drafted Hero slots (labeled, no lock icon)
+			\foreach \cx/\lab/\sy in {156.8/KIN/{$\clubsuit$}, 170.7/CLASS/{$\heartsuit$}, 184.6/GLYPH/{$\spadesuit$}, 198.5/FLASK/{$\diamondsuit$}} {
+				\draw[fill=white, draw=ink!80, line width=0.7pt, rounded corners=0.6pt] (\cx-6.2,65.5) rectangle (\cx+6.2,81.5);
+				\node[anchor=north, inner sep=0, font=\sffamily\bfseries\fontsize{4.3}{5}\selectfont, text=ink] at (\cx,66.8) {\lab};
+				\node[text=ink!65, font=\fontsize{8.5}{8.5}\selectfont] at (\cx,75.2) {\sy};
+			}
+			% 5th Hero slot: Ration (starts empty, no lock icon)
+			\draw[fill=white, draw=ink!80, line width=0.7pt, rounded corners=0.6pt] (206.2,65.5) rectangle (218.6,81.5);
+			\node[anchor=north, inner sep=0, font=\sffamily\bfseries\fontsize{4.3}{5}\selectfont, text=ink] at (212.4,66.8) {RATION};
+			\node[font=\itshape\fontsize{4.3}{5}\selectfont, text=faint] at (212.4,75.2) {empty};
+			
+			% Burn tracker divider between Ration slot and pockets
+			\draw[rust, dashed, line width=0.65pt] (220.4,61.2) -- (220.4,83.2);
+			\fill[white] (220.4,73.5) circle (2.1);
+			\fill[rust] (220.4,73.5) circle (1.5);
+			
+			% Right 3 pockets (2 open + dashed Dwarf-only pocket)
+			\foreach \cx/\lab in {228.4/POCKET, 242.3/POCKET} {
+				\draw[fill=white, draw=ink!80, line width=0.7pt, rounded corners=0.6pt] (\cx-6.2,65.5) rectangle (\cx+6.2,81.5);
+				\node[anchor=north, inner sep=0, font=\sffamily\bfseries\fontsize{4.1}{5}\selectfont, text=faint] at (\cx,66.8) {\lab};
+			}
+			\draw[fill=white, draw=ink!70, dashed, line width=0.7pt, rounded corners=0.6pt] (250.0,65.5) rectangle (262.4,81.5);
+			\node[anchor=north, align=center, inner sep=0, font=\sffamily\bfseries\fontsize{3.8}{4.5}\selectfont, text=faint]
+			at (256.2,66.6) {Dwarf-only\\Pocket};
+			
+			% Zone 3: The Tomb (8 Hallways) box
+			% Deal order cascades downward: 1st card at top is facedown (fog),
+			% alternating down to the exposed face-up mouth card at the bottom.
+			\draw[draw=ink!35, fill=ink!2, line width=0.55pt, rounded corners=2pt] (148,89) rectangle (268,179.5);
+			\node[anchor=north west, inner sep=0, font=\sffamily\bfseries\fontsize{5.4}{6}\selectfont, text=rust]
+			at (150.8,90.8) {THE TOMB {\normalfont\sffamily\fontsize{5.0}{5.5}\selectfont\color{faint}(the tableau)}};
+			\node[anchor=north east, inner sep=0, font=\sffamily\fontsize{5.0}{5.5}\selectfont, text=faint]
+			at (265.2,90.9) {8 hallways, 6 cards deep (3 fogged)};
+			
+			\foreach \cx in {157.0, 171.2, 185.4, 199.6, 213.8, 228.0, 242.2, 256.4} {
+				% Cards 1, 3, 5 (top-down): facedown fog
+				\foreach \ry in {96.5, 118.9, 141.3} {
+					\draw[fill=ink!85, draw=ink!95, line width=0.55pt, rounded corners=0.5pt] (\cx-6.1,\ry) rectangle (\cx+6.1,\ry+15.0);
+					\draw[white!35, line width=0.3pt] (\cx-4.5,\ry+1.5) rectangle (\cx+4.5,\ry+13.5);
+				}
+				% Cards 2, 4: faceup interior cards
+				\foreach \ry in {107.7, 130.1} {
+					\draw[fill=white, draw=ink!75, line width=0.55pt, rounded corners=0.5pt] (\cx-6.1,\ry) rectangle (\cx+6.1,\ry+15.0);
+				}
+				% Card 6 (bottom): exposed playable mouth card
+				\draw[fill=white, draw=ink, line width=1.0pt, rounded corners=0.5pt] (\cx-6.1,152.5) rectangle (\cx+6.1,167.5);
+			}
+			% Corner suit pips on face-up interior cards (rows 2 & 4)
+			\foreach \cx/\sy in {171.2/{$\diamondsuit$}, 199.6/{$\clubsuit$}, 228.0/{$\heartsuit$}, 256.4/{$\spadesuit$}} {
+				\node[text=ink!65, font=\fontsize{6.5}{6.5}\selectfont] at (\cx-3.6,111.0) {\sy};
+			}
+			\foreach \cx/\sy in {157.0/{$\spadesuit$}, 185.4/{$\heartsuit$}, 213.8/{$\diamondsuit$}, 242.2/{$\clubsuit$}} {
+				\node[text=ink!65, font=\fontsize{6.5}{6.5}\selectfont] at (\cx-3.6,133.4) {\sy};
+			}
+			% Suit pips on the bottom exposed mouth cards (row 6)
+			\foreach \cx/\sy in {157.0/{$\clubsuit$}, 171.2/{$\heartsuit$}, 185.4/{$\spadesuit$}, 199.6/{$\diamondsuit$},
+				213.8/{$\heartsuit$}, 228.0/{$\spadesuit$}, 242.2/{$\diamondsuit$}, 256.4/{$\clubsuit$}} {
+				\node[text=ink!75, font=\fontsize{6.5}{6.5}\selectfont] at (\cx-3.6,155.7) {\sy};
+				\node[text=ink!70, font=\fontsize{9}{9}\selectfont] at (\cx,161.0) {\sy};
+			}
+			
+			\node[anchor=south, inner sep=0, font=\sffamily\fontsize{5.1}{6}\selectfont, text=faint]
+			at (208,171.5) {dark = fogged (face down) \quad\textbullet\quad white = face up \quad\textbullet\quad bottom card = playable mouth};
+			
+			\node[anchor=north east, inner sep=0, align=right, font=\fontsize{7.2}{8.6}\selectfont, text=faint] at (268,183.5)
+			{Overview map: the full-size printable playmat (with all ability reminders) follows on Pages 3--4.};
+			
+			% ---------------------------------------------------------------- leaders
+			\draw[-{Latex[length=2.0mm,width=1.5mm]}, rust!85, line width=0.65pt]
+			(ipTrack.east) to[out=0, in=180, looseness=0.65] (147.6,71.0);
+			% White knockout bridge where the Graveyard leader crosses the Status Track leader,
+			% then glides across the open whitespace above KIN..FLASK into the Graveyard box
+			\draw[white, line width=2.4pt]
+			(ipGrave.east) to[out=0, in=180, looseness=0.75] (156.0,42.0) -- (203.8,42.0);
+			\draw[-{Latex[length=2.0mm,width=1.5mm]}, rust!85, line width=0.65pt]
+			(ipGrave.east) to[out=0, in=180, looseness=0.75] (156.0,42.0) -- (203.8,42.0);
+			\draw[-{Latex[length=2.0mm,width=1.5mm]}, rust!85, line width=0.65pt]
+			(ipFog.east) to[out=0, in=180, looseness=0.65] (150.5,125.0);
+			\draw[-{Latex[length=2.0mm,width=1.5mm]}, rust!85, line width=0.65pt]
+			(ipMove.east) to[out=0, in=180, looseness=0.65] (150.5,160.0);
+			
+		\end{scope}
+	\end{tikzpicture}%
+}
+
+
 \begin{document}
 	
-	% ================================================================ PAGE 1
+	% ================================================================ PAGE 1 (ORIENTATION)
+	\thispagestyle{empty}\null
+	\intropage
+	\newpage
+	
+	% ================================================================ PAGE 2 (RULES)
 	\newgeometry{margin=7.5mm}
 	\setlength{\parskip}{1.0pt}
 	\noindent
@@ -510,12 +708,12 @@
 	
 	\restoregeometry
 	
-	% ================================================================ PAGE 2 (LEFT MAT)
+	% ================================================================ PAGE 3 (LEFT MAT)
 	\newpage
 	\thispagestyle{empty}\null
 	\drawplaymat{0}{0}
 	
-	% ================================================================ PAGE 3 (RIGHT MAT)
+	% ================================================================ PAGE 4 (RIGHT MAT)
 	\newpage
 	\thispagestyle{empty}\null
 	\drawplaymat{-269.4}{1}
