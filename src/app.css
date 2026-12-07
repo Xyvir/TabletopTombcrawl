@@ -1018,6 +1018,8 @@ body:has(.card.dragging) .cells.tomb .chip {
  * its grave sideways, so the suit can be read off the graveyard without naming it. Purely a reading of the
  * pile — nothing in the rules asks which way a card lies. A card on its side is 1.4 columns wide, so the
  * turn is scaled by 1/1.4 to sit inside the column it lies in rather than spilling over its neighbours.
+ * The boss's own card is the one exception and stays upright (the slot's markup leaves it un-turned), so its
+ * corner index peeks out under the turned back exactly as the other three graves' kings do.
  */
 .foundations .slot img.turned {
 	transform: rotate(90deg) scale(0.71);

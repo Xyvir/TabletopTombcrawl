@@ -3375,12 +3375,19 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						<!--
 							The boss suit's grave is turned: at a table the slain monsters are laid sideways so the boss suit
 							can be read off the graveyard, and the app lays every card that comes home to that pile the same
-							way. Purely a reading of the pile — no rule looks at which way a card lies.
+							way. The boss itself is the exception. Laid upright on top of its own pile, its K stays in the
+							corner the way the other three graves keep theirs — a king peeking out from under the back — and
+							because it is the king it is always the last card in, so the turn ends with the pile.
+							Purely a reading of the pile — no rule looks at which way a card lies.
 						-->
 						{@const turned = !!tomb?.bossSuit && suit === tomb.bossSuit}
+						<!-- the boss is the king, so it heads the pile whenever it is in it at all -->
+						{@const top = stack[stack.length - 1]}
+						{@const bossHome = turned && !!tomb && !!top && isBoss(tomb, top)}
+						{@const lies = turned && !bossHome}
 						{#each stack as stacked (shorthandCard(stacked))}
 							<img
-								class:turned
+								class:turned={lies}
 								src={img(stacked)}
 								alt=""
 								draggable="false"
@@ -3389,7 +3396,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						{/each}
 						{#if full}
 							<!-- the back that says the pile is done leans the same way it always has, sideways too -->
-							<img class:turned class="grave-back" src={`${BASE}images/back.svg`} alt="" draggable="false" />
+							<img class:turned={lies} class="grave-back" src={`${BASE}images/back.svg`} alt="" draggable="false" />
 						{/if}
 					{:else}
 						<img class="blank" src={`${BASE}images/blank.png`} alt="" draggable="false" />
