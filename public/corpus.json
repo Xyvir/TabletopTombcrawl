@@ -3851,6 +3851,37 @@
 			"at": "2026-12-02T20:23:31.545Z"
 		},
 		{
+			"loadout": "hhhc",
+			"boss": null,
+			"seed": 1006587,
+			"moves": 175,
+			"difficulty": "med",
+			"goal": "clear",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Miasma",
+					"suit": "clubs"
+				}
+			],
+			"at": "2026-12-07"
+		},
+		{
 			"loadout": "hhhd",
 			"boss": null,
 			"seed": 2500091,
@@ -7426,6 +7457,14 @@
 			"at": "2026-12-02T20:23:31.545Z"
 		},
 		{
+			"loadout": "hhhc",
+			"difficulty": "med",
+			"seed": 1006587,
+			"moves": 175,
+			"goal": "clear",
+			"at": "2026-12-07"
+		},
+		{
 			"loadout": "hhhd",
 			"difficulty": "med",
 			"seed": 2500091,
@@ -8320,6 +8359,14 @@
 				"boss": {
 					"seed": 1006559,
 					"moves": 127
+				}
+			}
+		},
+		"hhhc": {
+			"med": {
+				"clear": {
+					"seed": 1006587,
+					"moves": 175
 				}
 			}
 		},
@@ -9987,13 +10034,6 @@
 				"at": "2026-11-25"
 			}
 		},
-		"hhhc": {
-			"med": {
-				"seed": 1006587,
-				"score": null,
-				"at": "2026-11-25"
-			}
-		},
 		"ddsh": {
 			"med": {
 				"seed": 1024103,
@@ -10248,7 +10288,6 @@
 		}
 	},
 	"missing": [
-		"hhhc",
 		"hccd",
 		"hdhh",
 		"hdhd",
