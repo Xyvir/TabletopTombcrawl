@@ -801,6 +801,35 @@ body:has(.card.dragging) .cells.tomb .chip {
 }
 
 /*
+ * The note reads as a bestiary entry: the words on the left, the monster's own pixel art on the right.
+ * The sprite is set in `em` rather than pixels so it follows the note's type size — `fitNote` shrinks the
+ * font to fit a short band, and an illustration that kept 32px would then crowd out the words it is
+ * illustrating. `pixelated` keeps the 32x32 grid instead of smearing it across a fractional scale, and
+ * `margin-left: auto` only does anything when the box has slack (a full-width phone band); on a wide
+ * note the art simply follows the text.
+ */
+.infopane {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.55em;
+}
+
+.infopane .note-text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.infopane .note-sprite {
+	flex: none;
+	width: 3em;
+	height: 3em;
+	margin-left: auto;
+	margin-top: 0.05em;
+	image-rendering: pixelated;
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+/*
  * An empty grave names the suit it is waiting for, the way the playmat prints it on every tombstone. It sits
  * in the middle of the stone, above the blank and under the chevrons, and takes the suit's ink so the four
  * graves read apart at a glance instead of only by column order.

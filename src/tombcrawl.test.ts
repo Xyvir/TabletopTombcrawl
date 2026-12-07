@@ -3049,7 +3049,7 @@ describe('tombcrawl monsters', () => {
 	test('every boss suit names its monster, its boss and its power', () => {
 		expect(MONSTERS.spades).toMatchObject({ name: 'Bandit', boss: 'Tomithy Longdall', power: 'Muggify' });
 		expect(MONSTERS.hearts).toMatchObject({ name: 'Gorgon', boss: 'Medusa', power: 'Petrify' });
-		expect(MONSTERS.clubs).toMatchObject({ name: 'Zombie', boss: 'Frank', power: 'Terrify' });
+		expect(MONSTERS.clubs).toMatchObject({ name: 'Skeleton', boss: 'Xylo', power: 'Terrify' });
 		expect(MONSTERS.diamonds).toMatchObject({ name: 'Mana Wraith', boss: 'Tormented One', power: 'Nullify' });
 	});
 
@@ -3057,7 +3057,7 @@ describe('tombcrawl monsters', () => {
 		expect(TOMBS).toEqual({
 			spades: 'Barrow of Bandits',
 			hearts: 'Grotto of Gorgons',
-			clubs: 'Ziggurat of Zombies',
+			clubs: 'Sepulcher of Skeletons',
 			diamonds: 'Warren of Wraiths',
 		});
 	});
@@ -3503,7 +3503,7 @@ describe('the hazard preview', () => {
 		expect(shorthandCard(cut.game.cells[3]!)).toBe('TC');
 	});
 
-	test('a zombie warns on the extra card terrify would turn, not on the fog', () => {
+	test('a skeleton warns on the extra card terrify would turn, not on the fog', () => {
 		const state = makeTomb({ columns: [['2C', '3C'], ['5C']], cells: ['6S', '2D'], hidden: ['3C'], boss: 'KC' });
 		expect(afflictionTargets(state, cardIn(state, '5C'))).toEqual(['2D']);
 	});

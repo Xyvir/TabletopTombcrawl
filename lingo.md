@@ -79,12 +79,16 @@ The word is *the boss*, never *the boss king*: the throne is dealt as a king of 
 on it, and Medusa is a woman — the rank is the card's, the word is the post. Generals keep their rank: they are kings,
 and they say so.
 
-Monster names are per suit and never per card: Zombie (clubs, terrify), Gorgon (hearts, petrify),
+Monster names are per suit and never per card: Skeleton (clubs, terrify), Gorgon (hearts, petrify),
 Bandit (spades, muggify), Mana Wraith (diamonds, nullify). The four hazards are punchy symmetric verbs, and the ones
-that name a rule are written as the verb it performs: a zombie terrifies, a gorgon petrifies, a bandit muggifies and a
+that name a rule are written as the verb it performs: a skeleton terrifies, a gorgon petrifies, a bandit muggifies and a
 mana wraith nullifies. Where one is named on its own — a status line, a heading — it keeps its capital.
 
-The tomb you are in is named for its type and its monster, never for its boss: Ziggurat of Zombies (clubs), Grotto of Gorgons (hearts),
+The tooltip leads a card's name with its own level — *Lvl 1 Small Black Rat*, *Lvl 9 Greater Skeleton* — because the
+rank is the monster's level, an ace reading 1 and a king 13, and the face already shows it. The boss and its Generals
+keep their titles instead: *Lvl 13 Xylo's General of Spades* reads as a stat line, not a post.
+
+The tomb you are in is named for its type and its monster, never for its boss: Sepulcher of Skeletons (clubs), Grotto of Gorgons (hearts),
 Barrow of Bandits (spades), Warren of Wraiths (diamonds), and Dungeon of Darkness (?) for a
 deal whose suit is not known yet. The status bar carries that name; the boss keeps its own name in the tooltip
 on its card. Each one has a single descriptive line above its
@@ -187,6 +191,30 @@ Copy that still uses the standard name, each a one-line change:
 5. Say **wounds**, not HP. HP belongs to the HUD readout alone, because the status track is health, party and
    storage at once and "HP" flattens all three.
 6. Anything in copy that is not in this file is a bug in this file — add it, or cut it.
+
+### The five name families
+
+Every name a card carries comes from a closed family, one per slot. A new ability is not free to be called
+anything it likes: it has to sound like its slot, or a party reads as four unrelated lists instead of one
+delver's kit.
+
+| Slot | Shape | The four now |
+| --- | --- | --- |
+| Kin trait | a `-tion` noun: the delver's nature, stated as a quality | Aggression, Perception, Constitution, Intuition |
+| Class skill | a compound of verb and noun, welded into one word: the craft | Powerstrike, Dualcast, Bloodgift, Pickpocket |
+| Glyph spell | Desktop Dungeons' pun-renamed spell, in caps | PISORF, WEYTWUT, CYDSTEPP, BYSSEPS |
+| Flask | a plain item noun, the sort that comes out of a rogue's pack | Potion, Elixir, Remedy, Miasma |
+| Hazard | an `-ify` verb: to make someone into the thing | Terrify, Petrify, Muggify, Nullify |
+
+- The kin/class split is what keeps the two apart: a trait is what the delver *is*, a skill is what the delver
+  *does*. Both halves are nouns since the Fighter/Human swap, but the class side is the one with the verb in it.
+- The glyph names are borrowed, not invented: keeping Desktop Dungeons' spell names is the lineage showing, and
+  the shouting caps are the joke. Do not smooth them into readable words.
+- The flask names are deliberately the plainest words in the game. The flask is the card a new player already
+  understands, so its name should not be the thing that needs explaining.
+- The hazard family is the one with a hard morphological rule: the suffix is part of the set, so a monster can be
+  renamed freely (dupify became muggify and cost no rule and no line), but a hazard that does not end in `-ify`
+  breaks the four. A goblin's hazard, for instance, would have to be a word like *Raidify* — never *Mob*.
 
 ---
 

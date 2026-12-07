@@ -251,6 +251,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	 * press on the felt takes it away again.
 	 */
 	let infoNote = $state<string | null>(null);
+	/** The monster the note is about, when it is about one: a file name under `images/monsters/`. */
+	let infoSprite = $state<string | null>(null);
 	let tombLast: { id: string; time: number } | null = null;
 	/**
 	 * The ability the last click took in hand, so the second click of a double can take it back: a glyph or
@@ -668,7 +670,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		return board ? displayCodeForLoadout(loadoutOf(board)) : '';
 	}
 
-	/** King-cut puzzles grouped by dungeon, Ziggurat first in pip order, unknown suits last. */
+	/** King-cut puzzles grouped by dungeon, Sepulcher first in pip order, unknown suits last. */
 	const puzzlesByTomb = $derived.by(() => {
 		const order = ['clubs', 'hearts', 'spades', 'diamonds', 'unknown'];
 		const groups = new Map<string, Puzzle[]>();
@@ -1087,7 +1089,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		])
 	);
 	/**
-	 * The cards the hazard of the hovered monster is aimed at: the card a Zombie's terrify would turn, the
+	 * The cards the hazard of the hovered monster is aimed at: the card a Skeleton's terrify would turn, the
 	 * card a Bandit would shove, the cards a Gorgon would petrify, the glyphs a Mana Wraith would drain. An
 	 * armed Remedy turns the whole aura off, and the warning goes with it, since the move it covers would
 	 * not do any of it.
@@ -1626,7 +1628,10 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		if ((event.target as HTMLElement | null)?.closest('.controls')) return;
 		// An empty press takes the pinned note away; a press on a card or the note itself leaves it to
 		// the card's own handler, which answers with the new card's text.
-		if (infoNote && !(event.target as HTMLElement | null)?.closest('.infopane, [data-card]')) infoNote = null;
+		if (infoNote && !(event.target as HTMLElement | null)?.closest('.infopane, [data-card]')) {
+			infoNote = null;
+			infoSprite = null;
+		}
 		if (tomb) {
 			const moved = tombGhostHit(event);
 			if (!moved) return;
@@ -1796,10 +1801,29 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		diamonds: 'Red Rat',
 	};
 
+	/** A monster's level is its card's rank: an ace is 1, a ten is 10, a king is 13. */
+	const cardLevel = (card: Card) => getRankForCompare(card.rank) + 1;
+
+	/**
+	 * The sprite a note carries: the tomb's monster for any card that carries its hazard (its own suit in
+	 * the Depths, where each suit answers to itself), a tomb rat for plain filler, and nothing for fog —
+	 * a face-down card is not a creature yet. An off-suit king takes the tomb's monster and not its own
+	 * suit's: a spade General in a clubs tomb is a Skeleton's General, so it wears the Skeleton.
+	 */
+	function noteSprite(state: TombState, card: Card, down: boolean): string | undefined {
+		if (down) return undefined;
+		if (!carriesPower(state, card)) return 'rat';
+		return state.depthsOrder ? card.suit : (state.bossSuit ?? undefined);
+	}
+
 	/**
 	 * Who a carrier answers to, and how far up the monster's own ranks it sits. Rank colours the flavour
 	 * only — ace to five is a lesser monster, six to nine carries no prefix, ten to queen a greater one,
 	 * and a king of any other suit is the boss's General. None of it changes a rule.
+	 *
+	 * The level leads the name because the rank *is* the monster's level — it is the number terrify weighs
+	 * the delver against — and the face already shows it. The boss and its Generals keep their post
+	 * instead: a title is not a stat line.
 	 */
 	function carrierName(state: TombState, card: Card) {
 		// In the Depths every suit answers to its own monster rather than to one boss.
@@ -1809,9 +1833,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		if (card.rank === 'king')
 			return `${MONSTERS[suit].boss}'s General of ${card.suit[0].toUpperCase()}${card.suit.slice(1)}`;
 		const rank = getRankForCompare(card.rank);
-		if (rank <= 4) return `Lesser ${monster}`;
-		if (rank >= 9) return `Greater ${monster}`;
-		return monster;
+		if (rank <= 4) return `Lvl ${cardLevel(card)} Lesser ${monster}`;
+		if (rank >= 9) return `Lvl ${cardLevel(card)} Greater ${monster}`;
+		return `Lvl ${cardLevel(card)} ${monster}`;
 	}
 
 	/**
@@ -1821,9 +1845,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	function ratName(card: Card) {
 		const name = FODDER[card.suit];
 		const rank = getRankForCompare(card.rank);
-		if (rank <= 4) return `Small ${name}`;
-		if (rank >= 9) return `Large ${name}`;
-		return `Medium ${name}`;
+		if (rank <= 4) return `Lvl ${cardLevel(card)} Small ${name}`;
+		if (rank >= 9) return `Lvl ${cardLevel(card)} Large ${name}`;
+		return `Lvl ${cardLevel(card)} Medium ${name}`;
 	}
 
 	/**
@@ -2121,8 +2145,13 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 
 	/** Pin the note the pointer would have shown, wherever the shape has room to keep it: a card's own. */
 	function showInfo(event: Event) {
-		const title = (event.currentTarget as HTMLElement | null)?.getAttribute('title');
-		if (title) infoNote = title;
+		const node = event.currentTarget as HTMLElement | null;
+		const title = node?.getAttribute('title');
+		if (!title) return;
+		infoNote = title;
+		// A card's note carries its monster as an illustration. Everything else with a title — the gold
+		// count, the moves button — has no `data-sprite`, and its note stays words alone.
+		infoSprite = node?.getAttribute('data-sprite') ?? null;
 	}
 
 	/**
@@ -3191,7 +3220,17 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				{#if infoNote}
 					<!-- Keyed so a second card's note is re-measured rather than keeping the first one's size. -->
 					{#key infoNote}
-						<div class="infopane" role="status" use:fitNote>{infoNote}</div>
+						<div class="infopane" role="status" use:fitNote>
+							<span class="note-text">{infoNote}</span>
+							{#if infoSprite}
+								<img
+									class="note-sprite"
+									src={`${BASE}images/monsters/${infoSprite}.png`}
+									alt=""
+									draggable="false"
+								/>
+							{/if}
+						</div>
 					{/key}
 				{/if}
 			</div>
@@ -3640,6 +3679,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						class:flipping
 						style={cardStyle(card, i)}
 						data-card={shorthandCard(card)}
+						data-sprite={tomb ? noteSprite(tomb, card, down) : undefined}
 													title={tomb && boss
 								? `${bossTitle(tomb)}\n${
 										// Once a General falls the shield is simply gone: naming its absence would describe an

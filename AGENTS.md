@@ -572,6 +572,24 @@ four at their old lengths (1571 12, 2176 24, 4268 10, 153314 13) and loses 20008
 does not clear at 600k on flat, plan or fallback, and fogging one top card rescues it (QS fogged, 23 moves; 7S,
 8S, KC and 9S also clear at 22), so `2000872-first-king-fogged` is the pinned board and the unfogged one retires.
 
+### Skeleton replaces Zombie on clubs (adopted 2026-12-07)
+
+The Attack suit's monster is a **Skeleton**, its boss **Xylo**, its tomb the **Sepulcher of Skeletons**; the hazard
+keeps its name and its clause (Terrify, +1 wound until a General is slain). Only display copy moved —
+`MONSTERS.clubs` (name, boss, blurb), `TOMBS.clubs`, the two playmat hazard reminders, `synergies.md` and
+`lingo.md` — so no stored line was re-measured and the corpus is untouched.
+
+Why the zombie went: a shambling corpse does not read as Attack, and the aspect was being carried by its clause
+alone. A skeleton is the corpse that *keeps fighting*, which is what the clause already says, and it is not a
+second person in a bestiary that already holds one bandit. The four tomb initials stay distinct: Barrow of
+Bandits, Sepulcher of Skeletons, Grotto of Gorgons, Warren of Wraiths.
+
+Rejected on the way: **Cultist** (DD's own cultist — Cowardly, revives into a zombie, boss Anoobis — the best
+fiction for a courage clause, but it makes two of four monsters human), **Hobgoblin** (best leadership fiction,
+but D&D's name rather than DD's), **Gnoll** (D&D coinage), **Troll** (its regeneration is a Defense price, and
+hearts is taken by the gorgon), **Moblin** (Zelda's own), and the hazard name **Mob**, which broke the `-ify`
+family the other four keep.
+
 ### The crawl opens with a locked pocket (adopted 2026-11-29)
 
 The deal opens its first free pocket **locked**: `CLAUSES.lockedPocket` sets `stone[DRAFT_CELL_COUNT]` and puts the

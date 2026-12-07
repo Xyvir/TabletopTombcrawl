@@ -824,7 +824,7 @@ export function isBossMinion(state: TombState, card: Card): boolean {
 
 /**
  * Cards that carry a monster power. The boss suit's court always does, and with `kingPowers` every king
- * does too, whatever suit the run dealt — a spade king in a club tomb is a Zombie's king, and terrifies too.
+ * does too, whatever suit the run dealt — a spade king in a club tomb is a Skeleton's king, and terrifies too.
  * The power always comes from the boss suit: one aura per deal, worn by the court and the lesser kings.
  */
 export function carriesPower(state: TombState, card: Card): boolean {
@@ -847,9 +847,9 @@ export function hazardSuit(state: TombState, card: Card): Suit | null {
  */
 export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string; power: string; text: string }> = {
 	clubs: {
-		name: 'Zombie',
-		boss: 'Frank',
-		blurb: 'A walking corpse that feeds on the living.',
+		name: 'Skeleton',
+		boss: 'Xylo',
+		blurb: 'A corpse-soldier that keeps fighting after death.',
 		power: 'Terrify',
 		text: 'until a General has been slain, slaying or stashing this deals 1 extra wound.',
 	},
@@ -882,7 +882,7 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
  * moves and gold. The boss keeps its own name in the tooltip on its card.
  */
 export const TOMBS: Record<Suit, string> = {
-	clubs: 'Ziggurat of Zombies',
+	clubs: 'Sepulcher of Skeletons',
 	hearts: 'Grotto of Gorgons',
 	spades: 'Barrow of Bandits',
 	diamonds: 'Warren of Wraiths',
