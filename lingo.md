@@ -240,7 +240,7 @@ delver's kit.
   the sequence, not the game.
 - **Loadout** is the configuration: the four party spots plus the crawl seed that proves them. The sheet's
   first tab says "By Hero"; a **puzzle** is the other kind of board — a pinned layout, not a deal.
-- **Pip order** is Clubs, Hearts, Spades, Diamonds — Attack, Defense, Agility, Magic. That is the JRPG stat feel (attack, defense, agility/speed, magic) with intentionally alternating suit colors (black, red, black, red: clubs, hearts, spades, diamonds). It governs the playmat chart, mat reminders, trellis axes and any other suit listing.
+- **Pip order** is Clubs, Hearts, Spades, Diamonds — Attack, Defense, Speed, Magic. That is the JRPG stat feel (attack, defense, speed, magic) with intentionally alternating suit colors (black, red, black, red: clubs, hearts, spades, diamonds). It governs the playmat chart, mat reminders, trellis axes and any other suit listing. The four wear a three-letter capitals shortform wherever copy needs one — **ATK**, **DEF**, **SPD**, **MAG** — printed above the word on the playmat chart. Speed is not Agility because Agility and Attack share their first letter, so a list of initials would give the reader two A's and no way to tell them apart.
 - **Gold** is what the tomb pays, and it is a flat price per card: a rat one, a boss-suit minion two, a General
   five, and the boss twenty-five. A bare tomb is exactly a hundred, so the gold is read as a percentage
   without a percent sign beside it. Until the boss king is uncovered the tomb's suit is unknown and no card is

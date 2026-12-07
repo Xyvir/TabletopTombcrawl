@@ -597,6 +597,17 @@ but D&D's name rather than DD's), **Gnoll** (D&D coinage), **Troll** (its regene
 hearts is taken by the gorgon), **Moblin** (Zelda's own), and the hazard name **Mob**, which broke the `-ify`
 family the other four keep.
 
+### Speed, not Agility, and ATK/DEF/SPD/MAG (adopted 2026-12-07)
+
+The spades aspect is **Speed** again. Agility and Attack both open on A, so the four aspects
+read as initials gave two A's and no way to tell them apart, and the stat family the game borrows
+— attack, defense, speed, magic — spells it Speed anyway.
+
+The four take a three-letter capitals shortform wherever copy needs one: **ATK** (clubs), **DEF**
+(hearts), **SPD** (spades), **MAG** (diamonds). The rules sheet prints each above its word in the
+suit chart, and `lingo.md`'s pip-order line is the canonical list. Only display copy moved, so no
+stored line was re-measured and the corpus is untouched.
+
 ### The crawl opens with a locked pocket (adopted 2026-11-29)
 
 The deal opens its first free pocket **locked**: `CLAUSES.lockedPocket` sets `stone[DRAFT_CELL_COUNT]` and puts the
