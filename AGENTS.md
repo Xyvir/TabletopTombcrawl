@@ -66,6 +66,13 @@ each taking three quarters. Lower it while working beside the sweep; leave the d
 When the user plays out a crawl themselves and pastes the move log, record it: it is a proof the solver
 has not produced, which makes it a baseline to refine the solver against, not just another row.
 
+**A boss kill is a win.** A square asks for the crawl to be beaten, and sending the boss home beats it: the row's
+`goal` is `boss`, the line stops at the boss's own home, and the clear is the same square won the harder way — a
+clear outranks a boss kill when the square chooses what to show, but either one fills the key. A log that homed
+the boss and then played on into a death is still a boss win: record it up to and including the home, and say in
+the note where the crawl went afterwards. Seed 205723's `cdhs` row is that case — KD home at 180, death on the last
+card at 188.
+
 1. Read the seed, track, goal and move count off the log's header and footer (`seed 737 · med`, ending
    `par 0 100.0% · 136 moves`), and the party from the `draft`/party line — the loadout is one letter per
    role in draw order (kin, class, glyph, consumable).
