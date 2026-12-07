@@ -1050,7 +1050,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		result: TapResult;
 		timer: ReturnType<typeof setTimeout>;
 	};
-	type Press = { card: Card; x: number; y: number; dragged: boolean };
+	type Press = { card: Card; x: number; y: number; dragged: boolean; refused: boolean };
 
 	let pending: PendingTap | null = null;
 	/** Last click that shook or selected, so a quick second click can still act as a double. */
@@ -2276,6 +2276,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				}
 			}
 			if (!cellCardMovable(state, index)) {
+				// A press on a hero card is a question, not a lift: its note is already pinned above, and
+				// the rule waits to answer a hand that actually tries to take it (see onPointerMove).
+				if (draftAt(state, index)) return;
 				refuse(el, refuseCell(state, index));
 				return;
 			}
@@ -2430,19 +2433,31 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		// a lift reads the card's note before the run is even picked up
 		showInfo(event);
 
-		press = { card, x: event.clientX, y: event.clientY, dragged: false };
+		press = { card, x: event.clientX, y: event.clientY, dragged: false, refused: false };
 		window.addEventListener('pointermove', onPointerMove);
 		window.addEventListener('pointerup', onPointerUp);
 		window.addEventListener('pointercancel', onPointerUp);
 	}
 
 	function onPointerMove(event: PointerEvent) {
-		if (!press) return;
+		if (!press || press.refused) return;
 		const dx = event.clientX - press.x;
 		const dy = event.clientY - press.y;
 
 		if (!press.dragged) {
 			if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+			const location = press.card.location;
+			// A hero card is never lifted by hand: a drag is a move the rules refuse, so the card snaps
+			// back where it lies and says which rule it broke — it does not lift and drop for nothing.
+			if (tomb && location.fixture === 'cell' && draftAt(tomb, location.data[0])) {
+				press.refused = true;
+				// The release still counts as a click on the card, and that click is the card's own note:
+				// swallow it so the rule the drag broke stays on screen.
+				suppressClickUntil = Date.now() + 350;
+				const held = board?.querySelector<HTMLElement>(`[data-card="${shorthandCard(press.card)}"]`);
+				refuse(held, refuseCell(tomb, location.data[0]));
+				return;
+			}
 			const run = tomb ? tombDragRun(tomb, press.card.location) : draggableRun(game, press.card.location);
 			if (!run) return;
 			clearClickMemory();
@@ -2524,7 +2539,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		const finished = press;
 		press = null;
 		stopAngleLoop();
-		if (!finished?.dragged) return;
+		// A press that was refused never lifted, so there is no card to put back.
+		if (!finished?.dragged || finished.refused) return;
 
 		suppressClickUntil = Date.now() + 350;
 		const from = drag?.from;
