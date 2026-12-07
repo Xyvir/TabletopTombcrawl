@@ -843,18 +843,24 @@ export function hazardSuit(state: TombState, card: Card): Suit | null {
 
 /**
  * Monster types: the flavour behind each boss suit, the power that suit's cards carry, and the boss who
- * wears it. The names are the ones the monsters answer to, borrowed rather than invented.
+ * wears it. The names are the ones the monsters answer to, borrowed rather than invented. `tile` is the
+ * art that goes with each of them, a file name under `images/monsters/` with no extension.
  */
-export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string; power: string; text: string }> = {
+export const MONSTERS: Record<
+	Suit,
+	{ name: string; tile: string; boss: string; blurb: string; power: string; text: string }
+> = {
 	clubs: {
 		name: 'Skeleton',
+		tile: 'skeleton',
 		boss: 'Xylo',
 		blurb: 'A corpse-soldier that keeps fighting after death.',
 		power: 'Terrify',
 		text: 'until a General has been slain, slaying or stashing this deals 1 extra wound.',
 	},
-	hearts: {
+		hearts: {
 		name: 'Gorgon',
+		tile: 'gorgon',
 		boss: 'Medusa',
 		blurb: 'A gorgon whose gaze weighs down the living.',
 		power: 'Petrify',
@@ -862,6 +868,7 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
 	},
 	spades: {
 		name: 'Bandit',
+		tile: 'bandit',
 		boss: 'Tomithy Longdall',
 		blurb: 'A scallywag looking to loot the tomb.',
 		power: 'Muggify',
@@ -869,6 +876,7 @@ export const MONSTERS: Record<Suit, { name: string; boss: string; blurb: string;
 	},
 	diamonds: {
 		name: 'Mana Wraith',
+		tile: 'wraith',
 		boss: 'Tormented One',
 		blurb: 'A mana wraith that drinks the spells out of your hand.',
 		power: 'Nullify',

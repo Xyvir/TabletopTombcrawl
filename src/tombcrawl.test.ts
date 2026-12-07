@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { BOARD_ALPHABET, decodeBoard } from './boardstate';
 import { applyAction } from './solver';
@@ -3051,6 +3052,20 @@ describe('tombcrawl monsters', () => {
 		expect(MONSTERS.hearts).toMatchObject({ name: 'Gorgon', boss: 'Medusa', power: 'Petrify' });
 		expect(MONSTERS.clubs).toMatchObject({ name: 'Skeleton', boss: 'Xylo', power: 'Terrify' });
 		expect(MONSTERS.diamonds).toMatchObject({ name: 'Mana Wraith', boss: 'Tormented One', power: 'Nullify' });
+	});
+
+	test('every monster ships the tile it is drawn with', () => {
+		expect(MONSTERS.spades.tile).toBe('bandit');
+		expect(MONSTERS.hearts.tile).toBe('gorgon');
+		expect(MONSTERS.clubs.tile).toBe('skeleton');
+		expect(MONSTERS.diamonds.tile).toBe('wraith');
+
+		// The note builds its `src` straight from this string, so a tile name with no file under it is a
+		// broken image on a live board — which is exactly how a `diamonds` in place of a `wraith` shipped.
+		for (const monster of Object.values(MONSTERS)) {
+			expect(existsSync(`public/images/monsters/${monster.tile}.png`)).toBe(true);
+		}
+		expect(existsSync('public/images/monsters/rat.png')).toBe(true);
 	});
 
 	test('every tomb is named for its monsters', () => {

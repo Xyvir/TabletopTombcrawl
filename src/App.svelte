@@ -1813,7 +1813,10 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	function noteSprite(state: TombState, card: Card, down: boolean): string | undefined {
 		if (down) return undefined;
 		if (!carriesPower(state, card)) return 'rat';
-		return state.depthsOrder ? card.suit : (state.bossSuit ?? undefined);
+		// The suit is not the file name: a Mana Wraith is drawn with `wraith.png`, so the monster names
+		// its own tile rather than the note deriving one from the suit.
+		const suit = state.depthsOrder ? card.suit : state.bossSuit;
+		return suit ? MONSTERS[suit].tile : undefined;
 	}
 
 	/**
