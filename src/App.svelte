@@ -69,6 +69,7 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		cellCardMovable,
 		cellCards,
 		cardAt,
+		cardSprite,
 		canConvert,
 		chipBoundary,
 		conversionHeals,
@@ -1829,31 +1830,6 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	/** A monster's level is its card's rank: an ace is 1, a ten is 10, a king is 13. */
 	const cardLevel = (card: Card) => getRankForCompare(card.rank) + 1;
 
-	/**
-	 * The sprite a note carries: a drafted card wears the party's own art — the kin's species, the class's
-	 * weapon, the glyph's spell, the flask — while the board wears the tomb's monster for any card that
-	 * carries its hazard (its own suit in the Depths, where each suit answers to itself). Plain filler is a
-	 * tomb rat, and fog has nothing: a face-down card is not a creature yet. An off-suit king takes the
-	 * tomb's monster and not its own suit's: a spade General in a clubs tomb is a Skeleton's General, so it
-	 * wears the Skeleton.
-	 *
-	 * The paths name their folder because the art lives in two: a card's own ability under `party/`, the
-	 * tomb's creatures under `monsters/`.
-	 */
-	function noteSprite(state: TombState, card: Card, down: boolean): string | undefined {
-		if (down) return undefined;
-		// A drafted card is the party, not the board: the ability itself names the art it wears.
-		const entry = card.location.fixture === 'cell' ? draftAt(state, card.location.data[0]) : undefined;
-		if (entry && entry.id === shorthandCard(card)) {
-			const ability = draftAbility(state, entry);
-			return `party/${ability.tile ?? abilityFor(entry.role, entry.suit).tile}`;
-		}
-		if (!carriesPower(state, card)) return 'monsters/rat';
-		// The suit is not the file name: a Mana Wraith is drawn with `wraith.png`, so the monster names
-		// its own tile rather than the note deriving one from the suit.
-		const suit = state.depthsOrder ? card.suit : state.bossSuit;
-		return suit ? `monsters/${MONSTERS[suit].tile}` : undefined;
-	}
 
 	/**
 	 * Who a carrier answers to, and how far up the monster's own ranks it sits. Rank colours the flavour
@@ -3488,7 +3464,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					data-drop={`cell:${i}`}
 					data-card={card ? shorthandCard(card) : undefined}
 					data-role={entry ? entry.role : undefined}
-					data-sprite={opening ? 'party/ration' : undefined}
+					data-sprite={card && tomb ? cardSprite(tomb, card, down > 0) : opening ? 'party/ration' : undefined}
 					title={opening
 							? `Ration slot — the fifth slot, and the only one with no card. It opens shut: nothing can move in until the burn tracker burns it, and that burn opens the pocket and mends a wound.${tomb && pickpocketCacheable(tomb) ? '\nOr the Thief claims it first: click to arm the stash, then click an exposed card, hallway or pocket. No king goes in. It becomes a second flask of its own suit.' : ''}`
 							: bandit
@@ -3783,7 +3759,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						class:flipping
 						style={cardStyle(card, i)}
 						data-card={shorthandCard(card)}
-						data-sprite={tomb ? noteSprite(tomb, card, down) : undefined}
+						data-sprite={tomb ? cardSprite(tomb, card, down) : undefined}
 													title={tomb && boss
 								? `${bossTitle(tomb)}\n${
 										// Once a General falls the shield is simply gone: naming its absence would describe an

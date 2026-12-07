@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { BOARD_ALPHABET, decodeBoard } from './boardstate';
 import { applyAction } from './solver';
@@ -70,6 +70,8 @@ import {
 	emptyCells,
 	hp,
 	cellCards,
+	cardAt,
+	cardSprite,
 	draftAbility,
 	stoneCell,
 	maxHp,
@@ -3080,6 +3082,51 @@ describe('tombcrawl monsters', () => {
 		}
 		// The ration slot's note carries its own art, which is no ability's tile.
 		expect(existsSync('public/images/party/ration.png')).toBe(true);
+	});
+
+	describe('info pane art', () => {
+		const suits: Suit[] = ['spades', 'hearts', 'clubs', 'diamonds'];
+		const roles = ['kin', 'class', 'glyph', 'consumable'] as const;
+
+		/** Every path the pane can build: a monster per suit, the rat, the party's sixteen and the ration. */
+		function spritePaths(): string[] {
+			const sprites = new Set<string>(['monsters/rat', 'party/ration']);
+			for (const suit of suits) {
+				sprites.add(`monsters/${MONSTERS[suit].tile}`);
+				for (const role of roles) {
+					const tile = abilityFor(role, suit).tile;
+					expect(tile, `${role} of ${suit} has no tile`).toBeTruthy();
+					sprites.add(`party/${tile}`);
+				}
+			}
+			return [...sprites];
+		}
+
+		test('a dealt card asks for the art its own slot names', () => {
+			const state = createTombState(205723, FREE_CELL_COUNT.med);
+			expect(state.draft.length).toBe(4);
+			for (const entry of state.draft) {
+				const card = cardAt(state.game, { fixture: 'cell', data: [entry.cell] });
+				expect(card, `the ${entry.role} slot holds no card`).not.toBeNull();
+				const ability = draftAbility(state, entry);
+				expect(cardSprite(state, card!)).toBe(`party/${ability.tile ?? abilityFor(entry.role, entry.suit).tile}`);
+			}
+		});
+
+		test('every sprite the note can draw is a real PNG in public and in the built site', () => {
+			for (const sprite of spritePaths()) {
+				for (const root of ['public', 'docs']) {
+					const file = `${root}/images/${sprite}.png`;
+					// `docs/` is the site GitHub Pages serves, so a sprite the build has not copied is a broken
+					// image live — which is exactly how the party tiles shipped the first time.
+					expect(existsSync(file), `${file} is missing — run \`npx vite build\` before pushing`).toBe(true);
+					const png = readFileSync(file);
+					expect(png.subarray(1, 4).toString(), `${file} is not a PNG`).toBe('PNG');
+					expect(png.readUInt32BE(16), `${file} has no width`).toBeGreaterThan(0);
+					expect(png.readUInt32BE(20), `${file} has no height`).toBeGreaterThan(0);
+				}
+			}
+		});
 	});
 
 	test('every tomb is named for its monsters', () => {

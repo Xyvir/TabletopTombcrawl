@@ -864,6 +864,32 @@ export function hazardSuit(state: TombState, card: Card): Suit | null {
 }
 
 /**
+ * The art a card's note carries, as a path under `images/` with no extension — or nothing for a card
+ * whose face is down. A drafted card wears the party's own art (the kin's species, the class's weapon,
+ * the glyph's spell, the flask); a card that carries the tomb's hazard wears its monster; plain filler
+ * wears a rat. An off-suit king takes the tomb's monster and not its own suit's: a spade General in a
+ * clubs tomb is a Skeleton's General, so it wears the Skeleton.
+ *
+ * The paths name their folder because the art lives in two: a card's own ability under `party/`, the
+ * tomb's creatures under `monsters/`. The note builds `images/<sprite>.png` from this string, so it is
+ * the one place the pane's art has to be kept in step with the files (see the info-pane art test).
+ */
+export function cardSprite(state: TombState, card: Card, down = false): string | undefined {
+	if (down) return undefined;
+	// A drafted card is the party, not the board: its slot's ability names the art it wears.
+	const entry = card.location.fixture === 'cell' ? draftAt(state, card.location.data[0]) : undefined;
+	if (entry && entry.id === cardId(card)) {
+		const ability = draftAbility(state, entry);
+		return `party/${ability.tile ?? abilityFor(entry.role, entry.suit).tile}`;
+	}
+	if (!carriesPower(state, card)) return 'monsters/rat';
+	// The suit is not the file name: a Mana Wraith is drawn with `wraith.png`, so the monster names
+	// its own tile rather than the note deriving one from the suit.
+	const suit = state.depthsOrder ? card.suit : state.bossSuit;
+	return suit ? `monsters/${MONSTERS[suit].tile}` : undefined;
+}
+
+/**
  * Monster types: the flavour behind each boss suit, the power that suit's cards carry, and the boss who
  * wears it. The names are the ones the monsters answer to, borrowed rather than invented. `tile` is the
  * art that goes with each of them, a file name under `images/monsters/` with no extension.
