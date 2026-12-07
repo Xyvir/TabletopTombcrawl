@@ -749,6 +749,39 @@
 			"at": "2026-11-24"
 		},
 		{
+			"loadout": "cdhh",
+			"boss": "spades",
+			"seed": 205105,
+			"moves": 197,
+			"difficulty": "med",
+			"goal": "clear",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "PISORF",
+					"suit": "hearts"
+				}
+			],
+			"at": "2026-12-07",
+			"source": "human",
+			"note": "hand-played all-clear to a bare tomb: the ration slot burned at move 26 for a third mend, fog gone by move 188, and the last nine moves are foundation homing that ends on the final heart"
+		},
+		{
 			"loadout": "cdsc",
 			"boss": "diamonds",
 			"seed": 2202,
@@ -6426,6 +6459,14 @@
 			"at": "2026-11-24"
 		},
 		{
+			"loadout": "cdhh",
+			"difficulty": "med",
+			"seed": 205105,
+			"moves": 197,
+			"goal": "clear",
+			"at": "2026-12-07"
+		},
+		{
 			"loadout": "cdsc",
 			"difficulty": "med",
 			"seed": 2202,
@@ -9739,6 +9780,14 @@
 				}
 			}
 		},
+		"cdhh": {
+			"med": {
+				"clear": {
+					"seed": 205105,
+					"moves": 197
+				}
+			}
+		},
 		"dcsc": {
 			"med": {
 				"boss": {
@@ -9777,13 +9826,6 @@
 				"seed": 32470,
 				"score": null,
 				"at": "2026-11-12T19:56:19.503Z"
-			}
-		},
-		"cdhh": {
-			"med": {
-				"seed": 205105,
-				"score": null,
-				"at": "2026-11-22"
 			}
 		},
 		"ddhh": {
@@ -10185,7 +10227,6 @@
 		"hsss",
 		"chch",
 		"chdc",
-		"cdhh",
 		"cdhs",
 		"cddc",
 		"cdds",
