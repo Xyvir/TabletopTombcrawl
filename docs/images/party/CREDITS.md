@@ -51,14 +51,21 @@ The pocket the crawl opens locked is the party's ration: nothing new goes in, an
 | --- | --- | --- |
 | `ration.png` | `item/food/bread_ration.png` | the **ration slot** (the deal's locked pocket) |
 
-## The four flasks — the potion nearest the effect
+## The four flasks — read by colour: red Potion, blue Elixir, green Miasma, gold Remedy
 
 | File here | Crawl source tile | Used for |
 | --- | --- | --- |
-| `remedy.png` | `item/potion/i-curing.png` | **Remedy** (spades) — curing what a hazard would do |
-| `potion.png` | `item/potion/i-heal-wounds.png` | **Potion** (hearts) — mends every wound at once |
-| `miasma.png` | `item/potion/i-poison.png` | **Miasma** (clubs) — a poison cloud over a hallway's mouth |
-| `elixir.png` | `item/potion/i-magic.png` | **Elixir** (diamonds) — restores magic, as the flask refreshes the glyph |
+| `remedy.png` | `item/potion/golden.png` | **Remedy** (spades) — the gold flask, curing what a hazard would do |
+| `potion.png` | `item/potion/i-curing.png` | **Potion** (hearts) — the red flask, mending every wound at once |
+| `miasma.png` | `item/potion/i-poison.png` | **Miasma** (clubs) — the green flask, a poison cloud over a hallway's mouth |
+| `elixir.png` | `item/potion/i-heal-wounds.png` | **Elixir** (diamonds) — the blue flask, for the mana it restores |
+
+The four are read by colour before they are read by name, so each wears the colour a player already
+calls it: red for the Potion, blue for the Elixir's mana, green for Miasma, gold for the Remedy. Three of
+the four therefore wear a Crawl potion whose own effect is not the match — only Miasma's poison is both
+the right colour and the right effect — and the Remedy wears a corked bottle rather than a shaped icon,
+because the icon flasks grey out to a speck at the note's three-em size where a bottle still reads as a
+bottle.
 
 - Source: <https://github.com/crawl/tiles/tree/master/releases/Nov-2015>
 - Licence: <https://creativecommons.org/publicdomain/zero/1.0/>
