@@ -640,6 +640,21 @@ The stash opens with no mend (the mend is the burn's bonus), sets no aura off (t
 item the way a fed restock does), and nothing refreshes it — one extra item, not a refill every level. The
 new flask burns through the counter like any aspect beside it, and a bandit can shove it like one too.
 
+**The Thief gets both, not one or the other.** The stash spends the *lock*, not the slot's claim on the
+tracker: afterwards `chipBoundary` still reads 5, so the ration is an ordinary aspect slot left of the
+tracker whose card happens to be a flask. Burning it later pays the usual mend and turns it into a pocket,
+leaving the stashed card lying there as a plain card free to go home — and the flask can be drunk first,
+because `canConvert` reads the slot either way. So the line is stash → drink or hold → burn, and the Thief
+ends the crawl with the second item *and* the fifth mend; the only thing the burn costs is the item, and
+only if it was held that long. Never describe Pickpocket as trading the extra flask against the ration's
+mend, and never call that fork an either/or: the rules do not have one. (Probed 2026-12-07 on a wounded
+board — `cachePickpocket`, then `canConvert` true, `convertChip` clears the wound, the draft entry leaves
+and one card stays in the pocket; the same holds after the flask is drunk.)
+
+PISORF cannot join them there: a stashed ration is not empty, so `pisorfCanStack` refuses it, and a burned
+one has no stash offer left — the pair can only land in the ration if the lock was burned first, which is
+the spend that ends Pickpocket. Stacked cards are plain cards and hearts, never items.
+
 What it cost: the 5 stored lines that won through the swap no longer replay (all Thief squares), so they
 went to `solutions/archive/` with a `-pickpocket` suffix and the merge demoted the corpus from 220 proved
 keys to 215. Two hand-played lines also named the old flask and needed its new name (`arm Purity` prints

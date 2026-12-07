@@ -18,3 +18,27 @@ Settled: the payout is **on a clear only** — a boss kill leaves cards in the t
 finish — and it is **flat**, 20 gold for every slot still unburnt. No discount for a slot that only
 survived into the endgame, and no bonus for one held from turn one; a slot that got burned pays nothing,
 which is the whole price.
+
+## PISORF stacks a pair into the ration (kept closed)
+
+Raised 2026-12-07 as a three-item Thief: PISORF puts its pair into the ration slot too, so the party
+fields the drafted flask, the Pickpocket flask and whatever the pair would add there. The rules do not
+have that shape, and the line has nothing in it to buy.
+
+- The Thief already gets both halves of the ration — the second flask at the stash, and the fifth mend
+  when that same slot is burned later (`chipBoundary` stays 5, so it is still a slot; see AGENTS.md).
+  A third card is not what is missing from the line.
+- PISORF cannot reach the slot in either order. While the lock stands the ration is a shut pocket, and
+  a shut pocket is not an open cell; once a flask is stashed in it the pocket is occupied, and PISORF
+  only sets a pair down in an empty one. Burning the lock first is the one way in, and that burn is the
+  spend that ends the Pickpocket offer.
+- A pocket holds at most two cards: the pair keeps its own order at `[cell, 0]` and `[cell, 1]`, and a
+  second PISORF at the same pocket is refused. A "third" card would be a stack of three, which is new
+  arithmetic for `maxHp`, the heart bar and the bottom-up wound fill — not a copy tweak — and stacked
+  cards are plain cards and hearts, never items.
+
+So opening it means choosing which rule to break: shut pockets taking a pair (the opening lock stops
+costing anything, and the deal's first turn gains a legal cast), or occupied pockets taking a build (a
+three-card pocket, with the work above). Kept closed as a decided absence rather than an unexamined
+corner; the Thief's own line is stash → drink or hold → burn, and it already pays both ways. Probed
+2026-12-07 (`corpus/probe-pisorf-ration.ts`, `corpus/probe-thief-both.ts`).
