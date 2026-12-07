@@ -2158,12 +2158,15 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	}
 
 	/**
-	 * The touch note owns a fixed band, so its type gives way instead of the box: the note is set at the
-	 * pane's own size and stepped down until the whole tooltip is inside it, which keeps a long card
-	 * readable in one look rather than as a box to scroll. Seven is the floor — under it the words stop
-	 * being worth the space they save, and only the boss's own text gets that far.
+	 * The note keeps one footprint, the way a phone's band does: the pane's width is the room the shape
+	 * gives it and its height is five lines, the longest note there is, both set in CSS. A note that
+	 * runs past the fifth line gives up its type instead of the box — stepped down until the whole
+	 * tooltip is inside it, which keeps a long card readable in one look rather than as a box to scroll.
+	 * Seven is the floor — under it the words stop being worth the space they save, and only the boss's
+	 * own text gets that far; anything still over scrolls inside the pane.
 	 */
 	function fitNote(node: HTMLElement) {
+		node.style.fontSize = '11px';
 		for (let size = 11; size >= 7; size -= 0.5) {
 			node.style.fontSize = `${size}px`;
 			if (node.scrollHeight <= node.clientHeight + 1) return;
