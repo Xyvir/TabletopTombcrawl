@@ -106,8 +106,14 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 		bossSlain,
 		bossProtected,
 		kingsHome,
-		revealFaceDown,
-		tombExit,
+					revealFaceDown,
+			refuseArmed,
+			refuseArmedClick,
+			refuseCell,
+			refuseDig,
+			refuseHome,
+			refuseMove,
+			tombExit,
 		tombFirstCell,
 		tombMove,
 		tombPar,
@@ -253,6 +259,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	let infoNote = $state<string | null>(null);
 	/** The monster the note is about, when it is about one: a file name under `images/monsters/`. */
 	let infoSprite = $state<string | null>(null);
+	/** Set while the note is a refusal rather than a card's own text, so a move can take it away. */
+	let refusalNote: string | null = null;
 	let tombLast: { id: string; time: number } | null = null;
 	/**
 	 * The ability the last click took in hand, so the second click of a double can take it back: a glyph or
@@ -1551,6 +1559,19 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		);
 	}
 
+	/**
+	 * A refused gesture answers twice: the card shakes, and the note pane says the rule that turned the
+	 * gesture away. A shake on its own teaches nothing — the player is left guessing which of the tomb's
+	 * rules they broke — so every refusal passes through here with its reason beside it.
+	 */
+	function refuse(el: HTMLElement | null | undefined, reason: string | null) {
+		shake(el);
+		if (!reason || !infoOn) return;
+		infoNote = reason;
+		infoSprite = null;
+		refusalNote = reason;
+	}
+
 	/** Every state change goes through here, so the old positions are captured first. */
 	function apply(next: FreeCell) {
 		const before = cardRects();
@@ -1578,7 +1599,11 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		if (result.outcome === 'moved' || result.outcome === 'selected') apply(result.game);
 		else {
 			primaryId = null;
-			if (result.outcome === 'shook') shake(el);
+			if (result.outcome === 'shook')
+				refuse(
+					el,
+					'No move for that card: it needs its own grave, a free pocket, an empty column, or a card one rank up in the other colour.'
+				);
 		}
 	}
 
@@ -1905,6 +1930,13 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 
 	function commit(next: TombState, before?: Map<string, DOMRect>) {
 		if (!tomb) return;
+		// A refusal's words go with the gesture that was refused: once a move lands, the note is the
+		// card's own again (or gone), rather than a rule the player has already satisfied.
+		if (refusalNote && infoNote === refusalNote) {
+			infoNote = null;
+			infoSprite = null;
+		}
+		refusalNote = null;
 		const wasHidden = new Set(tomb.hidden);
 		const revealed = tomb.hidden.filter((id) => !next.hidden.includes(id));
 		// Cards a spell fogged. A card already face down is not a card turning: only the newly hidden
@@ -2143,15 +2175,18 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		// An empty cell cannot partner a swap: the click puts the first card down and keeps the spell armed.
 		const dropped = unpick(state);
 		if (dropped) return void commit(dropped);
-		shake(event.currentTarget as HTMLElement);
+		refuse(event.currentTarget as HTMLElement, refuseArmedClick(state, location));
 	}
 
 	/** Pin the note the pointer would have shown, wherever the shape has room to keep it: a card's own. */
 	function showInfo(event: Event) {
+		// With the boxes off the pane never opens: the card's own `title` is the tooltip again.
+		if (!infoOn) return;
 		const node = event.currentTarget as HTMLElement | null;
 		const title = node?.getAttribute('title');
 		if (!title) return;
 		infoNote = title;
+		refusalNote = null;
 		// A card's note carries its monster as an illustration. Everything else with a title — the gold
 		// count, the moves button — has no `data-sprite`, and its note stays words alone.
 		infoSprite = node?.getAttribute('data-sprite') ?? null;
@@ -2217,7 +2252,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			// the whole board, including the dig that heals it.
 			const waits = state.armed.every((arm) => arm.kind === 'remedy' || arm.kind === 'sack');
 			if (!waits) {
-				shake(el);
+				refuse(el, refuseArmedClick(state, card.location));
 				return;
 			}
 		}
@@ -2239,7 +2274,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					? tombMove(state, card.location, { fixture: 'cascade', data: [Number(column.split(':')[1])] })
 					: null;
 				if (landed) return void commit(landed);
-				shake(el);
+				refuse(el, refuseHome(state, card.location));
 				return;
 			}
 			if (abilityUsable(state, index)) {
@@ -2254,7 +2289,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				}
 			}
 			if (!cellCardMovable(state, index)) {
-				shake(el);
+				refuse(el, refuseCell(state, index));
 				return;
 			}
 			tombSelected = card.location;
@@ -2266,7 +2301,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			// lane of number cards reaches.
 			const revealed = revealFaceDown(state, card.location);
 			if (revealed) return void commit(revealed);
-			shake(el);
+			refuse(el, refuseDig(state, card.location));
 			return;
 		}
 
@@ -2280,7 +2315,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				const parked = tombMove(state, card.location, target);
 				if (parked) return void commit(parked);
 			}
-			shake(el);
+			refuse(el, refuseHome(state, card.location));
 			return;
 		}
 
@@ -2534,9 +2569,14 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					return;
 				}
 			}
-			// illegal drop: put it back and shake, so the gesture always answers
+			// illegal drop: put it back and shake, so the gesture always answers — and say which rule it was
 			const id = shorthandCard(finished.card);
-			void tick().then(() => shake(board?.querySelector<HTMLElement>(`[data-card="${id}"]`)));
+			const reason = tomb
+				? tomb.armed.length
+					? refuseArmed(tomb, from, to)
+					: refuseMove(tomb, from, to)
+				: 'That is not a legal drop: a card needs its grave, a free pocket, an empty column, or a card one rank up in the other colour.';
+			void tick().then(() => refuse(board?.querySelector<HTMLElement>(`[data-card="${id}"]`), reason));
 			return;
 		}
 
@@ -2611,6 +2651,49 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		rememberSfx(sfxOn);
 		// The tap that turns it on is the gesture, so the blip always lands.
 		if (sfxOn) playSfx('arm');
+	}
+
+	/**
+	 * Info boxes: the note pane a click pins beside the board. They ship on — the pane is how the tomb
+	 * explains a card and how a shake says which rule it broke — and this switch turns every one of them
+	 * off, leaving the browser's own title tooltip on hover, which is what the board did before the pane
+	 * existed. Stored the same way as the speaker: localStorage seeds the first paint, the preferences
+	 * database holds the copy that outlives it.
+	 */
+	function storedInfo(): boolean {
+		try {
+			return localStorage.getItem('tombcrawl.info') !== '0';
+		} catch {
+			return true;
+		}
+	}
+	function rememberInfo(on: boolean) {
+		try {
+			localStorage.setItem('tombcrawl.info', on ? '1' : '0');
+		} catch {
+			// A browser that forgets is still a browser.
+		}
+		void writePreference('info', on);
+	}
+	let infoOn = $state(storedInfo());
+	onMount(() => {
+		void readPreference('info').then((stored) => {
+			if (typeof stored !== 'boolean' || stored === infoOn) return;
+			infoOn = stored;
+			try {
+				localStorage.setItem('tombcrawl.info', stored ? '1' : '0');
+			} catch {
+				// the database already has it
+			}
+		});
+	});
+	function toggleInfo() {
+		infoOn = !infoOn;
+		rememberInfo(infoOn);
+		// Nothing pinned survives the switch: the pane is the thing that was turned off.
+		infoNote = null;
+		infoSprite = null;
+		refusalNote = null;
 	}
 
 	function undoMove() {
@@ -3223,7 +3306,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					in every narrower one — the corner the logo and the Rules pill leave free on a phone. An empty
 					press on the felt takes it away.
 				-->
-				{#if infoNote}
+				{#if infoNote && infoOn}
 					<!-- Keyed so a second card's note is re-measured rather than keeping the first one's size. -->
 					{#key infoNote}
 						<div class="infopane" role="status" use:fitNote>
@@ -3778,6 +3861,24 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			aria-label="Toggle sound effects"
 		>
 			{#if sfxOn}🔊{:else}🔇{/if}<span class="sfx-label"> SFX</span>
+		</button>
+		<!--
+			The info switch beside the speaker, the same size: pressed, the note pane and every refusal
+			reminder are off, and a card's title is the browser's own tooltip again.
+		-->
+		<button
+			class="btn info-toggle"
+			aria-pressed={!infoOn}
+			onclick={toggleInfo}
+			title={infoOn ? 'Info boxes are on — click a card to pin its note' : 'Info boxes are off — hover tooltips only'}
+			aria-label="Toggle the info boxes"
+		>
+			<svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true">
+				<circle cx="8" cy="8" r="6.1" />
+				<circle class="dot" cx="8" cy="4.85" r="0.95" />
+				<rect class="dot" x="7.2" y="6.6" width="1.6" height="5" rx="0.8" />
+				<line x1="3.5" y1="12.5" x2="12.5" y2="3.5" />
+			</svg>
 		</button>
 	</footer>
 

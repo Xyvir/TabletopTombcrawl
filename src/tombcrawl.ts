@@ -2504,6 +2504,148 @@ export function tombTapTargets(state: TombState, from: CardLocation): CardLocati
 	return targets;
 }
 
+/**
+ * The rule that turned a card's move away, in the player's words. The shake is the gesture's own "no";
+ * this is the sentence that goes with it, because a shake alone leaves the player guessing which of the
+ * tomb's rules they broke. It is only asked after `tombMove` has already refused, so it reads the first
+ * gate that fails rather than proving the move legal.
+ */
+export function refuseMove(state: TombState, from: CardLocation, to: CardLocation): string {
+	if (state.won) return 'The crawl is over — start a new one from the Menu.';
+	const card = cardAt(state.game, from);
+	if (!card) return 'There is nothing to move there.';
+	const source = from.fixture === 'cell' ? from.data[0] : -1;
+	const entry = source >= 0 ? draftAt(state, source) : undefined;
+	const cards = tombRun(state, from);
+	if (isFaceDown(state, card)) return 'That card is still fog — dig it before it can move.';
+	if (!cards.length) return 'Only an exposed card at the bottom of a hallway can be lifted.';
+	if (from.fixture === 'cascade' && !runReachesBottom(state, from, cards))
+		return 'Take the run from the bottom of the hallway — the cards below it hold the rest.';
+	if (cards.some((other) => immobileBoss(state, other)))
+		return 'The boss is Indomitable: no hand moves him. Arm a movement glyph (CYDSTEPP, PISORF, WEYTWUT or the Sack) to shift him.';
+	if (entry && CLAUSES.explicitConversion)
+		return 'Hero cards are locked until the Burn Counter is advanced to their pocket.';
+	if (entry && source !== convertibleCell(state))
+		return 'Only the aspect beside the Burn Counter can leave its pocket — burn the ones ahead of it first.';
+	if (to.fixture === 'foundation') {
+		if (to.data[0] !== foundationIndexOf(card.suit))
+			return `That is another suit's grave — this card goes home to the ${card.suit}.`;
+		return `That card cannot go home yet — ${homeReason(attackPreview(state, from).reason)}.`;
+	}
+	if (source >= 0 && cellTopWounded(state, source))
+		return 'A wound locks that card — mend it (dig, kill, burn or the Potion) before lifting it.';
+	if (to.fixture === 'cell') {
+		const cell = to.data[0];
+		if (cards.length > 1) return 'A pocket holds one card — a run has to go into a hallway.';
+		if (state.game.cells[cell]) return 'That pocket already holds a card.';
+		if (stoneCell(state, cell)) return 'Constitution keeps the last pocket shut while the Dwarf is face down.';
+		if (dealLock(state, cell) && pickpocketCacheable(state) && card.rank === 'king')
+			return 'No king goes in the stash — the locked pocket takes a card below the court.';
+		if (dealLock(state, cell))
+			return 'The locked pocket only opens to a burn, or to the Thief\u2019s stash.';
+		if (lockedCell(state, cell)) return 'That pocket is locked — leave it, or burn it.';
+		return 'That card cannot go into that pocket.';
+	}
+	// A hallway: carrying capacity first, because a run it cannot hold has no legal target anywhere.
+	const capacity = moveCapacity(state);
+	if (cards.length > capacity)
+		return `Not enough open pockets for that run: ${cards.length} cards need ${cards.length - 1} free pockets, and only ${capacity - 1} are open.`;
+	const column = state.game.tableau[to.data[0]] ?? [];
+	const top = column[column.length - 1];
+	if (top && isFaceDown(state, top)) return 'That hallway is still fogged at the bottom — dig it before building on it.';
+	return 'Not a valid stack: a card goes on the next rank up, alternating red and black suits.';
+}
+
+/** A card in a pocket that will not come out, and the rule holding it. */
+export function refuseCell(state: TombState, cell: number): string {
+	if (cellTopWounded(state, cell)) return 'A wound locks the card in place — mend it (dig, kill, burn or the Potion) before lifting it.';
+	if (draftAt(state, cell) && CLAUSES.explicitConversion)
+		return 'Hero cards are locked until the Burn Counter is advanced to their pocket.';
+	if (draftAt(state, cell))
+		return 'Only the aspect beside the Burn Counter can leave its pocket — burn the ones ahead of it first.';
+	return 'That card cannot be lifted right now.';
+}
+
+/** Fog that a click could not turn over, and the sight rule that blocked it. */
+export function refuseDig(state: TombState, location: CardLocation): string {
+	const card = cardAt(state.game, location);
+	if (!card) return 'There is nothing to dig there.';
+	if (!isFaceDown(state, card)) return 'That card is already face up.';
+	if (hasPassive(state, 'Elf'))
+		return 'The Elf digs down a lane of exposed number cards — a face card or fog above it closes the lane.';
+	return 'Only the bottom card of a hallway can be dug.';
+}
+
+/** A card that can neither go home nor find a pocket, and the grave's own reason for refusing it. */
+export function refuseHome(state: TombState, location: CardLocation): string {
+	const preview = attackPreview(state, location);
+	if (!preview.legal) return `That card cannot go home yet — ${homeReason(preview.reason)}.`;
+	return 'No hallway will take that card, and no open pocket is left to park it.';
+}
+
+/** The grave's refusal in the player's words rather than `canSendHome`'s shorthand. */
+function homeReason(reason: string): string {
+	switch (reason) {
+		case 'no card':
+			return 'there is no card there';
+		case 'already in its grave':
+			return 'it is already home';
+		case 'wounded':
+			return 'a wound has it locked';
+		case 'burn it on the tracker first':
+			return 'hero cards leave through the Burn Counter';
+		case 'burn the flask slot beside the tracker first':
+			return 'the Burn Counter has not reached its pocket yet';
+		case 'covered by another card':
+			return 'another card covers it';
+		case 'face down':
+			return 'it is still fog';
+		case 'boss: one of its Generals has to fall first':
+			return 'one of its Generals has to fall first';
+		default:
+			return reason;
+	}
+}
+
+/** An armed spell that a click could not aim: the spell says what it is waiting for. */
+export function refuseArmedClick(state: TombState, location: CardLocation): string {
+	const aim = state.armed.find((arm) => isAimingKind(arm.kind));
+	if (!aim) return 'Nothing in hand needs a target there.';
+	switch (aim.kind) {
+		case 'pisorf':
+			return 'PISORF takes a proper pair first: two exposed, descending cards of alternate colours at the bottom of a hallway.';
+		case 'weytwut':
+			return 'WEYTWUT swaps two cards — pick the card it should trade with.';
+		case 'cydstepp':
+			return 'CYDSTEPP needs a card in hand before it can lay it on fog.';
+		case 'purity':
+			return 'Miasma names a hallway, not a pocket.';
+		case 'pickpocket':
+			return 'Pickpocket needs an exposed card to stash in the locked pocket.';
+		default:
+			return 'That target does not work for the spell in hand.';
+	}
+}
+
+/** An armed spell that a drop could not answer: the one thing that spell is waiting for. */
+export function refuseArmed(state: TombState, from: CardLocation, to: CardLocation): string | null {
+	if (!state.armed.length) return null;
+	const pair = state.armed.find((arm) => arm.kind === 'pisorf' || arm.kind === 'weytwut');
+	if (pair?.kind === 'pisorf') {
+		if (!pisorfPair(state, from))
+			return 'PISORF needs a proper pair: two exposed, descending cards of alternate colours at the bottom of a hallway.';
+		if (to.fixture !== 'cell' || state.game.cells[to.data[0]] || shutPocket(state, to.data[0]))
+			return 'PISORF sets the pair down in an open pocket — that one is not open.';
+		return null;
+	}
+	if (pair?.kind === 'weytwut') return 'WEYTWUT swaps with the top card of another hallway — not that one.';
+	if (state.armed.some((arm) => arm.kind === 'pickpocket'))
+		return 'The stash fills only the locked pocket: drop an exposed card there.';
+	if (state.armed.some((arm) => arm.kind === 'cydstepp'))
+		return 'CYDSTEPP lays the card on fog, or sets it down in an empty hallway.';
+	return null;
+}
+
 export function tombFirstCell(state: TombState): CardLocation | null {
 	const cell = emptyCells(state)[0];
 	return cell === undefined ? null : { fixture: 'cell', data: [cell] };

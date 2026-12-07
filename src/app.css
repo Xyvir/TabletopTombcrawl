@@ -454,6 +454,33 @@ img {
 	border-color: #2bb35c;
 }
 
+/*
+ * The info switch: a crossed-out i in a bubble, drawn rather than typed so it can be the speaker's own
+ * 1em and sit beside it as an equal. Pressed, it means the note pane is off — the green the other
+ * toggles wear is the pressed state, not a warning.
+ */
+.controls .info-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.controls .info-icon {
+	width: 1em;
+	height: 1em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.4;
+	stroke-linecap: round;
+	/* an emoji sits about this far above the baseline; the bubble lines up with the speaker beside it */
+	vertical-align: -0.125em;
+}
+
+.controls .info-icon .dot {
+	fill: currentColor;
+	stroke: none;
+}
+
 /* playtest log: the session's moves, printed the way the solver prints them */
 .log {
 	margin: 0 auto;
