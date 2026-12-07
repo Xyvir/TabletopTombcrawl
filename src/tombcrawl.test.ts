@@ -16,6 +16,7 @@ import { FreeCell } from './game/game';
 import {
 	CLAUSES,
 			MONSTERS,
+	abilityFor,
 	TOMBS,
 	TOMB_RULES,
 	TOMB_CELL_COUNT,
@@ -3066,6 +3067,19 @@ describe('tombcrawl monsters', () => {
 			expect(existsSync(`public/images/monsters/${monster.tile}.png`)).toBe(true);
 		}
 		expect(existsSync('public/images/monsters/rat.png')).toBe(true);
+	});
+
+	test('every ability ships the party tile it is drawn with', () => {
+		const suits: Suit[] = ['spades', 'hearts', 'clubs', 'diamonds'];
+		for (const role of ['kin', 'class', 'glyph', 'consumable'] as const) {
+			for (const suit of suits) {
+				// The note builds `images/party/<tile>.png` from this string, so a name with no file under it
+				// is a broken image on every board that drafts the ability.
+				expect(existsSync(`public/images/party/${abilityFor(role, suit).tile}.png`)).toBe(true);
+			}
+		}
+		// The ration slot's note carries its own art, which is no ability's tile.
+		expect(existsSync('public/images/party/ration.png')).toBe(true);
 	});
 
 	test('every tomb is named for its monsters', () => {

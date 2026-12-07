@@ -201,6 +201,12 @@ export const ROLE_WORD: Record<DraftRole, string> = {
 export interface Ability {
 	name: string;
 	text: string;
+	/**
+	 * The art that goes with it: a file name under `images/party/` with no extension. Optional because a
+	 * promise-built card can name an ability the table never dealt; the slot's own role and suit still
+	 * have a tile even then.
+	 */
+	tile?: string;
 }
 
 /**
@@ -212,18 +218,22 @@ export interface Ability {
 const KIN: Record<Suit, Ability> = {
 	spades: {
 		name: 'Human',
+		tile: 'human',
 		text: 'Intuition: ignore your lowest grave when calculating your level.',
 	},
 	hearts: {
 		name: 'Dwarf',
+		tile: 'dwarf',
 		text: 'Constitution: the crawl opens with one pocket more than the track allows.',
 	},
 	clubs: {
 		name: 'Orc',
+		tile: 'orc',
 		text: 'Aggression: slaying into the fullest grave inflicts no wounds.',
 	},
 	diamonds: {
 		name: 'Elf',
+		tile: 'elf',
 		text: 'Perception: slay or reveal any card in a hallway whose cover is nothing but exposed number cards. Fog and face cards turn the shot aside.',
 	},
 };
@@ -231,18 +241,22 @@ const KIN: Record<Suit, Ability> = {
 const CLASSES: Record<Suit, Ability> = {
 	spades: {
 		name: 'Thief',
+		tile: 'thief',
 		text: "Pickpocket: once per game, stash an exposed hallway card in the ration slot — it becomes a second flask of its own suit. No king goes in. Click the ration slot, then the card, or drag the card straight onto it.",
 	},
 	hearts: {
 		name: 'Priest',
+		tile: 'priest',
 		text: 'Bloodgift: every dig and every level up mends two wounds instead of one.',
 	},
 	clubs: {
 		name: 'Fighter',
+		tile: 'fighter',
 		text: 'Powerstrike: send a card home skipping one missing rank.',
 	},
 	diamonds: {
 		name: 'Wizard',
+		tile: 'wizard',
 		text: 'Dualcast: your flask slot holds a second glyph instead of a flask, spelling from its own suit. Both refresh on a level up, and a Mana Wraith drains them both.',
 	},
 };
@@ -250,18 +264,22 @@ const CLASSES: Record<Suit, Ability> = {
 const GLYPHS: Record<Suit, Ability> = {
 	spades: {
 		name: 'CYDSTEPP',
+		tile: 'cydstepp',
 		text: 'Arm to play a run your pockets could carry on top of a fogged card, as if it were an empty hallway. Also sets the boss down in an empty hallway, which spends it.',
 	},
 	hearts: {
 		name: 'PISORF',
+		tile: 'pisorf',
 		text: 'Arm, then send a proper stack of two cards into one open pocket: two cards, two hearts.',
 	},
 	clubs: {
 		name: 'BYSSEPS',
+		tile: 'bysseps',
 		text: 'Arm, then move a valid stack of any size, even one your pockets could not carry. Spent by that move.',
 	},
 	diamonds: {
 		name: 'WEYTWUT',
+		tile: 'weytwut',
 		text: 'Arm, then choose two exposed cards: they trade places.',
 	},
 };
@@ -272,18 +290,22 @@ export const MIASMA_REFOG_CARDS = 3;
 const CONSUMABLES: Record<Suit, Ability> = {
 	spades: {
 		name: 'Remedy',
+		tile: 'remedy',
 		text: 'Arm, spent after your next action. Ignore the boss-suit power for that action: a slay, or a card stashed in a pocket.',
 	},
 	hearts: {
 		name: 'Potion',
+		tile: 'potion',
 		text: 'Drink to mend every wound on the status track at once.',
 	},
 	clubs: {
 		name: 'Miasma',
+		tile: 'miasma',
 		text: 'Arm, then turn the three bottommost unfogged cards of a hallway to fog. Fog already there does not count against the three, and the boss is not a card the spell can touch.',
 	},
 	diamonds: {
 		name: 'Elixir',
+		tile: 'elixir',
 		text: "Spend to refresh and mend your glyph — the glyph's own wound, not another card's.",
 	},
 };
