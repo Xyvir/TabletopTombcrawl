@@ -3,6 +3,15 @@
 A FreeCell game in Svelte 5 + TypeScript, with the rules engine kept separate from the board so a
 rule *variant* can be added without rewriting the UI.
 
+## Play
+
+- **In the browser** — <https://xyvir.github.io/TabletopTombcrawl/>
+- **On playingcards.io** — [Tabletop Tombcrawl](https://playingcards.io/@xyvir/tabletop-tombcrawl), a room
+  you can join straight away. To make your own copy, import
+  [`tabletop-tombcrawl.pcio`](public/tabletop-tombcrawl.pcio) — or download it from
+  <https://xyvir.github.io/TabletopTombcrawl/tabletop-tombcrawl.pcio> — with playingcards.io's
+  *Import* button.
+
 ## Provenance and licences
 
 - **Rules engine:** `src/game/**` is vendored from [spinnytea/freecell](https://github.com/spinnytea/freecell),
