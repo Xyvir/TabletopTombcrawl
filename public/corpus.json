@@ -752,7 +752,7 @@
 			"loadout": "cdhs",
 			"boss": "diamonds",
 			"seed": 205723,
-			"moves": 173,
+			"moves": 161,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -3761,7 +3761,7 @@
 			"loadout": "hhsd",
 			"boss": "spades",
 			"seed": 2000872,
-			"moves": 152,
+			"moves": 151,
 			"difficulty": "med",
 			"goal": "clear",
 			"party": [
@@ -6183,7 +6183,7 @@
 			"loadout": "cdhs",
 			"difficulty": "med",
 			"seed": 205723,
-			"moves": 173,
+			"moves": 161,
 			"goal": "boss",
 			"at": "2026-12-07"
 		},
@@ -7087,7 +7087,7 @@
 			"loadout": "hhsd",
 			"difficulty": "med",
 			"seed": 2000872,
-			"moves": 152,
+			"moves": 151,
 			"goal": "clear",
 			"at": "2026-12-09"
 		},
@@ -9185,7 +9185,7 @@
 			"med": {
 				"clear": {
 					"seed": 2000872,
-					"moves": 152
+					"moves": 151
 				},
 				"boss": {
 					"seed": 2600947,
@@ -9261,7 +9261,7 @@
 			"med": {
 				"boss": {
 					"seed": 205723,
-					"moves": 173
+					"moves": 161
 				}
 			}
 		},

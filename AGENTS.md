@@ -166,6 +166,24 @@ alone. On the four hand-played lines tried (2000872, 3816, 1006587, 205723) at 2
 the trim had missed, which is the shape to expect while the losses are blocked by dependencies rather than by
 order.
 
+## A line is cut and re-finished, not rewound (tried 2026-12-09)
+
+A rewind would ask the natural question — could this card have gone home sooner — and it cannot be built: `home`
+takes the card off the board for good, `dig` turns a card up, a burn spends a draft slot and the tracker only
+walks one way, so a board has no previous state to step back to.
+
+The workable version keeps the line as the spine and cuts it: `scripts/splice.ts` takes the board after move i,
+hands it to the search for a finish, prints the whole candidate back into transcript text and keeps it only when
+`replayLine` agrees and it is shorter. `START`/`STEP` pick the cuts and `BUDGET`/`TIME` the search; the engine
+follows the goal (the release planner for a clear, flat for a boss kill).
+
+Measured on the longest lines — 205723 (173 moves, boss), 1006587 (170, clear), med-254 (155, boss) and 2000872
+(152, clear) — the endgame is where it pays: 205723 lost 2 moves from a cut at 140 (31 to finish) and 2000872
+lost 1 from a cut at 140 (11 to finish), both kept. Nothing was found on 1006587 or med-254, including a deeper
+run over 1006587 from move 90 at 60k states a cut. The wasted work in these lines sits in the last twenty moves,
+not the middle: a mid-line board is setup a small search cannot finish from, which is the diagnosis the trim
+reached from the other side.
+
 ## Two engines, and the driver that takes both (adopted)
 
 `solveTomb` takes an `engine`, so a second way of searching can sit beside the shipped one instead of replacing it:

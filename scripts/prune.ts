@@ -86,8 +86,12 @@ export function pruneSolution(solution: Solution, passes = 1): Trimmed {
 	return { solution: current, removed };
 }
 
-/** A note that says the line was trimmed, without stacking one per merge. */
-const PRUNED = / · pruned \d+ no-op moves?$/;
+/**
+ * The note this pass leaves, without stacking one per run. The strip is global and the marker goes on the end, so
+ * a note that already carries a splice or a refine keeps it and the newer trim reads last: the file was changed
+ * in that order.
+ */
+const PRUNED = / ?· pruned \d+ no-op moves?/g;
 
 /**
  * Trims one file and, with `write`, puts the shorter line back. Returns how many moves came out.

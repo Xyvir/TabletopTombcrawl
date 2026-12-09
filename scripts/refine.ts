@@ -19,8 +19,8 @@ import { pruneSolution, rebuild } from './prune';
 const DIR = process.env.DIR ?? 'solutions';
 const TRIES = Number(process.env.TRIES ?? 300);
 const WRITE = process.env.WRITE === '1';
-/** A note that says the line was shortened by this script, without stacking one per run. */
-const REFINED = / · refined by \+\d+ moves?$/;
+/** The note this script leaves, without stacking one per run. See the same rule in `scripts/prune.ts`. */
+const REFINED = / ?· refined by \+\d+ moves?/g;
 
 /** A plain linear generator, so `SEED=…` repeats a run of luck exactly. */
 function luck(seed: number): () => number {
