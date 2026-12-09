@@ -2601,7 +2601,7 @@ export function refuseMove(state: TombState, from: CardLocation, to: CardLocatio
 	const column = state.game.tableau[to.data[0]] ?? [];
 	const top = column[column.length - 1];
 	if (top && isFaceDown(state, top)) return 'That hallway is still fogged at the bottom — dig it before building on it.';
-	return 'Not a valid stack: a card goes on the next rank up, alternating red and black suits.';
+	return 'Not a valid destination: runs are built in descending rank, alternating red and black.';
 }
 
 /** A card in a pocket that will not come out, and the rule holding it. */
