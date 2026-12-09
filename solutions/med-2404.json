@@ -2,7 +2,7 @@
 	"seed": 2404,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 111,
+	"moves": 109,
 	"loadout": "sdcs",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 111,023 states · pruned 5 no-op moves",
+	"note": "scan 2000-3999, hybrid, 111,023 states · pruned 5 no-op moves · spliced from move 103",
 	"lines": [
 		"park 2C col 2 -> cell 6",
 		"dig KH col 2 row 5",
@@ -117,13 +117,11 @@
 		"move QD JS col 1 -> col 4",
 		"dig TH col 1 row 3",
 		"home TH -> hearts foundation",
-		"home JH -> hearts foundation",
 		"home JS -> spades foundation",
-		"home QD -> diamonds foundation",
-		"move QC col 3 -> col 1",
+		"home JH -> hearts foundation",
 		"home QS -> spades foundation",
+		"home QD -> diamonds foundation",
 		"home KS -> spades foundation",
-		"park QC col 1 -> cell 7",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -1379,15 +1377,6 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cell",
-				"data": [
-					5
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
 				"fixture": "cascade",
 				"data": [
 					3,
@@ -1398,27 +1387,9 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cascade",
+				"fixture": "cell",
 				"data": [
-					3,
-					1
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					1
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					1
+					5
 				]
 			}
 		},
@@ -1438,23 +1409,17 @@
 				"fixture": "cascade",
 				"data": [
 					3,
-					0
+					1
 				]
 			}
 		},
 		{
-			"kind": "move",
-			"from": {
+			"kind": "home",
+			"at": {
 				"fixture": "cascade",
 				"data": [
-					0,
-					2
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					6
+					3,
+					0
 				]
 			}
 		},

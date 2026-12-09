@@ -2,7 +2,7 @@
 	"seed": 2056,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 112,
+	"moves": 111,
 	"loadout": "hhdd",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 15,931 states",
+	"note": "scan 2000-3999, hybrid, 15,931 states · spliced from move 109",
 	"lines": [
 		"home AC -> clubs foundation",
 		"move 3H col 8 -> col 2",
@@ -51,9 +51,9 @@
 		"dig 4H col 5 row 5",
 		"dig 8S col 4 row 3",
 		"dig 9C col 2 row 5",
-		"arm WEYTWUT (cell 3) · col 2 with col 5",
-		"arm Elixir (cell 4)",
-		"arm WEYTWUT (cell 3) · col 1 with col 4",
+		"swap 9C col 2 <-> 4H col 5",
+		"use Elixir (cell 4)",
+		"swap 8S col 4 <-> 7D col 1",
 		"move 7D col 4 -> col 1",
 		"move 8D col 4 -> col 5",
 		"move 7S col 6 -> col 5",
@@ -71,7 +71,7 @@
 		"home 7C -> clubs foundation",
 		"park 8H col 2 -> cell 6",
 		"move 8S 7D col 1 -> col 2",
-		"move 9D 8C col 1 -> col 3",
+		"move 8C 9D col 1 -> col 3",
 		"dig QC col 1 row 5",
 		"move QC col 1 -> col 4",
 		"park TD col 1 -> cell 7",
@@ -82,7 +82,7 @@
 		"move 6S col 1 -> col 2",
 		"dig JC col 1 row 1",
 		"move JS col 8 -> col 6",
-		"arm WEYTWUT (cell 3) · col 6 with col 8",
+		"swap QH col 8 <-> JS col 6",
 		"move JS col 8 -> col 6",
 		"dig TH col 8 row 3",
 		"move TH col 8 -> col 1",
@@ -90,14 +90,14 @@
 		"dig 6H col 8 row 1",
 		"move 6H col 8 -> col 5",
 		"move 8H cell 6 -> col 8",
-		"move 7S 6H col 5 -> col 8",
-		"move 9C 8D col 5 -> col 1",
+		"move 6H 7S col 5 -> col 8",
+		"move 8D 9C col 5 -> col 1",
 		"move 8D col 1 -> col 5",
 		"home 9C -> clubs foundation",
 		"home 6H -> hearts foundation",
 		"park TH col 1 -> cell 6",
 		"move TH cell 6 -> col 6",
-		"move 9S 8D col 5 -> col 6",
+		"move 8D 9S col 5 -> col 6",
 		"dig 7H col 5 row 3",
 		"move JD TC col 7 -> col 4",
 		"move TS 9D col 3 -> col 7",
@@ -123,7 +123,6 @@
 		"home QC -> clubs foundation",
 		"home JS -> spades foundation",
 		"home QH -> hearts foundation",
-		"arm WEYTWUT (cell 3) · col 4 with col 5",
 		"home KH -> hearts foundation",
 		"home KC -> clubs foundation"
 	],
@@ -1474,20 +1473,12 @@
 			}
 		},
 		{
-			"kind": "weytwut",
-			"cell": 2,
-			"a": {
+			"kind": "home",
+			"at": {
 				"fixture": "cascade",
 				"data": [
 					3,
 					0
-				]
-			},
-			"b": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					1
 				]
 			}
 		},
@@ -1498,16 +1489,6 @@
 				"data": [
 					4,
 					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					0
 				]
 			}
 		}

@@ -2,7 +2,7 @@
 	"seed": 2989,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 118,
+	"moves": 116,
 	"loadout": "chsc",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 21,756 states",
+	"note": "scan 2000-3999, hybrid, 21,756 states · spliced from move 109",
 	"lines": [
 		"home AS -> spades foundation",
 		"home AH -> hearts foundation",
@@ -46,7 +46,7 @@
 		"dig KH col 7 row 3",
 		"move QC cell 3 -> col 7",
 		"move 6S col 3 -> col 8",
-		"move 5H 4S 3H col 2 -> col 8",
+		"move 3H 4S 5H col 2 -> col 8",
 		"park 7H col 3 -> cell 3",
 		"dig JD col 3 row 1",
 		"move TS col 5 -> col 3",
@@ -124,13 +124,11 @@
 		"home QS -> spades foundation",
 		"dig JH col 7 row 1",
 		"home JH -> hearts foundation",
+		"home QH -> hearts foundation",
+		"dig KC col 4 row 1",
+		"home KH -> hearts foundation",
 		"dig JC col 8 row 1",
 		"home JC -> clubs foundation",
-		"home QH -> hearts foundation",
-		"home QC -> clubs foundation",
-		"home KH -> hearts foundation",
-		"dig KC col 4 row 1",
-		"park KC col 4 -> cell 1",
 		"home KS -> spades foundation"
 	],
 	"actions": [
@@ -1455,26 +1453,6 @@
 			}
 		},
 		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
-				]
-			}
-		},
-		{
 			"kind": "home",
 			"at": {
 				"fixture": "cascade",
@@ -1485,10 +1463,11 @@
 			}
 		},
 		{
-			"kind": "home",
+			"kind": "dig",
 			"at": {
-				"fixture": "cell",
+				"fixture": "cascade",
 				"data": [
+					3,
 					0
 				]
 			}
@@ -1507,23 +1486,17 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					3,
+					7,
 					0
 				]
 			}
 		},
 		{
-			"kind": "move",
-			"from": {
+			"kind": "home",
+			"at": {
 				"fixture": "cascade",
 				"data": [
-					3,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
+					7,
 					0
 				]
 			}

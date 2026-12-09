@@ -2,7 +2,7 @@
 	"seed": 800079,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 112,
+	"moves": 110,
 	"loadout": "chdd",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-11-24",
 	"source": "solver",
-	"note": "plan fill, best, plan, 28,527 states · pruned 1 no-op move",
+	"note": "plan fill, best, plan, 28,527 states · pruned 1 no-op move · spliced from move 104",
 	"lines": [
 		"burn ration slot (cell 5)",
 		"home AH -> hearts foundation",
@@ -118,13 +118,11 @@
 		"home TH -> hearts foundation",
 		"dig JC col 6 row 1",
 		"home TC -> clubs foundation",
-		"home JC -> clubs foundation",
 		"home JS -> spades foundation",
 		"home QH -> hearts foundation",
+		"home JC -> clubs foundation",
 		"home QC -> clubs foundation",
-		"home QS -> spades foundation",
 		"home KC -> clubs foundation",
-		"park KS col 8 -> cell 3",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -1387,16 +1385,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					5,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					1,
 					4
 				]
@@ -1417,7 +1405,7 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					0,
+					5,
 					0
 				]
 			}
@@ -1425,9 +1413,10 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cell",
+				"fixture": "cascade",
 				"data": [
-					2
+					0,
+					0
 				]
 			}
 		},
@@ -1437,22 +1426,6 @@
 				"fixture": "cascade",
 				"data": [
 					1,
-					2
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
 					2
 				]
 			}

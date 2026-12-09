@@ -2,7 +2,7 @@
 	"seed": 818,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 123,
+	"moves": 121,
 	"loadout": "csds",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 89,191 states · pruned 3 no-op moves",
+	"note": "scan 0-1999, hybrid, 89,191 states · pruned 3 no-op moves · spliced from move 118",
 	"lines": [
 		"move 5S col 8 -> col 6",
 		"dig 5C col 8 row 5",
@@ -132,10 +132,8 @@
 		"home JH -> hearts foundation",
 		"dig JC col 7 row 1",
 		"home JC -> clubs foundation",
-		"home QC -> clubs foundation",
 		"home QS -> spades foundation",
-		"home KC -> clubs foundation",
-		"park KS col 8 -> cell 4",
+		"home KS -> spades foundation",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -1635,16 +1633,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					5,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					0,
 					1
 				]
@@ -1653,25 +1641,10 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cell",
-				"data": [
-					6
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
 				"fixture": "cascade",
 				"data": [
 					7,
 					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					3
 				]
 			}
 		},

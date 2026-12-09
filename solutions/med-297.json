@@ -2,7 +2,7 @@
 	"seed": 297,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 116,
+	"moves": 111,
 	"loadout": "dhhs",
 	"party": [
 		"Elf",
@@ -12,32 +12,32 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 6,681 states",
+	"note": "scan 0-1999, hybrid, 6,681 states · spliced from move 107 · pruned 1 no-op move",
 	"lines": [
 		"park 4D col 2 -> cell 6",
 		"dig 3C col 2 row 5",
-		"range AH col 2 row 4",
+		"home AH -> hearts foundation",
 		"park KH col 4 -> cell 7",
 		"move 3D col 1 -> col 8",
 		"move 3C col 2 -> col 7",
 		"burn ration slot (cell 5)",
 		"dig 7H col 4 row 5",
-		"range AD col 4 row 4",
+		"home AD -> diamonds foundation",
 		"dig AC col 4 row 3",
-		"range AC col 4 row 3",
-		"move 4S 3D col 8 -> col 6",
+		"home AC -> clubs foundation",
+		"move 3D 4S col 8 -> col 6",
 		"dig 2C col 4 row 1",
-		"range 2C col 4 row 1",
+		"home 2C -> clubs foundation",
 		"home 3C -> clubs foundation",
 		"dig 7C col 5 row 5",
 		"dig JS col 2 row 3",
 		"dig TC col 5 row 3",
-		"range 4C col 5 row 4",
+		"home 4C -> clubs foundation",
 		"dig 8D col 1 row 5",
 		"dig JC col 1 row 3",
 		"move 8D col 1 -> col 5",
 		"dig 2D col 3 row 5",
-		"range 2D col 3 row 5",
+		"home 2D -> diamonds foundation",
 		"dig 5S col 6 row 5",
 		"dig 6S col 6 row 3",
 		"park JS col 2 -> cell 5",
@@ -47,16 +47,15 @@
 		"move JD col 8 -> col 2",
 		"dig 2S col 8 row 3",
 		"dig AS col 8 row 1",
-		"range AS col 8 row 1",
+		"home AS -> spades foundation",
 		"home 3H -> hearts foundation",
-		"range 2S col 8 row 2",
+		"home 2S -> spades foundation",
 		"home 3D -> diamonds foundation",
-		"dig KD col 6 row 1",
 		"home 4D -> diamonds foundation",
-		"range 5D col 6 row 6",
+		"home 5D -> diamonds foundation",
 		"dig KS col 7 row 5",
-		"arm PISORF (cell 3) · QS JD col 2 to cell 6",
-		"range 7D col 6 row 4",
+		"park QS col 2 -> cell 6",
+		"home 7D -> diamonds foundation",
 		"move 8H col 8 -> col 2",
 		"move 9D col 8 -> col 3",
 		"move JC col 1 -> col 8",
@@ -79,9 +78,9 @@
 		"dig TH col 3 row 3",
 		"move 9S cell 4 -> col 3",
 		"home 2H -> hearts foundation",
-		"move 8S 7H 6C col 1 -> col 5",
+		"move 8S 6C 7H col 1 -> col 5",
 		"move 9H col 1 -> col 2",
-		"move TH 9S col 3 -> col 1",
+		"move 9S TH col 3 -> col 1",
 		"move 6H col 3 -> col 8",
 		"park QC col 4 -> cell 3",
 		"move 4S col 6 -> col 4",
@@ -90,19 +89,19 @@
 		"dig 8C col 3 row 1",
 		"move 8C col 3 -> col 2",
 		"move JS cell 5 -> col 3",
-		"move TH 9S col 1 -> col 3",
+		"move 9S TH col 1 -> col 3",
 		"move QC cell 3 -> col 1",
 		"park KS col 7 -> cell 3",
 		"move JH col 7 -> col 1",
 		"dig 5C col 7 row 3",
 		"home 5C -> clubs foundation",
 		"dig 3S col 7 row 1",
-		"range 3S col 7 row 1",
+		"home 3S -> spades foundation",
 		"home 6C -> clubs foundation",
 		"home 4H -> hearts foundation",
 		"home 4S -> spades foundation",
 		"home 5S -> spades foundation",
-		"range 5H col 6 row 2",
+		"home 5H -> hearts foundation",
 		"home 6H -> hearts foundation",
 		"home 6S -> spades foundation",
 		"home 7S -> spades foundation",
@@ -120,15 +119,11 @@
 		"home TC -> clubs foundation",
 		"home JC -> clubs foundation",
 		"home TS -> spades foundation",
-		"home QS -> spades foundation",
+		"home JD -> diamonds foundation",
 		"home JS -> spades foundation",
 		"home JH -> hearts foundation",
-		"home QS -> spades foundation",
+		"home KH -> hearts foundation",
 		"home QC -> clubs foundation",
-		"move KS cell 3 -> col 4",
-		"burn Priest (cell 2)",
-		"home KS -> spades foundation",
-		"park KD col 6 -> cell 3",
 		"home KC -> clubs foundation"
 	],
 	"actions": [
@@ -560,16 +555,6 @@
 				"data": [
 					5,
 					7
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					0
 				]
 			}
 		},
@@ -1483,8 +1468,7 @@
 			"at": {
 				"fixture": "cell",
 				"data": [
-					5,
-					0
+					6
 				]
 			}
 		},
@@ -1495,51 +1479,6 @@
 				"data": [
 					0,
 					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cell",
-				"data": [
-					2
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					0
-				]
-			}
-		},
-		{
-			"kind": "convert"
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					2
 				]
 			}
 		},

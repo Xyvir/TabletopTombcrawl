@@ -2,7 +2,7 @@
 	"seed": 158,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 130,
+	"moves": 124,
 	"loadout": "sshc",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 172,967 states · pruned 3 no-op moves",
+	"note": "scan 0-1999, hybrid, 172,967 states · pruned 3 no-op moves · spliced from move 119",
 	"lines": [
 		"home AD -> diamonds foundation",
 		"dig 5C col 7 row 5",
@@ -135,14 +135,8 @@
 		"home QD -> diamonds foundation",
 		"home JS -> spades foundation",
 		"home JH -> hearts foundation",
-		"home QH -> hearts foundation",
-		"home KH -> hearts foundation",
-		"move KS col 4 -> col 1",
-		"dig KC col 4 row 1",
-		"move QC cell 2 -> col 3",
 		"home QS -> spades foundation",
-		"move QC col 3 -> col 2",
-		"park QC col 2 -> cell 4",
+		"home KS -> spades foundation",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -1644,61 +1638,10 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cell",
+				"fixture": "cascade",
 				"data": [
+					1,
 					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cell",
-				"data": [
-					6
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					1
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					0
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cell",
-				"data": [
-					1
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
 				]
 			}
 		},
@@ -1707,41 +1650,8 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					1,
-					2
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					1,
+					3,
 					1
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					2
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					3
 				]
 			}
 		},

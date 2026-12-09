@@ -2,7 +2,7 @@
 	"seed": 1001614,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 96,
+	"moves": 93,
 	"loadout": "ccch",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-11-25",
 	"source": "solver",
-	"note": "scan 1000001-1005000, hybrid, 44,935 states · pruned 6 no-op moves",
+	"note": "scan 1000001-1005000, hybrid, 44,935 states · pruned 6 no-op moves · spliced from move 91",
 	"lines": [
 		"burn ration slot (cell 5)",
 		"home AC -> clubs foundation",
@@ -105,10 +105,7 @@
 		"home TH -> hearts foundation",
 		"home TS -> spades foundation",
 		"home JC -> clubs foundation",
-		"home JS -> spades foundation",
-		"move JH cell 5 -> col 3",
-		"home KS -> spades foundation",
-		"home JH -> hearts foundation",
+		"home KC -> clubs foundation",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -1221,43 +1218,7 @@
 			"at": {
 				"fixture": "cell",
 				"data": [
-					6
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cell",
-				"data": [
-					4
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
+					5
 				]
 			}
 		},

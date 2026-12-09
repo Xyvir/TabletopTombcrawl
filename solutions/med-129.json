@@ -2,7 +2,7 @@
 	"seed": 129,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 104,
+	"moves": 102,
 	"loadout": "sssd",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-05",
 	"source": "solver",
-	"note": "plan fill, best, plan, 38,096 states · pruned 3 no-op moves",
+	"note": "plan fill, best, plan, 38,096 states · pruned 3 no-op moves · spliced from move 98",
 	"lines": [
 		"cache TH col 3 -> cell 5",
 		"dig 4S col 3 row 5",
@@ -113,10 +113,8 @@
 		"dig JC col 8 row 3",
 		"home JC -> clubs foundation",
 		"home JH -> hearts foundation",
-		"home QC -> clubs foundation",
-		"dig KC col 8 row 1",
-		"home KC -> clubs foundation",
 		"home QH -> hearts foundation",
+		"home KH -> hearts foundation",
 		"home KS -> spades foundation"
 	],
 	"actions": [
@@ -1329,38 +1327,17 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					4,
-					0
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					2,
 					2
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cell",
+				"data": [
+					5
 				]
 			}
 		},

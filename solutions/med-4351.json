@@ -2,7 +2,7 @@
 	"seed": 4351,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 132,
+	"moves": 131,
 	"loadout": "sdch",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 18,656 states · pruned 2 no-op moves",
+	"note": "scan 4000-5999, hybrid, 18,656 states · pruned 2 no-op moves · spliced from move 110",
 	"lines": [
 		"home AD -> diamonds foundation",
 		"home 2D -> diamonds foundation",
@@ -125,26 +125,25 @@
 		"dig 7D col 6 row 1",
 		"home 7D -> diamonds foundation",
 		"home 8C -> clubs foundation",
-		"home 9H -> hearts foundation",
 		"home 8D -> diamonds foundation",
 		"home 8S -> spades foundation",
 		"home 9C -> clubs foundation",
+		"home 9H -> hearts foundation",
 		"home 9S -> spades foundation",
 		"home 9D -> diamonds foundation",
-		"home TS -> spades foundation",
-		"home TD -> diamonds foundation",
 		"home TH -> hearts foundation",
 		"home JH -> hearts foundation",
-		"park JC col 1 -> cell 6",
-		"home QH -> hearts foundation",
-		"park JD col 3 -> cell 7",
+		"home TS -> spades foundation",
+		"home JS -> spades foundation",
+		"home TD -> diamonds foundation",
 		"burn BYSSEPS (cell 3)",
 		"home JD -> diamonds foundation",
-		"home JS -> spades foundation",
 		"home QD -> diamonds foundation",
 		"home QS -> spades foundation",
 		"home KS -> spades foundation",
 		"burn Wizard (cell 2)",
+		"home QH -> hearts foundation",
+		"park QC col 4 -> cell 6",
 		"home KH -> hearts foundation"
 	],
 	"actions": [
@@ -1594,16 +1593,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					2,
-					4
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					7,
 					5
 				]
@@ -1634,6 +1623,16 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
+					2,
+					4
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
 					0,
 					2
 				]
@@ -1646,26 +1645,6 @@
 				"data": [
 					1,
 					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					3
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					1
 				]
 			}
 		},
@@ -1690,20 +1669,80 @@
 			}
 		},
 		{
-			"kind": "move",
-			"from": {
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
+					2,
+					3
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
+					7,
+					2
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
 				"fixture": "cascade",
 				"data": [
 					0,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					5
+					1
 				]
 			}
+		},
+		{
+			"kind": "convert"
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
+					2,
+					2
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
+					7,
+					1
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
+					2,
+					1
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
+					7,
+					0
+				]
+			}
+		},
+		{
+			"kind": "convert"
 		},
 		{
 			"kind": "home",
@@ -1720,71 +1759,16 @@
 			"from": {
 				"fixture": "cascade",
 				"data": [
-					2,
-					2
+					3,
+					1
 				]
 			},
 			"to": {
 				"fixture": "cell",
 				"data": [
-					6
+					5
 				]
 			}
-		},
-		{
-			"kind": "convert"
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cell",
-				"data": [
-					6
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
-				]
-			}
-		},
-		{
-			"kind": "convert"
 		},
 		{
 			"kind": "home",

@@ -177,12 +177,42 @@ hands it to the search for a finish, prints the whole candidate back into transc
 `replayLine` agrees and it is shorter. `START`/`STEP` pick the cuts and `BUDGET`/`TIME` the search; the engine
 follows the goal (the release planner for a clear, flat for a boss kill).
 
+A sweep over the whole store at the cheap setting (`START=0.8 STEP=5 BUDGET=5000 TIME=8`) shortened **52 of the 236
+files, 117 moves between them**, and the trim behind it found 36 more; all 236 still replay. Even at 5k states a
+cut, the last fifth of a line has slack in it — the 184 files it left alone are the ones whose endgame is already
+the search's own answer.
+
+The merge runs it on hand-played lines only (`source: 'human'`, `from: 0.7`, 4k states a cut, `SPLICE=0` turns it
+off): a person's line is not a shortest proof and the waste in one sits in its last twenty moves, while a solver
+line is already the search's answer for its budget. That took 2000872 from 151 to **141** (a cut at 102) and
+med-155187 from 126 to **112**, with the trim finding one more move after each.
+
 Measured on the longest lines — 205723 (173 moves, boss), 1006587 (170, clear), med-254 (155, boss) and 2000872
 (152, clear) — the endgame is where it pays: 205723 lost 2 moves from a cut at 140 (31 to finish) and 2000872
 lost 1 from a cut at 140 (11 to finish), both kept. Nothing was found on 1006587 or med-254, including a deeper
 run over 1006587 from move 90 at 60k states a cut. The wasted work in these lines sits in the last twenty moves,
 not the middle: a mid-line board is setup a small search cannot finish from, which is the diagnosis the trim
 reached from the other side.
+
+### A window of progress is not progress (tested 2026-12-09)
+
+`WINDOW=20` walks twenty moves of plain best-first from the cut and starts the finish from wherever that lands; a
+window that banks no home is skipped. The point of the test was the user's question — is the midgame where the
+search is blind? — and the answer is no.
+
+Measured on 205723 and 1006587, cuts every twenty moves: the window banked homes at **all 14 cuts**, and on
+205723 it was far ahead of the human line at the same move count — the line holds 16 homes at move 120, the
+window holds 35 by 140 (par 459 to 317, level 4 to 9). Yet no splice was kept, and a deeper finish from those
+boards (200k states, 120 seconds) failed too. The reason is in the boards: the window board at 205723's cut of
+120 has **2 hearts and no free pocket**, and 1006587's at 100 has **no legal home at all and three legal moves**.
+The window is greedy for homes and pays for them with the two things a finish needs, room and health, so it walks
+into a dead end that looks better on every count that prices homes. One window did finish the tomb outright —
+1006587's cut at 160, 45 to 52 homes in 12 moves — but 160 + 12 is past the line's 170. A windowed splice did
+pay once on 2000872: `START=0.85 WINDOW=10` cut at 133 and finished in 6 more, 151 to 149.
+
+So the midgame is not the blind spot, and a "sorted mid" or "more homes" target would make the search worse, not
+better. A window is worth taking only behind a resource gate (a minimum of free pockets and hearts on the board it
+lands on), which has not been built.
 
 ## Two engines, and the driver that takes both (adopted)
 

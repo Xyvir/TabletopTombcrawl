@@ -16,6 +16,7 @@ import { ORGANIZE_WEIGHTS, solveTomb, type SolverEngine } from '../src/solver';
 import { writeSolution } from './solution';
 import { replayLine, type Solution as Line } from './replay';
 import { pruneSolution } from './prune';
+import { spliceSolution } from './splice';
 
 type Boss = string | null;
 interface Candidate { key: string; loadout: string; boss: Boss; seeds: number[] }
@@ -163,6 +164,22 @@ const solutionRows: Entry[] = [];
 					staleLines.push({ name, problem: problems[0] });
 					continue;
 				}
+				// A hand-played line is not a shortest proof either, and the waste in one sits in its last twenty
+				// moves: a cut near the end with a fresh finish can be shorter than the moves it replaces (see
+				// scripts/splice.ts). Only a person's line is cut — a solver line is already the search's own
+				// answer — and only a finished candidate that replays is kept. SPLICE=0 turns it off.
+				if (process.env.SPLICE !== '0' && line.source === 'human') {
+					const spliced = spliceSolution(transcript, { from: 0.7, every: 5, budget: 4000, timeMs: 5000, quiet: true });
+					if (spliced) {
+						transcript.lines = spliced.solution.lines;
+						transcript.moves = spliced.total;
+						line.lines = transcript.lines;
+						line.moves = spliced.total;
+						line.note = `${(line.note ?? '').replace(/ ?· spliced from move \d+/g, '')} · spliced from move ${spliced.cut}`;
+						writeFileSync(`${solutionsDir}/${name}`, `${JSON.stringify(line, null, '\t')}\n`);
+						console.log(`  ${name}: spliced from move ${spliced.cut}, ${spliced.total} left`);
+					}
+				}
 				// A line is a proof, and a shorter proof is the better one: the moves it does not need come out
 				// before the row takes its count (see scripts/prune.ts). Only a line that still wins is kept, so a
 				// file that cannot be shortened is left exactly as it was. PRUNE=0 turns it off.
@@ -172,7 +189,7 @@ const solutionRows: Entry[] = [];
 						line.lines = trimmed.solution.lines;
 						line.moves = trimmed.solution.lines.length;
 						if (line.actions) line.actions = trimmed.solution.actions as typeof line.actions;
-						line.note = `${(line.note ?? '').replace(/ · pruned \d+ no-op moves?$/, '')} · pruned ${trimmed.removed} no-op move${trimmed.removed === 1 ? '' : 's'}`;
+						line.note = `${(line.note ?? '').replace(/ ?· pruned \d+ no-op moves?/g, '')} · pruned ${trimmed.removed} no-op move${trimmed.removed === 1 ? '' : 's'}`;
 						writeFileSync(`${solutionsDir}/${name}`, `${JSON.stringify(line, null, '\t')}\n`);
 						console.log(`  ${name}: ${trimmed.removed} no-op moves out, ${line.moves} left`);
 					}

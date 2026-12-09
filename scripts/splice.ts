@@ -6,25 +6,62 @@
  * tracker only walks one way. The board has no previous state to step back to.
  *
  * So the line is kept as the spine and cut instead: take the board after move i, hand it to the search, and
- * ask for a finish from there. If the search returns one, the stretch it skipped is wasted work — the moves
- * that set up a home the search could reach anyway — and the splice is a shorter line for the same seed. A cut
- * also fails honestly: most boards on a long line are mid-setup, and from them a small search finds nothing,
- * which is why the walk starts at `START` and moves in `STEP`s rather than trying every move.
+ * ask for a finish from there. If the search returns one, the stretch it skipped is wasted work, and the splice
+ * is a shorter line for the same seed. A cut also fails honestly: most boards on a long line are mid-setup, and
+ * from them a small search finds nothing, which is why the walk starts near the end and moves in `STEP`s rather
+ * than trying every move.
  *
  *   FILES=solutions/205723.json node scripts/run.mjs scripts/splice.ts       one line, dry run
  *   FILES=… STEP=5 BUDGET=30000 ENGINE=plan …                               more cuts, a wider search
+ *   WINDOW=20 …                                                             search 20 moves of progress first
  *   WRITE=1 …                                                               keep the shorter lines
+ *
+ * `START` is a move count, or a fraction of the line when it is below 1 (`START=0.8` is the last fifth), which is
+ * what a sweep over the whole store wants.
+ *
+ * `WINDOW` is the midgame test. A cut straight to the end asks one search to finish a whole tomb from a board that
+ * is still setup, and that usually fails. With a window the cut is walked forward first — twenty moves of plain
+ * best-first, no goal — and the finish starts from wherever that got to. A window that banks no home is skipped.
+ * Measured on the two longest lines, windows bank homes at every cut and still dead-end: the search pays for homes
+ * with the room and health the finish needs, so the window is only worth taking behind a resource gate.
  *
  * No `FILES` walks every file in `solutions/`, longest first, which is the slow way to use it.
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { FREE_CELL_COUNT, createTombState, type TombState } from '../src/tombcrawl';
+import { FREE_CELL_COUNT, createTombState, tombPar, type TombState } from '../src/tombcrawl';
 import { applyAction, solveTomb, type SolverAction, type SolverEngine } from '../src/solver';
 import { describeStep } from '../src/notation';
 import { replayLine, tryStep, type Solution } from './replay';
 
 const DIR = process.env.DIR ?? 'solutions';
 const norm = (text: string) => text.replace(/\s+/g, ' ').trim();
+const homes = (state: TombState) =>
+	state.game.cards.filter((card) => card.location.fixture === 'foundation').length;
+
+export interface SpliceOptions {
+	engine?: SolverEngine;
+	/** States the finishing search may spend, and how long it may take. */
+	budget?: number;
+	timeMs?: number;
+	/** Where to start cutting: a move count, or a fraction of the line when below 1. */
+	from?: number;
+	/** Moves between cuts. */
+	every?: number;
+	/** Walk this many moves of plain search before each finish. 0 cuts straight to the finish. */
+	window?: number;
+	windowNodes?: number;
+	windowMs?: number;
+	/** Keep the per-cut report to the lines that changed something. */
+	quiet?: boolean;
+}
+
+export interface Splice {
+	/** The move the new line departs from the old one. */
+	cut: number;
+	/** The kept line's length. */
+	total: number;
+	solution: Solution;
+}
 
 interface Step {
 	action?: SolverAction;
@@ -68,41 +105,69 @@ function printed(steps: Step[]): { lines: string[]; actions?: SolverAction[] } |
 	return actions.length === steps.length ? { lines, actions } : { lines };
 }
 
-interface Splice {
-	cut: number;
-	finish: number;
-	total: number;
-	solution: Solution;
-}
-
-function spliceFile(path: string): Splice | null {
-	const raw = JSON.parse(readFileSync(path, 'utf8')) as Solution;
+/**
+ * The shortest line this cut-and-finish walk finds, or null when every cut is already at most what it found.
+ * Every candidate is printed back into transcript text and replayed through the rules before it counts, so a
+ * returned line wins the goal it claims by construction.
+ */
+export function spliceSolution(raw: Solution, options: SpliceOptions = {}): Splice | null {
 	const walked = stepsOf(raw);
 	if (!walked) return null;
 	const { start, steps } = walked;
 	const total = steps.length;
-
+	const window = options.window ?? 0;
+	const windowNodes = options.windowNodes ?? 20_000;
+	const windowMs = options.windowMs ?? 20_000;
+	const budget = options.budget ?? 30_000;
+	const timeMs = options.timeMs ?? 60_000;
 	// The engine that wins clears is the release planner; a boss kill is the flat search's kind of deal.
-	const engine = (process.env.ENGINE ?? (raw.goal === 'clear' ? 'plan' : 'flat')) as SolverEngine;
-	const budget = Number(process.env.BUDGET ?? 30_000);
-	const timeBudgetMs = Number(process.env.TIME ?? 60) * 1000;
-	const from = Number(process.env.START ?? Math.floor(total * 0.25));
-	const every = Math.max(1, Number(process.env.STEP ?? 5));
+	const engine = options.engine ?? (raw.goal === 'clear' ? 'plan' : 'flat');
+	const asked = options.from ?? Math.floor(total * 0.25);
+	const from = Math.max(0, Math.floor(asked < 1 ? total * asked : asked));
+	const every = Math.max(1, options.every ?? 5);
 
 	let best: Splice | null = null;
 	for (let cut = from; cut < total; cut += every) {
-		const board = cut === 0 ? start : steps[cut - 1].after;
+		const board = cut === 0 ? start : steps[cut - 1]!.after;
+		// The window: a fixed number of moves of ordinary search, priced as usual, stopping on a win if it gets one.
+		const head: Step[] = [];
+		let begin = board;
+		if (window > 0) {
+			const peek = solveTomb({
+				state: board,
+				goal: raw.goal,
+				strategy: 'best',
+				depth: window,
+				nodes: windowNodes,
+				timeBudgetMs: windowMs,
+			});
+			const walk = peek.solved ? peek.steps : peek.bestSteps;
+			const end = walk.length ? walk[walk.length - 1]!.state : board;
+			if (!options.quiet)
+				console.log(
+					`  ${raw.seed} · window at ${cut} · homes ${homes(board)} → ${homes(end)}` +
+						` · par ${tombPar(board)} → ${tombPar(end)} · ${walk.length} moves`
+				);
+			// No home banked in the window means the midgame gave the search nothing; the cut is not worth a finish.
+			if (homes(end) <= homes(board)) continue;
+			let state = board;
+			for (const step of walk) {
+				head.push({ action: step.action, before: state, after: step.state });
+				state = step.state;
+			}
+			begin = state;
+		}
 		const result = solveTomb({
-			state: board,
+			state: begin,
 			goal: raw.goal,
 			engine,
 			strategy: 'best',
 			nodes: budget,
-			timeBudgetMs,
+			timeBudgetMs: timeMs,
 		});
 		if (!result.solved) continue;
-		const tail: Step[] = [];
-		let state = board;
+		const tail: Step[] = [...head];
+		let state = begin;
 		for (const step of result.steps) {
 			tail.push({ action: step.action, before: state, after: step.state });
 			state = step.state;
@@ -117,8 +182,12 @@ function spliceFile(path: string): Splice | null {
 		};
 		if (candidate.lines.length >= total) continue;
 		if (replayLine(candidate).problems.length) continue;
-		console.log(`  ${path} · cut ${cut} + finish ${tail.length} = ${candidate.lines.length}, was ${total}`);
-		if (!best || candidate.lines.length < best.total) best = { cut, finish: tail.length, total: candidate.lines.length, solution: candidate };
+		if (!options.quiet)
+			console.log(
+				`  ${raw.seed} · cut ${cut} + ${window > 0 ? `window ${head.length} + ` : ''}finish ${tail.length - head.length}` +
+					` = ${candidate.lines.length}, was ${total}`
+			);
+		if (!best || candidate.lines.length < best.total) best = { cut, total: candidate.lines.length, solution: candidate };
 	}
 	return best;
 }
@@ -135,12 +204,23 @@ if ((process.argv[1] ?? '').replace(/\\/g, '/').endsWith('scripts/splice.ts')) {
 					const moves = (path: string) => (JSON.parse(readFileSync(path, 'utf8')) as Solution).lines.length;
 					return moves(b) - moves(a);
 				});
+	const options: SpliceOptions = {
+		engine: process.env.ENGINE as SolverEngine | undefined,
+		budget: process.env.BUDGET ? Number(process.env.BUDGET) : undefined,
+		timeMs: process.env.TIME ? Number(process.env.TIME) * 1000 : undefined,
+		from: process.env.START ? Number(process.env.START) : undefined,
+		every: process.env.STEP ? Number(process.env.STEP) : undefined,
+		window: process.env.WINDOW ? Number(process.env.WINDOW) : undefined,
+		windowNodes: process.env.WINDOW_NODES ? Number(process.env.WINDOW_NODES) : undefined,
+		windowMs: process.env.WINDOW_TIME ? Number(process.env.WINDOW_TIME) * 1000 : undefined,
+		quiet: process.env.QUIET === '1',
+	};
 	let shortened = 0;
 	let moves = 0;
 	for (const path of paths) {
 		try {
 			const before = (JSON.parse(readFileSync(path, 'utf8')) as Solution).lines.length;
-			const best = spliceFile(path);
+			const best = spliceSolution(JSON.parse(readFileSync(path, 'utf8')) as Solution, options);
 			if (!best) continue;
 			shortened += 1;
 			moves += before - best.total;

@@ -2,7 +2,7 @@
 	"seed": 3316,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 102,
+	"moves": 99,
 	"loadout": "dhsd",
 	"party": [
 		"Elf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 57,735 states · pruned 1 no-op move",
+	"note": "scan 2000-3999, hybrid, 57,735 states · spliced from move 91 · pruned 1 no-op move",
 	"lines": [
 		"move 5H col 6 -> col 4",
 		"burn ration slot (cell 5)",
@@ -110,10 +110,7 @@
 		"home JC -> clubs foundation",
 		"dig QS col 5 row 1",
 		"home JH -> hearts foundation",
-		"home QS -> spades foundation",
 		"home QH -> hearts foundation",
-		"arm CYDSTEPP (cell 3)",
-		"move KD col 3 -> col 5",
 		"home KH -> hearts foundation",
 		"home KD -> diamonds foundation"
 	],
@@ -1265,39 +1262,8 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					4,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					0,
 					1
-				]
-			}
-		},
-		{
-			"kind": "arm",
-			"cell": 2
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					1
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					0
 				]
 			}
 		},
@@ -1316,8 +1282,8 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					4,
-					0
+					2,
+					1
 				]
 			}
 		}

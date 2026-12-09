@@ -70,7 +70,7 @@
 			"loadout": "ccch",
 			"boss": "diamonds",
 			"seed": 1001614,
-			"moves": 96,
+			"moves": 93,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -194,7 +194,7 @@
 			"loadout": "ccdh",
 			"boss": "diamonds",
 			"seed": 1007167,
-			"moves": 112,
+			"moves": 100,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -628,7 +628,7 @@
 			"loadout": "cddd",
 			"boss": "clubs",
 			"seed": 2600111,
-			"moves": 130,
+			"moves": 127,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -653,13 +653,13 @@
 					"suit": "diamonds"
 				}
 			],
-			"at": "2026-12-05T00:28:25.157Z"
+			"at": "2026-12-05"
 		},
 		{
 			"loadout": "cddh",
 			"boss": "diamonds",
 			"seed": 1000673,
-			"moves": 119,
+			"moves": 118,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -684,7 +684,7 @@
 					"suit": "hearts"
 				}
 			],
-			"at": "2026-11-25"
+			"at": "2026-11-25T22:16:36.270Z"
 		},
 		{
 			"loadout": "cdhc",
@@ -783,7 +783,7 @@
 			"loadout": "cdsc",
 			"boss": "diamonds",
 			"seed": 2202,
-			"moves": 112,
+			"moves": 111,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -1000,7 +1000,7 @@
 			"loadout": "chdd",
 			"boss": "diamonds",
 			"seed": 800079,
-			"moves": 112,
+			"moves": 110,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -1062,7 +1062,7 @@
 			"loadout": "chds",
 			"boss": "diamonds",
 			"seed": 153828,
-			"moves": 118,
+			"moves": 117,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -1248,7 +1248,7 @@
 			"loadout": "chsd",
 			"boss": null,
 			"seed": 3552,
-			"moves": 131,
+			"moves": 129,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -1273,7 +1273,7 @@
 					"suit": "diamonds"
 				}
 			],
-			"at": "2026-12-02T18:41:20.614Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "chss",
@@ -1372,7 +1372,7 @@
 			"loadout": "csch",
 			"boss": "diamonds",
 			"seed": 155187,
-			"moves": 118,
+			"moves": 112,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -1465,7 +1465,7 @@
 			"loadout": "csdd",
 			"boss": null,
 			"seed": 284,
-			"moves": 145,
+			"moves": 144,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -1490,7 +1490,7 @@
 					"suit": "diamonds"
 				}
 			],
-			"at": "2026-12-02T17:00:17.504Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "csdh",
@@ -1527,7 +1527,7 @@
 			"loadout": "csds",
 			"boss": "diamonds",
 			"seed": 818,
-			"moves": 123,
+			"moves": 121,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -1558,7 +1558,7 @@
 			"loadout": "cshc",
 			"boss": null,
 			"seed": 4123,
-			"moves": 131,
+			"moves": 130,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -1583,7 +1583,7 @@
 					"suit": "clubs"
 				}
 			],
-			"at": "2026-12-02T16:44:23.293Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "cshs",
@@ -1620,7 +1620,7 @@
 			"loadout": "cssc",
 			"boss": "diamonds",
 			"seed": 3180,
-			"moves": 119,
+			"moves": 117,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -1645,7 +1645,7 @@
 					"suit": "clubs"
 				}
 			],
-			"at": "2026-12-02T18:18:27.419Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "cssd",
@@ -1961,7 +1961,7 @@
 			"loadout": "dchd",
 			"boss": "diamonds",
 			"seed": 4289,
-			"moves": 74,
+			"moves": 73,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -2240,7 +2240,7 @@
 			"loadout": "dddh",
 			"boss": "clubs",
 			"seed": 713,
-			"moves": 112,
+			"moves": 108,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -2395,7 +2395,7 @@
 			"loadout": "dhdc",
 			"boss": null,
 			"seed": 2955,
-			"moves": 100,
+			"moves": 98,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -2420,7 +2420,7 @@
 					"suit": "clubs"
 				}
 			],
-			"at": "2026-12-02T18:02:04.334Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "dhdd",
@@ -2550,7 +2550,7 @@
 			"loadout": "dhhd",
 			"boss": "diamonds",
 			"seed": 1001625,
-			"moves": 110,
+			"moves": 108,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -2612,7 +2612,7 @@
 			"loadout": "dhhs",
 			"boss": "clubs",
 			"seed": 297,
-			"moves": 116,
+			"moves": 111,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -2637,7 +2637,7 @@
 					"suit": "spades"
 				}
 			],
-			"at": "2026-12-02T17:01:28.950Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "dhsc",
@@ -2674,7 +2674,7 @@
 			"loadout": "dhsd",
 			"boss": "diamonds",
 			"seed": 3316,
-			"moves": 102,
+			"moves": 99,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -3046,7 +3046,7 @@
 			"loadout": "hchs",
 			"boss": "diamonds",
 			"seed": 663,
-			"moves": 90,
+			"moves": 89,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -3263,7 +3263,7 @@
 			"loadout": "hddc",
 			"boss": "spades",
 			"seed": 2139,
-			"moves": 134,
+			"moves": 133,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -3387,7 +3387,7 @@
 			"loadout": "hhcc",
 			"boss": "hearts",
 			"seed": 723,
-			"moves": 119,
+			"moves": 117,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -3449,7 +3449,7 @@
 			"loadout": "hhch",
 			"boss": "diamonds",
 			"seed": 4316,
-			"moves": 129,
+			"moves": 127,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -3542,7 +3542,7 @@
 			"loadout": "hhdd",
 			"boss": "clubs",
 			"seed": 2056,
-			"moves": 112,
+			"moves": 111,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -3567,7 +3567,7 @@
 					"suit": "diamonds"
 				}
 			],
-			"at": "2026-12-02T16:36:43.501Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "hhdh",
@@ -3699,7 +3699,7 @@
 			"loadout": "hhhs",
 			"boss": null,
 			"seed": 2607,
-			"moves": 111,
+			"moves": 108,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -3724,7 +3724,7 @@
 					"suit": "spades"
 				}
 			],
-			"at": "2026-12-02T17:37:58.375Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "hhsc",
@@ -3761,7 +3761,7 @@
 			"loadout": "hhsd",
 			"boss": "spades",
 			"seed": 2000872,
-			"moves": 151,
+			"moves": 141,
 			"difficulty": "med",
 			"goal": "clear",
 			"party": [
@@ -3823,7 +3823,7 @@
 			"loadout": "hhss",
 			"boss": "diamonds",
 			"seed": 163,
-			"moves": 130,
+			"moves": 129,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -3848,7 +3848,7 @@
 					"suit": "spades"
 				}
 			],
-			"at": "2026-12-02T16:46:38.805Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "hscc",
@@ -4040,7 +4040,7 @@
 			"loadout": "hssc",
 			"boss": "hearts",
 			"seed": 332,
-			"moves": 139,
+			"moves": 135,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -4319,7 +4319,7 @@
 			"loadout": "scdh",
 			"boss": "diamonds",
 			"seed": 1023,
-			"moves": 82,
+			"moves": 72,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -4474,7 +4474,7 @@
 			"loadout": "schs",
 			"boss": "diamonds",
 			"seed": 2028,
-			"moves": 88,
+			"moves": 85,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -4691,7 +4691,7 @@
 			"loadout": "sdch",
 			"boss": "hearts",
 			"seed": 4351,
-			"moves": 132,
+			"moves": 131,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -4722,7 +4722,7 @@
 			"loadout": "sdcs",
 			"boss": "diamonds",
 			"seed": 767,
-			"moves": 125,
+			"moves": 124,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -4875,9 +4875,9 @@
 		},
 		{
 			"loadout": "sdhd",
-			"boss": "diamonds",
-			"seed": 656,
-			"moves": 126,
+			"boss": null,
+			"seed": 4457,
+			"moves": 125,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -4939,7 +4939,7 @@
 			"loadout": "sdsd",
 			"boss": "hearts",
 			"seed": 4223,
-			"moves": 144,
+			"moves": 142,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -4970,7 +4970,7 @@
 			"loadout": "sdss",
 			"boss": "diamonds",
 			"seed": 2500626,
-			"moves": 106,
+			"moves": 103,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5032,7 +5032,7 @@
 			"loadout": "shcd",
 			"boss": "clubs",
 			"seed": 980,
-			"moves": 122,
+			"moves": 121,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5218,7 +5218,7 @@
 			"loadout": "shds",
 			"boss": "diamonds",
 			"seed": 1178,
-			"moves": 140,
+			"moves": 133,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5249,7 +5249,7 @@
 			"loadout": "shhc",
 			"boss": "clubs",
 			"seed": 5290,
-			"moves": 122,
+			"moves": 118,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5342,7 +5342,7 @@
 			"loadout": "shhs",
 			"boss": "diamonds",
 			"seed": 1007,
-			"moves": 107,
+			"moves": 106,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5373,7 +5373,7 @@
 			"loadout": "shsc",
 			"boss": "clubs",
 			"seed": 5429,
-			"moves": 123,
+			"moves": 121,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5398,7 +5398,7 @@
 					"suit": "clubs"
 				}
 			],
-			"at": "2026-12-02T18:33:00.239Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "shsd",
@@ -5683,7 +5683,7 @@
 			"loadout": "sshc",
 			"boss": "diamonds",
 			"seed": 158,
-			"moves": 130,
+			"moves": 124,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5745,7 +5745,7 @@
 			"loadout": "sshh",
 			"boss": "diamonds",
 			"seed": 2501176,
-			"moves": 115,
+			"moves": 113,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5776,7 +5776,7 @@
 			"loadout": "sshs",
 			"boss": "diamonds",
 			"seed": 3864,
-			"moves": 134,
+			"moves": 129,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5838,7 +5838,7 @@
 			"loadout": "sssd",
 			"boss": "spades",
 			"seed": 129,
-			"moves": 104,
+			"moves": 102,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5869,7 +5869,7 @@
 			"loadout": "sssh",
 			"boss": "clubs",
 			"seed": 73,
-			"moves": 120,
+			"moves": 115,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5894,7 +5894,7 @@
 					"suit": "hearts"
 				}
 			],
-			"at": "2026-12-02T16:36:12.377Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "ssss",
@@ -5951,7 +5951,7 @@
 			"loadout": "ccch",
 			"difficulty": "med",
 			"seed": 1001614,
-			"moves": 96,
+			"moves": 93,
 			"goal": "boss",
 			"at": "2026-11-25"
 		},
@@ -6007,7 +6007,7 @@
 			"loadout": "ccdh",
 			"difficulty": "med",
 			"seed": 1007167,
-			"moves": 112,
+			"moves": 100,
 			"goal": "boss",
 			"at": "2026-11-25"
 		},
@@ -6151,17 +6151,17 @@
 			"loadout": "cddd",
 			"difficulty": "med",
 			"seed": 2600111,
-			"moves": 130,
+			"moves": 127,
 			"goal": "boss",
-			"at": "2026-12-05T00:28:25.157Z"
+			"at": "2026-12-05"
 		},
 		{
 			"loadout": "cddh",
 			"difficulty": "med",
 			"seed": 1000673,
-			"moves": 119,
+			"moves": 118,
 			"goal": "boss",
-			"at": "2026-11-25"
+			"at": "2026-11-25T22:16:36.270Z"
 		},
 		{
 			"loadout": "cdhc",
@@ -6191,7 +6191,7 @@
 			"loadout": "cdsc",
 			"difficulty": "med",
 			"seed": 2202,
-			"moves": 112,
+			"moves": 111,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -6247,7 +6247,7 @@
 			"loadout": "chdd",
 			"difficulty": "med",
 			"seed": 800079,
-			"moves": 112,
+			"moves": 110,
 			"goal": "boss",
 			"at": "2026-11-24"
 		},
@@ -6263,7 +6263,7 @@
 			"loadout": "chds",
 			"difficulty": "med",
 			"seed": 153828,
-			"moves": 118,
+			"moves": 117,
 			"goal": "boss",
 			"at": "2026-11-23"
 		},
@@ -6311,17 +6311,17 @@
 			"loadout": "chsc",
 			"difficulty": "med",
 			"seed": 2989,
-			"moves": 118,
+			"moves": 116,
 			"goal": "boss",
-			"at": "2026-12-02T18:04:54.068Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "chsd",
 			"difficulty": "med",
 			"seed": 3552,
-			"moves": 131,
+			"moves": 129,
 			"goal": "boss",
-			"at": "2026-12-02T18:41:20.614Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "chsd",
@@ -6367,7 +6367,7 @@
 			"loadout": "csch",
 			"difficulty": "med",
 			"seed": 155187,
-			"moves": 118,
+			"moves": 112,
 			"goal": "boss",
 			"at": "2026-12-06"
 		},
@@ -6391,9 +6391,9 @@
 			"loadout": "csdd",
 			"difficulty": "med",
 			"seed": 284,
-			"moves": 145,
+			"moves": 144,
 			"goal": "boss",
-			"at": "2026-12-02T17:00:17.504Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "csdh",
@@ -6407,7 +6407,7 @@
 			"loadout": "csds",
 			"difficulty": "med",
 			"seed": 818,
-			"moves": 123,
+			"moves": 121,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -6415,17 +6415,17 @@
 			"loadout": "csds",
 			"difficulty": "med",
 			"seed": 2951,
-			"moves": 100,
+			"moves": 97,
 			"goal": "boss",
-			"at": "2026-12-02T18:01:40.949Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "cshc",
 			"difficulty": "med",
 			"seed": 4123,
-			"moves": 131,
+			"moves": 130,
 			"goal": "boss",
-			"at": "2026-12-02T16:44:23.293Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "cshs",
@@ -6439,9 +6439,9 @@
 			"loadout": "cssc",
 			"difficulty": "med",
 			"seed": 3180,
-			"moves": 119,
+			"moves": 117,
 			"goal": "boss",
-			"at": "2026-12-02T18:18:27.419Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "cssd",
@@ -6551,7 +6551,7 @@
 			"loadout": "dchd",
 			"difficulty": "med",
 			"seed": 4289,
-			"moves": 74,
+			"moves": 73,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -6623,7 +6623,7 @@
 			"loadout": "dddh",
 			"difficulty": "med",
 			"seed": 713,
-			"moves": 112,
+			"moves": 108,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -6663,9 +6663,9 @@
 			"loadout": "dhdc",
 			"difficulty": "med",
 			"seed": 2955,
-			"moves": 100,
+			"moves": 98,
 			"goal": "boss",
-			"at": "2026-12-02T18:02:04.334Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "dhdd",
@@ -6703,7 +6703,7 @@
 			"loadout": "dhhd",
 			"difficulty": "med",
 			"seed": 1001625,
-			"moves": 110,
+			"moves": 108,
 			"goal": "boss",
 			"at": "2026-11-25"
 		},
@@ -6719,9 +6719,9 @@
 			"loadout": "dhhs",
 			"difficulty": "med",
 			"seed": 297,
-			"moves": 116,
+			"moves": 111,
 			"goal": "boss",
-			"at": "2026-12-02T17:01:28.950Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "dhsc",
@@ -6735,7 +6735,7 @@
 			"loadout": "dhsd",
 			"difficulty": "med",
 			"seed": 3316,
-			"moves": 102,
+			"moves": 99,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -6855,7 +6855,7 @@
 			"loadout": "hchs",
 			"difficulty": "med",
 			"seed": 663,
-			"moves": 90,
+			"moves": 89,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -6927,7 +6927,7 @@
 			"loadout": "hddc",
 			"difficulty": "med",
 			"seed": 2139,
-			"moves": 134,
+			"moves": 133,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -6959,7 +6959,7 @@
 			"loadout": "hhcc",
 			"difficulty": "med",
 			"seed": 723,
-			"moves": 119,
+			"moves": 117,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -6999,7 +6999,7 @@
 			"loadout": "hhch",
 			"difficulty": "med",
 			"seed": 4316,
-			"moves": 129,
+			"moves": 127,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7023,9 +7023,9 @@
 			"loadout": "hhdd",
 			"difficulty": "med",
 			"seed": 2056,
-			"moves": 112,
+			"moves": 111,
 			"goal": "boss",
-			"at": "2026-12-02T16:36:43.501Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "hhdh",
@@ -7063,9 +7063,9 @@
 			"loadout": "hhhs",
 			"difficulty": "med",
 			"seed": 2607,
-			"moves": 111,
+			"moves": 108,
 			"goal": "boss",
-			"at": "2026-12-02T17:37:58.375Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "hhsc",
@@ -7087,7 +7087,7 @@
 			"loadout": "hhsd",
 			"difficulty": "med",
 			"seed": 2000872,
-			"moves": 151,
+			"moves": 141,
 			"goal": "clear",
 			"at": "2026-12-09"
 		},
@@ -7095,9 +7095,9 @@
 			"loadout": "hhsd",
 			"difficulty": "med",
 			"seed": 2600947,
-			"moves": 113,
+			"moves": 111,
 			"goal": "boss",
-			"at": "2026-12-05T00:33:00.059Z"
+			"at": "2026-12-05"
 		},
 		{
 			"loadout": "hhsh",
@@ -7111,9 +7111,9 @@
 			"loadout": "hhss",
 			"difficulty": "med",
 			"seed": 163,
-			"moves": 130,
+			"moves": 129,
 			"goal": "boss",
-			"at": "2026-12-02T16:46:38.805Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "hscc",
@@ -7175,7 +7175,7 @@
 			"loadout": "hssc",
 			"difficulty": "med",
 			"seed": 332,
-			"moves": 139,
+			"moves": 135,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7271,7 +7271,7 @@
 			"loadout": "scdh",
 			"difficulty": "med",
 			"seed": 1023,
-			"moves": 82,
+			"moves": 72,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7327,7 +7327,7 @@
 			"loadout": "schs",
 			"difficulty": "med",
 			"seed": 2028,
-			"moves": 88,
+			"moves": 85,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7407,7 +7407,7 @@
 			"loadout": "sdch",
 			"difficulty": "med",
 			"seed": 4351,
-			"moves": 132,
+			"moves": 131,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7415,7 +7415,7 @@
 			"loadout": "sdcs",
 			"difficulty": "med",
 			"seed": 767,
-			"moves": 125,
+			"moves": 124,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7423,7 +7423,7 @@
 			"loadout": "sdcs",
 			"difficulty": "med",
 			"seed": 2404,
-			"moves": 111,
+			"moves": 109,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7479,7 +7479,7 @@
 			"loadout": "sdhd",
 			"difficulty": "med",
 			"seed": 656,
-			"moves": 126,
+			"moves": 119,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7503,7 +7503,7 @@
 			"loadout": "sdsd",
 			"difficulty": "med",
 			"seed": 4223,
-			"moves": 144,
+			"moves": 142,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7511,7 +7511,7 @@
 			"loadout": "sdss",
 			"difficulty": "med",
 			"seed": 2500626,
-			"moves": 106,
+			"moves": 103,
 			"goal": "boss",
 			"at": "2026-12-05"
 		},
@@ -7527,7 +7527,7 @@
 			"loadout": "shcd",
 			"difficulty": "med",
 			"seed": 980,
-			"moves": 122,
+			"moves": 121,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7599,7 +7599,7 @@
 			"loadout": "shds",
 			"difficulty": "med",
 			"seed": 1178,
-			"moves": 140,
+			"moves": 133,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7607,15 +7607,15 @@
 			"loadout": "shds",
 			"difficulty": "med",
 			"seed": 4431,
-			"moves": 118,
+			"moves": 110,
 			"goal": "boss",
-			"at": "2026-12-02T17:22:32.417Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "shhc",
 			"difficulty": "med",
 			"seed": 5290,
-			"moves": 122,
+			"moves": 118,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7639,7 +7639,7 @@
 			"loadout": "shhs",
 			"difficulty": "med",
 			"seed": 1007,
-			"moves": 107,
+			"moves": 106,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7655,7 +7655,7 @@
 			"loadout": "shsc",
 			"difficulty": "med",
 			"seed": 2579,
-			"moves": 114,
+			"moves": 113,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7663,9 +7663,9 @@
 			"loadout": "shsc",
 			"difficulty": "med",
 			"seed": 5429,
-			"moves": 123,
+			"moves": 121,
 			"goal": "boss",
-			"at": "2026-12-02T18:33:00.239Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "shsd",
@@ -7727,9 +7727,9 @@
 			"loadout": "ssdc",
 			"difficulty": "med",
 			"seed": 4658,
-			"moves": 118,
+			"moves": 114,
 			"goal": "boss",
-			"at": "2026-12-02T17:44:19.196Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "ssdd",
@@ -7759,7 +7759,7 @@
 			"loadout": "sshc",
 			"difficulty": "med",
 			"seed": 158,
-			"moves": 130,
+			"moves": 124,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7775,7 +7775,7 @@
 			"loadout": "sshh",
 			"difficulty": "med",
 			"seed": 2501176,
-			"moves": 115,
+			"moves": 113,
 			"goal": "boss",
 			"at": "2026-12-05"
 		},
@@ -7783,7 +7783,7 @@
 			"loadout": "sshs",
 			"difficulty": "med",
 			"seed": 3864,
-			"moves": 134,
+			"moves": 129,
 			"goal": "boss",
 			"at": "2026-12-02"
 		},
@@ -7799,7 +7799,7 @@
 			"loadout": "sssd",
 			"difficulty": "med",
 			"seed": 129,
-			"moves": 104,
+			"moves": 102,
 			"goal": "boss",
 			"at": "2026-12-05"
 		},
@@ -7807,9 +7807,9 @@
 			"loadout": "sssh",
 			"difficulty": "med",
 			"seed": 73,
-			"moves": 120,
+			"moves": 115,
 			"goal": "boss",
-			"at": "2026-12-02T16:36:12.377Z"
+			"at": "2026-12-02"
 		},
 		{
 			"loadout": "ssss",
@@ -7833,7 +7833,7 @@
 			"med": {
 				"boss": {
 					"seed": 1000673,
-					"moves": 119
+					"moves": 118
 				}
 			}
 		},
@@ -7849,7 +7849,7 @@
 			"med": {
 				"boss": {
 					"seed": 1001614,
-					"moves": 96
+					"moves": 93
 				}
 			}
 		},
@@ -7857,7 +7857,7 @@
 			"med": {
 				"boss": {
 					"seed": 1001625,
-					"moves": 110
+					"moves": 108
 				}
 			}
 		},
@@ -7905,7 +7905,7 @@
 			"med": {
 				"boss": {
 					"seed": 1007167,
-					"moves": 112
+					"moves": 100
 				}
 			}
 		},
@@ -7985,7 +7985,7 @@
 			"med": {
 				"boss": {
 					"seed": 155187,
-					"moves": 118
+					"moves": 112
 				}
 			}
 		},
@@ -8001,7 +8001,7 @@
 			"med": {
 				"boss": {
 					"seed": 153828,
-					"moves": 118
+					"moves": 117
 				}
 			}
 		},
@@ -8049,7 +8049,7 @@
 			"med": {
 				"boss": {
 					"seed": 73,
-					"moves": 120
+					"moves": 115
 				}
 			}
 		},
@@ -8081,7 +8081,7 @@
 			"med": {
 				"boss": {
 					"seed": 129,
-					"moves": 104
+					"moves": 102
 				}
 			}
 		},
@@ -8097,7 +8097,7 @@
 			"med": {
 				"boss": {
 					"seed": 158,
-					"moves": 130
+					"moves": 124
 				}
 			}
 		},
@@ -8113,7 +8113,7 @@
 			"med": {
 				"boss": {
 					"seed": 163,
-					"moves": 130
+					"moves": 129
 				}
 			}
 		},
@@ -8185,7 +8185,7 @@
 			"med": {
 				"boss": {
 					"seed": 284,
-					"moves": 145
+					"moves": 144
 				}
 			}
 		},
@@ -8201,7 +8201,7 @@
 			"med": {
 				"boss": {
 					"seed": 297,
-					"moves": 116
+					"moves": 111
 				}
 			}
 		},
@@ -8225,7 +8225,7 @@
 			"med": {
 				"boss": {
 					"seed": 332,
-					"moves": 139
+					"moves": 135
 				}
 			}
 		},
@@ -8288,8 +8288,8 @@
 		"sdhd": {
 			"med": {
 				"boss": {
-					"seed": 4457,
-					"moves": 125
+					"seed": 656,
+					"moves": 119
 				}
 			}
 		},
@@ -8321,7 +8321,7 @@
 			"med": {
 				"boss": {
 					"seed": 713,
-					"moves": 112
+					"moves": 108
 				}
 			}
 		},
@@ -8345,7 +8345,7 @@
 			"med": {
 				"boss": {
 					"seed": 2404,
-					"moves": 111
+					"moves": 109
 				}
 			}
 		},
@@ -8353,7 +8353,7 @@
 			"med": {
 				"boss": {
 					"seed": 2951,
-					"moves": 100
+					"moves": 97
 				}
 			}
 		},
@@ -8409,7 +8409,7 @@
 			"med": {
 				"boss": {
 					"seed": 1023,
-					"moves": 82
+					"moves": 72
 				}
 			}
 		},
@@ -8425,7 +8425,7 @@
 			"med": {
 				"boss": {
 					"seed": 4431,
-					"moves": 118
+					"moves": 110
 				}
 			}
 		},
@@ -8529,7 +8529,7 @@
 			"med": {
 				"boss": {
 					"seed": 2989,
-					"moves": 118
+					"moves": 116
 				}
 			}
 		},
@@ -8537,7 +8537,7 @@
 			"med": {
 				"boss": {
 					"seed": 2028,
-					"moves": 88
+					"moves": 85
 				}
 			}
 		},
@@ -8545,7 +8545,7 @@
 			"med": {
 				"boss": {
 					"seed": 2056,
-					"moves": 112
+					"moves": 111
 				}
 			}
 		},
@@ -8569,7 +8569,7 @@
 			"med": {
 				"boss": {
 					"seed": 2139,
-					"moves": 134
+					"moves": 133
 				}
 			}
 		},
@@ -8601,7 +8601,7 @@
 			"med": {
 				"boss": {
 					"seed": 2202,
-					"moves": 112
+					"moves": 111
 				}
 			}
 		},
@@ -8721,7 +8721,7 @@
 			"med": {
 				"boss": {
 					"seed": 2579,
-					"moves": 114
+					"moves": 113
 				}
 			}
 		},
@@ -8729,7 +8729,7 @@
 			"med": {
 				"boss": {
 					"seed": 2607,
-					"moves": 111
+					"moves": 108
 				}
 			}
 		},
@@ -8753,7 +8753,7 @@
 			"med": {
 				"boss": {
 					"seed": 2955,
-					"moves": 100
+					"moves": 98
 				}
 			}
 		},
@@ -8785,7 +8785,7 @@
 			"med": {
 				"boss": {
 					"seed": 3180,
-					"moves": 119
+					"moves": 117
 				}
 			}
 		},
@@ -8809,7 +8809,7 @@
 			"med": {
 				"boss": {
 					"seed": 3316,
-					"moves": 102
+					"moves": 99
 				}
 			}
 		},
@@ -8881,7 +8881,7 @@
 			"med": {
 				"boss": {
 					"seed": 3864,
-					"moves": 134
+					"moves": 129
 				}
 			}
 		},
@@ -8889,7 +8889,7 @@
 			"med": {
 				"boss": {
 					"seed": 4658,
-					"moves": 118
+					"moves": 114
 				}
 			}
 		},
@@ -8929,7 +8929,7 @@
 			"med": {
 				"boss": {
 					"seed": 4123,
-					"moves": 131
+					"moves": 130
 				}
 			}
 		},
@@ -8961,7 +8961,7 @@
 			"med": {
 				"boss": {
 					"seed": 4223,
-					"moves": 144
+					"moves": 142
 				}
 			}
 		},
@@ -9009,7 +9009,7 @@
 			"med": {
 				"boss": {
 					"seed": 4316,
-					"moves": 129
+					"moves": 127
 				}
 			}
 		},
@@ -9025,7 +9025,7 @@
 			"med": {
 				"boss": {
 					"seed": 4351,
-					"moves": 132
+					"moves": 131
 				}
 			}
 		},
@@ -9121,7 +9121,7 @@
 			"med": {
 				"boss": {
 					"seed": 5290,
-					"moves": 122
+					"moves": 118
 				}
 			}
 		},
@@ -9185,11 +9185,11 @@
 			"med": {
 				"clear": {
 					"seed": 2000872,
-					"moves": 151
+					"moves": 141
 				},
 				"boss": {
 					"seed": 2600947,
-					"moves": 113
+					"moves": 111
 				}
 			}
 		},
@@ -9229,7 +9229,7 @@
 			"med": {
 				"boss": {
 					"seed": 2501176,
-					"moves": 115
+					"moves": 113
 				}
 			}
 		},
@@ -9245,7 +9245,7 @@
 			"med": {
 				"boss": {
 					"seed": 2500626,
-					"moves": 106
+					"moves": 103
 				}
 			}
 		},
@@ -9269,7 +9269,7 @@
 			"med": {
 				"boss": {
 					"seed": 2600111,
-					"moves": 130
+					"moves": 127
 				}
 			}
 		},
@@ -9349,7 +9349,7 @@
 			"med": {
 				"boss": {
 					"seed": 800079,
-					"moves": 112
+					"moves": 110
 				}
 			}
 		}

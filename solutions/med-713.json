@@ -2,7 +2,7 @@
 	"seed": 713,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 112,
+	"moves": 108,
 	"loadout": "dddh",
 	"party": [
 		"Elf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 6,388 states · pruned 1 no-op move",
+	"note": "scan 0-1999, hybrid, 6,388 states · spliced from move 104 · pruned 1 no-op move",
 	"lines": [
 		"park 8D col 8 -> cell 6",
 		"dig 3S col 8 row 5",
@@ -119,12 +119,8 @@
 		"home JH -> hearts foundation",
 		"home JC -> clubs foundation",
 		"home QH -> hearts foundation",
-		"home QC -> clubs foundation",
-		"move KS cell 3 -> col 2",
-		"move KH cell 4 -> col 7",
-		"burn Wizard (cell 2)",
 		"home KH -> hearts foundation",
-		"park KS col 2 -> cell 4",
+		"home QC -> clubs foundation",
 		"home KC -> clubs foundation"
 	],
 	"actions": [
@@ -1405,47 +1401,11 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cell",
-				"data": [
-					2
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
 				"fixture": "cell",
 				"data": [
 					3
 				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
-				]
 			}
-		},
-		{
-			"kind": "convert"
 		},
 		{
 			"kind": "home",
@@ -1454,22 +1414,6 @@
 				"data": [
 					6,
 					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					3
 				]
 			}
 		},

@@ -2,7 +2,7 @@
 	"seed": 1178,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 140,
+	"moves": 133,
 	"loadout": "shds",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 159,380 states · pruned 1 no-op move",
+	"note": "scan 0-1999, hybrid, 159,380 states · pruned 1 no-op move · spliced from move 122",
 	"lines": [
 		"home AH -> hearts foundation",
 		"park 3H col 6 -> cell 6",
@@ -136,23 +136,16 @@
 		"move KC cell 7 -> col 4",
 		"home TC -> clubs foundation",
 		"dig JS col 1 row 1",
-		"move TS JD col 2 -> col 7",
-		"dig QH col 2 row 1",
-		"move TH 9S col 5 -> col 8",
-		"move TS col 7 -> col 6",
-		"move 9S col 8 -> col 5",
-		"home TH -> hearts foundation",
-		"home JD -> diamonds foundation",
+		"park 9S col 5 -> cell 2",
 		"home JC -> clubs foundation",
-		"move JS col 1 -> col 8",
-		"move TS col 6 -> col 1",
+		"home TH -> hearts foundation",
 		"home JH -> hearts foundation",
 		"home QC -> clubs foundation",
-		"move JS col 8 -> col 2",
-		"home QD -> diamonds foundation",
-		"park 9S col 5 -> cell 5",
+		"park JS col 1 -> cell 3",
+		"park TS col 2 -> cell 4",
 		"home KC -> clubs foundation",
-		"park KS col 8 -> cell 6",
+		"home JD -> diamonds foundation",
+		"home QD -> diamonds foundation",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -1750,38 +1743,20 @@
 			"from": {
 				"fixture": "cascade",
 				"data": [
-					1,
+					4,
 					1
 				]
 			},
 			"to": {
-				"fixture": "cascade",
+				"fixture": "cell",
 				"data": [
-					6,
-					0
+					1
 				]
 			}
 		},
 		{
-			"kind": "dig",
+			"kind": "home",
 			"at": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					0
-				]
-			},
-			"to": {
 				"fixture": "cascade",
 				"data": [
 					7,
@@ -1790,15 +1765,18 @@
 			}
 		},
 		{
-			"kind": "move",
-			"from": {
+			"kind": "home",
+			"at": {
 				"fixture": "cascade",
 				"data": [
-					6,
-					2
+					4,
+					0
 				]
-			},
-			"to": {
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
 				"fixture": "cascade",
 				"data": [
 					5,
@@ -1807,49 +1785,12 @@
 			}
 		},
 		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					4
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					3
-				]
-			}
-		},
-		{
 			"kind": "home",
 			"at": {
 				"fixture": "cascade",
 				"data": [
 					6,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					2
+					0
 				]
 			}
 		},
@@ -1859,94 +1800,29 @@
 				"fixture": "cascade",
 				"data": [
 					0,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					1
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					3
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					2
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					1
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					4,
 					0
 				]
 			},
 			"to": {
 				"fixture": "cell",
 				"data": [
-					4
+					2
+				]
+			}
+		},
+		{
+			"kind": "move",
+			"from": {
+				"fixture": "cascade",
+				"data": [
+					1,
+					2
+				]
+			},
+			"to": {
+				"fixture": "cell",
+				"data": [
+					3
 				]
 			}
 		},
@@ -1961,18 +1837,22 @@
 			}
 		},
 		{
-			"kind": "move",
-			"from": {
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
+					1,
+					1
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
 				"fixture": "cascade",
 				"data": [
 					7,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					5
+					1
 				]
 			}
 		},

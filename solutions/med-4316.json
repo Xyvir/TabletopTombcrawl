@@ -2,7 +2,7 @@
 	"seed": 4316,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 129,
+	"moves": 127,
 	"loadout": "hhch",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 17,384 states · pruned 1 no-op move",
+	"note": "scan 4000-5999, hybrid, 17,384 states · pruned 1 no-op move · spliced from move 123",
 	"lines": [
 		"home AD -> diamonds foundation",
 		"home AC -> clubs foundation",
@@ -138,10 +138,8 @@
 		"home JC -> clubs foundation",
 		"home JS -> spades foundation",
 		"home QS -> spades foundation",
-		"home QC -> clubs foundation",
+		"home KS -> spades foundation",
 		"home QD -> diamonds foundation",
-		"park KS col 4 -> cell 8",
-		"home KC -> clubs foundation",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -1738,9 +1736,10 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cell",
+				"fixture": "cascade",
 				"data": [
-					7
+					3,
+					0
 				]
 			}
 		},
@@ -1751,32 +1750,6 @@
 				"data": [
 					7,
 					1
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					7
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
 				]
 			}
 		},

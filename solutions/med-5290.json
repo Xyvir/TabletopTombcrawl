@@ -2,7 +2,7 @@
 	"seed": 5290,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 122,
+	"moves": 118,
 	"loadout": "shhc",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 19,828 states · pruned 2 no-op moves",
+	"note": "scan 4000-5999, hybrid, 19,828 states · spliced from move 102 · pruned 2 no-op moves",
 	"lines": [
 		"home AH -> hearts foundation",
 		"home AD -> diamonds foundation",
@@ -116,25 +116,21 @@
 		"move 8S col 5 -> col 6",
 		"home 7D -> diamonds foundation",
 		"home 8H -> hearts foundation",
-		"home 8D -> diamonds foundation",
 		"home 8S -> spades foundation",
-		"home 9S -> spades foundation",
 		"home 9H -> hearts foundation",
+		"home JH -> hearts foundation",
+		"home 9S -> spades foundation",
+		"home 8D -> diamonds foundation",
 		"home 9C -> clubs foundation",
+		"home TS -> spades foundation",
+		"home JS -> spades foundation",
 		"home TC -> clubs foundation",
 		"home JC -> clubs foundation",
-		"dig 9D col 5 row 1",
-		"home TS -> spades foundation",
-		"home JH -> hearts foundation",
-		"home JS -> spades foundation",
 		"home QH -> hearts foundation",
-		"move QD col 7 -> col 3",
 		"home QS -> spades foundation",
-		"move QC JD col 1 -> col 2",
-		"home KH -> hearts foundation",
-		"move JD col 2 -> col 1",
+		"park JD col 1 -> cell 5",
 		"home QC -> clubs foundation",
-		"park QD col 3 -> cell 5",
+		"home KH -> hearts foundation",
 		"home KC -> clubs foundation"
 	],
 	"actions": [
@@ -1471,8 +1467,8 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					1,
-					1
+					5,
+					2
 				]
 			}
 		},
@@ -1482,7 +1478,17 @@
 				"fixture": "cascade",
 				"data": [
 					5,
-					2
+					1
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cell",
+				"data": [
+					4,
+					1
 				]
 			}
 		},
@@ -1501,7 +1507,7 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					5,
+					1,
 					1
 				]
 			}
@@ -1513,6 +1519,26 @@
 				"data": [
 					1,
 					0
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
+					5,
+					0
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cell",
+				"data": [
+					5,
+					1
 				]
 			}
 		},
@@ -1537,69 +1563,12 @@
 			}
 		},
 		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cell",
-				"data": [
-					4,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cell",
-				"data": [
-					5,
-					1
-				]
-			}
-		},
-		{
 			"kind": "home",
 			"at": {
 				"fixture": "cell",
 				"data": [
 					5,
 					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					1
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					1
 				]
 			}
 		},
@@ -1619,60 +1588,6 @@
 				"fixture": "cascade",
 				"data": [
 					0,
-					1
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					1
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					2,
 					2
 				]
 			},
@@ -1680,6 +1595,26 @@
 				"fixture": "cell",
 				"data": [
 					4
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
+					0,
+					1
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
+					0,
+					0
 				]
 			}
 		},
