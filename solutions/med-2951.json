@@ -2,7 +2,7 @@
 	"seed": 2951,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 97,
+	"moves": 96,
 	"loadout": "csds",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 4,373 states · spliced from move 95 · pruned 1 no-op move",
+	"note": "scan 2000-3999, hybrid, 4,373 states · pruned 1 no-op move · spliced from move 82",
 	"lines": [
 		"home AC -> clubs foundation",
 		"dig AD col 1 row 5",
@@ -97,19 +97,18 @@
 		"move KS col 3 -> col 4",
 		"dig 9C col 3 row 1",
 		"home 9C -> clubs foundation",
-		"burn Miasma (cell 5)",
-		"move TH col 1 -> col 3",
+		"home JC -> clubs foundation",
+		"home TS -> spades foundation",
+		"park TH col 1 -> cell 6",
+		"dig KC col 8 row 1",
 		"dig JH col 1 row 3",
-		"swap JH col 1 <-> TS col 5",
-		"move TS col 1 -> col 5",
-		"move JS col 1 -> col 7",
+		"move JH col 1 -> col 3",
+		"home JS -> spades foundation",
 		"dig 9H col 1 row 1",
 		"home 9H -> hearts foundation",
+		"burn Miasma (cell 5)",
 		"home TH -> hearts foundation",
-		"home TC -> clubs foundation",
-		"home TS -> spades foundation",
-		"home JS -> spades foundation",
-		"home KS -> spades foundation",
+		"home KC -> clubs foundation",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -1117,7 +1116,23 @@
 			}
 		},
 		{
-			"kind": "convert"
+			"kind": "home",
+			"at": {
+				"fixture": "cell",
+				"data": [
+					5
+				]
+			}
+		},
+		{
+			"kind": "home",
+			"at": {
+				"fixture": "cascade",
+				"data": [
+					4,
+					0
+				]
+			}
 		},
 		{
 			"kind": "move",
@@ -1129,9 +1144,18 @@
 				]
 			},
 			"to": {
+				"fixture": "cell",
+				"data": [
+					5
+				]
+			}
+		},
+		{
+			"kind": "dig",
+			"at": {
 				"fixture": "cascade",
 				"data": [
-					2,
+					7,
 					0
 				]
 			}
@@ -1147,24 +1171,6 @@
 			}
 		},
 		{
-			"kind": "weytwut",
-			"cell": 2,
-			"a": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					2
-				]
-			},
-			"b": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					0
-				]
-			}
-		},
-		{
 			"kind": "move",
 			"from": {
 				"fixture": "cascade",
@@ -1176,26 +1182,19 @@
 			"to": {
 				"fixture": "cascade",
 				"data": [
-					4,
+					2,
 					0
 				]
 			}
 		},
 		{
-			"kind": "move",
-			"from": {
+			"kind": "home",
+			"at": {
 				"fixture": "cascade",
 				"data": [
 					0,
 					1
 				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
-				]
 			}
 		},
 		{
@@ -1219,21 +1218,14 @@
 			}
 		},
 		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			}
+			"kind": "convert"
 		},
 		{
 			"kind": "home",
 			"at": {
 				"fixture": "cell",
 				"data": [
-					4
+					5
 				]
 			}
 		},
@@ -1242,27 +1234,7 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					4,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					3,
+					7,
 					0
 				]
 			}

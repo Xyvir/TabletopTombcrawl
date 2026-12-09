@@ -180,7 +180,9 @@ follows the goal (the release planner for a clear, flat for a boss kill).
 A sweep over the whole store at the cheap setting (`START=0.8 STEP=5 BUDGET=5000 TIME=8`) shortened **52 of the 236
 files, 117 moves between them**, and the trim behind it found 36 more; all 236 still replay. Even at 5k states a
 cut, the last fifth of a line has slack in it — the 184 files it left alone are the ones whose endgame is already
-the search's own answer.
+the search's own answer. A second pass at **20k a cut** found only 3 more files and 5 moves (the trim 4 more),
+so the cheap setting left 9 moves behind on the whole store: what survives is not a budget shortfall but an
+endgame the search has already shortened — except on 2000872, where the merge's own cut took it 141 to 139.
 
 The merge runs it on hand-played lines only (`source: 'human'`, `from: 0.7`, 4k states a cut, `SPLICE=0` turns it
 off): a person's line is not a shortest proof and the waste in one sits in its last twenty moves, while a solver
