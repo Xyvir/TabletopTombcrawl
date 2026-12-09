@@ -2,7 +2,7 @@
 	"seed": 1894,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 144,
+	"moves": 142,
 	"loadout": "chsc",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 21,014 states",
+	"note": "scan 0-1999, hybrid, 21,014 states · pruned 2 no-op moves",
 	"lines": [
 		"home 2C -> clubs foundation",
 		"home 3C -> clubs foundation",
@@ -30,7 +30,7 @@
 		"park 3S col 8 -> cell 6",
 		"park 5S col 8 -> cell 7",
 		"dig QD col 8 row 3",
-		"arm Miasma (cell 4) · col 5",
+		"use Miasma (cell 4)",
 		"arm CYDSTEPP (cell 3)",
 		"move 5C cell 5 -> col 5 (onto fog)",
 		"move QD col 8 -> col 7",
@@ -117,8 +117,8 @@
 		"burn Miasma (cell 4)",
 		"move QC cell 4 -> col 3",
 		"move TH cell 6 -> col 1",
-		"move 8S 7D 6S col 5 -> col 7",
-		"move JH TC 9H col 5 -> col 3",
+		"move 6S 7D 8S col 5 -> col 7",
+		"move 9H TC JH col 5 -> col 3",
 		"dig QS col 5 row 5",
 		"park QS col 5 -> cell 4",
 		"dig 8C col 5 row 4",
@@ -134,7 +134,7 @@
 		"home 7D -> diamonds foundation",
 		"dig 7S col 5 row 1",
 		"home 7S -> spades foundation",
-		"move TD 9C 8H col 6 -> col 5",
+		"move 9C TD 8H col 6 -> col 5",
 		"move JC col 6 -> col 2",
 		"home 7H -> hearts foundation",
 		"home 8D -> diamonds foundation",
@@ -154,8 +154,6 @@
 		"dig JD col 6 row 1",
 		"home JD -> diamonds foundation",
 		"home QH -> hearts foundation",
-		"home QD -> diamonds foundation",
-		"home QS -> spades foundation",
 		"home KH -> hearts foundation",
 		"home KC -> clubs foundation"
 	],
@@ -1958,25 +1956,6 @@
 				"data": [
 					1,
 					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cell",
-				"data": [
-					3
 				]
 			}
 		},

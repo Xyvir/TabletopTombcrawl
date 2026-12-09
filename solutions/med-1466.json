@@ -2,7 +2,7 @@
 	"seed": 1466,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 92,
+	"moves": 91,
 	"loadout": "dhsh",
 	"party": [
 		"Elf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 78,747 states",
+	"note": "scan 0-1999, hybrid, 78,747 states · pruned 1 no-op move",
 	"lines": [
 		"home AC -> clubs foundation",
 		"burn ration slot (cell 5)",
@@ -25,17 +25,17 @@
 		"dig 5C col 4 row 5",
 		"park 5S col 3 -> cell 6",
 		"dig AS col 4 row 3",
-		"range AD col 4 row 2",
-		"range AS col 4 row 2",
+		"home AD -> diamonds foundation",
+		"home AS -> spades foundation",
 		"home 2S -> spades foundation",
 		"dig 5H col 5 row 5",
 		"dig 3S col 5 row 3",
-		"range 3S col 5 row 3",
+		"home 3S -> spades foundation",
 		"dig 6H col 7 row 5",
-		"range 2D col 5 row 2",
+		"home 2D -> diamonds foundation",
 		"dig 4S col 7 row 3",
-		"range 4S col 7 row 3",
-		"arm Potion (cell 4)",
+		"home 4S -> spades foundation",
+		"use Potion (cell 4)",
 		"home 5S -> spades foundation",
 		"dig 4H col 4 row 1",
 		"dig 8H col 5 row 1",
@@ -51,7 +51,7 @@
 		"dig 8C col 3 row 5",
 		"move KD col 1 -> col 4",
 		"dig 6D col 1 row 5",
-		"range 2H col 1 row 4",
+		"home 2H -> hearts foundation",
 		"home 3H -> hearts foundation",
 		"home 4H -> hearts foundation",
 		"move 3D col 6 -> col 2",
@@ -64,13 +64,13 @@
 		"home 4D -> diamonds foundation",
 		"home 6D -> diamonds foundation",
 		"home 5C -> clubs foundation",
-		"range 5H col 5 row 3",
+		"home 5H -> hearts foundation",
 		"home 6C -> clubs foundation",
 		"home 6H -> hearts foundation",
 		"home 7H -> hearts foundation",
 		"dig 6S col 1 row 3",
 		"home 6S -> spades foundation",
-		"range 8H col 5 row 1",
+		"home 8H -> hearts foundation",
 		"home 9H -> hearts foundation",
 		"home 7C -> clubs foundation",
 		"move TC col 5 -> col 6",
@@ -101,7 +101,6 @@
 		"home JC -> clubs foundation",
 		"home QH -> hearts foundation",
 		"home JD -> diamonds foundation",
-		"home QC -> clubs foundation",
 		"home QS -> spades foundation",
 		"home KS -> spades foundation",
 		"park KD col 4 -> cell 4",
@@ -1088,16 +1087,6 @@
 				"data": [
 					3,
 					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
 				]
 			}
 		},

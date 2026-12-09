@@ -2,7 +2,7 @@
 	"seed": 5791,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 119,
+	"moves": 118,
 	"loadout": "cscc",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 21,788 states",
+	"note": "scan 4000-5999, hybrid, 21,788 states · pruned 1 no-op move",
 	"lines": [
 		"cache 6C col 4 -> cell 5",
 		"dig AS col 4 row 5",
@@ -21,7 +21,7 @@
 		"dig 4D col 8 row 5",
 		"park 4D col 8 -> cell 7",
 		"home AH -> hearts foundation",
-		"arm Miasma (cell 4) · col 3",
+		"use Miasma (cell 4)",
 		"dig TH col 8 row 3",
 		"move TS col 5 -> col 2",
 		"dig 3D col 5 row 5",
@@ -45,7 +45,7 @@
 		"dig 8S col 3 row 1",
 		"park 8S col 3 -> cell 7",
 		"arm BYSSEPS (cell 3)",
-		"move KD QC col 7 -> col 3",
+		"move QC KD col 7 -> col 3",
 		"dig 9S col 7 row 5",
 		"move 9S col 7 -> col 8",
 		"move 8D col 4 -> col 8",
@@ -65,7 +65,7 @@
 		"home 2H -> hearts foundation",
 		"move 6H col 4 -> col 8",
 		"move 6C cell 5 -> col 4",
-		"move 5H 4S col 5 -> col 4",
+		"move 4S 5H col 5 -> col 4",
 		"dig KH col 5 row 3",
 		"dig 5S col 1 row 1",
 		"move 5S col 1 -> col 8",
@@ -83,13 +83,12 @@
 		"home 4S -> spades foundation",
 		"dig 7H col 6 row 3",
 		"arm BYSSEPS (cell 3)",
-		"move 6C 5H col 4 -> col 6",
+		"move 5H 6C col 4 -> col 6",
 		"burn BYSSEPS (cell 3)",
 		"home 6D -> diamonds foundation",
 		"move TS col 2 -> col 4",
 		"move JH col 2 -> col 5",
 		"dig TD col 2 row 5",
-		"home 3C -> clubs foundation",
 		"move TD col 2 -> col 7",
 		"move 9H col 2 -> col 3",
 		"dig QS col 2 row 3",
@@ -112,7 +111,7 @@
 		"home 8S -> spades foundation",
 		"home 8D -> diamonds foundation",
 		"home 9D -> diamonds foundation",
-		"move QH JC TD col 7 -> col 2",
+		"move JC QH TD col 7 -> col 2",
 		"move 9C col 7 -> col 2",
 		"dig 8C col 7 row 1",
 		"home 8C -> clubs foundation",
@@ -1044,15 +1043,6 @@
 				"data": [
 					1,
 					4
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cell",
-				"data": [
-					2
 				]
 			}
 		},

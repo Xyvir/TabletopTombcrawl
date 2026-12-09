@@ -2,7 +2,7 @@
 	"seed": 800079,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 113,
+	"moves": 112,
 	"loadout": "chdd",
 	"party": [
 		"Orc",
@@ -12,9 +12,9 @@
 	],
 	"found": "2026-11-24",
 	"source": "solver",
-	"note": "plan fill, best, plan, 28,527 states",
+	"note": "plan fill, best, plan, 28,527 states · pruned 1 no-op move",
 	"lines": [
-		"burn locked pocket (cell 5)",
+		"burn ration slot (cell 5)",
 		"home AH -> hearts foundation",
 		"dig 2H col 1 row 5",
 		"home 2H -> hearts foundation",
@@ -22,7 +22,7 @@
 		"dig QH col 1 row 3",
 		"park TH col 3 -> cell 7",
 		"dig 6S col 3 row 5",
-		"arm WEYTWUT (cell 3) · col 3 with col 7",
+		"swap 6S col 3 <-> 2S col 7",
 		"park 4H col 2 -> cell 6",
 		"dig 5H col 2 row 5",
 		"move 5H col 2 -> col 7",
@@ -40,10 +40,9 @@
 		"park TS col 2 -> cell 7",
 		"dig KC col 2 row 3",
 		"move QH cell 6 -> col 2",
-		"move JS TH col 8 -> col 2",
+		"move TH JS col 8 -> col 2",
 		"dig 3S col 8 row 5",
 		"move 3S col 8 -> col 5",
-		"arm Remedy (cell 4)",
 		"park 4D col 4 -> cell 6",
 		"move 7S col 4 -> col 6",
 		"move 6H col 1 -> col 6",
@@ -54,7 +53,7 @@
 		"dig 2D col 4 row 1",
 		"home 2D -> diamonds foundation",
 		"move QD col 8 -> col 4",
-		"burn Remedy (cell 4)",
+		"burn Elixir (cell 4)",
 		"burn WEYTWUT (cell 3)",
 		"home AD -> diamonds foundation",
 		"dig KS col 8 row 3",
@@ -66,7 +65,7 @@
 		"move 4C col 8 -> col 7",
 		"move KS cell 3 -> col 8",
 		"move TS cell 7 -> col 1",
-		"move 8D 7S 6H col 6 -> col 2",
+		"move 6H 8D 7S col 6 -> col 2",
 		"move QD col 4 -> col 8",
 		"move 8S cell 5 -> col 4",
 		"move 5S 4H col 5 -> col 2",
@@ -85,7 +84,7 @@
 		"home 4H -> hearts foundation",
 		"home 6D -> diamonds foundation",
 		"home 7D -> diamonds foundation",
-		"move 7S 6H 5S col 2 -> col 5",
+		"move 6H 7S 5S col 2 -> col 5",
 		"home 8D -> diamonds foundation",
 		"park QS col 3 -> cell 3",
 		"dig 5C col 3 row 3",
@@ -129,7 +128,9 @@
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
-		{"kind": "convert"},
+		{
+			"kind": "convert"
+		},
 		{
 			"kind": "home",
 			"at": {
@@ -498,10 +499,6 @@
 					7
 				]
 			}
-		},
-		{
-			"kind": "arm",
-			"cell": 3
 		},
 		{
 			"kind": "move",

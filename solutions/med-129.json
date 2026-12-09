@@ -2,7 +2,7 @@
 	"seed": 129,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 107,
+	"moves": 104,
 	"loadout": "sssd",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-05",
 	"source": "solver",
-	"note": "plan fill, best, plan, 38,096 states",
+	"note": "plan fill, best, plan, 38,096 states · pruned 3 no-op moves",
 	"lines": [
 		"cache TH col 3 -> cell 5",
 		"dig 4S col 3 row 5",
@@ -26,7 +26,6 @@
 		"dig 6C col 2 row 5",
 		"arm CYDSTEPP (cell 3)",
 		"move 6H col 4 -> col 3 (onto fog)",
-		"arm Elixir (cell 4)",
 		"dig 7S col 4 row 5",
 		"move 7S col 4 -> col 1",
 		"home AH -> hearts foundation",
@@ -36,7 +35,7 @@
 		"arm CYDSTEPP (cell 3)",
 		"move 4S cell 6 -> col 4 (onto fog)",
 		"move 6C col 2 -> col 6",
-		"move 7D 6C col 6 -> col 2",
+		"move 6C 7D col 6 -> col 2",
 		"move 3H col 5 -> col 4",
 		"park QH col 5 -> cell 6",
 		"dig 8S col 5 row 1",
@@ -57,7 +56,7 @@
 		"home AC -> clubs foundation",
 		"home 2C -> clubs foundation",
 		"move TH cell 7 -> col 3",
-		"move 7D 6C col 2 -> col 6",
+		"move 6C 7D col 2 -> col 6",
 		"park 8C col 2 -> cell 7",
 		"dig 2S col 2 row 3",
 		"home 2S -> spades foundation",
@@ -95,8 +94,6 @@
 		"home 6C -> clubs foundation",
 		"home 7S -> spades foundation",
 		"move 7D col 6 -> col 8",
-		"move TD col 1 -> col 2",
-		"dig QD col 1 row 1",
 		"move 7H col 5 -> col 6",
 		"home 8S -> spades foundation",
 		"move JD col 7 -> col 4",
@@ -263,10 +260,6 @@
 					2
 				]
 			}
-		},
-		{
-			"kind": "arm",
-			"cell": 3
 		},
 		{
 			"kind": "dig",
@@ -1110,33 +1103,6 @@
 				"data": [
 					7,
 					5
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					1
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					0
 				]
 			}
 		},

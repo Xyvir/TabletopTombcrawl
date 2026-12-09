@@ -2,7 +2,7 @@
 	"seed": 2170,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 96,
+	"moves": 94,
 	"loadout": "cccd",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 2,215 states",
+	"note": "scan 2000-3999, hybrid, 2,215 states · pruned 1 no-op move",
 	"lines": [
 		"home AH -> hearts foundation",
 		"dig AS col 1 row 5",
@@ -36,7 +36,7 @@
 		"move 4D col 2 -> col 7",
 		"dig 4H col 2 row 5",
 		"arm BYSSEPS (cell 3)",
-		"move TS 9H col 5 -> col 3",
+		"move 9H TS col 5 -> col 3",
 		"dig 6C col 5 row 5",
 		"move 5H cell 5 -> col 5",
 		"move 4S col 1 -> col 5",
@@ -51,9 +51,9 @@
 		"dig 9D col 4 row 5",
 		"move 6S cell 6 -> col 6",
 		"dig JH col 1 row 3",
-		"arm Elixir (cell 4)",
+		"use Elixir (cell 4)",
 		"arm BYSSEPS (cell 3)",
-		"move 7S 6H 5S 4D 3S 2H col 7 -> col 2",
+		"move 2H 3S 7S 5S 4D 6H col 7 -> col 2",
 		"home 2H -> hearts foundation",
 		"park 9D col 4 -> cell 6",
 		"home 2D -> diamonds foundation",
@@ -83,7 +83,7 @@
 		"home 7C -> clubs foundation",
 		"dig 8S col 7 row 1",
 		"arm BYSSEPS (cell 3)",
-		"move QS JD TS 9H 8C col 3 -> col 4",
+		"move JD 9H QS 8C TS col 3 -> col 4",
 		"dig TH col 3 row 5",
 		"home TH -> hearts foundation",
 		"home JH -> hearts foundation",
@@ -96,7 +96,6 @@
 		"home 6D -> diamonds foundation",
 		"home 7S -> spades foundation",
 		"home 8D -> diamonds foundation",
-		"home 9D -> diamonds foundation",
 		"home 8C -> clubs foundation",
 		"home 9S -> spades foundation",
 		"home JC -> clubs foundation",
@@ -105,7 +104,6 @@
 		"home TS -> spades foundation",
 		"home JD -> diamonds foundation",
 		"home QD -> diamonds foundation",
-		"dig KH col 8 row 3",
 		"home QS -> spades foundation",
 		"home KS -> spades foundation",
 		"dig 2S col 5 row 1",
@@ -1089,15 +1087,6 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cell",
-				"data": [
-					5
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
 				"fixture": "cascade",
 				"data": [
 					3,
@@ -1172,16 +1161,6 @@
 				"data": [
 					5,
 					1
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					2
 				]
 			}
 		},

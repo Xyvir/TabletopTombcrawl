@@ -2,7 +2,7 @@
 	"seed": 32086,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 102,
+	"moves": 100,
 	"loadout": "cdhd",
 	"party": [
 		"Orc",
@@ -12,9 +12,9 @@
 	],
 	"found": "2026-11-24",
 	"source": "solver",
-	"note": "plan fill, best, plan, 94,477 states",
+	"note": "plan fill, best, plan, 94,477 states · pruned 2 no-op moves",
 	"lines": [
-		"burn locked pocket (cell 5)",
+		"burn ration slot (cell 5)",
 		"home AC -> clubs foundation",
 		"home 2C -> clubs foundation",
 		"park QC col 6 -> cell 5",
@@ -27,7 +27,7 @@
 		"move 3D col 5 -> col 1",
 		"move 2S col 6 -> col 1",
 		"dig 4D col 3 row 5",
-		"burn Remedy (cell 4)",
+		"burn WEYTWUT (cell 4)",
 		"move 8D cell 4 -> col 7",
 		"dig QS col 2 row 5",
 		"park QS col 2 -> cell 4",
@@ -46,10 +46,10 @@
 		"move QC cell 5 -> col 8",
 		"move TD col 4 -> col 6",
 		"move 6D col 7 -> col 4",
-		"move 9C 8D 7S col 7 -> col 6",
+		"move 8D 7S 9C col 7 -> col 6",
 		"dig 5S col 7 row 5",
 		"move 4H col 5 -> col 7",
-		"move 5S 4H col 7 -> col 4",
+		"move 4H 5S col 7 -> col 4",
 		"park 9D col 7 -> cell 5",
 		"dig 5D col 7 row 3",
 		"park QS col 2 -> cell 4",
@@ -110,15 +110,15 @@
 		"home JS -> spades foundation",
 		"home JH -> hearts foundation",
 		"home JD -> diamonds foundation",
-		"home QD -> diamonds foundation",
 		"home QS -> spades foundation",
 		"home KS -> spades foundation",
 		"home QC -> clubs foundation",
-		"park KH col 5 -> cell 4",
 		"home KC -> clubs foundation"
 	],
 	"actions": [
-		{"kind": "convert"},
+		{
+			"kind": "convert"
+		},
 		{
 			"kind": "home",
 			"at": {
@@ -1262,16 +1262,6 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
 				"fixture": "cell",
 				"data": [
 					3
@@ -1295,22 +1285,6 @@
 				"data": [
 					4,
 					1
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					3
 				]
 			}
 		},

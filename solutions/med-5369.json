@@ -2,7 +2,7 @@
 	"seed": 5369,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 116,
+	"moves": 115,
 	"loadout": "hssd",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 3,542 states",
+	"note": "scan 4000-5999, hybrid, 3,542 states · pruned 1 no-op move",
 	"lines": [
 		"home AC -> clubs foundation",
 		"home 2C -> clubs foundation",
@@ -39,7 +39,7 @@
 		"park 6S col 8 -> cell 8",
 		"home AS -> spades foundation",
 		"move 3S col 1 -> col 4",
-		"arm Elixir (cell 4)",
+		"use Elixir (cell 4)",
 		"arm CYDSTEPP (cell 3)",
 		"move JD cell 7 -> col 8 (onto fog)",
 		"move TC col 6 -> col 8",
@@ -47,7 +47,7 @@
 		"move 2H col 6 -> col 4",
 		"move 6S cell 8 -> col 6",
 		"move 6H 5C 4D col 1 -> col 7",
-		"move QC JH col 2 -> col 1",
+		"move JH QC col 2 -> col 1",
 		"park QD col 2 -> cell 7",
 		"dig AH col 2 row 3",
 		"home AH -> hearts foundation",
@@ -58,13 +58,12 @@
 		"home 3H -> hearts foundation",
 		"move 3S col 4 -> col 7",
 		"home 4H -> hearts foundation",
-		"arm Potion (cell 5)",
 		"dig TH col 4 row 3",
 		"move TH col 4 -> col 5",
 		"move 8S cell 6 -> col 8",
-		"move 7D 6S col 6 -> col 8",
+		"move 6S 7D col 6 -> col 8",
 		"arm CYDSTEPP (cell 3)",
-		"move 4C 3D col 3 -> col 6 (onto fog)",
+		"move 3D 4C col 3 -> col 6",
 		"dig 2S col 3 row 5",
 		"home 2S -> spades foundation",
 		"park TD col 3 -> cell 6",
@@ -95,7 +94,7 @@
 		"move 9C col 3 -> col 6",
 		"park 8C col 2 -> cell 6",
 		"move QD cell 7 -> col 2",
-		"move JS TH col 5 -> col 2",
+		"move TH JS col 5 -> col 2",
 		"dig 6C col 5 row 5",
 		"home 6C -> clubs foundation",
 		"home 7H -> hearts foundation",
@@ -696,10 +695,6 @@
 					3
 				]
 			}
-		},
-		{
-			"kind": "arm",
-			"cell": 4
 		},
 		{
 			"kind": "dig",

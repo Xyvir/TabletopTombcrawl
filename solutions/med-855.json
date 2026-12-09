@@ -2,7 +2,7 @@
 	"seed": 855,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 110,
+	"moves": 107,
 	"loadout": "shcs",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 1,488 states",
+	"note": "scan 0-1999, hybrid, 1,488 states · pruned 1 no-op move",
 	"lines": [
 		"home AC -> clubs foundation",
 		"home 2C -> clubs foundation",
@@ -54,7 +54,7 @@
 		"dig 3D col 2 row 1",
 		"home 3D -> diamonds foundation",
 		"move QH cell 5 -> col 2",
-		"move 7S 6D col 6 -> col 3",
+		"move 6D 7S col 6 -> col 3",
 		"park 8H col 6 -> cell 5",
 		"dig JD col 6 row 5",
 		"move JD col 6 -> col 5",
@@ -90,7 +90,7 @@
 		"home 7D -> diamonds foundation",
 		"home 6H -> hearts foundation",
 		"home 7H -> hearts foundation",
-		"move KS QH col 4 -> col 6",
+		"move QH KS col 4 -> col 6",
 		"dig 5S col 4 row 1",
 		"home 5S -> spades foundation",
 		"home 6S -> spades foundation",
@@ -107,7 +107,6 @@
 		"home TS -> spades foundation",
 		"dig TH col 7 row 1",
 		"move KC cell 6 -> col 3",
-		"move QC cell 7 -> col 4",
 		"dig QD col 8 row 3",
 		"move QD col 8 -> col 3",
 		"home TC -> clubs foundation",
@@ -120,9 +119,7 @@
 		"home JD -> diamonds foundation",
 		"home QD -> diamonds foundation",
 		"home QS -> spades foundation",
-		"home QC -> clubs foundation",
 		"home KS -> spades foundation",
-		"park KC col 3 -> cell 4",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -1248,22 +1245,6 @@
 			}
 		},
 		{
-			"kind": "move",
-			"from": {
-				"fixture": "cell",
-				"data": [
-					6
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					0
-				]
-			}
-		},
-		{
 			"kind": "dig",
 			"at": {
 				"fixture": "cascade",
@@ -1395,34 +1376,8 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					3,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					5,
 					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					3
 				]
 			}
 		},

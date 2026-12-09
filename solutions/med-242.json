@@ -2,7 +2,7 @@
 	"seed": 242,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 101,
+	"moves": 100,
 	"loadout": "csdh",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 3,178 states",
+	"note": "scan 0-1999, hybrid, 3,178 states · pruned 1 no-op move",
 	"lines": [
 		"home AC -> clubs foundation",
 		"home AS -> spades foundation",
@@ -34,7 +34,7 @@
 		"dig 4D col 1 row 1",
 		"dig 3S col 5 row 5",
 		"move 3S col 5 -> col 1",
-		"arm WEYTWUT (cell 3) · col 2 with col 5",
+		"swap 9H col 2 <-> JS col 5",
 		"move 9H col 5 -> col 8",
 		"burn Remedy (cell 5)",
 		"move QS cell 5 -> col 6",
@@ -46,7 +46,7 @@
 		"move 5S cell 7 -> col 5",
 		"move 4D 3S col 1 -> col 5",
 		"dig TH col 3 row 5",
-		"move TS 9H col 8 -> col 1",
+		"move 9H TS col 8 -> col 1",
 		"dig 8S col 8 row 5",
 		"move 8S col 8 -> col 1",
 		"move 4S col 8 -> col 4",
@@ -59,7 +59,7 @@
 		"move TH col 3 -> col 8",
 		"move 9D col 3 -> col 2",
 		"move JD cell 7 -> col 6",
-		"move TC 9D col 2 -> col 6",
+		"move 9D TC col 2 -> col 6",
 		"dig 8C col 2 row 5",
 		"move 8C col 2 -> col 6",
 		"park 7C col 2 -> cell 7",
@@ -75,7 +75,7 @@
 		"dig 6H col 2 row 1",
 		"dig KS col 3 row 3",
 		"move KS col 3 -> col 5",
-		"arm WEYTWUT (cell 3) · col 2 with col 3",
+		"swap 6H col 2 <-> KC col 3",
 		"park 5D col 4 -> cell 5",
 		"home 6C -> clubs foundation",
 		"home 5H -> hearts foundation",
@@ -107,7 +107,6 @@
 		"home TH -> hearts foundation",
 		"home TC -> clubs foundation",
 		"home JD -> diamonds foundation",
-		"home JH -> hearts foundation",
 		"home JS -> spades foundation",
 		"home QS -> spades foundation",
 		"home KS -> spades foundation",
@@ -1254,15 +1253,6 @@
 				"data": [
 					5,
 					3
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cell",
-				"data": [
-					4
 				]
 			}
 		},

@@ -2,7 +2,7 @@
 	"seed": 2000147,
 	"difficulty": "med",
 	"goal": "clear",
-	"moves": 146,
+	"moves": 143,
 	"loadout": "hcsd",
 	"party": [
 		"Dwarf",
@@ -95,7 +95,6 @@
 		"dig 3H col 5 row 1",
 		"home 3H -> hearts foundation",
 		"move 5D 6S col 8 -> col 5",
-		"move 6C cell 7 -> col 7",
 		"dig JH col 2 row 1",
 		"move TS cell 8 -> col 2",
 		"move 8C 9D 7D col 8 -> col 2",
@@ -128,7 +127,6 @@
 		"arm CYDSTEPP (cell 3)",
 		"move QH col 1 -> col 8 (onto fog)",
 		"park QS col 6 -> cell 8",
-		"park JS col 5 -> cell 7",
 		"park KH col 6 -> cell 5",
 		"move QS cell 8 -> cell 6",
 		"park 5D col 4 -> cell 8",
@@ -143,7 +141,6 @@
 		"home QS -> spades foundation",
 		"move QD col 3 -> col 4",
 		"home KS -> spades foundation",
-		"park KC col 3 -> cell 7",
 		"park QD col 4 -> cell 6",
 		"home KC -> clubs foundation",
 		"home KD -> diamonds foundation",
@@ -160,5 +157,6 @@
 		"home AS -> spades foundation",
 		"home 7C -> clubs foundation",
 		"home AH -> hearts foundation"
-	]
+	],
+	"note": " · pruned 3 no-op moves"
 }

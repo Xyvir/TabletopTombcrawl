@@ -2,7 +2,7 @@
 	"seed": 4112,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 83,
+	"moves": 79,
 	"loadout": "cchc",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 5,350 states",
+	"note": "scan 4000-5999, hybrid, 5,350 states · pruned 1 no-op move",
 	"lines": [
 		"home AH -> hearts foundation",
 		"home 2C -> clubs foundation",
@@ -33,7 +33,7 @@
 		"dig 7S col 6 row 5",
 		"move 6H col 2 -> col 6",
 		"dig 8H col 2 row 3",
-		"move 7S 6H col 6 -> col 2",
+		"move 6H 7S col 6 -> col 2",
 		"home 3H -> hearts foundation",
 		"home 5H -> hearts foundation",
 		"home 3D -> diamonds foundation",
@@ -71,31 +71,27 @@
 		"home 6D -> diamonds foundation",
 		"dig JH col 2 row 1",
 		"home JH -> hearts foundation",
-		"arm PISORF (cell 3) · QD JS col 6 to cell 5",
+		"park JS col 6 -> cell 5",
 		"move TD cell 7 -> col 2",
-		"move 9C 8H col 3 -> col 2",
+		"move 8H 9C col 3 -> col 2",
 		"move QC cell 6 -> col 3",
-		"move 9D 8S 7D col 1 -> col 5",
+		"move 7D 9D 8S col 1 -> col 5",
 		"dig 7C col 1 row 5",
 		"home 7C -> clubs foundation",
 		"home 7S -> spades foundation",
-		"home 8D -> diamonds foundation",
 		"home 7D -> diamonds foundation",
 		"home 8S -> spades foundation",
 		"dig KS col 7 row 3",
 		"move KS col 7 -> col 4",
 		"home 8C -> clubs foundation",
-		"home 9S -> spades foundation",
 		"home 9D -> diamonds foundation",
 		"home TC -> clubs foundation",
 		"home TS -> spades foundation",
 		"home JD -> diamonds foundation",
-		"home QC -> clubs foundation",
 		"dig KD col 7 row 1",
 		"dig 5D col 1 row 3",
 		"home KD -> diamonds foundation",
 		"park AS col 5 -> cell 6",
-		"dig 4H col 5 row 1",
 		"home KC -> clubs foundation"
 	],
 	"actions": [
@@ -893,16 +889,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					7,
-					3
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					4,
 					6
 				]
@@ -960,16 +946,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					7,
-					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					4,
 					4
 				]
@@ -1002,16 +978,6 @@
 				"data": [
 					4,
 					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
 				]
 			}
 		},
@@ -1058,16 +1024,6 @@
 				"fixture": "cell",
 				"data": [
 					5
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					0
 				]
 			}
 		},

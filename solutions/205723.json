@@ -2,13 +2,18 @@
 	"seed": 205723,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 180,
+	"moves": 173,
 	"loadout": "cdhs",
 	"boss": "diamonds",
-	"party": ["Orc", "Wizard", "PISORF", "CYDSTEPP"],
+	"party": [
+		"Orc",
+		"Wizard",
+		"PISORF",
+		"CYDSTEPP"
+	],
 	"found": "2026-12-07",
 	"source": "human",
-	"note": "hand-played boss kill: KD sent home at move 180 with 51 of 52 cards homed and par 20 left, then the crawl went on to 188 and died on the last card (KC). Every search arm loses this deal by 260 par or more.",
+	"note": "hand-played boss kill: KD sent home at move 180 with 51 of 52 cards homed and par 20 left, then the crawl went on to 188 and died on the last card (KC). Every search arm loses this deal by 260 par or more. · pruned 7 no-op moves",
 	"lines": [
 		"move QH col 6 -> col 7",
 		"move AD col 3 -> col 8",
@@ -95,7 +100,6 @@
 		"arm PISORF (cell 3)",
 		"drop PISORF (cell 3)",
 		"home 2H -> hearts foundation",
-		"park 4H col 1 -> cell 5",
 		"home 3S -> spades foundation",
 		"home 3H -> hearts foundation",
 		"home 4H -> hearts foundation",
@@ -158,7 +162,6 @@
 		"move TD col 5 -> col 6",
 		"move TD col 6 -> col 5",
 		"move TD col 5 -> col 6",
-		"move 6D col 1 -> col 8",
 		"home 6S -> spades foundation",
 		"home 6D -> diamonds foundation",
 		"home 7S -> spades foundation",
@@ -170,9 +173,6 @@
 		"burn PISORF (cell 3)",
 		"home 9H -> hearts foundation",
 		"move TS col 7 -> col 4",
-		"move JH col 7 -> col 1",
-		"move JH col 1 -> col 2",
-		"move JH col 2 -> col 1",
 		"home TH -> hearts foundation",
 		"home JH -> hearts foundation",
 		"move JC TD col 6 -> col 2",
@@ -187,8 +187,6 @@
 		"move QS col 3 -> col 2",
 		"home KH -> hearts foundation",
 		"home QD -> diamonds foundation",
-		"park QS col 2 -> cell 5",
-		"park QC col 7 -> cell 4",
 		"home KD -> diamonds foundation"
 	]
 }

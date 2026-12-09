@@ -2,7 +2,7 @@
 	"seed": 126,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 99,
+	"moves": 98,
 	"loadout": "scss",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 2,230 states",
+	"note": "scan 0-1999, hybrid, 2,230 states · pruned 1 no-op move",
 	"lines": [
 		"home AC -> clubs foundation",
 		"park 5H col 4 -> cell 6",
@@ -39,7 +39,7 @@
 		"dig 2S col 8 row 3",
 		"move 3D 2S col 8 -> col 3",
 		"dig 6D col 8 row 1",
-		"move 5C 4H col 6 -> col 8",
+		"move 4H 5C col 6 -> col 8",
 		"park JD col 7 -> cell 6",
 		"dig 3H col 7 row 5",
 		"arm CYDSTEPP (cell 3)",
@@ -108,7 +108,6 @@
 		"move KH col 1 -> col 3",
 		"home 9D -> diamonds foundation",
 		"home JD -> diamonds foundation",
-		"home QD -> diamonds foundation",
 		"home KC -> clubs foundation",
 		"home QC -> clubs foundation",
 		"dig 2H col 1 row 3",
@@ -1281,16 +1280,6 @@
 				"fixture": "cascade",
 				"data": [
 					3,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
 					0
 				]
 			}

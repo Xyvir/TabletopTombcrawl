@@ -2,7 +2,7 @@
 	"seed": 3026,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 84,
+	"moves": 83,
 	"loadout": "hcss",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 33,135 states",
+	"note": "scan 2000-3999, hybrid, 33,135 states · pruned 1 no-op move",
 	"lines": [
 		"home AD -> diamonds foundation",
 		"move 9C col 4 -> col 6",
@@ -34,7 +34,7 @@
 		"burn ration slot (cell 5)",
 		"dig 4C col 5 row 1",
 		"home 4C -> clubs foundation",
-		"move TH 9C 8D col 6 -> col 5",
+		"move 8D 9C TH col 6 -> col 5",
 		"dig 3H col 6 row 5",
 		"home 3H -> hearts foundation",
 		"home 6C -> clubs foundation",
@@ -93,8 +93,7 @@
 		"home QD -> diamonds foundation",
 		"home QC -> clubs foundation",
 		"dig 8C col 2 row 1",
-		"move 8C col 2 -> col 1",
-		"move 9D 8C col 1 -> col 8",
+		"move 9D col 1 -> col 8",
 		"dig AS col 1 row 1",
 		"home KC -> clubs foundation",
 		"home KD -> diamonds foundation"
@@ -1002,23 +1001,6 @@
 				"data": [
 					1,
 					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					1
 				]
 			}
 		},

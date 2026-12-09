@@ -2,7 +2,7 @@
 	"seed": 2500626,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 109,
+	"moves": 106,
 	"loadout": "sdss",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-05",
 	"source": "solver",
-	"note": "plan fill, best, plan, 14,882 states",
+	"note": "plan fill, best, plan, 14,882 states · pruned 1 no-op move",
 	"lines": [
 		"home AC -> clubs foundation",
 		"dig AD col 4 row 5",
@@ -71,10 +71,10 @@
 		"move 6S col 4 -> col 6",
 		"home 5S -> spades foundation",
 		"move 8C cell 6 -> col 8",
-		"move 9S 8D col 1 -> col 3",
+		"move 8D 9S col 1 -> col 3",
 		"dig 5D col 1 row 5",
 		"home 5D -> diamonds foundation",
-		"move 7D 6S col 6 -> col 8",
+		"move 6S 7D col 6 -> col 8",
 		"park 8S col 6 -> cell 6",
 		"move JS cell 4 -> col 5",
 		"dig QH col 6 row 5",
@@ -99,7 +99,6 @@
 		"home 8C -> clubs foundation",
 		"home 9D -> diamonds foundation",
 		"home 9C -> clubs foundation",
-		"home 9S -> spades foundation",
 		"home TC -> clubs foundation",
 		"dig QC col 1 row 3",
 		"move QC col 1 -> col 2",
@@ -118,9 +117,7 @@
 		"move JS col 1 -> col 2",
 		"home QH -> hearts foundation",
 		"move QS col 7 -> col 1",
-		"home KH -> hearts foundation",
 		"park QS col 1 -> cell 7",
-		"park JS col 2 -> cell 4",
 		"home KC -> clubs foundation",
 		"home KD -> diamonds foundation"
 	],
@@ -1147,16 +1144,6 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
 				"fixture": "cell",
 				"data": [
 					5
@@ -1368,16 +1355,6 @@
 			}
 		},
 		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
-				]
-			}
-		},
-		{
 			"kind": "move",
 			"from": {
 				"fixture": "cascade",
@@ -1390,22 +1367,6 @@
 				"fixture": "cell",
 				"data": [
 					6
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					3
 				]
 			}
 		},

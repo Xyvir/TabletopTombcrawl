@@ -2,7 +2,7 @@
 	"seed": 2462,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 87,
+	"moves": 86,
 	"loadout": "hchs",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 1,166 states",
+	"note": "scan 2000-3999, hybrid, 1,166 states · pruned 1 no-op move",
 	"lines": [
 		"home AD -> diamonds foundation",
 		"home 2D -> diamonds foundation",
@@ -57,7 +57,7 @@
 		"move 9D 8C col 5 -> col 3",
 		"dig TH col 5 row 1",
 		"move 9S col 8 -> col 5",
-		"arm PISORF (cell 3) · JS TD col 8 to cell 4",
+		"park TD col 8 -> cell 4",
 		"home 8S -> spades foundation",
 		"park 4D col 2 -> cell 6",
 		"dig KD col 2 row 1",
@@ -89,7 +89,7 @@
 		"home 9D -> diamonds foundation",
 		"home 9H -> hearts foundation",
 		"home TC -> clubs foundation",
-		"move 8D 7S col 5 -> col 1",
+		"move 7S 8D col 5 -> col 1",
 		"home 9S -> spades foundation",
 		"home TH -> hearts foundation",
 		"home TS -> spades foundation",
@@ -97,7 +97,6 @@
 		"home JH -> hearts foundation",
 		"home JC -> clubs foundation",
 		"home QS -> spades foundation",
-		"home QD -> diamonds foundation",
 		"home KH -> hearts foundation",
 		"dig QC col 3 row 1",
 		"home KD -> diamonds foundation"
@@ -1096,16 +1095,6 @@
 				"data": [
 					1,
 					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					3
 				]
 			}
 		},

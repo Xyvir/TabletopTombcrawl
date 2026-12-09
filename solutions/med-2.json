@@ -2,7 +2,7 @@
 	"seed": 2,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 117,
+	"moves": 114,
 	"loadout": "hhcs",
 	"party": [
 		"Dwarf",
@@ -12,10 +12,10 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 2,781 states",
+	"note": "scan 0-1999, hybrid, 2,781 states · pruned 3 no-op moves",
 	"lines": [
 		"move 4H col 6 -> col 7",
-		"move 5C 4H col 7 -> col 2",
+		"move 4H 5C col 7 -> col 2",
 		"burn ration slot (cell 5)",
 		"dig 2C col 7 row 5",
 		"park JH col 4 -> cell 7",
@@ -29,7 +29,6 @@
 		"dig 5D col 5 row 1",
 		"move 4S cell 5 -> col 5",
 		"park TH col 8 -> cell 5",
-		"arm Remedy (cell 4)",
 		"park KH col 1 -> cell 8",
 		"dig 2D col 1 row 5",
 		"home 2D -> diamonds foundation",
@@ -126,10 +125,8 @@
 		"home QD -> diamonds foundation",
 		"home JH -> hearts foundation",
 		"home QH -> hearts foundation",
-		"home QC -> clubs foundation",
 		"home KH -> hearts foundation",
 		"dig QS col 2 row 1",
-		"home QS -> spades foundation",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -333,10 +330,6 @@
 					4
 				]
 			}
-		},
-		{
-			"kind": "arm",
-			"cell": 3
 		},
 		{
 			"kind": "move",
@@ -1485,16 +1478,6 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
 				"fixture": "cell",
 				"data": [
 					7
@@ -1503,16 +1486,6 @@
 		},
 		{
 			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
 			"at": {
 				"fixture": "cascade",
 				"data": [

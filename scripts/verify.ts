@@ -16,6 +16,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { FREE_CELL_COUNT, createTombState, type Difficulty } from '../src/tombcrawl';
 import { solveTomb } from '../src/solver';
 import { writeSolution } from './solution';
+import { pruneSolution } from './prune';
+import type { Solution } from './replay';
 
 interface Entry {
 	loadout: string;
@@ -79,13 +81,28 @@ for (const entry of mine) {
 		nodes: budget,
 		timeBudgetMs: Number.POSITIVE_INFINITY,
 	});
+	// A fresh line is trimmed before it is counted or kept: a search does not mind an arm it never spends,
+	// and the trim only keeps a shorter line that still wins (see scripts/prune.ts). PRUNE=0 turns it off.
+	const trimmed =
+		result.solved && process.env.PRUNE !== '0'
+			? pruneSolution({
+					seed: entry.seed,
+					difficulty,
+					goal: 'boss',
+					moves: result.steps.length,
+					loadout: entry.loadout,
+					party: [],
+					lines: result.steps.map((step) => step.label.replace(/\s+/g, ' ').trim()),
+					actions: result.steps.map((step) => step.action),
+				} as Solution)
+			: null;
 	const row: Row = {
 		loadout: entry.loadout,
 		dealt,
 		seed: entry.seed,
 		boss: entry.boss,
 		was: entry.moves,
-		now: result.solved ? result.steps.length : null,
+		now: result.solved ? (trimmed?.solution.lines.length ?? result.steps.length) : null,
 		ms: Math.round(result.elapsedMs),
 	};
 	rows.push(row);
@@ -101,8 +118,8 @@ for (const entry of mine) {
 			moves: row.now ?? 0,
 			party: entry.party ?? [],
 			// The labels pad their verb so a printed line reads as a column: the transcript format is one space.
-			lines: result.steps.map((step) => step.label.replace(/\s+/g, ' ').trim()),
-			actions: result.steps.map((step) => step.action),
+			lines: trimmed?.solution.lines ?? result.steps.map((step) => step.label.replace(/\s+/g, ' ').trim()),
+			actions: (trimmed?.solution.actions as typeof result.steps[number]['action'][] | undefined) ?? result.steps.map((step) => step.action),
 			nodes: result.nodes,
 			note: 're-proved best-first by scripts/verify.ts',
 		});

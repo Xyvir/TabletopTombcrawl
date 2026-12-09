@@ -2,7 +2,7 @@
 	"seed": 1107,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 109,
+	"moves": 107,
 	"loadout": "ssdd",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 7,222 states",
+	"note": "scan 0-1999, hybrid, 7,222 states · pruned 2 no-op moves",
 	"lines": [
 		"home AD -> diamonds foundation",
 		"home 2D -> diamonds foundation",
@@ -29,7 +29,7 @@
 		"home AS -> spades foundation",
 		"dig 8D col 1 row 3",
 		"move 8D col 1 -> col 5",
-		"arm WEYTWUT (cell 3) · col 1 with col 2",
+		"swap TH col 1 <-> 2S col 2",
 		"home 2S -> spades foundation",
 		"dig AC col 1 row 1",
 		"home AC -> clubs foundation",
@@ -37,7 +37,7 @@
 		"dig JH col 3 row 5",
 		"dig TC col 6 row 5",
 		"dig QH col 8 row 5",
-		"arm WEYTWUT (cell 3) · col 6 with col 8",
+		"swap TC col 6 <-> QH col 8",
 		"move TC col 8 -> col 3",
 		"home 4S -> spades foundation",
 		"dig 5D col 8 row 3",
@@ -46,8 +46,8 @@
 		"home 2H -> hearts foundation",
 		"dig 7H col 4 row 3",
 		"move 7H col 4 -> col 7",
-		"arm Elixir (cell 4)",
-		"arm WEYTWUT (cell 3) · col 1 with col 4",
+		"use Elixir (cell 4)",
+		"swap KD col 4 <-> 5H col 1",
 		"burn Remedy (cell 5)",
 		"burn Elixir (cell 4)",
 		"burn WEYTWUT (cell 3)",
@@ -76,7 +76,7 @@
 		"home 4C -> clubs foundation",
 		"dig 5C col 3 row 1",
 		"home 5C -> clubs foundation",
-		"move TD 9S 8D col 5 -> col 3",
+		"move 8D 9S TD col 5 -> col 3",
 		"dig KS col 5 row 5",
 		"park KS col 5 -> cell 2",
 		"move 6C col 5 -> col 7",
@@ -93,7 +93,7 @@
 		"dig 8H col 4 row 1",
 		"home 8H -> hearts foundation",
 		"move 9D cell 3 -> col 4",
-		"move QH JC TH col 6 -> col 8",
+		"move TH JC QH col 6 -> col 8",
 		"home 8S -> spades foundation",
 		"dig 7C col 6 row 3",
 		"home 7C -> clubs foundation",
@@ -118,8 +118,6 @@
 		"home QS -> spades foundation",
 		"home QH -> hearts foundation",
 		"home KH -> hearts foundation",
-		"dig QC col 2 row 1",
-		"home QC -> clubs foundation",
 		"dig QD col 6 row 1",
 		"home QD -> diamonds foundation",
 		"home KD -> diamonds foundation"
@@ -1324,26 +1322,6 @@
 				"fixture": "cell",
 				"data": [
 					5
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
 				]
 			}
 		},

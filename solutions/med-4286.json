@@ -2,7 +2,7 @@
 	"seed": 4286,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 83,
+	"moves": 82,
 	"loadout": "scsh",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 20,058 states",
+	"note": "scan 4000-5999, hybrid, 20,058 states · pruned 1 no-op move",
 	"lines": [
 		"home AH -> hearts foundation",
 		"home 2S -> spades foundation",
@@ -30,7 +30,6 @@
 		"home 4H -> hearts foundation",
 		"home 5H -> hearts foundation",
 		"dig KS col 1 row 1",
-		"arm Potion (cell 4)",
 		"dig 6D col 5 row 5",
 		"move 6D col 5 -> col 8",
 		"home 3H -> hearts foundation",
@@ -79,7 +78,7 @@
 		"park QH col 5 -> cell 6",
 		"dig JH col 5 row 1",
 		"move JS cell 7 -> col 1",
-		"move TH 9S col 3 -> col 1",
+		"move 9S TH col 3 -> col 1",
 		"home JC -> clubs foundation",
 		"move KH col 6 -> col 3",
 		"dig QS col 6 row 3",
@@ -277,10 +276,6 @@
 					0
 				]
 			}
-		},
-		{
-			"kind": "arm",
-			"cell": 3
 		},
 		{
 			"kind": "dig",

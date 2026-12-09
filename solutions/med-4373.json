@@ -2,7 +2,7 @@
 	"seed": 4373,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 104,
+	"moves": 102,
 	"loadout": "scsc",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 32,003 states",
+	"note": "scan 4000-5999, hybrid, 32,003 states · pruned 2 no-op moves",
 	"lines": [
 		"home 2S -> spades foundation",
 		"home 3S -> spades foundation",
@@ -28,7 +28,7 @@
 		"burn ration slot (cell 5)",
 		"dig 3H col 3 row 5",
 		"move 2C col 2 -> col 3",
-		"move 3H 2C col 3 -> col 5",
+		"move 2C 3H col 3 -> col 5",
 		"park QS col 3 -> cell 5",
 		"dig 3D col 3 row 3",
 		"park 3D col 3 -> cell 7",
@@ -49,12 +49,12 @@
 		"home 3C -> clubs foundation",
 		"move KC col 7 -> col 1",
 		"move 6C cell 4 -> col 3",
-		"move 5D 4S col 5 -> col 3",
+		"move 4S 5D col 5 -> col 3",
 		"dig 7H col 5 row 5",
 		"move 3D cell 7 -> col 3",
 		"move 7H col 5 -> col 8",
 		"move JS cell 6 -> col 5",
-		"move 6C 5D 4S 3D col 3 -> col 8",
+		"move 6C 3D 4S 5D col 3 -> col 8",
 		"move QS cell 5 -> col 3",
 		"move TD col 4 -> col 5",
 		"dig 8H col 4 row 5",
@@ -84,7 +84,7 @@
 		"home 7C -> clubs foundation",
 		"home 7H -> hearts foundation",
 		"move JD cell 7 -> col 4",
-		"move TS 9D 8C col 8 -> col 3",
+		"move 8C 9D TS col 8 -> col 3",
 		"dig 6D col 8 row 5",
 		"home 6D -> diamonds foundation",
 		"home 9C -> clubs foundation",
@@ -95,7 +95,6 @@
 		"home 4D -> diamonds foundation",
 		"home 4H -> hearts foundation",
 		"dig 9H col 8 row 1",
-		"home 9H -> hearts foundation",
 		"dig KD col 6 row 1",
 		"home TH -> hearts foundation",
 		"park JC col 1 -> cell 4",
@@ -110,11 +109,10 @@
 		"dig 6H col 5 row 1",
 		"home JS -> spades foundation",
 		"home KD -> diamonds foundation",
-		"move TS 9D 8C col 3 -> col 6",
+		"move 8C 9D TS col 3 -> col 6",
 		"park 6H col 5 -> cell 7",
 		"home JH -> hearts foundation",
 		"home QC -> clubs foundation",
-		"home QS -> spades foundation",
 		"home QH -> hearts foundation",
 		"park KC col 1 -> cell 4",
 		"home KH -> hearts foundation"
@@ -1114,16 +1112,6 @@
 			}
 		},
 		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
-				]
-			}
-		},
-		{
 			"kind": "dig",
 			"at": {
 				"fixture": "cascade",
@@ -1339,16 +1327,6 @@
 				"data": [
 					3,
 					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
 				]
 			}
 		},

@@ -2,7 +2,7 @@
 	"seed": 3752,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 121,
+	"moves": 117,
 	"loadout": "shcd",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 2,413 states",
+	"note": "scan 2000-3999, hybrid, 2,413 states · pruned 4 no-op moves",
 	"lines": [
 		"move 9C col 3 -> col 2",
 		"move 2C col 6 -> col 1",
@@ -49,9 +49,9 @@
 		"arm BYSSEPS (cell 3)",
 		"move KS col 8 -> col 4",
 		"dig 7D col 8 row 3",
-		"arm Elixir (cell 4)",
+		"use Elixir (cell 4)",
 		"arm BYSSEPS (cell 3)",
-		"move TS 9D 8C 7H 6C col 1 -> col 6",
+		"move 7H 6C TS 9D 8C col 1 -> col 6",
 		"home 2H -> hearts foundation",
 		"dig 6S col 1 row 3",
 		"move 6C col 6 -> col 8",
@@ -75,7 +75,7 @@
 		"home 3D -> diamonds foundation",
 		"home 4D -> diamonds foundation",
 		"home 5D -> diamonds foundation",
-		"move 7D 6C col 8 -> col 5",
+		"move 6C 7D col 8 -> col 5",
 		"home 3C -> clubs foundation",
 		"home 5C -> clubs foundation",
 		"home 6C -> clubs foundation",
@@ -86,7 +86,7 @@
 		"move 7D col 5 -> col 7",
 		"move KD cell 7 -> col 5",
 		"move QH JS TH col 1 -> col 4",
-		"move JD TS 9D 8C 7H col 6 -> col 1",
+		"move 7H TS JD 9D 8C col 6 -> col 1",
 		"home 7D -> diamonds foundation",
 		"home 8D -> diamonds foundation",
 		"dig 7S col 6 row 3",
@@ -119,20 +119,16 @@
 		"home QS -> spades foundation",
 		"park JC col 2 -> cell 4",
 		"burn ration slot (cell 3)",
-		"park QD col 2 -> cell 3",
 		"burn ration slot (cell 2)",
 		"home TD -> diamonds foundation",
 		"home JH -> hearts foundation",
 		"home JC -> clubs foundation",
 		"home JD -> diamonds foundation",
 		"home QH -> hearts foundation",
-		"home QD -> diamonds foundation",
 		"home QC -> clubs foundation",
 		"park KH col 3 -> cell 2",
 		"home KH -> hearts foundation",
-		"dig KC col 7 row 1",
 		"park KD col 5 -> cell 2",
-		"home KC -> clubs foundation",
 		"burn ration slot (cell 1)",
 		"home KS -> spades foundation"
 	],
@@ -1385,22 +1381,6 @@
 			"kind": "convert"
 		},
 		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					2
-				]
-			}
-		},
-		{
 			"kind": "convert"
 		},
 		{
@@ -1453,15 +1433,6 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cell",
-				"data": [
-					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
 				"fixture": "cascade",
 				"data": [
 					2,
@@ -1491,16 +1462,6 @@
 				"fixture": "cell",
 				"data": [
 					1
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
 				]
 			}
 		},
@@ -1517,16 +1478,6 @@
 				"fixture": "cell",
 				"data": [
 					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
 				]
 			}
 		},

@@ -2,7 +2,7 @@
 	"seed": 410,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 112,
+	"moves": 111,
 	"loadout": "cdcd",
 	"party": [
 		"Orc",
@@ -12,14 +12,14 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 7,606 states",
+	"note": "scan 0-1999, hybrid, 7,606 states · pruned 1 no-op move",
 	"lines": [
 		"home AH -> hearts foundation",
 		"park 4C col 7 -> cell 6",
 		"dig 9D col 7 row 5",
 		"move 4H col 3 -> col 5",
-		"move 5S 4H col 5 -> col 1",
-		"arm WEYTWUT (cell 4) · col 2 with col 7",
+		"move 4H 5S col 5 -> col 1",
+		"swap 9D col 7 <-> 8S col 2",
 		"move 8S col 7 -> col 2",
 		"park 9H col 7 -> cell 7",
 		"burn ration slot (cell 5)",
@@ -71,11 +71,11 @@
 		"dig 7H col 1 row 1",
 		"move 7H col 1 -> col 4",
 		"arm BYSSEPS (cell 3)",
-		"move 6C 5D col 6 -> col 4",
+		"move 5D 6C col 6 -> col 4",
 		"move TH col 6 -> col 1",
 		"dig 8C col 6 row 3",
 		"move 8C col 6 -> col 8",
-		"arm WEYTWUT (cell 4) · col 5 with col 6",
+		"swap JS col 6 <-> 6H col 5",
 		"move TH col 1 -> col 5",
 		"move JC cell 5 -> col 1",
 		"move 9S 8H col 2 -> col 5",
@@ -117,8 +117,7 @@
 		"home JC -> clubs foundation",
 		"dig QS col 2 row 1",
 		"home JH -> hearts foundation",
-		"arm WEYTWUT (cell 4) · col 2 with col 3",
-		"home QS -> spades foundation",
+		"swap QS col 2 <-> KH col 3",
 		"dig JD col 8 row 1",
 		"home JD -> diamonds foundation",
 		"home QD -> diamonds foundation",
@@ -1417,16 +1416,6 @@
 				]
 			},
 			"b": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
 				"fixture": "cascade",
 				"data": [
 					2,

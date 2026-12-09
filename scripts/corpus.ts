@@ -15,6 +15,7 @@ import { DRAFT_CELL_COUNT, FREE_CELL_COUNT, createTombState, type Difficulty, ty
 import { ORGANIZE_WEIGHTS, solveTomb, type SolverEngine } from '../src/solver';
 import { writeSolution } from './solution';
 import { replayLine, type Solution as Line } from './replay';
+import { pruneSolution } from './prune';
 
 type Boss = string | null;
 interface Candidate { key: string; loadout: string; boss: Boss; seeds: number[] }
@@ -161,6 +162,20 @@ const solutionRows: Entry[] = [];
 				if (problems.length) {
 					staleLines.push({ name, problem: problems[0] });
 					continue;
+				}
+				// A line is a proof, and a shorter proof is the better one: the moves it does not need come out
+				// before the row takes its count (see scripts/prune.ts). Only a line that still wins is kept, so a
+				// file that cannot be shortened is left exactly as it was. PRUNE=0 turns it off.
+				if (process.env.PRUNE !== '0') {
+					const trimmed = pruneSolution(transcript);
+					if (trimmed.removed) {
+						line.lines = trimmed.solution.lines;
+						line.moves = trimmed.solution.lines.length;
+						if (line.actions) line.actions = trimmed.solution.actions as typeof line.actions;
+						line.note = `${(line.note ?? '').replace(/ · pruned \d+ no-op moves?$/, '')} · pruned ${trimmed.removed} no-op move${trimmed.removed === 1 ? '' : 's'}`;
+						writeFileSync(`${solutionsDir}/${name}`, `${JSON.stringify(line, null, '\t')}\n`);
+						console.log(`  ${name}: ${trimmed.removed} no-op moves out, ${line.moves} left`);
+					}
 				}
 				provedSeeds.add(`${level}|${line.seed}`);
 				if (typeof line.loadout !== 'string' || typeof line.moves !== 'number') continue;

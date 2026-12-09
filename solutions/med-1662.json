@@ -2,7 +2,7 @@
 	"seed": 1662,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 126,
+	"moves": 121,
 	"loadout": "cdcs",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 4,333 states",
+	"note": "scan 0-1999, hybrid, 4,333 states · pruned 5 no-op moves",
 	"lines": [
 		"park 8H col 4 -> cell 6",
 		"dig 3H col 4 row 5",
@@ -50,7 +50,7 @@
 		"burn BYSSEPS (cell 3)",
 		"burn Wizard (cell 2)",
 		"move TD cell 2 -> col 4",
-		"move 6C 5D col 7 -> col 8",
+		"move 5D 6C col 7 -> col 8",
 		"home 2S -> spades foundation",
 		"dig 9H col 7 row 3",
 		"park 9H col 7 -> cell 2",
@@ -72,12 +72,12 @@
 		"move 7C cell 3 -> col 4",
 		"move 6D col 5 -> col 4",
 		"dig TC col 5 row 1",
-		"move 9D 8S col 2 -> col 5",
-		"move 3C 2H col 3 -> col 1",
+		"move 8S 9D col 2 -> col 5",
+		"move 2H 3C col 3 -> col 1",
 		"move 5C 4H col 3 -> col 4",
 		"move 9H cell 2 -> col 2",
-		"move 7H 6C 5D col 8 -> col 5",
-		"move JH TS 9H col 2 -> col 8",
+		"move 5D 7H 6C col 8 -> col 5",
+		"move 9H TS JH col 2 -> col 8",
 		"dig KS col 2 row 5",
 		"park KS col 2 -> cell 2",
 		"home 3D -> diamonds foundation",
@@ -93,7 +93,7 @@
 		"home 5D -> diamonds foundation",
 		"home 4H -> hearts foundation",
 		"move KS cell 2 -> col 2",
-		"move 8H 7S 6H 5S col 1 -> col 6",
+		"move 6H 5S 7S 8H col 1 -> col 6",
 		"move 9C col 1 -> col 3",
 		"dig 8C col 1 row 3",
 		"move 8C col 1 -> col 8",
@@ -103,7 +103,7 @@
 		"home 5C -> clubs foundation",
 		"home 6D -> diamonds foundation",
 		"home 5S -> spades foundation",
-		"move TH 9C col 3 -> col 1",
+		"move 9C TH col 3 -> col 1",
 		"dig 5H col 3 row 3",
 		"home 5H -> hearts foundation",
 		"home 6S -> spades foundation",
@@ -112,7 +112,7 @@
 		"home 7C -> clubs foundation",
 		"home 7H -> hearts foundation",
 		"home 7S -> spades foundation",
-		"move JS TD 9S 8H col 6 -> col 4",
+		"move TD 9S JS 8H col 6 -> col 4",
 		"home 7D -> diamonds foundation",
 		"home 8S -> spades foundation",
 		"home 8D -> diamonds foundation",
@@ -127,17 +127,12 @@
 		"home TH -> hearts foundation",
 		"home TS -> spades foundation",
 		"home JS -> spades foundation",
-		"home JH -> hearts foundation",
 		"home JC -> clubs foundation",
 		"home QS -> spades foundation",
 		"home KS -> spades foundation",
 		"dig JD col 6 row 1",
 		"home JD -> diamonds foundation",
 		"home QD -> diamonds foundation",
-		"home KC -> clubs foundation",
-		"dig QH col 3 row 1",
-		"home QH -> hearts foundation",
-		"home KH -> hearts foundation",
 		"burn Orc (cell 1)",
 		"home KD -> diamonds foundation"
 	],
@@ -1542,16 +1537,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					7,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					6,
 					2
 				]
@@ -1603,45 +1588,6 @@
 				"data": [
 					6,
 					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cell",
-				"data": [
-					5
 				]
 			}
 		},

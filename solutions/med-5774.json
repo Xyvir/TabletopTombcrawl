@@ -2,7 +2,7 @@
 	"seed": 5774,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 118,
+	"moves": 117,
 	"loadout": "hhcc",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 5,550 states",
+	"note": "scan 4000-5999, hybrid, 5,550 states · pruned 1 no-op move",
 	"lines": [
 		"burn ration slot (cell 5)",
 		"park QD col 1 -> cell 6",
@@ -24,7 +24,7 @@
 		"dig TD col 7 row 5",
 		"park TD col 7 -> cell 5",
 		"home 3H -> hearts foundation",
-		"arm Miasma (cell 4) · col 3",
+		"use Miasma (cell 4)",
 		"home 4H -> hearts foundation",
 		"dig 6C col 7 row 3",
 		"dig 8D col 2 row 5",
@@ -61,14 +61,14 @@
 		"move 4S cell 7 -> col 5",
 		"dig 6S col 4 row 1",
 		"move 6S col 4 -> col 3",
-		"move JD TS col 1 -> col 4",
+		"move TS JD col 1 -> col 4",
 		"park QS col 1 -> cell 7",
 		"dig 9H col 1 row 3",
 		"move 9H col 1 -> col 4",
 		"move 4D col 1 -> col 2",
 		"move 3S col 8 -> col 2",
 		"arm BYSSEPS (cell 3)",
-		"move 8S 7H 6S col 3 -> col 4",
+		"move 6S 8S 7H col 3 -> col 4",
 		"dig JC col 3 row 3",
 		"move JC col 3 -> col 8",
 		"dig JH col 3 row 2",
@@ -128,7 +128,6 @@
 		"home QC -> clubs foundation",
 		"home JD -> diamonds foundation",
 		"home JS -> spades foundation",
-		"home QH -> hearts foundation",
 		"home QD -> diamonds foundation",
 		"home KD -> diamonds foundation",
 		"home KC -> clubs foundation"
@@ -1523,16 +1522,6 @@
 				"data": [
 					6,
 					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					1
 				]
 			}
 		},

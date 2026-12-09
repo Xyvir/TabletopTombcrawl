@@ -142,6 +142,30 @@ step. `FILES=solutions/737.json` checks one, `DEBUG=1` prints the board before e
 replays is not a bug in the tool: it records a crawl played under rules that have since changed, which is worth
 knowing before the line is used as a baseline.
 
+## A stored line is trimmed of the moves it does not need (adopted 2026-12-09)
+
+A transcript records what a player did, not a shortest proof: an arm that is never spent, a card parked and taken
+back, a dig that waits three moves for its reason all replay and all are unnecessary. `scripts/prune.ts` takes one
+move out, replays the rest through the rules, and keeps the shorter line only when it still wins the goal it
+claims. A move that matters makes a later step illegal and the trial is dropped, which is why an armed glyph, a
+burn or a dig only goes when nothing behind it leans on it.
+
+One pass is not enough: pulling a move out leaves a board the moves behind it stand on, so a move already tried
+can go on the next walk. The walk runs four passes and stops on a clean one. A line that keeps `actions` is
+trimmed on the actions, and its printed `lines` are rebuilt with `describeStep` so the text still says what it
+plays. The merge and the re-prover both run the trim (`PRUNE=0` turns it off), and a shortened file takes a
+` · pruned N no-op moves` note so a reader knows why the move numbers beside it moved.
+
+Measured once over the whole store: **187 of the 236 files lost 529 moves between them** — 3816 from 176 to 165,
+2000872 from 158 to 152 — and all 236 still replay. No key was lost or gained; the corpus counts follow the files.
+
+`scripts/refine.ts` is the stochastic half: it also sets a move down later in the line and trades two
+neighbours, because a line that still wins in another order may allow a removal the plain walk cannot see.
+Nothing is kept without a replay that still wins, so `TRIES=600 WRITE=1` can only shorten a line or leave it
+alone. On the four hand-played lines tried (2000872, 3816, 1006587, 205723) at 200 tries apiece it found nothing
+the trim had missed, which is the shape to expect while the losses are blocked by dependencies rather than by
+order.
+
 ## Two engines, and the driver that takes both (adopted)
 
 `solveTomb` takes an `engine`, so a second way of searching can sit beside the shipped one instead of replacing it:

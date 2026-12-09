@@ -2,7 +2,7 @@
 	"seed": 2642,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 80,
+	"moves": 79,
 	"loadout": "sccd",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 720 states",
+	"note": "scan 2000-3999, hybrid, 720 states · pruned 1 no-op move",
 	"lines": [
 		"home AH -> hearts foundation",
 		"home AS -> spades foundation",
@@ -88,7 +88,6 @@
 		"dig 6S col 6 row 1",
 		"home 5C -> clubs foundation",
 		"dig TC col 3 row 1",
-		"home TC -> clubs foundation",
 		"home JS -> spades foundation",
 		"home QD -> diamonds foundation",
 		"home KS -> spades foundation",
@@ -932,16 +931,6 @@
 		},
 		{
 			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
 			"at": {
 				"fixture": "cascade",
 				"data": [

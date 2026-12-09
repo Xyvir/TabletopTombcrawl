@@ -2,7 +2,7 @@
 	"seed": 2987,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 118,
+	"moves": 115,
 	"loadout": "shsh",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 3,470 states",
+	"note": "scan 2000-3999, hybrid, 3,470 states · pruned 1 no-op move",
 	"lines": [
 		"park 7H col 7 -> cell 6",
 		"dig KC col 7 row 5",
@@ -32,7 +32,6 @@
 		"home AS -> spades foundation",
 		"home 5H -> hearts foundation",
 		"dig KH col 6 row 1",
-		"arm Potion (cell 4)",
 		"arm CYDSTEPP (cell 3)",
 		"move KD col 4 -> col 7 (onto fog)",
 		"burn Potion (cell 4)",
@@ -68,7 +67,7 @@
 		"park KH col 3 -> cell 6",
 		"move 8S cell 3 -> col 3",
 		"move 5D 4S col 6 -> col 5",
-		"move 7H 6C col 6 -> col 3",
+		"move 6C 7H col 6 -> col 3",
 		"move KS col 7 -> col 6",
 		"park 9H col 7 -> cell 3",
 		"dig AC col 7 row 1",
@@ -126,11 +125,9 @@
 		"home JS -> spades foundation",
 		"home JC -> clubs foundation",
 		"home QD -> diamonds foundation",
-		"move KH cell 6 -> col 3",
 		"dig QS col 1 row 1",
 		"home QS -> spades foundation",
 		"home KS -> spades foundation",
-		"dig QC col 5 row 1",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -343,10 +340,6 @@
 					0
 				]
 			}
-		},
-		{
-			"kind": "arm",
-			"cell": 3
 		},
 		{
 			"kind": "arm",
@@ -1480,22 +1473,6 @@
 			}
 		},
 		{
-			"kind": "move",
-			"from": {
-				"fixture": "cell",
-				"data": [
-					5
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
 			"kind": "dig",
 			"at": {
 				"fixture": "cascade",
@@ -1521,16 +1498,6 @@
 				"fixture": "cascade",
 				"data": [
 					5,
-					0
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					4,
 					0
 				]
 			}

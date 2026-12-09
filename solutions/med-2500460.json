@@ -2,7 +2,7 @@
 	"seed": 2500460,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 89,
+	"moves": 88,
 	"loadout": "ccsd",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-05",
 	"source": "solver",
-	"note": "plan fill, best, plan, 5,998 states",
+	"note": "plan fill, best, plan, 5,998 states · pruned 1 no-op move",
 	"lines": [
 		"home 2H -> hearts foundation",
 		"park 5S col 5 -> cell 6",
@@ -34,7 +34,7 @@
 		"move 3C cell 5 -> col 8",
 		"park KH col 5 -> cell 5",
 		"home AC -> clubs foundation",
-		"arm Elixir (cell 4)",
+		"use Elixir (cell 4)",
 		"arm CYDSTEPP (cell 3)",
 		"move KD col 3 -> col 5 (onto fog)",
 		"burn Elixir (cell 4)",
@@ -71,7 +71,7 @@
 		"home 9D -> diamonds foundation",
 		"home JD -> diamonds foundation",
 		"move 6H col 7 -> col 1",
-		"move 7C 6H col 1 -> col 6",
+		"move 6H 7C col 1 -> col 6",
 		"home 8D -> diamonds foundation",
 		"dig TS col 4 row 5",
 		"move JS cell 3 -> col 1",
@@ -84,7 +84,7 @@
 		"dig JH col 8 row 1",
 		"move 9H cell 6 -> col 7",
 		"move 8C col 3 -> col 7",
-		"move TH 9C 8H 7C 6H col 6 -> col 4",
+		"move 6H TH 9C 7C 8H col 6 -> col 4",
 		"move JC col 6 -> col 3",
 		"dig 6C col 6 row 5",
 		"home 6C -> clubs foundation",
@@ -100,7 +100,6 @@
 		"home QC -> clubs foundation",
 		"home JH -> hearts foundation",
 		"home JS -> spades foundation",
-		"home QH -> hearts foundation",
 		"home KH -> hearts foundation",
 		"home KD -> diamonds foundation"
 	],
@@ -1110,16 +1109,6 @@
 				"data": [
 					3,
 					3
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					2
 				]
 			}
 		},

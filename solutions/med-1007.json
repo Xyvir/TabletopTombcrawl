@@ -2,7 +2,7 @@
 	"seed": 1007,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 109,
+	"moves": 107,
 	"loadout": "shhs",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 32,558 states",
+	"note": "scan 0-1999, hybrid, 32,558 states · pruned 2 no-op moves",
 	"lines": [
 		"home AD -> diamonds foundation",
 		"home AH -> hearts foundation",
@@ -56,7 +56,7 @@
 		"dig JH col 3 row 1",
 		"dig KS col 7 row 3",
 		"move QD cell 7 -> col 7",
-		"arm PISORF (cell 3) · KS QD col 7 to cell 7",
+		"park KS col 7 -> cell 7",
 		"move 7S col 7 -> col 4",
 		"move 6H cell 5 -> col 4",
 		"dig TS col 7 row 1",
@@ -79,13 +79,13 @@
 		"move 9H col 1 -> col 7",
 		"move 8D col 3 -> col 6",
 		"move 8S cell 6 -> col 7",
-		"move 7S 6D col 4 -> col 6",
+		"move 6D 7S col 4 -> col 6",
 		"home 8H -> hearts foundation",
 		"dig JD col 1 row 3",
 		"move JD col 1 -> col 2",
 		"move 5D col 5 -> col 1",
 		"move 7D 6C col 8 -> col 7",
-		"move 9D 8C col 8 -> col 3",
+		"move 8C 9D col 8 -> col 3",
 		"park TC col 8 -> cell 6",
 		"dig 7C col 8 row 3",
 		"move TC cell 6 -> col 2",
@@ -118,8 +118,6 @@
 		"home QD -> diamonds foundation",
 		"dig QS col 1 row 1",
 		"park QS col 1 -> cell 6",
-		"arm Remedy (cell 4)",
-		"park KC col 6 -> cell 5",
 		"home QS -> spades foundation",
 		"home KS -> spades foundation",
 		"home KD -> diamonds foundation"
@@ -1412,26 +1410,6 @@
 				"fixture": "cell",
 				"data": [
 					5
-				]
-			}
-		},
-		{
-			"kind": "arm",
-			"cell": 3
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					4
 				]
 			}
 		},

@@ -2,7 +2,7 @@
 	"seed": 5260,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 108,
+	"moves": 106,
 	"loadout": "csdc",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 12,217 states",
+	"note": "scan 4000-5999, hybrid, 12,217 states · pruned 1 no-op move",
 	"lines": [
 		"cache 7H col 3 -> cell 5",
 		"dig 6D col 3 row 5",
@@ -30,7 +30,7 @@
 		"move 5S col 4 -> col 5",
 		"dig 3S col 3 row 3",
 		"dig KS col 8 row 5",
-		"arm WEYTWUT (cell 3) · col 2 with col 6",
+		"swap QC col 2 <-> 2S col 6",
 		"home 2S -> spades foundation",
 		"move JH cell 6 -> col 6",
 		"home 3S -> spades foundation",
@@ -49,7 +49,7 @@
 		"home 2H -> hearts foundation",
 		"move 9C cell 3 -> col 2",
 		"move 8H cell 7 -> col 2",
-		"move 7S 6D 5S col 5 -> col 2",
+		"move 5S 6D 7S col 5 -> col 2",
 		"dig QD col 5 row 5",
 		"move QD col 5 -> col 8",
 		"home 3H -> hearts foundation",
@@ -65,7 +65,7 @@
 		"home 7H -> hearts foundation",
 		"move TD col 3 -> col 8",
 		"move 6C cell 4 -> col 3",
-		"move 5D 4C 3D col 1 -> col 3",
+		"move 3D 5D 4C col 1 -> col 3",
 		"park 6S col 1 -> cell 4",
 		"dig TC col 1 row 5",
 		"move TC col 1 -> col 6",
@@ -94,7 +94,7 @@
 		"home 7S -> spades foundation",
 		"home 8H -> hearts foundation",
 		"home 9C -> clubs foundation",
-		"move JH TC 9D col 6 -> col 1",
+		"move 9D TC JH col 6 -> col 1",
 		"move QC col 6 -> col 2",
 		"dig 8D col 6 row 5",
 		"home 8D -> diamonds foundation",
@@ -115,12 +115,10 @@
 		"home TS -> spades foundation",
 		"home QS -> spades foundation",
 		"home JH -> hearts foundation",
-		"home QD -> diamonds foundation",
 		"dig KH col 5 row 1",
 		"home QH -> hearts foundation",
 		"burn Thief (cell 2)",
 		"home KH -> hearts foundation",
-		"burn Orc (cell 1)",
 		"home KC -> clubs foundation"
 	],
 	"actions": [
@@ -1314,15 +1312,6 @@
 			}
 		},
 		{
-			"kind": "home",
-			"at": {
-				"fixture": "cell",
-				"data": [
-					2
-				]
-			}
-		},
-		{
 			"kind": "dig",
 			"at": {
 				"fixture": "cascade",
@@ -1353,9 +1342,6 @@
 					0
 				]
 			}
-		},
-		{
-			"kind": "convert"
 		},
 		{
 			"kind": "home",

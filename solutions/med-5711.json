@@ -2,7 +2,7 @@
 	"seed": 5711,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 116,
+	"moves": 113,
 	"loadout": "shdd",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 5,211 states",
+	"note": "scan 4000-5999, hybrid, 5,211 states · pruned 3 no-op moves",
 	"lines": [
 		"move 8S col 1 -> col 6",
 		"dig AH col 1 row 5",
@@ -44,7 +44,7 @@
 		"dig 5C col 4 row 3",
 		"move 5C col 4 -> col 1",
 		"move 8C cell 5 -> col 2",
-		"move 4D 3C 2D col 5 -> col 1",
+		"move 2D 4D 3C col 5 -> col 1",
 		"home 2D -> diamonds foundation",
 		"dig 2H col 5 row 5",
 		"move 2H col 5 -> col 1",
@@ -55,7 +55,7 @@
 		"home 2H -> hearts foundation",
 		"home 3H -> hearts foundation",
 		"dig TH col 5 row 1",
-		"move 5H 4S col 8 -> col 6",
+		"move 4S 5H col 8 -> col 6",
 		"move 8D cell 6 -> col 4",
 		"park TH col 5 -> cell 6",
 		"move KD col 7 -> col 5",
@@ -64,7 +64,7 @@
 		"move 7C col 7 -> col 4",
 		"dig 2S col 7 row 3",
 		"home 2S -> spades foundation",
-		"arm WEYTWUT (cell 3) · col 5 with col 7",
+		"swap KC col 7 <-> KD col 5",
 		"home 4S -> spades foundation",
 		"home 5S -> spades foundation",
 		"move 6D col 3 -> col 4",
@@ -74,8 +74,8 @@
 		"dig TC col 8 row 3",
 		"park KD col 7 -> cell 7",
 		"dig JH col 7 row 1",
-		"arm Elixir (cell 4)",
-		"arm WEYTWUT (cell 3) · col 3 with col 8",
+		"use Elixir (cell 4)",
+		"swap TC col 8 <-> JC col 3",
 		"move TC col 3 -> col 7",
 		"dig 9C col 3 row 3",
 		"move TH cell 6 -> col 8",
@@ -84,12 +84,12 @@
 		"dig 9D col 3 row 1",
 		"move 9D col 3 -> col 7",
 		"move TS cell 5 -> col 3",
-		"move 8C 7D col 2 -> col 7",
+		"move 7D 8C col 2 -> col 7",
 		"move QC cell 6 -> col 2",
 		"move 5C 4D 3C col 1 -> col 4",
-		"move 8H 7S 6H col 1 -> col 8",
-		"move 6C 5H 4C col 6 -> col 7",
-		"move 9H 8S 7H col 6 -> col 3",
+		"move 7S 6H 8H col 1 -> col 8",
+		"move 6C 4C 5H col 6 -> col 7",
+		"move 7H 8S 9H col 6 -> col 3",
 		"dig 4H col 6 row 5",
 		"park 4H col 6 -> cell 5",
 		"park 5D col 6 -> cell 6",
@@ -122,10 +122,7 @@
 		"home TD -> diamonds foundation",
 		"home JC -> clubs foundation",
 		"home QC -> clubs foundation",
-		"home TS -> spades foundation",
 		"home JH -> hearts foundation",
-		"home JS -> spades foundation",
-		"home QS -> spades foundation",
 		"dig QD col 4 row 1",
 		"home QD -> diamonds foundation",
 		"home KD -> diamonds foundation",
@@ -1509,38 +1506,8 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					6,
 					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					1
 				]
 			}
 		},

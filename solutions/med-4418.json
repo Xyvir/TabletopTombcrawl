@@ -2,7 +2,7 @@
 	"seed": 4418,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 84,
+	"moves": 83,
 	"loadout": "sccs",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 1,185 states",
+	"note": "scan 4000-5999, hybrid, 1,185 states · pruned 1 no-op move",
 	"lines": [
 		"home 2C -> clubs foundation",
 		"burn ration slot (cell 5)",
@@ -57,7 +57,7 @@
 		"home 7D -> diamonds foundation",
 		"home 8C -> clubs foundation",
 		"home 9C -> clubs foundation",
-		"move QS JD col 3 -> col 1",
+		"move JD QS col 3 -> col 1",
 		"dig JS col 3 row 5",
 		"move JS col 3 -> col 8",
 		"park TS col 3 -> cell 7",
@@ -74,7 +74,6 @@
 		"move 6S col 3 -> col 5",
 		"dig 5S col 3 row 1",
 		"home 5S -> spades foundation",
-		"home 6S -> spades foundation",
 		"home 6H -> hearts foundation",
 		"home 7S -> spades foundation",
 		"dig 7C col 2 row 5",
@@ -802,16 +801,6 @@
 				"fixture": "cascade",
 				"data": [
 					2,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					4,
 					0
 				]
 			}

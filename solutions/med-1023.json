@@ -2,7 +2,7 @@
 	"seed": 1023,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 85,
+	"moves": 82,
 	"loadout": "scdh",
 	"party": [
 		"Human",
@@ -12,14 +12,14 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 2,085 states",
+	"note": "scan 0-1999, hybrid, 2,085 states · pruned 1 no-op move",
 	"lines": [
 		"home 2S -> spades foundation",
 		"move 9C col 4 -> col 3",
 		"move 8D col 8 -> col 3",
 		"burn ration slot (cell 5)",
 		"dig 4D col 2 row 5",
-		"arm WEYTWUT (cell 3) · col 1 with col 2",
+		"swap 4D col 2 <-> KH col 1",
 		"dig QS col 8 row 5",
 		"park 4C col 6 -> cell 7",
 		"dig 3H col 6 row 5",
@@ -27,7 +27,7 @@
 		"home 2H -> hearts foundation",
 		"home 3H -> hearts foundation",
 		"dig QC col 8 row 3",
-		"arm Potion (cell 4)",
+		"use Potion (cell 4)",
 		"park QC col 8 -> cell 6",
 		"home 3D -> diamonds foundation",
 		"home 4D -> diamonds foundation",
@@ -38,7 +38,7 @@
 		"dig 9S col 1 row 3",
 		"dig 8S col 4 row 5",
 		"move QS cell 5 -> col 2",
-		"move 5S 4H col 5 -> col 8",
+		"move 4H 5S col 5 -> col 8",
 		"home 6D -> diamonds foundation",
 		"dig JH col 5 row 5",
 		"park JH col 5 -> cell 5",
@@ -91,10 +91,7 @@
 		"dig KS col 7 row 1",
 		"move QD col 6 -> col 1",
 		"home JD -> diamonds foundation",
-		"home QD -> diamonds foundation",
-		"home KS -> spades foundation",
 		"home QS -> spades foundation",
-		"dig 7C col 6 row 1",
 		"home KH -> hearts foundation",
 		"home 5D -> diamonds foundation",
 		"dig 6C col 5 row 1",
@@ -1046,38 +1043,8 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					0,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					1,
 					5
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					0
 				]
 			}
 		},

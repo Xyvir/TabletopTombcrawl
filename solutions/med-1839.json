@@ -2,7 +2,7 @@
 	"seed": 1839,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 77,
+	"moves": 74,
 	"loadout": "dchs",
 	"party": [
 		"Elf",
@@ -12,13 +12,13 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 596 states",
+	"note": "scan 0-1999, hybrid, 596 states · pruned 3 no-op moves",
 	"lines": [
 		"home AD -> diamonds foundation",
 		"home 2C -> clubs foundation",
 		"park 5C col 6 -> cell 6",
 		"dig 4C col 6 row 5",
-		"range AS col 6 row 4",
+		"home AS -> spades foundation",
 		"home 4C -> clubs foundation",
 		"burn ration slot (cell 5)",
 		"park TD col 3 -> cell 5",
@@ -26,31 +26,30 @@
 		"move 5H col 3 -> col 5",
 		"park 7H col 3 -> cell 7",
 		"dig TS col 3 row 3",
-		"range AH col 3 row 2",
+		"home AH -> hearts foundation",
 		"home 5C -> clubs foundation",
 		"dig JC col 3 row 1",
 		"dig QC col 6 row 3",
 		"dig 7S col 4 row 5",
 		"move 7S col 4 -> col 8",
-		"move 8D 7S col 8 -> col 4",
+		"move 7S 8D col 8 -> col 4",
 		"dig TH col 1 row 5",
 		"park QC col 6 -> cell 6",
 		"move 4S col 6 -> col 5",
 		"dig 6H col 5 row 5",
-		"range 8C col 5 row 4",
+		"home 8C -> clubs foundation",
 		"dig QS col 6 row 1",
 		"dig JD col 4 row 3",
-		"dig 6D col 5 row 3",
 		"dig 7C col 8 row 5",
 		"dig 8H col 8 row 3",
 		"dig 3S col 8 row 1",
-		"range 3S col 8 row 1",
+		"home 3S -> spades foundation",
 		"move JH col 2 -> col 6",
 		"dig 7D col 2 row 5",
 		"dig 2D col 2 row 3",
-		"range 2D col 2 row 3",
-		"range 4D col 8 row 1",
-		"range 5D col 2 row 2",
+		"home 2D -> diamonds foundation",
+		"home 4D -> diamonds foundation",
+		"home 5D -> diamonds foundation",
 		"dig 9C col 2 row 1",
 		"move TS col 3 -> col 6",
 		"move JC col 3 -> col 7",
@@ -62,10 +61,8 @@
 		"dig 4H col 1 row 3",
 		"home 4H -> hearts foundation",
 		"home 4S -> spades foundation",
-		"home 5H -> hearts foundation",
 		"home 6S -> spades foundation",
 		"home 6H -> hearts foundation",
-		"home 6D -> diamonds foundation",
 		"home 7D -> diamonds foundation",
 		"home 7S -> spades foundation",
 		"home 8D -> diamonds foundation",
@@ -405,16 +402,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					4,
-					2
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					7,
 					4
 				]
@@ -686,16 +673,6 @@
 				"fixture": "cascade",
 				"data": [
 					4,
-					5
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					4,
 					4
 				]
 			}
@@ -707,16 +684,6 @@
 				"data": [
 					4,
 					3
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					2
 				]
 			}
 		},

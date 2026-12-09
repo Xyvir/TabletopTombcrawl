@@ -2,7 +2,7 @@
 	"seed": 1023958,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 120,
+	"moves": 119,
 	"loadout": "ccsh",
 	"party": [
 		"Orc",
@@ -12,9 +12,9 @@
 	],
 	"found": "2026-11-26",
 	"source": "solver",
-	"note": "scan 1022501-1025000, plan, 7,231 states",
+	"note": "scan 1022501-1025000, plan, 7,231 states · pruned 1 no-op move",
 	"lines": [
-		"burn locked pocket (cell 5)",
+		"burn ration slot (cell 5)",
 		"home AS -> spades foundation",
 		"dig 3S col 8 row 5",
 		"park 3S col 8 -> cell 5",
@@ -34,20 +34,20 @@
 		"park 6H col 4 -> cell 7",
 		"home 4S -> spades foundation",
 		"home 5S -> spades foundation",
-		"arm BYSSEPS (cell 3)",
+		"arm CYDSTEPP (cell 3)",
 		"home 2H -> hearts foundation",
 		"dig QS col 4 row 3",
 		"move QS col 4 -> col 3",
 		"move JD col 7 -> col 3",
 		"dig 6S col 7 row 5",
 		"home 6S -> spades foundation",
-		"burn CYDSTEPP (cell 4)",
+		"burn Potion (cell 4)",
 		"move TH cell 4 -> col 2",
 		"park KD col 6 -> cell 4",
 		"home 3H -> hearts foundation",
 		"dig 9D col 4 row 1",
-		"burn BYSSEPS (cell 3)",
-		"burn Wizard (cell 2)",
+		"burn CYDSTEPP (cell 3)",
+		"burn Fighter (cell 2)",
 		"move 5C cell 2 -> col 8",
 		"dig QC col 6 row 3",
 		"park QC col 6 -> cell 2",
@@ -69,7 +69,7 @@
 		"dig 9H col 5 row 5",
 		"home 5D -> diamonds foundation",
 		"move 6C 5H col 7 -> col 1",
-		"move 6D 5C col 8 -> col 7",
+		"move 5C 6D col 8 -> col 7",
 		"move QC cell 2 -> col 8",
 		"park 9H col 5 -> cell 6",
 		"park JC col 5 -> cell 2",
@@ -129,14 +129,15 @@
 		"home JD -> diamonds foundation",
 		"home QD -> diamonds foundation",
 		"home QS -> spades foundation",
-		"home QC -> clubs foundation",
 		"home QH -> hearts foundation",
 		"home KS -> spades foundation",
 		"park KC col 6 -> cell 1",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
-		{"kind": "convert"},
+		{
+			"kind": "convert"
+		},
 		{
 			"kind": "home",
 			"at": {
@@ -1485,16 +1486,6 @@
 				"fixture": "cascade",
 				"data": [
 					4,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
 					0
 				]
 			}

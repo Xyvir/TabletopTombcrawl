@@ -2,7 +2,7 @@
 	"seed": 4351,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 134,
+	"moves": 132,
 	"loadout": "sdch",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 18,656 states",
+	"note": "scan 4000-5999, hybrid, 18,656 states · pruned 2 no-op moves",
 	"lines": [
 		"home AD -> diamonds foundation",
 		"home 2D -> diamonds foundation",
@@ -43,9 +43,9 @@
 		"move TH col 7 -> col 3",
 		"move 8H col 7 -> col 5",
 		"arm BYSSEPS (cell 3)",
-		"move 8S 7H 6S 5H 4S col 4 -> col 6",
+		"move 6S 5H 7H 8S 4S col 4 -> col 6",
 		"move QS cell 7 -> col 2",
-		"arm PISORF (cell 4) · JS TH col 3 to cell 7",
+		"park TH col 3 -> cell 7",
 		"dig 4C col 4 row 5",
 		"move JD cell 6 -> col 2",
 		"park 4C col 4 -> cell 6",
@@ -72,13 +72,13 @@
 		"home 2C -> clubs foundation",
 		"dig QC col 7 row 1",
 		"arm BYSSEPS (cell 3)",
-		"move KH QS JD TC col 2 -> col 3",
+		"move QS JD KH TC col 2 -> col 3",
 		"dig KC col 2 row 5",
 		"move QH col 4 -> col 2",
 		"move 5S cell 5 -> col 4",
 		"move 4H col 1 -> col 4",
 		"move 6H 5C col 1 -> col 5",
-		"arm PISORF (cell 4) · JD TC col 3 to cell 5",
+		"park JD col 3 -> cell 5",
 		"home 4C -> clubs foundation",
 		"dig KD col 1 row 3",
 		"move QC col 7 -> col 1",
@@ -97,13 +97,13 @@
 		"move 5S cell 6 -> col 2",
 		"move 4H col 5 -> col 2",
 		"move JD col 1 -> col 3",
-		"move TS 9H col 4 -> col 3",
-		"move KD QC col 1 -> col 4",
+		"move 9H TS col 4 -> col 3",
+		"move QC KD col 1 -> col 4",
 		"move 8C col 1 -> col 3",
 		"dig 3S col 1 row 1",
 		"home 3S -> spades foundation",
 		"arm BYSSEPS (cell 3)",
-		"move JC TD 9S 8H 7S 6H 5C col 5 -> col 1",
+		"move JC 9S 7S TD 6H 8H 5C col 5 -> col 1",
 		"dig 2H col 5 row 1",
 		"home 2H -> hearts foundation",
 		"home 3H -> hearts foundation",
@@ -141,11 +141,9 @@
 		"burn BYSSEPS (cell 3)",
 		"home JD -> diamonds foundation",
 		"home JS -> spades foundation",
-		"home 3C -> clubs foundation",
 		"home QD -> diamonds foundation",
 		"home QS -> spades foundation",
 		"home KS -> spades foundation",
-		"park QC col 4 -> cell 3",
 		"burn Wizard (cell 2)",
 		"home KH -> hearts foundation"
 	],
@@ -1758,15 +1756,6 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cell",
-				"data": [
-					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
 				"fixture": "cascade",
 				"data": [
 					7,
@@ -1791,22 +1780,6 @@
 				"data": [
 					7,
 					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					1
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					2
 				]
 			}
 		},

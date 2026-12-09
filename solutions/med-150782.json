@@ -2,7 +2,7 @@
 	"seed": 150782,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 113,
+	"moves": 102,
 	"loadout": "dccs",
 	"party": [
 		"Elf",
@@ -12,9 +12,9 @@
 	],
 	"found": "2026-11-24",
 	"source": "solver",
-	"note": "plan fill, best, plan, 51,187 states",
+	"note": "plan fill, best, plan, 51,187 states · pruned 2 no-op moves",
 	"lines": [
-		"burn locked pocket (cell 5)",
+		"burn ration slot (cell 5)",
 		"home 2C -> clubs foundation",
 		"park TD col 6 -> cell 5",
 		"dig 4D col 6 row 5",
@@ -31,13 +31,13 @@
 		"dig 8C col 1 row 5",
 		"dig 2D col 1 row 3",
 		"dig AH col 1 row 1",
-		"range AH col 1 row 1",
+		"home AH -> hearts foundation",
 		"home 2S -> spades foundation",
 		"dig 3S col 3 row 3",
-		"range 3S col 3 row 3",
-		"burn BYSSEPS (cell 4)",
-		"range 4S col 6 row 1",
-		"burn PISORF (cell 3)",
+		"home 3S -> spades foundation",
+		"burn Remedy (cell 4)",
+		"home 4S -> spades foundation",
+		"burn BYSSEPS (cell 3)",
 		"move 7C cell 3 -> col 1",
 		"park TH col 2 -> cell 3",
 		"dig KH col 4 row 5",
@@ -47,21 +47,21 @@
 		"move 3D col 2 -> col 6",
 		"dig 6H col 2 row 3",
 		"dig AD col 2 row 1",
-		"range AD col 2 row 1",
-		"range 2H col 2 row 1",
-		"range 2D col 1 row 2",
+		"home AD -> diamonds foundation",
+		"home 2H -> hearts foundation",
+		"home 2D -> diamonds foundation",
 		"home 3D -> diamonds foundation",
 		"home 4D -> diamonds foundation",
 		"move JH col 5 -> col 4",
 		"dig 6C col 5 row 5",
 		"dig 3H col 5 row 3",
-		"range 3H col 5 row 3",
+		"home 3H -> hearts foundation",
 		"park 6C col 5 -> cell 6",
 		"move 9C col 5 -> col 7",
 		"move 6H col 2 -> col 1",
 		"move JS cell 4 -> col 2",
 		"move TH cell 3 -> col 2",
-		"move 8H 7C 6H col 1 -> col 7",
+		"move 7C 6H 8H col 1 -> col 7",
 		"move 9S col 1 -> col 2",
 		"dig 8D col 5 row 1",
 		"park 4H col 5 -> cell 4",
@@ -70,11 +70,10 @@
 		"home 4H -> hearts foundation",
 		"park KH col 4 -> cell 3",
 		"dig 3C col 4 row 3",
-		"range 3C col 4 row 3",
+		"home 3C -> clubs foundation",
 		"home 4C -> clubs foundation",
-		"range 5C col 1 row 1",
-		"home 6C -> clubs foundation",
-		"range 7C col 7 row 9",
+		"home 5C -> clubs foundation",
+		"home 7C -> clubs foundation",
 		"move 8C col 1 -> col 4",
 		"move 7D col 1 -> col 3",
 		"move KS col 8 -> col 1",
@@ -84,52 +83,44 @@
 		"move 7H col 4 -> col 8",
 		"move KH cell 3 -> col 6",
 		"dig 5H col 8 row 3",
-		"range 5H col 8 row 3",
+		"home 5H -> hearts foundation",
 		"home 6H -> hearts foundation",
 		"dig 5S col 4 row 1",
 		"home 5S -> spades foundation",
 		"move 9H cell 5 -> col 4",
-		"move 8S 7D 6S col 3 -> col 4",
+		"move 7D 8S 6S col 3 -> col 4",
 		"move QS JH col 5 -> col 6",
-		"move JC TD 9C 8H col 7 -> col 5",
-		"move 9H 8S 7D 6S col 4 -> col 7",
+		"move 9C JC 8H TD col 7 -> col 5",
+		"move 7D 8S 6S 9H col 4 -> col 7",
 		"move QC col 3 -> col 4",
 		"home 6S -> spades foundation",
 		"dig 7S col 3 row 1",
 		"move 7S col 3 -> col 2",
-		"move 7S col 2 -> col 5",
-		"move KH QS JH col 6 -> col 3",
+		"move QS KH JH col 6 -> col 3",
 		"dig 6D col 7 row 3",
-		"range 6D col 7 row 3",
-		"home 7S -> spades foundation",
+		"home 6D -> diamonds foundation",
 		"home 7H -> hearts foundation",
 		"home 7D -> diamonds foundation",
-		"home 8D -> diamonds foundation",
 		"home 8S -> spades foundation",
 		"home 8C -> clubs foundation",
 		"home 9D -> diamonds foundation",
 		"home 8H -> hearts foundation",
 		"home 9C -> clubs foundation",
-		"home 9S -> spades foundation",
 		"home 9H -> hearts foundation",
 		"home TS -> spades foundation",
 		"home TC -> clubs foundation",
 		"home TH -> hearts foundation",
-		"home TD -> diamonds foundation",
 		"home JD -> diamonds foundation",
-		"home JS -> spades foundation",
 		"home JC -> clubs foundation",
 		"home JH -> hearts foundation",
 		"home QS -> spades foundation",
-		"home QC -> clubs foundation",
-		"home QH -> hearts foundation",
 		"home KH -> hearts foundation",
-		"dig QD col 7 row 1",
-		"home QD -> diamonds foundation",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
-		{"kind": "convert"},
+		{
+			"kind": "convert"
+		},
 		{
 			"kind": "home",
 			"at": {
@@ -849,15 +840,6 @@
 				]
 			},
 			"reach": true
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cell",
-				"data": [
-					5
-				]
-			}
 		},
 		{
 			"kind": "home",
@@ -1192,23 +1174,6 @@
 			"from": {
 				"fixture": "cascade",
 				"data": [
-					1,
-					4
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					3
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
 					5,
 					0
 				]
@@ -1247,16 +1212,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					4,
-					4
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					7,
 					5
 				]
@@ -1277,16 +1232,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					1,
-					3
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					6,
 					4
 				]
@@ -1337,16 +1282,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					1,
-					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					6,
 					3
 				]
@@ -1378,16 +1313,6 @@
 				"fixture": "cascade",
 				"data": [
 					1,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					4,
 					1
 				]
 			}
@@ -1406,16 +1331,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					1,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					4,
 					0
 				]
@@ -1446,47 +1361,7 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					3,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					2,
-					0
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					6,
 					0
 				]
 			}

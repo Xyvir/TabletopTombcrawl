@@ -2,7 +2,7 @@
 	"seed": 2807,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 72,
+	"moves": 65,
 	"loadout": "dcdh",
 	"party": [
 		"Elf",
@@ -12,47 +12,46 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 1,160 states",
+	"note": "scan 2000-3999, hybrid, 1,160 states · pruned 1 no-op move",
 	"lines": [
 		"home AS -> spades foundation",
 		"home 2S -> spades foundation",
 		"park 4S col 7 -> cell 6",
 		"dig 5S col 7 row 5",
-		"range AH col 7 row 4",
+		"home AH -> hearts foundation",
 		"home 4S -> spades foundation",
 		"dig 2D col 8 row 5",
 		"dig AD col 8 row 3",
-		"range AD col 8 row 3",
+		"home AD -> diamonds foundation",
 		"home 2D -> diamonds foundation",
 		"park 5S col 7 -> cell 6",
 		"dig KS col 7 row 3",
 		"dig 8H col 4 row 5",
-		"range 3D col 4 row 4",
+		"home 3D -> diamonds foundation",
 		"move 8S col 4 -> col 5",
 		"move 7C col 2 -> col 4",
 		"burn ration slot (cell 5)",
 		"park KS col 7 -> cell 5",
 		"dig AC col 7 row 1",
-		"range AC col 7 row 1",
+		"home AC -> clubs foundation",
 		"dig 7D col 4 row 3",
 		"home 5S -> spades foundation",
 		"dig QH col 4 row 1",
 		"dig TC col 1 row 5",
-		"range 3C col 1 row 4",
+		"home 3C -> clubs foundation",
 		"home 3H -> hearts foundation",
-		"move 9D 8S col 5 -> col 1",
+		"move 8S 9D col 5 -> col 1",
 		"dig 6H col 1 row 3",
 		"dig 8C col 2 row 5",
-		"range 7D col 4 row 3",
+		"home 7D -> diamonds foundation",
 		"park 8C col 2 -> cell 6",
 		"move 2H col 2 -> col 8",
 		"dig KC col 2 row 3",
 		"park KC col 2 -> cell 7",
 		"home 4H -> hearts foundation",
 		"home 5C -> clubs foundation",
-		"range 6H col 1 row 3",
-		"home 6C -> clubs foundation",
-		"range 8H col 4 row 3",
+		"home 6H -> hearts foundation",
+		"home 8H -> hearts foundation",
 		"dig JC col 3 row 5",
 		"dig 8D col 2 row 1",
 		"home 8D -> diamonds foundation",
@@ -64,28 +63,22 @@
 		"home 8S -> spades foundation",
 		"home 9C -> clubs foundation",
 		"home 9D -> diamonds foundation",
-		"home TD -> diamonds foundation",
 		"dig 7S col 3 row 1",
 		"dig 7H col 6 row 5",
 		"home JC -> clubs foundation",
 		"dig QD col 5 row 5",
 		"move QD col 5 -> col 2",
 		"home 9H -> hearts foundation",
-		"home 7H -> hearts foundation",
 		"dig 4C col 5 row 3",
-		"range TS col 5 row 2",
+		"home TS -> spades foundation",
 		"home JD -> diamonds foundation",
 		"home TH -> hearts foundation",
 		"home QH -> hearts foundation",
-		"range JS col 1 row 2",
-		"home QD -> diamonds foundation",
+		"home JS -> spades foundation",
 		"dig QC col 5 row 1",
-		"range QC col 5 row 1",
 		"dig 6D col 6 row 3",
-		"dig QS col 6 row 1",
-		"range QS col 6 row 1",
 		"home KS -> spades foundation",
-		"range KD col 8 row 2"
+		"home KD -> diamonds foundation"
 	],
 	"actions": [
 		{
@@ -519,16 +512,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					5,
-					5
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					3,
 					2
 				]
@@ -660,16 +643,6 @@
 			}
 		},
 		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					1
-				]
-			}
-		},
-		{
 			"kind": "dig",
 			"at": {
 				"fixture": "cascade",
@@ -737,16 +710,6 @@
 			}
 		},
 		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					4
-				]
-			}
-		},
-		{
 			"kind": "dig",
 			"at": {
 				"fixture": "cascade",
@@ -809,16 +772,6 @@
 			"reach": true
 		},
 		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			}
-		},
-		{
 			"kind": "dig",
 			"at": {
 				"fixture": "cascade",
@@ -827,17 +780,6 @@
 					0
 				]
 			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					0
-				]
-			},
-			"reach": true
 		},
 		{
 			"kind": "dig",
@@ -848,27 +790,6 @@
 					2
 				]
 			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					0
-				]
-			},
-			"reach": true
 		},
 		{
 			"kind": "home",

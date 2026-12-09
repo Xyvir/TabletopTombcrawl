@@ -2,7 +2,7 @@
 	"seed": 688,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 112,
+	"moves": 111,
 	"loadout": "sddc",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 12,320 states",
+	"note": "scan 0-1999, hybrid, 12,320 states · pruned 1 no-op move",
 	"lines": [
 		"home AS -> spades foundation",
 		"move 2D col 5 -> col 1",
@@ -45,13 +45,13 @@
 		"dig 5S col 4 row 3",
 		"park 5S col 4 -> cell 5",
 		"arm BYSSEPS (cell 4)",
-		"move TC 9D 8S 7H col 5 -> col 4",
+		"move TC 7H 8S 9D col 5 -> col 4",
 		"home 3S -> spades foundation",
 		"move QS col 5 -> col 6",
 		"dig AH col 5 row 1",
 		"home AH -> hearts foundation",
 		"home 2H -> hearts foundation",
-		"move KD QS col 6 -> col 5",
+		"move QS KD col 6 -> col 5",
 		"dig 6C col 6 row 5",
 		"move 6C col 6 -> col 4",
 		"home 3H -> hearts foundation",
@@ -67,21 +67,21 @@
 		"home 3C -> clubs foundation",
 		"dig 5D col 6 row 1",
 		"home 5D -> diamonds foundation",
-		"move 8D 7C col 1 -> col 6",
+		"move 7C 8D col 1 -> col 6",
 		"dig 9H col 7 row 1",
 		"arm BYSSEPS (cell 4)",
-		"move TC 9D 8S 7H 6C col 4 -> col 5",
+		"move TC 7H 6C 8S 9D col 4 -> col 5",
 		"park JH col 4 -> cell 6",
 		"dig 4S col 4 row 1",
 		"home 4S -> spades foundation",
 		"arm BYSSEPS (cell 4)",
-		"move QD JC TD 9S col 1 -> col 4",
+		"move 9S TD QD JC col 1 -> col 4",
 		"home 4C -> clubs foundation",
 		"home 5C -> clubs foundation",
 		"home 5S -> spades foundation",
 		"home 6C -> clubs foundation",
 		"home 7C -> clubs foundation",
-		"move 8H 7S col 2 -> col 4",
+		"move 7S 8H col 2 -> col 4",
 		"dig 9C col 1 row 3",
 		"move 9C col 1 -> col 8",
 		"park QC col 1 -> cell 5",
@@ -96,7 +96,7 @@
 		"dig QH col 3 row 1",
 		"dig KH col 2 row 5",
 		"move KH col 2 -> col 1",
-		"arm WEYTWUT (cell 3) · col 1 with col 2",
+		"swap KC col 2 <-> KH col 1",
 		"move KH col 2 -> col 6",
 		"move QH col 3 -> col 1",
 		"dig TH col 2 row 3",
@@ -122,7 +122,6 @@
 		"home QH -> hearts foundation",
 		"home QC -> clubs foundation",
 		"home QS -> spades foundation",
-		"home QD -> diamonds foundation",
 		"home KH -> hearts foundation",
 		"park KD col 5 -> cell 5",
 		"home KC -> clubs foundation"
@@ -1414,16 +1413,6 @@
 				"data": [
 					4,
 					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					0
 				]
 			}
 		},

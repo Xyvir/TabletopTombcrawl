@@ -2,7 +2,7 @@
 	"seed": 4486,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 91,
+	"moves": 90,
 	"loadout": "hchh",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 1,187 states",
+	"note": "scan 4000-5999, hybrid, 1,187 states · pruned 1 no-op move",
 	"lines": [
 		"home 2S -> spades foundation",
 		"park 9S col 1 -> cell 6",
@@ -27,7 +27,7 @@
 		"park 5D col 3 -> cell 8",
 		"dig KS col 1 row 3",
 		"dig TC col 2 row 5",
-		"arm Potion (cell 4)",
+		"use Potion (cell 4)",
 		"move 9H cell 7 -> col 2",
 		"dig KH col 3 row 3",
 		"park KH col 3 -> cell 7",
@@ -47,7 +47,7 @@
 		"dig 8H col 8 row 5",
 		"park 8H col 8 -> cell 4",
 		"move 5H cell 5 -> col 8",
-		"move 4C 3H col 1 -> col 8",
+		"move 3H 4C col 1 -> col 8",
 		"move 5C col 5 -> col 1",
 		"dig 2D col 5 row 5",
 		"home 2D -> diamonds foundation",
@@ -98,7 +98,6 @@
 		"home TD -> diamonds foundation",
 		"home JS -> spades foundation",
 		"home JC -> clubs foundation",
-		"home JD -> diamonds foundation",
 		"home JH -> hearts foundation",
 		"home QD -> diamonds foundation",
 		"home QC -> clubs foundation",
@@ -1084,16 +1083,6 @@
 				"fixture": "cascade",
 				"data": [
 					5,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					0,
 					0
 				]
 			}

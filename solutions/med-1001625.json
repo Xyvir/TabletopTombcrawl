@@ -2,7 +2,7 @@
 	"seed": 1001625,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 112,
+	"moves": 110,
 	"loadout": "dhhd",
 	"party": [
 		"Elf",
@@ -12,12 +12,12 @@
 	],
 	"found": "2026-11-25",
 	"source": "solver",
-	"note": "scan 1000001-1005000, hybrid, 84,051 states",
+	"note": "scan 1000001-1005000, hybrid, 84,051 states · pruned 2 no-op moves",
 	"lines": [
-		"burn locked pocket (cell 5)",
+		"burn ration slot (cell 5)",
 		"home AC -> clubs foundation",
 		"dig AH col 8 row 5",
-		"range AH col 8 row 5",
+		"home AH -> hearts foundation",
 		"home 2H -> hearts foundation",
 		"move 7H col 3 -> col 8",
 		"dig TH col 3 row 5",
@@ -31,7 +31,7 @@
 		"move 3C col 8 -> col 1",
 		"move 5S col 6 -> col 2",
 		"dig 3H col 2 row 5",
-		"range 3H col 2 row 5",
+		"home 3H -> hearts foundation",
 		"dig 6C col 4 row 5",
 		"move 6C col 4 -> col 3",
 		"dig 9C col 3 row 1",
@@ -52,49 +52,49 @@
 		"dig 2S col 5 row 3",
 		"home 4C -> clubs foundation",
 		"dig AS col 5 row 1",
-		"range AS col 5 row 1",
+		"home AS -> spades foundation",
 		"home 2S -> spades foundation",
-		"range 3S col 4 row 1",
+		"home 3S -> spades foundation",
 		"dig 8D col 6 row 3",
 		"move 4S col 4 -> col 3",
 		"move 3D col 6 -> col 3",
 		"move 7C col 5 -> col 6",
 		"move 8C cell 7 -> col 5",
 		"move 7D col 4 -> col 5",
-		"move 8D 7C col 6 -> col 8",
+		"move 7C 8D col 6 -> col 8",
 		"move QC col 7 -> col 4",
 		"dig 5C col 7 row 5",
 		"home 5C -> clubs foundation",
 		"dig TS col 6 row 1",
-		"range 6C col 3 row 4",
+		"home 6C -> clubs foundation",
 		"park QC col 4 -> cell 7",
 		"move QD col 7 -> col 4",
 		"dig TC col 7 row 3",
 		"dig 6S col 7 row 1",
-		"burn Remedy (cell 4)",
+		"burn Elixir (cell 4)",
 		"move 9D cell 4 -> col 7",
-		"move 8C 7D col 5 -> col 7",
+		"move 7D 8C col 5 -> col 7",
 		"move KS cell 5 -> col 5",
-		"move 6H 5S 4D col 2 -> col 8",
+		"move 4D 6H 5S col 2 -> col 8",
 		"home 4H -> hearts foundation",
 		"move QD col 4 -> col 5",
 		"move KC col 2 -> col 4",
 		"dig JD col 2 row 3",
 		"move JC cell 6 -> col 5",
 		"move TS col 6 -> col 2",
-		"arm CYDSTEPP (cell 3)",
+		"arm PISORF (cell 3)",
 		"move KD QS col 1 -> col 6",
 		"dig 7S col 1 row 3",
-		"range 2D col 1 row 2",
+		"home 2D -> diamonds foundation",
 		"home 3D -> diamonds foundation",
 		"home 4S -> spades foundation",
 		"home 4D -> diamonds foundation",
 		"home 5H -> hearts foundation",
 		"home 5S -> spades foundation",
-		"range 6D col 7 row 2",
+		"home 6D -> diamonds foundation",
 		"home 7D -> diamonds foundation",
 		"home 6H -> hearts foundation",
-		"range 6S col 7 row 1",
+		"home 6S -> spades foundation",
 		"home 7C -> clubs foundation",
 		"home 7S -> spades foundation",
 		"home 8D -> diamonds foundation",
@@ -102,7 +102,7 @@
 		"home 8S -> spades foundation",
 		"home 8C -> clubs foundation",
 		"home 9D -> diamonds foundation",
-		"move TH 9S col 8 -> col 5",
+		"move 9S TH col 8 -> col 5",
 		"park JS col 8 -> cell 4",
 		"dig 8H col 8 row 1",
 		"home 8H -> hearts foundation",
@@ -122,13 +122,13 @@
 		"home JH -> hearts foundation",
 		"home QC -> clubs foundation",
 		"home KC -> clubs foundation",
-		"dig KH col 1 row 1",
-		"home KH -> hearts foundation",
 		"park KS col 5 -> cell 4",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
-		{"kind": "convert"},
+		{
+			"kind": "convert"
+		},
 		{
 			"kind": "home",
 			"at": {
@@ -1429,26 +1429,6 @@
 				"fixture": "cascade",
 				"data": [
 					3,
-					0
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					0,
 					0
 				]
 			}

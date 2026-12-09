@@ -2,7 +2,7 @@
 	"seed": 2332,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 87,
+	"moves": 80,
 	"loadout": "sccc",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 12,525 states",
+	"note": "scan 2000-3999, hybrid, 12,525 states · pruned 7 no-op moves",
 	"lines": [
 		"home AH -> hearts foundation",
 		"home 3H -> hearts foundation",
@@ -30,7 +30,7 @@
 		"dig 2D col 8 row 5",
 		"home 2D -> diamonds foundation",
 		"home 4D -> diamonds foundation",
-		"move 6S 5D 4S col 1 -> col 8",
+		"move 4S 5D 6S col 1 -> col 8",
 		"dig KH col 2 row 1",
 		"dig 7S col 1 row 5",
 		"park 7S col 1 -> cell 5",
@@ -92,13 +92,6 @@
 		"home 9D -> diamonds foundation",
 		"home 3D -> diamonds foundation",
 		"dig JD col 8 row 1",
-		"move TD col 3 -> col 1",
-		"home JC -> clubs foundation",
-		"dig KS col 3 row 3",
-		"home KS -> spades foundation",
-		"home QS -> spades foundation",
-		"dig TS col 3 row 1",
-		"home TD -> diamonds foundation",
 		"home JD -> diamonds foundation",
 		"home KD -> diamonds foundation"
 	],
@@ -1024,83 +1017,6 @@
 				"fixture": "cascade",
 				"data": [
 					7,
-					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					4
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					3
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					1
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					0,
 					0
 				]
 			}

@@ -2,7 +2,7 @@
 	"seed": 5461,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 93,
+	"moves": 89,
 	"loadout": "hcss",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 21,703 states",
+	"note": "scan 4000-5999, hybrid, 21,703 states · pruned 1 no-op move",
 	"lines": [
 		"home AS -> spades foundation",
 		"home AD -> diamonds foundation",
@@ -62,9 +62,8 @@
 		"dig 7H col 8 row 1",
 		"home 7H -> hearts foundation",
 		"home 7C -> clubs foundation",
-		"move KC QD col 6 -> col 8",
+		"move QD KC col 6 -> col 8",
 		"home 7S -> spades foundation",
-		"home 4C -> clubs foundation",
 		"dig 8C col 4 row 1",
 		"home 8S -> spades foundation",
 		"home 8C -> clubs foundation",
@@ -77,7 +76,7 @@
 		"move QH JC col 6 -> col 1",
 		"dig 9H col 6 row 1",
 		"home 9H -> hearts foundation",
-		"home 4H -> hearts foundation",
+		"home 4C -> clubs foundation",
 		"home AH -> hearts foundation",
 		"home TC -> clubs foundation",
 		"move QC col 2 -> col 4",
@@ -100,12 +99,9 @@
 		"dig JH col 5 row 3",
 		"home JH -> hearts foundation",
 		"home QD -> diamonds foundation",
-		"home QH -> hearts foundation",
-		"home QC -> clubs foundation",
 		"park KD col 3 -> cell 3",
 		"home KD -> diamonds foundation",
 		"park KH col 7 -> cell 3",
-		"park KC col 8 -> cell 4",
 		"home KS -> spades foundation"
 	],
 	"actions": [
@@ -667,15 +663,6 @@
 			}
 		},
 		{
-			"kind": "home",
-			"at": {
-				"fixture": "cell",
-				"data": [
-					2
-				]
-			}
-		},
-		{
 			"kind": "dig",
 			"at": {
 				"fixture": "cascade",
@@ -1050,26 +1037,6 @@
 			}
 		},
 		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					0
-				]
-			}
-		},
-		{
 			"kind": "move",
 			"from": {
 				"fixture": "cascade",
@@ -1107,22 +1074,6 @@
 				"fixture": "cell",
 				"data": [
 					2
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					3
 				]
 			}
 		},

@@ -2,7 +2,7 @@
 	"seed": 767,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 127,
+	"moves": 125,
 	"loadout": "sdcs",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 0-1999, hybrid, 95,293 states",
+	"note": "scan 0-1999, hybrid, 95,293 states · pruned 1 no-op move",
 	"lines": [
 		"home AH -> hearts foundation",
 		"dig KS col 8 row 5",
@@ -29,7 +29,7 @@
 		"dig 4H col 2 row 5",
 		"burn CYDSTEPP (cell 4)",
 		"move 3S cell 4 -> col 2",
-		"move QD JS col 4 -> col 8",
+		"move JS QD col 4 -> col 8",
 		"dig 5C col 4 row 5",
 		"move 4D 3C col 5 -> col 4",
 		"move JD col 7 -> col 5",
@@ -46,7 +46,7 @@
 		"move 7D 6C col 7 -> col 5",
 		"dig 5H col 7 row 1",
 		"move 5H col 7 -> col 5",
-		"move QD JS col 8 -> col 7",
+		"move JS QD col 8 -> col 7",
 		"park KS col 8 -> cell 3",
 		"move TS col 8 -> col 3",
 		"burn Wizard (cell 2)",
@@ -57,9 +57,9 @@
 		"dig 7H col 8 row 1",
 		"home 2C -> clubs foundation",
 		"home 3C -> clubs foundation",
-		"move 6C 5H col 5 -> col 8",
+		"move 5H 6C col 5 -> col 8",
 		"move 8C 7D col 5 -> col 3",
-		"move 5C 4D col 4 -> col 5",
+		"move 4D 5C col 4 -> col 5",
 		"park 5S col 4 -> cell 6",
 		"dig 2H col 4 row 3",
 		"home 2H -> hearts foundation",
@@ -76,7 +76,7 @@
 		"move 8D 7S col 6 -> col 1",
 		"move QC cell 2 -> col 6",
 		"move JD cell 5 -> col 6",
-		"move TD 9C 8D 7S col 1 -> col 7",
+		"move 9C 8D TD 7S col 1 -> col 7",
 		"home 4C -> clubs foundation",
 		"park JC col 1 -> cell 2",
 		"dig 4S col 1 row 5",
@@ -90,7 +90,7 @@
 		"home 7S -> spades foundation",
 		"dig 9H col 1 row 1",
 		"move 8C 7D col 3 -> col 1",
-		"move TS 9D col 3 -> col 6",
+		"move 9D TS col 3 -> col 6",
 		"park JH col 3 -> cell 6",
 		"home 5H -> hearts foundation",
 		"dig 6H col 3 row 5",
@@ -112,11 +112,10 @@
 		"move JC cell 2 -> col 3",
 		"move KS cell 3 -> col 8",
 		"move TH cell 4 -> col 3",
-		"move 9H 8C col 1 -> col 5",
+		"move 8C 9H col 1 -> col 5",
 		"move KH cell 5 -> col 1",
 		"move 9C col 7 -> col 3",
-		"move JC TH 9C col 3 -> col 4",
-		"move JH cell 6 -> col 3",
+		"move 9C TH JC col 3 -> col 4",
 		"dig QS col 2 row 3",
 		"home 7C -> clubs foundation",
 		"home 8C -> clubs foundation",
@@ -126,7 +125,7 @@
 		"home 9S -> spades foundation",
 		"home 9C -> clubs foundation",
 		"home TD -> diamonds foundation",
-		"move JD TS col 6 -> col 1",
+		"move TS JD col 6 -> col 1",
 		"home TS -> spades foundation",
 		"move 9H col 5 -> col 2",
 		"home TC -> clubs foundation",
@@ -139,7 +138,6 @@
 		"home QC -> clubs foundation",
 		"park KH col 1 -> cell 2",
 		"home KS -> spades foundation",
-		"park 9H col 2 -> cell 3",
 		"home KD -> diamonds foundation"
 	],
 	"actions": [
@@ -1454,22 +1452,6 @@
 			}
 		},
 		{
-			"kind": "move",
-			"from": {
-				"fixture": "cell",
-				"data": [
-					5
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
 			"kind": "dig",
 			"at": {
 				"fixture": "cascade",
@@ -1719,22 +1701,6 @@
 				"data": [
 					7,
 					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					2
 				]
 			}
 		},

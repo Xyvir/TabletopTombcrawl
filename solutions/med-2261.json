@@ -2,7 +2,7 @@
 	"seed": 2261,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 68,
+	"moves": 61,
 	"loadout": "hchd",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 742 states",
+	"note": "scan 2000-3999, hybrid, 742 states · pruned 5 no-op moves",
 	"lines": [
 		"home AS -> spades foundation",
 		"home 2D -> diamonds foundation",
@@ -69,18 +69,11 @@
 		"park 2S col 8 -> cell 5",
 		"home 9H -> hearts foundation",
 		"dig JC col 7 row 3",
-		"home TC -> clubs foundation",
 		"home JC -> clubs foundation",
 		"home TS -> spades foundation",
-		"home TD -> diamonds foundation",
-		"home JS -> spades foundation",
-		"home QS -> spades foundation",
 		"dig JD col 7 row 1",
 		"home JD -> diamonds foundation",
-		"dig 5C col 8 row 3",
 		"home KD -> diamonds foundation",
-		"move 5C col 8 -> col 2",
-		"home JH -> hearts foundation",
 		"home KC -> clubs foundation"
 	],
 	"actions": [
@@ -687,15 +680,6 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cell",
-				"data": [
-					7
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
 				"fixture": "cascade",
 				"data": [
 					6,
@@ -714,36 +698,6 @@
 			}
 		},
 		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					3
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					4,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					3,
-					3
-				]
-			}
-		},
-		{
 			"kind": "dig",
 			"at": {
 				"fixture": "cascade",
@@ -760,16 +714,6 @@
 				"data": [
 					6,
 					0
-				]
-			}
-		},
-		{
-			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					2
 				]
 			}
 		},
@@ -780,33 +724,6 @@
 				"data": [
 					2,
 					0
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					2
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					1
 				]
 			}
 		},

@@ -2,7 +2,7 @@
 	"seed": 5775,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 115,
+	"moves": 112,
 	"loadout": "hshd",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 26,389 states",
+	"note": "scan 4000-5999, hybrid, 26,389 states · pruned 1 no-op move",
 	"lines": [
 		"home AH -> hearts foundation",
 		"home 2H -> hearts foundation",
@@ -70,15 +70,15 @@
 		"move 7H cell 6 -> col 3",
 		"move 6C col 4 -> col 3",
 		"move JH cell 5 -> col 4",
-		"move TC 9H col 7 -> col 4",
+		"move 9H TC col 7 -> col 4",
 		"move 8S col 7 -> col 4",
 		"dig KS col 7 row 3",
-		"move QD JS col 5 -> col 7",
-		"move KS QD JS col 7 -> col 5",
+		"move JS QD col 5 -> col 7",
+		"move JS QD KS col 7 -> col 5",
 		"home 4D -> diamonds foundation",
 		"home 3S -> spades foundation",
-		"move 7S 6D 5C col 8 -> col 2",
-		"move TD 9C 8D col 8 -> col 5",
+		"move 6D 7S 5C col 8 -> col 2",
+		"move 9C TD 8D col 8 -> col 5",
 		"park JC col 8 -> cell 5",
 		"dig 7D col 8 row 5",
 		"move 7D col 8 -> col 4",
@@ -112,7 +112,6 @@
 		"home JD -> diamonds foundation",
 		"home TC -> clubs foundation",
 		"move KH cell 3 -> col 2",
-		"move QH cell 4 -> col 3",
 		"dig KC col 8 row 3",
 		"move KC col 8 -> col 6",
 		"home TH -> hearts foundation",
@@ -123,10 +122,8 @@
 		"home JH -> hearts foundation",
 		"dig QS col 1 row 3",
 		"home JC -> clubs foundation",
-		"home QH -> hearts foundation",
 		"home QS -> spades foundation",
 		"park KH col 2 -> cell 2",
-		"park KC col 6 -> cell 3",
 		"home KS -> spades foundation",
 		"home KD -> diamonds foundation"
 	],
@@ -1311,22 +1308,6 @@
 			}
 		},
 		{
-			"kind": "move",
-			"from": {
-				"fixture": "cell",
-				"data": [
-					3
-				]
-			},
-			"to": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
 			"kind": "dig",
 			"at": {
 				"fixture": "cascade",
@@ -1437,16 +1418,6 @@
 			"at": {
 				"fixture": "cascade",
 				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
 					0,
 					2
 				]
@@ -1465,22 +1436,6 @@
 				"fixture": "cell",
 				"data": [
 					1
-				]
-			}
-		},
-		{
-			"kind": "move",
-			"from": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					0
-				]
-			},
-			"to": {
-				"fixture": "cell",
-				"data": [
-					2
 				]
 			}
 		},

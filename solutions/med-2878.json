@@ -2,7 +2,7 @@
 	"seed": 2878,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 101,
+	"moves": 100,
 	"loadout": "hccs",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 9,627 states",
+	"note": "scan 2000-3999, hybrid, 9,627 states · pruned 1 no-op move",
 	"lines": [
 		"burn ration slot (cell 5)",
 		"park 6D col 3 -> cell 6",
@@ -36,16 +36,16 @@
 		"dig 7D col 2 row 5",
 		"home 6D -> diamonds foundation",
 		"move 7D col 2 -> col 7",
-		"move 8C 7D col 7 -> col 2",
+		"move 7D 8C col 7 -> col 2",
 		"dig JD col 7 row 5",
 		"move 6C 5H col 8 -> col 2",
 		"park 9H col 8 -> cell 6",
 		"dig KH col 8 row 1",
 		"arm BYSSEPS (cell 3)",
-		"move JS TD 9S col 5 -> col 4",
+		"move JS 9S TD col 5 -> col 4",
 		"dig TC col 5 row 3",
 		"move 9H cell 6 -> col 5",
-		"move TC 9H col 5 -> col 7",
+		"move 9H TC col 5 -> col 7",
 		"move 6C 5H col 2 -> col 5",
 		"arm Remedy (cell 4)",
 		"park 3C col 1 -> cell 6",
@@ -62,7 +62,7 @@
 		"dig 2S col 6 row 1",
 		"move 2S col 6 -> col 5",
 		"move QH cell 8 -> col 6",
-		"move TC 9H 8S col 7 -> col 3",
+		"move 9H TC 8S col 7 -> col 3",
 		"park 5S col 1 -> cell 7",
 		"park JD col 7 -> cell 8",
 		"move 9C col 7 -> col 1",
@@ -103,7 +103,6 @@
 		"dig 2C col 5 row 1",
 		"home QD -> diamonds foundation",
 		"home QC -> clubs foundation",
-		"home QH -> hearts foundation",
 		"move KD col 3 -> col 1",
 		"home QS -> spades foundation",
 		"dig AD col 3 row 1",
@@ -1191,16 +1190,6 @@
 				"data": [
 					2,
 					3
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					0
 				]
 			}
 		},

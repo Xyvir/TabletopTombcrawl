@@ -2,7 +2,7 @@
 	"seed": 2288,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 117,
+	"moves": 115,
 	"loadout": "cdsd",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-05",
 	"source": "solver",
-	"note": "plan fill, best, plan, 4,621 states",
+	"note": "plan fill, best, plan, 4,621 states · pruned 2 no-op moves",
 	"lines": [
 		"home AC -> clubs foundation",
 		"home 2C -> clubs foundation",
@@ -62,9 +62,9 @@
 		"home 4C -> clubs foundation",
 		"dig KS col 3 row 1",
 		"dig KH col 8 row 5",
-		"arm WEYTWUT (cell 4) · col 5 with col 8",
+		"swap 5H col 5 <-> KH col 8",
 		"move QD cell 5 -> col 3",
-		"move 6C 5H col 8 -> col 1",
+		"move 5H 6C col 8 -> col 1",
 		"dig QS col 8 row 3",
 		"park TD col 7 -> cell 5",
 		"dig KD col 7 row 3",
@@ -87,17 +87,17 @@
 		"home 9D -> diamonds foundation",
 		"move JC cell 5 -> col 6",
 		"move 5C cell 6 -> col 8",
-		"move 8S 7H 6C 5H col 1 -> col 4",
+		"move 5H 8S 6C 7H col 1 -> col 4",
 		"burn ration slot (cell 4)",
 		"arm CYDSTEPP (cell 3)",
-		"move JS TH 9C 8H 7C col 2 -> col 1 (onto fog)",
+		"move 8H 7C JS TH 9C col 2 -> col 1",
 		"move 6H col 2 -> col 1",
 		"move 5C col 8 -> col 1",
 		"dig QC col 2 row 3",
 		"move QC col 2 -> col 8",
 		"home 4H -> hearts foundation",
 		"park JC col 6 -> cell 7",
-		"move KH QS JH col 5 -> col 6",
+		"move JH QS KH col 5 -> col 6",
 		"home 5S -> spades foundation",
 		"home 5H -> hearts foundation",
 		"home 5C -> clubs foundation",
@@ -105,8 +105,8 @@
 		"home 6C -> clubs foundation",
 		"burn ration slot (cell 3)",
 		"dig 9S col 5 row 1",
-		"move TS 9H 8S 7H col 4 -> col 6",
-		"move TH 9C 8H 7C col 1 -> col 4",
+		"move 9H TS 8S 7H col 4 -> col 6",
+		"move 8H 7C TH 9C col 1 -> col 4",
 		"home 7H -> hearts foundation",
 		"home 7C -> clubs foundation",
 		"move 7S col 7 -> col 4",
@@ -127,8 +127,6 @@
 		"home TC -> clubs foundation",
 		"home JC -> clubs foundation",
 		"home JH -> hearts foundation",
-		"home QH -> hearts foundation",
-		"home QC -> clubs foundation",
 		"home QS -> spades foundation",
 		"home KS -> spades foundation"
 	],
@@ -1508,26 +1506,6 @@
 				"data": [
 					5,
 					2
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					0
 				]
 			}
 		},

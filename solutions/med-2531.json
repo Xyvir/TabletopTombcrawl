@@ -2,7 +2,7 @@
 	"seed": 2531,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 114,
+	"moves": 112,
 	"loadout": "hhcd",
 	"party": [
 		"Dwarf",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 2,309 states",
+	"note": "scan 2000-3999, hybrid, 2,309 states · pruned 2 no-op moves",
 	"lines": [
 		"park 4C col 4 -> cell 6",
 		"dig 8H col 4 row 5",
@@ -69,11 +69,11 @@
 		"move 6C col 3 -> col 6",
 		"move QH cell 5 -> col 3",
 		"move 5D 4C col 7 -> col 6",
-		"move KC QD col 8 -> col 7",
+		"move QD KC col 8 -> col 7",
 		"move 9C col 8 -> col 4",
-		"arm Elixir (cell 4)",
+		"use Elixir (cell 4)",
 		"arm BYSSEPS (cell 3)",
-		"move JC TD 9S 8H 7C 6D col 1 -> col 3",
+		"move 7C TD 6D 8H 9S JC col 1 -> col 3",
 		"dig 3D col 1 row 5",
 		"home 3D -> diamonds foundation",
 		"home 2C -> clubs foundation",
@@ -124,8 +124,6 @@
 		"home JS -> spades foundation",
 		"home JC -> clubs foundation",
 		"home QC -> clubs foundation",
-		"home QH -> hearts foundation",
-		"home QS -> spades foundation",
 		"home KC -> clubs foundation",
 		"home KD -> diamonds foundation"
 	],
@@ -1459,26 +1457,6 @@
 				"fixture": "cell",
 				"data": [
 					4
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					2,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					7,
-					1
 				]
 			}
 		},

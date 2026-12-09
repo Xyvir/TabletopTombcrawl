@@ -2,7 +2,7 @@
 	"seed": 3730,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 122,
+	"moves": 119,
 	"loadout": "cssd",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 2000-3999, hybrid, 46,171 states",
+	"note": "scan 2000-3999, hybrid, 46,171 states · pruned 1 no-op move",
 	"lines": [
 		"home AH -> hearts foundation",
 		"home AD -> diamonds foundation",
@@ -34,7 +34,6 @@
 		"move 8C col 4 -> col 3",
 		"dig 5C col 2 row 3",
 		"move QH cell 7 -> col 8",
-		"arm Remedy (cell 5)",
 		"park 5C col 2 -> cell 7",
 		"move 4S col 2 -> col 7",
 		"move 3H col 4 -> col 7",
@@ -65,14 +64,14 @@
 		"dig TC col 5 row 3",
 		"move 9D cell 6 -> col 5",
 		"move JD cell 7 -> col 8",
-		"move TC 9D col 5 -> col 8",
+		"move 9D TC col 5 -> col 8",
 		"home 7D -> diamonds foundation",
 		"dig 6H col 5 row 1",
 		"move 6H col 5 -> col 6",
 		"burn Remedy (cell 5)",
 		"move 5S cell 5 -> col 6",
 		"park QD col 4 -> cell 5",
-		"move TS 9H 8C col 3 -> col 5",
+		"move 9H TS 8C col 3 -> col 5",
 		"dig 7H col 3 row 3",
 		"move 7H col 3 -> col 5",
 		"home 3C -> clubs foundation",
@@ -85,7 +84,7 @@
 		"home 4H -> hearts foundation",
 		"home 5H -> hearts foundation",
 		"home 5S -> spades foundation",
-		"move 8H 7S 6H col 6 -> col 3",
+		"move 6H 7S 8H col 6 -> col 3",
 		"park 9C col 6 -> cell 6",
 		"move 6S col 7 -> col 5",
 		"move TH col 6 -> col 7",
@@ -109,7 +108,7 @@
 		"home 8H -> hearts foundation",
 		"move 8C col 5 -> col 8",
 		"home 9H -> hearts foundation",
-		"move TH 9C col 2 -> col 3",
+		"move 9C TH col 2 -> col 3",
 		"move 9C col 3 -> col 2",
 		"home TH -> hearts foundation",
 		"home JH -> hearts foundation",
@@ -130,10 +129,8 @@
 		"home 9S -> spades foundation",
 		"home 9D -> diamonds foundation",
 		"home TC -> clubs foundation",
-		"home TS -> spades foundation",
 		"home JC -> clubs foundation",
 		"dig TD col 1 row 1",
-		"home TD -> diamonds foundation",
 		"home QC -> clubs foundation",
 		"home KC -> clubs foundation"
 	],
@@ -376,10 +373,6 @@
 					4
 				]
 			}
-		},
-		{
-			"kind": "arm",
-			"cell": 4
 		},
 		{
 			"kind": "move",
@@ -1616,15 +1609,6 @@
 		{
 			"kind": "home",
 			"at": {
-				"fixture": "cell",
-				"data": [
-					5
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
 				"fixture": "cascade",
 				"data": [
 					2,
@@ -1634,16 +1618,6 @@
 		},
 		{
 			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					0,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
 			"at": {
 				"fixture": "cascade",
 				"data": [

@@ -2,7 +2,7 @@
 	"seed": 3460,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 117,
+	"moves": 116,
 	"loadout": "shhh",
 	"party": [
 		"Human",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-05",
 	"source": "solver",
-	"note": "plan fill, best, plan, 3,321 states",
+	"note": "plan fill, best, plan, 3,321 states · pruned 1 no-op move",
 	"lines": [
 		"home AC -> clubs foundation",
 		"home AD -> diamonds foundation",
@@ -32,14 +32,14 @@
 		"dig 2S col 1 row 3",
 		"home 2S -> spades foundation",
 		"burn ration slot (cell 5)",
-		"arm PISORF (cell 3) · 7D 6S col 8 to cell 5",
+		"park 6S col 8 -> cell 5",
 		"dig 5D col 6 row 3",
 		"move 4S col 3 -> col 6",
 		"dig 4H col 3 row 5",
 		"home 4H -> hearts foundation",
 		"dig 6H col 4 row 5",
 		"home 6H -> hearts foundation",
-		"arm Potion (cell 4)",
+		"use Potion (cell 4)",
 		"home 7H -> hearts foundation",
 		"dig 5S col 4 row 3",
 		"move 5S col 4 -> col 5",
@@ -63,15 +63,15 @@
 		"burn PISORF (cell 3)",
 		"burn Priest (cell 2)",
 		"move TH cell 2 -> col 8",
-		"move JS TH col 8 -> col 1",
+		"move TH JS col 8 -> col 1",
 		"dig 6C col 8 row 1",
 		"move 5D 4S col 6 -> col 8",
 		"move 9S col 4 -> col 1",
 		"park TD col 4 -> cell 2",
 		"move QC cell 4 -> col 4",
 		"move JH cell 3 -> col 4",
-		"move 6D 5S 4D col 5 -> col 3",
-		"move 8D 7C col 5 -> col 1",
+		"move 4D 5S 6D col 5 -> col 3",
+		"move 7C 8D col 5 -> col 1",
 		"dig QS col 5 row 5",
 		"park 4C col 2 -> cell 4",
 		"home 8H -> hearts foundation",
@@ -123,7 +123,6 @@
 		"home JH -> hearts foundation",
 		"home JD -> diamonds foundation",
 		"home JC -> clubs foundation",
-		"home QD -> diamonds foundation",
 		"home QC -> clubs foundation",
 		"home QS -> spades foundation",
 		"home QH -> hearts foundation",
@@ -1411,16 +1410,6 @@
 				"data": [
 					1,
 					1
-				]
-			}
-		},
-		{
-			"kind": "home",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					1,
-					0
 				]
 			}
 		},

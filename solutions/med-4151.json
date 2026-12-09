@@ -2,7 +2,7 @@
 	"seed": 4151,
 	"difficulty": "med",
 	"goal": "boss",
-	"moves": 84,
+	"moves": 83,
 	"loadout": "ccdd",
 	"party": [
 		"Orc",
@@ -12,7 +12,7 @@
 	],
 	"found": "2026-12-02",
 	"source": "solver",
-	"note": "scan 4000-5999, hybrid, 8,614 states",
+	"note": "scan 4000-5999, hybrid, 8,614 states · pruned 1 no-op move",
 	"lines": [
 		"park 9H col 2 -> cell 6",
 		"dig AD col 2 row 5",
@@ -37,7 +37,7 @@
 		"home AC -> clubs foundation",
 		"home 2H -> hearts foundation",
 		"dig 4H col 1 row 1",
-		"arm WEYTWUT (cell 3) · col 1 with col 2",
+		"swap 4H col 1 <-> KD col 2",
 		"home 4H -> hearts foundation",
 		"home 5H -> hearts foundation",
 		"park 6S col 3 -> cell 6",
@@ -93,7 +93,6 @@
 		"home TC -> clubs foundation",
 		"move KC col 6 -> col 3",
 		"dig TD col 6 row 1",
-		"home TD -> diamonds foundation",
 		"home JH -> hearts foundation",
 		"park 2S col 5 -> cell 5",
 		"home JD -> diamonds foundation",
@@ -1029,16 +1028,6 @@
 		},
 		{
 			"kind": "dig",
-			"at": {
-				"fixture": "cascade",
-				"data": [
-					5,
-					0
-				]
-			}
-		},
-		{
-			"kind": "home",
 			"at": {
 				"fixture": "cascade",
 				"data": [
