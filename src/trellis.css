@@ -811,3 +811,234 @@ button.titlecard:focus-visible {
 	text-transform: uppercase;
 	color: #8fd6a5;
 }
+
+/* ---------- the By Seed tab ---------- */
+
+/*
+ * Two grids over one page: a thousand cells across each, so a click is exact enough to name a seed and the
+ * triangles can step one cell at a time. Marks are the crawls won on those seeds, coloured as the trellis
+ * colours its own: gold for a bare tomb, mint for a boss kill.
+ */
+.seeds-body {
+	display: grid;
+	gap: 0.7rem;
+}
+
+.seed-page {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 0.5rem;
+}
+
+.seed-page label {
+	display: grid;
+	gap: 0.2rem;
+	font-size: 0.58rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(241, 232, 212, 0.6);
+}
+
+.seed-page input {
+	width: 6.5rem;
+	padding: 0.35em 0.5em;
+	border: 1px solid rgba(241, 232, 212, 0.16);
+	border-radius: 0.3rem;
+	background: rgba(2, 14, 7, 0.42);
+	color: #f1e8d4;
+	font-size: 0.8rem;
+	letter-spacing: 0;
+}
+
+.seed-page input:focus-visible {
+	border-color: rgba(241, 232, 212, 0.55);
+	outline: none;
+}
+
+.seed-turn {
+	padding: 0.2em 0.5em;
+}
+
+/* The page box reads as the number it stands for: the digits, then the power of ten they are counted in. */
+.seed-page-field {
+	display: flex;
+	align-items: center;
+	gap: 0.3rem;
+}
+
+.seed-page-e {
+	font-size: 0.8rem;
+	letter-spacing: 0.04em;
+	/* The label around it is uppercased; the power of ten is written the way the readout writes it. */
+	text-transform: none;
+	color: rgba(241, 232, 212, 0.72);
+}
+
+.seed-grids {
+	display: grid;
+	/* Capped rather than stretched: the sheet is as wide as the trellis, and a grid that filled it would
+	   push its own arrows and the Descend button off the card. */
+	grid-template-columns: repeat(2, minmax(0, 20rem));
+	justify-content: start;
+	gap: 1.2rem;
+}
+
+.seed-grid {
+	display: grid;
+	gap: 0.4rem;
+	min-width: 0;
+}
+
+.seed-side {
+	font-size: 0.58rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: rgba(241, 232, 212, 0.6);
+}
+
+.seed-wrap {
+	position: relative;
+}
+
+.seed-canvas {
+	display: block;
+	width: 100%;
+	max-width: 20rem;
+	aspect-ratio: 1;
+	border: 1px solid rgba(241, 232, 212, 0.3);
+	/* Square corners: a rounded one clips the ring on the corner cell, which is a pick the map can make. */
+	/* Lighter than the card behind it: the grid's edge is what the glass is read against. */
+	background: #1a3f27;
+	cursor: crosshair;
+	touch-action: none;
+}
+
+.seed-arrow {
+	position: absolute;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 1.15rem;
+	height: 1.15rem;
+	padding: 0;
+	border: 1px solid rgba(241, 232, 212, 0.28);
+	border-radius: 50%;
+	background: rgba(8, 28, 15, 0.88);
+	color: #f1e8d4;
+	font-size: 0.55rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.seed-arrow:hover,
+.seed-arrow:focus-visible {
+	border-color: #f4c96b;
+	color: #f4c96b;
+	outline: none;
+}
+
+/* Inside the grid's own edge, not outside it: two grids stand side by side, and an arrow hung outside
+   would sit on top of its neighbour's. */
+.seed-arrow.up {
+	top: 0.3rem;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.seed-arrow.down {
+	bottom: 0.3rem;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.seed-arrow.left {
+	left: 0.3rem;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.seed-arrow.right {
+	right: 0.3rem;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.seed-readout {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.5rem 0.9rem;
+	padding-top: 0.6rem;
+	border-top: 1px solid rgba(241, 232, 212, 0.12);
+}
+
+.seed-label {
+	font-size: 0.58rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(241, 232, 212, 0.45);
+}
+
+.seed-value {
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 1rem;
+	letter-spacing: 0.04em;
+	color: #f4c96b;
+}
+
+.seed-where {
+	font-size: 0.68rem;
+	color: rgba(241, 232, 212, 0.66);
+}
+
+@media (max-width: 620px) {
+	.seed-grids {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* The glass under the pointer: the map at four times the size, so a pick can be made on the whole map. */
+.seed-lens {
+	/* Fixed rather than absolute: half of it hangs outside the grid, and an absolute box there would widen
+	   the sheet's scroll area. */
+	position: fixed;
+	z-index: 80;
+	width: 132px;
+	height: 132px;
+	border-radius: 50%;
+	border: 1px solid rgba(241, 232, 212, 0.5);
+	box-shadow: 0 8px 22px rgba(0, 9, 3, 0.6);
+	pointer-events: none;
+	opacity: 0;
+}
+
+.seed-lens.on {
+	opacity: 1;
+}
+
+/* The same seed three ways: grouped, as a power of ten, and as its page plus the seed inside it. */
+.seed-e {
+	font-size: 0.78rem;
+	letter-spacing: 0.04em;
+	font-variant-numeric: tabular-nums;
+	color: rgba(241, 232, 212, 0.82);
+}
+
+/* The three places, each with its own label above its value, and a plus between them. */
+.seed-place {
+	display: grid;
+	gap: 0.1rem;
+}
+
+.seed-plus {
+	align-self: end;
+	padding-bottom: 0.1rem;
+	font-size: 0.8rem;
+	color: rgba(241, 232, 212, 0.4);
+}
+
+/* The glass is the pointer while a drag is on: the native crosshair would draw over it. */
+.seed-canvas.dragging {
+	cursor: none;
+}

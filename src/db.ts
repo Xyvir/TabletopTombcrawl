@@ -17,13 +17,15 @@ const DB_NAME = 'tombcrawl';
  * 4: the puzzles store, keyed by puzzle id.
  * 5: the stats store, so the new-player deal gate can count boss kills without a layout square
  *    standing in for them (a second kill on a marked square is still a kill).
+ * 6: the seeds store, keyed by seed number, for the marks on the By Seed map's two grids.
  */
-const DB_VERSION = 5;
+const DB_VERSION = 6;
 
 export const CRAWL_STORE = 'session';
 export const LAYOUT_STORE = 'layouts';
 export const PUZZLE_STORE = 'puzzles';
 export const STATS_STORE = 'stats';
+export const SEED_STORE = 'seeds';
 
 export function openTombcrawlDb(): Promise<IDBDatabase> {
 	return new Promise((resolve, reject) => {
@@ -44,6 +46,9 @@ export function openTombcrawlDb(): Promise<IDBDatabase> {
 			// A puzzle result is keyed by the puzzle's own id, and created before the layouts branch below
 			// returns: an upgrade that skipped it would leave every puzzle mark unwritable.
 			if (!db.objectStoreNames.contains(PUZZLE_STORE)) db.createObjectStore(PUZZLE_STORE, { keyPath: 'id' });
+			// A seed mark is keyed by its seed, so one page's marks come back as a key range instead of a scan
+			// of the whole store.
+			if (!db.objectStoreNames.contains(SEED_STORE)) db.createObjectStore(SEED_STORE, { keyPath: 'seed' });
 			if (!db.objectStoreNames.contains(LAYOUT_STORE)) {
 				db.createObjectStore(LAYOUT_STORE, { keyPath: 'id' });
 				return;

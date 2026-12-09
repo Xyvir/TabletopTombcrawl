@@ -6,7 +6,7 @@
  * Puzzle marks are the same idea on a pinned board: the tomb came bare, and the moves it took are kept
  * beside the moves the proved line needed. There is no boss result — a puzzle is always a clear.
  */
-import { LAYOUT_STORE, PUZZLE_STORE, STATS_STORE, openTombcrawlDb } from './db';
+import { LAYOUT_STORE, PUZZLE_STORE, SEED_STORE, STATS_STORE, openTombcrawlDb } from './db';
 
 export type LayoutStatus = 'boss' | 'clear';
 
@@ -158,6 +158,69 @@ export async function markBossWin(): Promise<number | null> {
 	} catch (error) {
 		console.warn('tombcrawl: a boss kill could not be counted', error);
 		return null;
+	}
+}
+
+/**
+ * A mark on the By Seed map. The map draws a cell per million on its first grid, so a mark is only visible
+ * there while that million is the one the second grid is showing: one record per seed is enough for both.
+ */
+export interface SeedRecord {
+	seed: number;
+	status: LayoutStatus;
+	at: number;
+}
+
+/**
+ * How many marks one page reads back. A page holds a million million seeds and a player who fills it would have
+ * a million rows; the map is drawn from what fits, and the rest is left to the store rather than the tab's memory.
+ */
+const SEED_READ_LIMIT = 100_000;
+
+/** Every mark in a seed range — one page is `pageRange` — keyed by the seed it sits on. */
+export async function readSeedMarks(lo: number, hi: number): Promise<Map<number, SeedRecord>> {
+	try {
+		const rows = await withStore<SeedRecord[]>(SEED_STORE, 'readonly', (store) =>
+			store.getAll(IDBKeyRange.bound(lo, hi), SEED_READ_LIMIT)
+		);
+		return new Map(rows.map((row) => [row.seed, row]));
+	} catch (error) {
+		console.warn('tombcrawl: the seed marks could not be read', error);
+		return new Map();
+	}
+}
+
+/**
+ * Remember a seed's best mark, so a boss kill never takes a clear away. The read and the write share a
+ * transaction, since two crawls can land at once and each would otherwise write back the mark it read.
+ */
+export async function markSeed(record: SeedRecord): Promise<void> {
+	try {
+		const db = await openTombcrawlDb();
+		await new Promise<void>((resolve, reject) => {
+			const transaction = db.transaction(SEED_STORE, 'readwrite');
+			const store = transaction.objectStore(SEED_STORE);
+			const request = store.get(record.seed);
+			request.onsuccess = () => {
+				const held = request.result as SeedRecord | undefined;
+				if (held && (held.status === 'clear' || held.status === record.status)) return;
+				store.put(record);
+			};
+			transaction.oncomplete = () => {
+				db.close();
+				resolve();
+			};
+			transaction.onerror = () => {
+				db.close();
+				reject(transaction.error ?? new Error('the seed store transaction failed'));
+			};
+			transaction.onabort = () => {
+				db.close();
+				reject(transaction.error ?? new Error('the seed store transaction aborted'));
+			};
+		});
+	} catch (error) {
+		console.warn('tombcrawl: a seed mark could not be saved', error);
 	}
 }
 
