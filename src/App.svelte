@@ -31,8 +31,10 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	import { readPreference, writePreference } from './prefs';
 	import type { SolverReply } from './solver.worker';
 	import {
+		markBossWin,
 		markLayout,
 		markPuzzle,
+		readBossWins,
 		readLayouts,
 		readPuzzles,
 		type LayoutRecord,
@@ -482,6 +484,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		void tick().then(() => sheetEl?.focus());
 	});
 	let progress = $state<Map<string, LayoutRecord>>(new Map());
+	/** Boss kills this browser has landed, ever, or null while the count is still being read. */
+	let bossWins = $state<number | null>(null);
 	/** Puzzle results, kept the same way and read back into the sheet beside their boards. */
 	let puzzleMarks = $state<Map<string, PuzzleRecord>>(new Map());
 	/**
@@ -552,6 +556,30 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	 * describe. Only the seed says which square a board belongs to, and a fresh deal has none.
 	 */
 	const layoutForSeed = (seed: number | undefined) => (seed === undefined ? '' : (entriesBySeed.get(seed)?.loadout ?? ''));
+	/**
+	 * The gate on a new player's deals: until this browser has killed a boss a few times, a fresh crawl
+	 * comes from the corpus's own proved seeds — squares somebody has already won — instead of a random
+	 * deal, because a first descent that cannot be finished teaches nothing. A shuffle bag keeps those
+	 * crawls apart and never serves the seed already on the table; once the gate lifts, or while the
+	 * count or the corpus is still loading, the deal is random exactly as it was.
+	 */
+	const NEW_PLAYER_BOSS_WINS = 5;
+	let provedBag: number[] = [];
+	function newCrawlSeed(): number | undefined {
+		if (bossWins === null || bossWins >= NEW_PLAYER_BOSS_WINS) return undefined;
+		const seeds = [...entriesByLayout.values()]
+			.map((entry) => entry.seed)
+			.filter((seed) => seed !== tomb?.seed);
+		if (!seeds.length) return undefined;
+		if (!provedBag.length) {
+			provedBag = [...new Set(seeds)];
+			for (let index = provedBag.length - 1; index > 0; index--) {
+				const swap = Math.floor(Math.random() * (index + 1));
+				[provedBag[index], provedBag[swap]] = [provedBag[swap], provedBag[index]];
+			}
+		}
+		return provedBag.pop();
+	}
 	const currentLayout = $derived(dealLayout);
 	const ROLE_ORDER = ['kin', 'class', 'glyph', 'consumable'] as const;
 	type SuitName = (typeof SUITS)[number];
@@ -879,6 +907,12 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	 * and the tomb coming bare. A layout keeps its best mark, so a replay that does worse changes
 	 * nothing.
 	 */
+	/** One more boss kill for the new-player gate. A store that refuses the write leaves the count alone. */
+	async function noteBossWin() {
+		const total = await markBossWin();
+		if (total !== null) bossWins = total;
+	}
+
 	async function recordRun(state: TombState) {
 		// A puzzle is a position, not a deal: clearing it says nothing about the square its seed names.
 		if (puzzleRun) return;
@@ -1015,6 +1049,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			if (alive) progress = saved;
 			const marks = await readPuzzles();
 			if (alive) puzzleMarks = marks;
+			const wins = await readBossWins();
+			if (alive) bossWins = wins;
 			// A crawl resumed before the sheet arrived has no square to name yet: with the seeds in hand,
 			// the board can say which party it belongs to. A pasted board keeps its empty square.
 			if (alive && tomb && !dealLayout) dealLayout = layoutForSeed(tomb.seed);
@@ -1951,6 +1987,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		const slainGeneral = kingsHome(tomb) === 0 && kingsHome(next) > 0;
 		const emptiedTomb = tombPar(next) === 0 && tombPar(tomb) > 0;
 		if (killedBoss) bossNoted = false;
+		// The new-player gate counts boss kills, so the count moves with the kill itself rather than with
+		// the square a crawl lands on: a second kill on a square already marked still counts.
+		if (killedBoss) void noteBossWin();
 		if (emptiedTomb) startFanfare('tomb', killedBoss);
 		else if (killedBoss) startFanfare('boss');
 		else if (slainGeneral) startFanfare('general');
@@ -2383,7 +2422,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		tombLast = null;
 		variant = next;
 		if (next === 'tomb') {
-			tomb = createTombState(undefined, FREE_CELL_COUNT[difficulty]);
+							tomb = createTombState(newCrawlSeed(), FREE_CELL_COUNT[difficulty]);
 			dealLayout = layoutForSeed(tomb.seed);
 			dealParty = loadoutOf(tomb);
 			game = tomb.game;
@@ -3062,7 +3101,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				game = pasted.game;
 				return;
 			}
-			tomb = createTombState(valid ? requested : undefined, FREE_CELL_COUNT[difficulty]);
+			tomb = createTombState(valid ? requested : newCrawlSeed(), FREE_CELL_COUNT[difficulty]);
 			// A new deal leaves the sheet alone: a random seed is nobody's corpus square, and a typed one is
 			// only a square if the corpus actually holds that deal. The party is the deal's own either way,
 			// so a win is keyed by the cards it was dealt rather than the ones left after the converts.

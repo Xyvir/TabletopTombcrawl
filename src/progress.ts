@@ -6,7 +6,7 @@
  * Puzzle marks are the same idea on a pinned board: the tomb came bare, and the moves it took are kept
  * beside the moves the proved line needed. There is no boss result — a puzzle is always a clear.
  */
-import { LAYOUT_STORE, PUZZLE_STORE, openTombcrawlDb } from './db';
+import { LAYOUT_STORE, PUZZLE_STORE, STATS_STORE, openTombcrawlDb } from './db';
 
 export type LayoutStatus = 'boss' | 'clear';
 
@@ -101,6 +101,63 @@ export async function markPuzzle(record: PuzzleRecord): Promise<void> {
 		await withStore(PUZZLE_STORE, 'readwrite', (store) => store.put(record));
 	} catch (error) {
 		console.warn('tombcrawl: a puzzle result could not be saved', error);
+	}
+}
+
+/** The lifetime counters the stats store keeps, one record each. */
+const BOSS_WINS_KEY = 'bossWins';
+
+/**
+ * Boss kills this browser has landed, ever: the new-player deal gate serves proved seeds until
+ * this count is high enough. Storage being unavailable reads as none, which only makes the gate
+ * kinder rather than breaking a crawl.
+ */
+export async function readBossWins(): Promise<number> {
+	try {
+		const held = await withStore<number | undefined>(STATS_STORE, 'readonly', (store) =>
+			store.get(BOSS_WINS_KEY)
+		);
+		return typeof held === 'number' && held > 0 ? held : 0;
+	} catch (error) {
+		console.warn('tombcrawl: the boss-kill count could not be read', error);
+		return 0;
+	}
+}
+
+/**
+ * Count one more boss kill, and answer the new total. The read and the write share one transaction,
+ * so two crawls finishing together cannot both read the old number and write back the same one.
+ * A store that refuses the write answers null: the count stays where it was, and the gate stays on.
+ */
+export async function markBossWin(): Promise<number | null> {
+	try {
+		const db = await openTombcrawlDb();
+		return await new Promise<number>((resolve, reject) => {
+			const transaction = db.transaction(STATS_STORE, 'readwrite');
+			const store = transaction.objectStore(STATS_STORE);
+			let total = 1;
+			const request = store.get(BOSS_WINS_KEY);
+			request.onsuccess = () => {
+				const held = request.result as number | undefined;
+				total = (typeof held === 'number' ? held : 0) + 1;
+				store.put(total, BOSS_WINS_KEY);
+			};
+			transaction.oncomplete = () => {
+				db.close();
+				resolve(total);
+			};
+			transaction.onerror = () => {
+				db.close();
+				reject(transaction.error ?? new Error('the stats store transaction failed'));
+			};
+			transaction.onabort = () => {
+				db.close();
+				reject(transaction.error ?? new Error('the stats store transaction aborted'));
+			};
+		});
+	} catch (error) {
+		console.warn('tombcrawl: a boss kill could not be counted', error);
+		return null;
 	}
 }
 

@@ -15,12 +15,15 @@ const DB_NAME = 'tombcrawl';
  * 2: layouts keyed by `difficulty:loadout`.
  * 3: one upgrade that owns both stores, so either module can open first.
  * 4: the puzzles store, keyed by puzzle id.
+ * 5: the stats store, so the new-player deal gate can count boss kills without a layout square
+ *    standing in for them (a second kill on a marked square is still a kill).
  */
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 
 export const CRAWL_STORE = 'session';
 export const LAYOUT_STORE = 'layouts';
 export const PUZZLE_STORE = 'puzzles';
+export const STATS_STORE = 'stats';
 
 export function openTombcrawlDb(): Promise<IDBDatabase> {
 	return new Promise((resolve, reject) => {
@@ -36,6 +39,8 @@ export function openTombcrawlDb(): Promise<IDBDatabase> {
 			const transaction = request.transaction as IDBTransaction;
 			// The crawl is one record under a fixed key, so its store has none of its own.
 			if (!db.objectStoreNames.contains(CRAWL_STORE)) db.createObjectStore(CRAWL_STORE);
+			// Lifetime counters, one record under a fixed key: `bossWins` is the only one so far.
+			if (!db.objectStoreNames.contains(STATS_STORE)) db.createObjectStore(STATS_STORE);
 			// A puzzle result is keyed by the puzzle's own id, and created before the layouts branch below
 			// returns: an upgrade that skipped it would leave every puzzle mark unwritable.
 			if (!db.objectStoreNames.contains(PUZZLE_STORE)) db.createObjectStore(PUZZLE_STORE, { keyPath: 'id' });

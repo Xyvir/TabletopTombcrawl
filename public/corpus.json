@@ -3883,11 +3883,11 @@
 		},
 		{
 			"loadout": "hhhd",
-			"boss": null,
-			"seed": 2500091,
-			"moves": 142,
+			"boss": "diamonds",
+			"seed": 3816,
+			"moves": 176,
 			"difficulty": "med",
-			"goal": "boss",
+			"goal": "clear",
 			"party": [
 				{
 					"role": "kin",
@@ -3910,7 +3910,9 @@
 					"suit": "diamonds"
 				}
 			],
-			"at": "2026-12-05T00:25:33.096Z"
+			"at": "2026-12-09",
+			"source": "human",
+			"note": ""
 		},
 		{
 			"loadout": "hhhh",
@@ -7467,6 +7469,14 @@
 		{
 			"loadout": "hhhd",
 			"difficulty": "med",
+			"seed": 3816,
+			"moves": 176,
+			"goal": "clear",
+			"at": "2026-12-09"
+		},
+		{
+			"loadout": "hhhd",
+			"difficulty": "med",
 			"seed": 2500091,
 			"moves": 142,
 			"goal": "boss",
@@ -9783,6 +9793,10 @@
 				"boss": {
 					"seed": 2500091,
 					"moves": 142
+				},
+				"clear": {
+					"seed": 3816,
+					"moves": 176
 				}
 			}
 		},
