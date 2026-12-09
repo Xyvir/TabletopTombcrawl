@@ -52,6 +52,7 @@ import {
 	conversionTarget,
 	canConvert,
 	convertChip,
+	burglarizePocket,
 	burglarizeTarget,
 	convertibleCell,
 	pickpocketUsable,
@@ -3577,6 +3578,38 @@ describe('the hazard preview', () => {
 		expect(cut.chip).toBe(4);
 		expect(cut.draft).toHaveLength(4);
 		expect(shorthandCard(cut.game.cells[3]!)).toBe('TC');
+	});
+
+	test('a bandit slain in a pocket has no room of its own to shove into', () => {
+		const draft: DraftCard[] = [
+			{ cell: 0, role: 'consumable', id: 'TC', suit: 'clubs', name: 'Potion', text: '' },
+			{ cell: 2, role: 'class', id: 'TD', suit: 'diamonds', name: 'Wizard', text: '' },
+		];
+		// The nearest aspect is the class in cell 2. Every pocket to its right is filled except the one the
+		// bandit stands in, and that pocket is empty only because the blow is about to empty it.
+		const state = makeTomb({
+			columns: [['7H']],
+			cells: ['TC', null, 'TD', '3C', '5S', '4C', '6C'],
+			foundations: ['AS', '2S', '3S', '4S'],
+			boss: 'KS',
+			draft,
+		});
+		expect(burglarizePocket(state, 2)).toBeNull();
+
+		// the five of spades is the next spade home, and it is slain out of the pocket it was parked in
+		const next = attackWith(state, cell(4))!;
+		expect(next.game.cells[4]).toBeNull();
+		// the card is cut where it stands rather than shoved into the hole the bandit left, so the slot
+		// keeps its aspect and is not stoned
+		expect(next.draft).toHaveLength(2);
+		expect(next.draft.find((entry) => entry.id === 'TD')?.cell).toBe(2);
+		expect(shorthandCard(next.game.cells[2]!)).toBe('TD');
+		expect(next.stone[2]).toBeFalsy();
+		expect(next.wounded[2]).toBeGreaterThanOrEqual(1);
+		// after the blow that pocket is empty and is the only one to the right, so the walk finds it — and
+		// the hazard's own walk, told which pocket the bandit left, does not
+		expect(burglarizePocket(next, 2)).toBe(4);
+		expect(burglarizePocket(next, 2, 4)).toBeNull();
 	});
 
 	test('a skeleton warns on the extra card terrify would turn, not on the fog', () => {

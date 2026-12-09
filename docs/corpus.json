@@ -749,39 +749,6 @@
 			"at": "2026-11-24"
 		},
 		{
-			"loadout": "cdhh",
-			"boss": "spades",
-			"seed": 205105,
-			"moves": 197,
-			"difficulty": "med",
-			"goal": "clear",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Orc",
-					"suit": "clubs"
-				},
-				{
-					"role": "class",
-					"name": "Wizard",
-					"suit": "diamonds"
-				},
-				{
-					"role": "glyph",
-					"name": "PISORF",
-					"suit": "hearts"
-				},
-				{
-					"role": "consumable",
-					"name": "PISORF",
-					"suit": "hearts"
-				}
-			],
-			"at": "2026-12-07",
-			"source": "human",
-			"note": "hand-played all-clear to a bare tomb: the ration slot burned at move 26 for a third mend, fog gone by move 188, and the last nine moves are foundation homing that ends on the final heart"
-		},
-		{
 			"loadout": "cdhs",
 			"boss": "diamonds",
 			"seed": 205723,
@@ -1309,37 +1276,6 @@
 			"at": "2026-12-02T18:41:20.614Z"
 		},
 		{
-			"loadout": "chsh",
-			"boss": null,
-			"seed": 2124,
-			"moves": 129,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Orc",
-					"suit": "clubs"
-				},
-				{
-					"role": "class",
-					"name": "Priest",
-					"suit": "hearts"
-				},
-				{
-					"role": "glyph",
-					"name": "CYDSTEPP",
-					"suit": "spades"
-				},
-				{
-					"role": "consumable",
-					"name": "Potion",
-					"suit": "hearts"
-				}
-			],
-			"at": "2026-12-02T16:45:28.758Z"
-		},
-		{
 			"loadout": "chss",
 			"boss": "spades",
 			"seed": 1002929,
@@ -1741,37 +1677,6 @@
 				}
 			],
 			"at": "2026-12-02T18:49:13.617Z"
-		},
-		{
-			"loadout": "cssh",
-			"boss": "spades",
-			"seed": 2171,
-			"moves": 129,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Orc",
-					"suit": "clubs"
-				},
-				{
-					"role": "class",
-					"name": "Thief",
-					"suit": "spades"
-				},
-				{
-					"role": "glyph",
-					"name": "CYDSTEPP",
-					"suit": "spades"
-				},
-				{
-					"role": "consumable",
-					"name": "Potion",
-					"suit": "hearts"
-				}
-			],
-			"at": "2026-12-02T16:50:51.147Z"
 		},
 		{
 			"loadout": "csss",
@@ -2487,37 +2392,6 @@
 			"at": "2026-11-23"
 		},
 		{
-			"loadout": "dhcs",
-			"boss": "spades",
-			"seed": 3343,
-			"moves": 124,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Elf",
-					"suit": "diamonds"
-				},
-				{
-					"role": "class",
-					"name": "Priest",
-					"suit": "hearts"
-				},
-				{
-					"role": "glyph",
-					"name": "BYSSEPS",
-					"suit": "clubs"
-				},
-				{
-					"role": "consumable",
-					"name": "Remedy",
-					"suit": "spades"
-				}
-			],
-			"at": "2026-12-02T18:29:37.286Z"
-		},
-		{
 			"loadout": "dhdc",
 			"boss": null,
 			"seed": 2955,
@@ -2890,37 +2764,6 @@
 			"at": "2026-12-02T17:16:10.251Z"
 		},
 		{
-			"loadout": "dsdc",
-			"boss": "spades",
-			"seed": 5139,
-			"moves": 117,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Elf",
-					"suit": "diamonds"
-				},
-				{
-					"role": "class",
-					"name": "Thief",
-					"suit": "spades"
-				},
-				{
-					"role": "glyph",
-					"name": "WEYTWUT",
-					"suit": "diamonds"
-				},
-				{
-					"role": "consumable",
-					"name": "Miasma",
-					"suit": "clubs"
-				}
-			],
-			"at": "2026-12-05"
-		},
-		{
 			"loadout": "hccc",
 			"boss": "spades",
 			"seed": 251,
@@ -3077,9 +2920,9 @@
 		},
 		{
 			"loadout": "hcdh",
-			"boss": "spades",
-			"seed": 1553,
-			"moves": 106,
+			"boss": "hearts",
+			"seed": 5340,
+			"moves": 89,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -3104,38 +2947,7 @@
 					"suit": "hearts"
 				}
 			],
-			"at": "2026-12-02T18:39:38.583Z"
-		},
-		{
-			"loadout": "hcds",
-			"boss": "spades",
-			"seed": 4216,
-			"moves": 102,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Dwarf",
-					"suit": "hearts"
-				},
-				{
-					"role": "class",
-					"name": "Fighter",
-					"suit": "clubs"
-				},
-				{
-					"role": "glyph",
-					"name": "WEYTWUT",
-					"suit": "diamonds"
-				},
-				{
-					"role": "consumable",
-					"name": "Remedy",
-					"suit": "spades"
-				}
-			],
-			"at": "2026-12-02T16:56:57.679Z"
+			"at": "2026-12-02T18:28:12.702Z"
 		},
 		{
 			"loadout": "hchc",
@@ -3572,37 +3384,6 @@
 			"at": "2026-12-02T18:59:19.295Z"
 		},
 		{
-			"loadout": "hdsd",
-			"boss": "spades",
-			"seed": 2917,
-			"moves": 137,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Dwarf",
-					"suit": "hearts"
-				},
-				{
-					"role": "class",
-					"name": "Wizard",
-					"suit": "diamonds"
-				},
-				{
-					"role": "glyph",
-					"name": "CYDSTEPP",
-					"suit": "spades"
-				},
-				{
-					"role": "consumable",
-					"name": "WEYTWUT",
-					"suit": "diamonds"
-				}
-			],
-			"at": "2026-12-05"
-		},
-		{
 			"loadout": "hhcc",
 			"boss": "hearts",
 			"seed": 723,
@@ -3915,37 +3696,6 @@
 			"note": "hand-played boss kill and full clear in one line: the diamonds king goes home at move 163, then five burns (the ration slot, Elixir, PISORF, Priest and Dwarf) turn the party into the hearts that finish the tomb at 176"
 		},
 		{
-			"loadout": "hhhh",
-			"boss": null,
-			"seed": 1619,
-			"moves": 116,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Dwarf",
-					"suit": "hearts"
-				},
-				{
-					"role": "class",
-					"name": "Priest",
-					"suit": "hearts"
-				},
-				{
-					"role": "glyph",
-					"name": "PISORF",
-					"suit": "hearts"
-				},
-				{
-					"role": "consumable",
-					"name": "Potion",
-					"suit": "hearts"
-				}
-			],
-			"at": "2026-12-05"
-		},
-		{
 			"loadout": "hhhs",
 			"boss": null,
 			"seed": 2607,
@@ -4254,37 +4004,6 @@
 				}
 			],
 			"at": "2026-12-02T18:39:08.158Z"
-		},
-		{
-			"loadout": "hsds",
-			"boss": "spades",
-			"seed": 1767,
-			"moves": 131,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Dwarf",
-					"suit": "hearts"
-				},
-				{
-					"role": "class",
-					"name": "Thief",
-					"suit": "spades"
-				},
-				{
-					"role": "glyph",
-					"name": "WEYTWUT",
-					"suit": "diamonds"
-				},
-				{
-					"role": "consumable",
-					"name": "Remedy",
-					"suit": "spades"
-				}
-			],
-			"at": "2026-12-05"
 		},
 		{
 			"loadout": "hshd",
@@ -5217,37 +4936,6 @@
 			"at": "2026-12-02T17:02:57.508Z"
 		},
 		{
-			"loadout": "sdsc",
-			"boss": null,
-			"seed": 3137,
-			"moves": 122,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Human",
-					"suit": "spades"
-				},
-				{
-					"role": "class",
-					"name": "Wizard",
-					"suit": "diamonds"
-				},
-				{
-					"role": "glyph",
-					"name": "CYDSTEPP",
-					"suit": "spades"
-				},
-				{
-					"role": "consumable",
-					"name": "BYSSEPS",
-					"suit": "clubs"
-				}
-			],
-			"at": "2026-12-05"
-		},
-		{
 			"loadout": "sdsd",
 			"boss": "hearts",
 			"seed": 4223,
@@ -5775,37 +5463,6 @@
 			"at": "2026-12-02T18:04:44.999Z"
 		},
 		{
-			"loadout": "shss",
-			"boss": null,
-			"seed": 4078,
-			"moves": 128,
-			"difficulty": "med",
-			"goal": "boss",
-			"party": [
-				{
-					"role": "kin",
-					"name": "Human",
-					"suit": "spades"
-				},
-				{
-					"role": "class",
-					"name": "Priest",
-					"suit": "hearts"
-				},
-				{
-					"role": "glyph",
-					"name": "CYDSTEPP",
-					"suit": "spades"
-				},
-				{
-					"role": "consumable",
-					"name": "Remedy",
-					"suit": "spades"
-				}
-			],
-			"at": "2026-12-02T16:37:38.832Z"
-		},
-		{
 			"loadout": "sscc",
 			"boss": "clubs",
 			"seed": 4219,
@@ -5900,9 +5557,9 @@
 		},
 		{
 			"loadout": "sscs",
-			"boss": "spades",
-			"seed": 5523,
-			"moves": 122,
+			"boss": null,
+			"seed": 3738,
+			"moves": 106,
 			"difficulty": "med",
 			"goal": "boss",
 			"party": [
@@ -5927,7 +5584,7 @@
 					"suit": "spades"
 				}
 			],
-			"at": "2026-12-02T18:39:04.041Z"
+			"at": "2026-12-02T18:49:25.777Z"
 		},
 		{
 			"loadout": "ssdc",
@@ -6523,14 +6180,6 @@
 			"at": "2026-11-24"
 		},
 		{
-			"loadout": "cdhh",
-			"difficulty": "med",
-			"seed": 205105,
-			"moves": 197,
-			"goal": "clear",
-			"at": "2026-12-07"
-		},
-		{
 			"loadout": "cdhs",
 			"difficulty": "med",
 			"seed": 205723,
@@ -6561,14 +6210,6 @@
 			"moves": 120,
 			"goal": "boss",
 			"at": "2026-11-25"
-		},
-		{
-			"loadout": "cdss",
-			"difficulty": "med",
-			"seed": 1294,
-			"moves": 118,
-			"goal": "boss",
-			"at": "2026-12-02T18:24:40.535Z"
 		},
 		{
 			"loadout": "cdss",
@@ -6691,14 +6332,6 @@
 			"at": "2026-12-02T18:03:44.598Z"
 		},
 		{
-			"loadout": "chsh",
-			"difficulty": "med",
-			"seed": 2124,
-			"moves": 129,
-			"goal": "boss",
-			"at": "2026-12-02T16:45:28.758Z"
-		},
-		{
 			"loadout": "chss",
 			"difficulty": "med",
 			"seed": 1002929,
@@ -6817,14 +6450,6 @@
 			"moves": 122,
 			"goal": "boss",
 			"at": "2026-12-02T18:49:13.617Z"
-		},
-		{
-			"loadout": "cssh",
-			"difficulty": "med",
-			"seed": 2171,
-			"moves": 129,
-			"goal": "boss",
-			"at": "2026-12-02T16:50:51.147Z"
 		},
 		{
 			"loadout": "csss",
@@ -7035,14 +6660,6 @@
 			"at": "2026-11-23"
 		},
 		{
-			"loadout": "dhcs",
-			"difficulty": "med",
-			"seed": 3343,
-			"moves": 124,
-			"goal": "boss",
-			"at": "2026-12-02T18:29:37.286Z"
-		},
-		{
 			"loadout": "dhdc",
 			"difficulty": "med",
 			"seed": 2955,
@@ -7155,14 +6772,6 @@
 			"at": "2026-12-02T17:16:10.251Z"
 		},
 		{
-			"loadout": "dsdc",
-			"difficulty": "med",
-			"seed": 5139,
-			"moves": 117,
-			"goal": "boss",
-			"at": "2026-12-05"
-		},
-		{
 			"loadout": "hccc",
 			"difficulty": "med",
 			"seed": 251,
@@ -7213,26 +6822,10 @@
 		{
 			"loadout": "hcdh",
 			"difficulty": "med",
-			"seed": 1553,
-			"moves": 106,
-			"goal": "boss",
-			"at": "2026-12-02T18:39:38.583Z"
-		},
-		{
-			"loadout": "hcdh",
-			"difficulty": "med",
 			"seed": 5340,
 			"moves": 89,
 			"goal": "boss",
 			"at": "2026-12-02T18:28:12.702Z"
-		},
-		{
-			"loadout": "hcds",
-			"difficulty": "med",
-			"seed": 4216,
-			"moves": 102,
-			"goal": "boss",
-			"at": "2026-12-02T16:56:57.679Z"
 		},
 		{
 			"loadout": "hchc",
@@ -7363,14 +6956,6 @@
 			"at": "2026-12-02T18:59:19.295Z"
 		},
 		{
-			"loadout": "hdsd",
-			"difficulty": "med",
-			"seed": 2917,
-			"moves": 137,
-			"goal": "boss",
-			"at": "2026-12-05"
-		},
-		{
 			"loadout": "hhcc",
 			"difficulty": "med",
 			"seed": 723,
@@ -7475,22 +7060,6 @@
 			"at": "2026-12-09"
 		},
 		{
-			"loadout": "hhhd",
-			"difficulty": "med",
-			"seed": 2500091,
-			"moves": 142,
-			"goal": "boss",
-			"at": "2026-12-05T00:25:33.096Z"
-		},
-		{
-			"loadout": "hhhh",
-			"difficulty": "med",
-			"seed": 1619,
-			"moves": 116,
-			"goal": "boss",
-			"at": "2026-12-05"
-		},
-		{
 			"loadout": "hhhs",
 			"difficulty": "med",
 			"seed": 2607,
@@ -7593,14 +7162,6 @@
 			"moves": 131,
 			"goal": "boss",
 			"at": "2026-12-02T18:39:08.158Z"
-		},
-		{
-			"loadout": "hsds",
-			"difficulty": "med",
-			"seed": 1767,
-			"moves": 131,
-			"goal": "boss",
-			"at": "2026-12-05"
 		},
 		{
 			"loadout": "hshd",
@@ -7915,14 +7476,6 @@
 			"at": "2026-12-02T17:02:02.791Z"
 		},
 		{
-			"loadout": "sdhc",
-			"difficulty": "med",
-			"seed": 2368,
-			"moves": 116,
-			"goal": "boss",
-			"at": "2026-12-02T17:14:32.010Z"
-		},
-		{
 			"loadout": "sdhd",
 			"difficulty": "med",
 			"seed": 656,
@@ -7945,14 +7498,6 @@
 			"moves": 146,
 			"goal": "boss",
 			"at": "2026-12-02T17:02:57.508Z"
-		},
-		{
-			"loadout": "sdsc",
-			"difficulty": "med",
-			"seed": 3137,
-			"moves": 122,
-			"goal": "boss",
-			"at": "2026-12-05"
 		},
 		{
 			"loadout": "sdsd",
@@ -8061,14 +7606,6 @@
 		{
 			"loadout": "shds",
 			"difficulty": "med",
-			"seed": 3911,
-			"moves": 117,
-			"goal": "boss",
-			"at": "2026-12-02T18:57:21.451Z"
-		},
-		{
-			"loadout": "shds",
-			"difficulty": "med",
 			"seed": 4431,
 			"moves": 118,
 			"goal": "boss",
@@ -8147,14 +7684,6 @@
 			"at": "2026-12-02T18:04:44.999Z"
 		},
 		{
-			"loadout": "shss",
-			"difficulty": "med",
-			"seed": 4078,
-			"moves": 128,
-			"goal": "boss",
-			"at": "2026-12-02T16:37:38.832Z"
-		},
-		{
 			"loadout": "sscc",
 			"difficulty": "med",
 			"seed": 4219,
@@ -8185,14 +7714,6 @@
 			"moves": 106,
 			"goal": "boss",
 			"at": "2026-12-02T18:49:25.777Z"
-		},
-		{
-			"loadout": "sscs",
-			"difficulty": "med",
-			"seed": 5523,
-			"moves": 122,
-			"goal": "boss",
-			"at": "2026-12-02T18:39:04.041Z"
 		},
 		{
 			"loadout": "ssdc",
@@ -8257,14 +7778,6 @@
 			"moves": 119,
 			"goal": "boss",
 			"at": "2026-12-05T00:27:16.934Z"
-		},
-		{
-			"loadout": "sshs",
-			"difficulty": "med",
-			"seed": 1372,
-			"moves": 118,
-			"goal": "boss",
-			"at": "2026-12-02T18:28:34.492Z"
 		},
 		{
 			"loadout": "sshs",
@@ -8695,8 +8208,8 @@
 		"sdhc": {
 			"med": {
 				"boss": {
-					"seed": 2368,
-					"moves": 116
+					"seed": 309,
+					"moves": 123
 				}
 			}
 		},
@@ -8911,8 +8424,8 @@
 		"shds": {
 			"med": {
 				"boss": {
-					"seed": 3911,
-					"moves": 117
+					"seed": 4431,
+					"moves": 118
 				}
 			}
 		},
@@ -8940,27 +8453,11 @@
 				}
 			}
 		},
-		"cdss": {
-			"med": {
-				"boss": {
-					"seed": 1294,
-					"moves": 118
-				}
-			}
-		},
 		"chcs": {
 			"med": {
 				"boss": {
 					"seed": 1299,
 					"moves": 123
-				}
-			}
-		},
-		"sshs": {
-			"med": {
-				"boss": {
-					"seed": 1372,
-					"moves": 118
 				}
 			}
 		},
@@ -8988,22 +8485,6 @@
 				}
 			}
 		},
-		"hcdh": {
-			"med": {
-				"boss": {
-					"seed": 5340,
-					"moves": 89
-				}
-			}
-		},
-		"hhhh": {
-			"med": {
-				"boss": {
-					"seed": 1619,
-					"moves": 116
-				}
-			}
-		},
 		"chhs": {
 			"med": {
 				"boss": {
@@ -9025,14 +8506,6 @@
 				"boss": {
 					"seed": 3776,
 					"moves": 112
-				}
-			}
-		},
-		"hsds": {
-			"med": {
-				"boss": {
-					"seed": 1767,
-					"moves": 131
 				}
 			}
 		},
@@ -9084,14 +8557,6 @@
 				}
 			}
 		},
-		"chsh": {
-			"med": {
-				"boss": {
-					"seed": 2124,
-					"moves": 129
-				}
-			}
-		},
 		"scsc": {
 			"med": {
 				"boss": {
@@ -9113,14 +8578,6 @@
 				"boss": {
 					"seed": 2170,
 					"moves": 96
-				}
-			}
-		},
-		"cssh": {
-			"med": {
-				"boss": {
-					"seed": 2171,
-					"moves": 129
 				}
 			}
 		},
@@ -9292,14 +8749,6 @@
 				}
 			}
 		},
-		"hdsd": {
-			"med": {
-				"boss": {
-					"seed": 2917,
-					"moves": 137
-				}
-			}
-		},
 		"dhdc": {
 			"med": {
 				"boss": {
@@ -9321,14 +8770,6 @@
 				"boss": {
 					"seed": 3026,
 					"moves": 84
-				}
-			}
-		},
-		"sdsc": {
-			"med": {
-				"boss": {
-					"seed": 3137,
-					"moves": 122
 				}
 			}
 		},
@@ -9369,14 +8810,6 @@
 				"boss": {
 					"seed": 3316,
 					"moves": 106
-				}
-			}
-		},
-		"dhcs": {
-			"med": {
-				"boss": {
-					"seed": 3343,
-					"moves": 124
 				}
 			}
 		},
@@ -9444,6 +8877,14 @@
 				}
 			}
 		},
+		"sshs": {
+			"med": {
+				"boss": {
+					"seed": 3864,
+					"moves": 135
+				}
+			}
+		},
 		"ssdc": {
 			"med": {
 				"boss": {
@@ -9465,14 +8906,6 @@
 				"boss": {
 					"seed": 4021,
 					"moves": 121
-				}
-			}
-		},
-		"shss": {
-			"med": {
-				"boss": {
-					"seed": 4078,
-					"moves": 128
 				}
 			}
 		},
@@ -9513,14 +8946,6 @@
 				"boss": {
 					"seed": 4147,
 					"moves": 128
-				}
-			}
-		},
-		"hcds": {
-			"med": {
-				"boss": {
-					"seed": 4216,
-					"moves": 102
 				}
 			}
 		},
@@ -9668,14 +9093,6 @@
 				}
 			}
 		},
-		"dsdc": {
-			"med": {
-				"boss": {
-					"seed": 5139,
-					"moves": 117
-				}
-			}
-		},
 		"hhdh": {
 			"med": {
 				"boss": {
@@ -9708,6 +9125,14 @@
 				}
 			}
 		},
+		"hcdh": {
+			"med": {
+				"boss": {
+					"seed": 5340,
+					"moves": 89
+				}
+			}
+		},
 		"hssd": {
 			"med": {
 				"boss": {
@@ -9729,6 +9154,14 @@
 				"boss": {
 					"seed": 5775,
 					"moves": 115
+				}
+			}
+		},
+		"cdss": {
+			"med": {
+				"boss": {
+					"seed": 5858,
+					"moves": 131
 				}
 			}
 		},
@@ -9805,18 +9238,6 @@
 				"boss": {
 					"seed": 2500653,
 					"moves": 122
-				}
-			}
-		},
-		"hhhd": {
-			"med": {
-				"boss": {
-					"seed": 2500091,
-					"moves": 142
-				},
-				"clear": {
-					"seed": 3816,
-					"moves": 176
 				}
 			}
 		},
@@ -9900,11 +9321,11 @@
 				}
 			}
 		},
-		"cdhh": {
+		"hhhd": {
 			"med": {
 				"clear": {
-					"seed": 205105,
-					"moves": 197
+					"seed": 3816,
+					"moves": 176
 				}
 			}
 		},
@@ -10311,10 +9732,89 @@
 				"score": null,
 				"at": "2026-11-27"
 			}
+		},
+		"cssh": {
+			"med": {
+				"seed": 2171,
+				"score": null,
+				"at": "2026-12-02T16:50:51.147Z"
+			}
+		},
+		"dsdc": {
+			"med": {
+				"seed": 5139,
+				"score": null,
+				"at": "2026-12-05"
+			}
+		},
+		"chsh": {
+			"med": {
+				"seed": 2124,
+				"score": null,
+				"at": "2026-12-02T16:45:28.758Z"
+			}
+		},
+		"shss": {
+			"med": {
+				"seed": 4078,
+				"score": null,
+				"at": "2026-12-02T16:37:38.832Z"
+			}
+		},
+		"hsds": {
+			"med": {
+				"seed": 1767,
+				"score": null,
+				"at": "2026-12-05"
+			}
+		},
+		"hdsd": {
+			"med": {
+				"seed": 2917,
+				"score": null,
+				"at": "2026-12-05"
+			}
+		},
+		"cdhh": {
+			"med": {
+				"seed": 205105,
+				"score": null,
+				"at": "2026-12-07"
+			}
+		},
+		"dhcs": {
+			"med": {
+				"seed": 3343,
+				"score": null,
+				"at": "2026-12-02T18:29:37.286Z"
+			}
+		},
+		"sdsc": {
+			"med": {
+				"seed": 3137,
+				"score": null,
+				"at": "2026-12-05"
+			}
+		},
+		"hhhh": {
+			"med": {
+				"seed": 1619,
+				"score": null,
+				"at": "2026-12-05"
+			}
+		},
+		"hcds": {
+			"med": {
+				"seed": 4216,
+				"score": null,
+				"at": "2026-12-02T16:56:57.679Z"
+			}
 		}
 	},
 	"missing": [
+		"hhhh",
 		"hccd",
+		"hcds",
 		"hdhh",
 		"hdhd",
 		"hdhs",
@@ -10323,19 +9823,25 @@
 		"hddh",
 		"hdsh",
 		"hdsc",
+		"hdsd",
 		"hdss",
 		"hshh",
 		"hshc",
 		"hshs",
 		"hsch",
 		"hsdh",
+		"hsds",
 		"hsss",
 		"chch",
 		"chdc",
+		"chsh",
+		"cdhh",
 		"cddc",
 		"cdds",
 		"cshh",
 		"cshd",
+		"cssh",
+		"dhcs",
 		"dhss",
 		"dchh",
 		"dcds",
@@ -10358,15 +9864,18 @@
 		"dscd",
 		"dscs",
 		"dsdh",
+		"dsdc",
 		"dsdd",
 		"dsds",
 		"dssh",
 		"dssc",
 		"dssd",
 		"dsss",
+		"shss",
 		"sdhh",
 		"sddd",
 		"sdsh",
+		"sdsc",
 		"ssdh"
 	]
 }

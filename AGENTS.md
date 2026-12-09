@@ -579,6 +579,22 @@ four at their old lengths (1571 12, 2176 24, 4268 10, 153314 13) and loses 20008
 does not clear at 600k on flat, plan or fallback, and fogging one top card rescues it (QS fogged, 23 moves; 7S,
 8S, KC and 9S also clear at 22), so `2000872-first-king-fogged` is the pinned board and the unfogged one retires.
 
+### Muggify may not shove into the pocket the bandit leaves (adopted 2026-12-09)
+
+A bandit slain in a pocket used to evict the aspect into the hole its own body made: the kill empties the pocket
+first, so the shove found room that was not there when the blow opened. The rule now reads: **the shove may only
+use a pocket the tomb already had**, so a bandit that dies in a pocket wounds the card nearest the tracker
+instead. A bandit slain in a hallway, or one stashed, still shoves when there is room to its right.
+
+`burglarizePocket` takes the pocket a kill just emptied and walks past it, and `bossAura` is handed that pocket
+from `attackWith`. The wound is the price a packed track pays, and it lands on the slot beside the tracker, which
+cannot be burned until it mends — that is where most of the cost below comes from. The sheet's Muggify row now
+says so (`playmat/rules.tex`), the card's tooltip says so, and the mat's one-line summary still holds.
+
+Measured: **18 of the 254 stored transcripts no longer replay** — all spades tombs, the hand-played 205105 and
+17 solver lines — and they went to `solutions/archive/` with a `-pocket` suffix. The merge took the corpus from
+202 to **191 of 256** keys, with 65 placeholders left (54 before); a sweep on the 65 is the way back up.
+
 ### Skeleton replaces Zombie on clubs (adopted 2026-12-07)
 
 The Attack suit's monster is a **Skeleton**, its boss **Xylo**, its tomb the **Sepulcher of Skeletons**; the hazard

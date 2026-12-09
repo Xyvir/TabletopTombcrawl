@@ -104,6 +104,8 @@ export const CLAUSES = {
 	 * it leaves, closed to everything but the chip. The card is not spent and the chip does not
 	 * move, so the price is the ability, not the heart. A wound over the aspect calls it off, and there is
 	 * no level-up exception: the level up arrives with the kill, but the bandit reaches the slot on the same blow.
+	 * The pocket the bandit itself leaves is no room to shove into: a bandit slain in a pocket wounds instead,
+	 * because the shove may only use a pocket the tomb already had when the blow opened.
 	 */
 	banditBurglarize: true,
 	/**
@@ -920,7 +922,7 @@ export const MONSTERS: Record<
 		boss: 'Tomithy Longdall',
 		blurb: 'A scallywag looking to loot the tomb.',
 		power: 'Muggify',
-		text: 'slaying or stashing this shoves the card nearest the tracker into the first free pocket to its right, and locks the slot it leaves. With nowhere to shove, it wounds that card instead. Whiffed by a wound over that card.',
+		text: 'slaying or stashing this shoves the card nearest the tracker into the first free pocket to its right, and locks the slot it leaves. With nowhere to shove, it wounds that card instead, and the pocket the bandit itself leaves is no room: the shove needs a pocket the tomb already had. Whiffed by a wound over that card.',
 	},
 	diamonds: {
 		name: 'Mana Wraith',
@@ -1273,9 +1275,14 @@ export function conversionTarget(state: TombState): DraftCard | undefined {
 	/**
 	 * The first pocket a bandit could shove an aspect into: the nearest empty one to its right. A locked pocket
 	 * takes nothing in, the same as the Dwarf's, so the search walks past one.
+	 *
+	 * `vacated` is the pocket a slain carrier just left. It is empty by the time the hazard is paid, but the
+	 * bandit did not have it when the blow opened, so the shove may not use it: a bandit slain in a pocket
+	 * wounds the aspect instead of evicting it into the hole its own body made.
 	 */
-export function burglarizePocket(state: TombState, slot: number): number | null {
+export function burglarizePocket(state: TombState, slot: number, vacated?: number): number | null {
 	for (let cell = slot + 1; cell < state.game.cells.length; cell++) {
+		if (cell === vacated) continue;
 		if (!state.game.cells[cell] && !shutPocket(state, cell)) return cell;
 	}
 	return null;
@@ -2055,11 +2062,11 @@ export function auraItemWound(state: TombState, card: Card, from: CardLocation):
  * and a track with nowhere to shove it takes nothing either: those are the two whiffs. Once the slot is stone
  * the chip can still spend it for the mend (`canConvert`), which is what keeps an eviction from costing two.
  */
-function burglarizeSlot(state: TombState): TombState {
+function burglarizeSlot(state: TombState, vacated?: number): TombState {
 	const entry = burglarizeTarget(state);
 	if (!entry) return state;
 	const slot = entry.cell;
-	const to = burglarizePocket(state, slot);
+	const to = burglarizePocket(state, slot, vacated);
 	if (to === null) return state;
 	const exhausted = [...state.exhausted];
 	exhausted[slot] = false;
@@ -2087,10 +2094,10 @@ function burglarizeSlot(state: TombState): TombState {
  * reaches that slot either way. A wound over the card is the one out, since there is nothing left to shove or
  * cut; a mob that has already cut that card leaves the next mug dormant until the wound is mended.
  */
-function banditHazard(state: TombState): TombState {
+function banditHazard(state: TombState, vacated?: number): TombState {
 	const entry = burglarizeTarget(state);
 	if (!entry) return state;
-	if (burglarizePocket(state, entry.cell) !== null) return burglarizeSlot(state);
+	if (burglarizePocket(state, entry.cell, vacated) !== null) return burglarizeSlot(state, vacated);
 	if (!CLAUSES.banditWoundWhenFull) return state;
 	return dropKnockedArm(woundCell(state, entry.cell));
 }
@@ -2210,7 +2217,9 @@ export function afflictionTargets(state: TombState, card: Card): string[] {
 function bossAura(
 	state: TombState,
 	card: Card,
-	by: 'kill' | 'park'
+	by: 'kill' | 'park',
+	/** The pocket a slain carrier just left: Muggify cannot shove into it. */
+	vacated?: number
 ): TombState {
 	if (!carriesPower(state, card) || !auraActive(state)) return state;
 	switch (hazardSuit(state, card)) {
@@ -2224,8 +2233,9 @@ function bossAura(
 		case 'spades':
 			// Muggify reaches the aspect nearest the counter whether the bandit went down to a blade or was only
 			// stashed: it shoves the card if there is a pocket, and cuts it if there is not. Nothing is priced
-			// into the kill's bill for this, so the hazard lands before it, like the other auras.
-			return CLAUSES.banditBurglarize ? banditHazard(state) : state;
+			// into the kill's bill for this, so the hazard lands before it, like the other auras. A bandit slain
+			// from a pocket leaves a hole the shove may not use, so a packed track cuts the card instead.
+			return CLAUSES.banditBurglarize ? banditHazard(state, vacated) : state;
 		case 'hearts':
 			// Petrify turns the party's kin and class face down, left to right, and stops at the class.
 			// A kill pays its own wounds first and then gazes (see `attackWith`); a park has no bill to
@@ -2505,7 +2515,7 @@ export function attackWith(
 
 	// A power card that was itself the item is already converting its own slot on the way home, so there is no
 	// aspect left to force: the bandit takes the slot as it stands, not the next pocket's worth after one.
-	next = itemCard ? next : bossAura(next, card, 'kill');
+	next = itemCard ? next : bossAura(next, card, 'kill', wasCell ? cellIndex : undefined);
 
 	// The kill's own wounds are paid last, so a drained item is already face-down when they land.
 	next = cloneWith(next, { wounded: wound(next, preview.damage).wounded });
