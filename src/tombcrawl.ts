@@ -922,7 +922,7 @@ export const MONSTERS: Record<
 		boss: 'Tomithy Longdall',
 		blurb: 'A scallywag looking to loot the tomb.',
 		power: 'Muggify',
-		text: 'slaying or stashing this shoves the card nearest the tracker into the first free pocket to its right, and locks the slot it leaves. With nowhere to shove, it wounds that card instead, and the pocket the bandit itself leaves is no room: the shove needs a pocket the tomb already had. Whiffed by a wound over that card.',
+		text: 'slaying or stashing this moves the card nearest the tracker into a free pocket to its right, and locks the slot it leaves; with no free pocket, that card takes a wound instead. The pocket the bandit leaves is not free. A wound over that card stops it.',
 	},
 	diamonds: {
 		name: 'Mana Wraith',
