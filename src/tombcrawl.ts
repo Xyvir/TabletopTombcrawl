@@ -922,7 +922,7 @@ export const MONSTERS: Record<
 		boss: 'Tomithy Longdall',
 		blurb: 'A scallywag looking to loot the tomb.',
 		power: 'Muggify',
-		text: 'slaying or stashing this moves the card nearest the tracker into a free pocket to its right, and locks the slot it leaves; with no free pocket, that card takes a wound instead. The pocket the bandit leaves is not free. A wound over that card stops it.',
+		text: 'When slain or stashed, if the hero card nearest the burn tracker is unwounded, move it to the nearest free pocket to its right; if none is free, wound that hero card instead.',
 	},
 	diamonds: {
 		name: 'Mana Wraith',
