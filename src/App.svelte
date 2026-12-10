@@ -4164,7 +4164,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				title="A crawl number, or a pasted position to set the board"
 				autocapitalize="off"
 				spellcheck="false"
-				placeholder={seed ? String(seed) : 'random'}
+				placeholder={seed === undefined ? 'random' : String(seed)}
 				bind:value={seedInput}
 			/>
 		</label>
