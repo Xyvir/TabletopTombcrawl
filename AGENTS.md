@@ -58,6 +58,11 @@ The print-and-play set is a build artefact too: `playmat/rules.pdf` comes from `
 fifth page, which nobody sees until the sheets are printed, so `src/playmat.test.ts` counts the built PDF and
 fails unless it is four pages: the intro, the rulesheet, and the two mat halves.
 
+The Status Track list on that page carries `itemsep=4pt plus 1fill`, so LaTeX spends whatever column space
+is left between its items instead of needing a hand-tuned number: the 4pt is the minimum gap and the fill
+takes the rest. If copy grows past the page the fill shrinks to 4pt and the rules spill to a fifth page,
+which the page-count test now catches.
+
 ## Sweeps run under three quarters of the machine
 
 `scripts/sweep.sh` puts a memory lid on a batch: `MEM_MB` defaults to **three quarters (75%) of physical RAM**,
