@@ -44,7 +44,7 @@
 \def\gp{2.0}                             % gap between footprints, mm
 
 % ------------------------------------------------------------ type helpers
-\newcommand{\rh}[1]{\par\vspace{2.5pt}{\color{rust}\sffamily\bfseries\footnotesize #1}\par\nopagebreak\vspace{0.8pt}\nopagebreak}
+\newcommand{\rh}[1]{\par\vspace{2.5pt plus 1fill}{\color{rust}\sffamily\bfseries\footnotesize #1}\par\nopagebreak\vspace{0.8pt}\nopagebreak}
 \newcommand{\kw}[1]{\textbf{#1}}
 \newcommand{\dn}[1]{{\color{faint}\footnotesize #1}}
 \newcommand{\suit}[1]{{\color{ink!55}#1}}
@@ -674,6 +674,7 @@
 		
 		\columnbreak
 		\rh{Status Track: Health, Combat \& Card Slots}
+		\vspace{4pt}
 		Your \kw{Status Track} serves as both your inventory and your life bar:
 		\begin{tightlist}\setlength{\itemsep}{4pt plus 1fill}
 			\item \kw{Hero Abilities:} \kw{Kin} traits and \kw{Class} skills stay active while face up. \kw{Glyphs} and \kw{Flasks} start \kw{portrait} (ready) and turn \kw{landscape} (\kw{exhausted}) when used; \kw{Flasks} stay spent. Exhaustion and wounds are separate: an \kw{exhausted} card can still be wounded, and still counts as Health while face up.
@@ -688,8 +689,9 @@
 		
 		\columnbreak
 		\rh{Turn Actions}
+		\vspace{4pt}
 		On your turn, take any legal actions in any order:
-		\begin{tightlist}
+		\begin{tightlist}\setlength{\itemsep}{4pt plus 1fill}
 			\item \kw{Move (Build):} place an exposed hallway \kw{mouth}, or a valid descending alternating-color \kw{run} from a \kw{mouth}, onto a \kw{mouth} of the opposite color one rank higher. A \kw{run} carries at most \textbf{empty pockets + 1} cards. Face-up pocket cards may move to a \kw{mouth}, another empty pocket, or a \kw{grave}.
 			\item \kw{Stash (Free Cell):} move an exposed \kw{mouth} into an empty pocket. A Boss-suit card or King triggers its \kw{hazard}.
 			\item \kw{Slay (Foundation Play):} move an exposed \kw{mouth} or face-up pocket card onto its suit's \kw{grave} (Ace to King). A card one rank above the top goes on; lower ranks tuck underneath. Ranks held by hero cards count as home. A Boss-suit card or King triggers its \kw{hazard}.
