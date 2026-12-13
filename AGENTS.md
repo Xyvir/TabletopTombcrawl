@@ -104,6 +104,12 @@ The two archived ones (737, 1984) still do not, and they fail early and plainly 
 which is what the two-heart ceiling left behind them; they stay in `solutions/archive/` and their rows keep their
 seeds on their squares as placeholders.
 
+A third hand-played clear is seed 205255 (`cshh`, med, diamonds king): 149 moves as played, 145 after the trim, par 0, hp 0,
+level 12. Its opening is the case the section below describes — four parks and digs before the first home, the Thief's cache
+of JS filling the ration slot for a second Remedy — and the search does no better here than on the other two. At 200k states
+a pass on `clear`/med: flat and fallback stall at par 435 with 1 heart, two-phase at par 497, and the plan arm quits at par
+497 without spending a thousand states. The human's own order is what the arms cannot see.
+
 **Neither human line is reachable by the search, and the reason is scoring, not legality.** 154116's 131 moves were
 checked against `generateMoves` at each of the human's own boards: every single one is generated, none missing. But 81
 of the 131 land outside the search's own top three by `scoreOf`, some of them last of twenty at a negative score —

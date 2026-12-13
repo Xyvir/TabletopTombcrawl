@@ -1586,6 +1586,37 @@
 			"at": "2026-12-02"
 		},
 		{
+			"loadout": "cshh",
+			"boss": "diamonds",
+			"seed": 205255,
+			"moves": 145,
+			"difficulty": "med",
+			"goal": "clear",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"at": "2026-12-13"
+		},
+		{
 			"loadout": "cshs",
 			"boss": null,
 			"seed": 13000038,
@@ -3761,7 +3792,7 @@
 			"loadout": "hhsd",
 			"boss": "spades",
 			"seed": 2000872,
-			"moves": 139,
+			"moves": 138,
 			"difficulty": "med",
 			"goal": "clear",
 			"party": [
@@ -6428,6 +6459,14 @@
 			"at": "2026-12-02"
 		},
 		{
+			"loadout": "cshh",
+			"difficulty": "med",
+			"seed": 205255,
+			"moves": 145,
+			"goal": "clear",
+			"at": "2026-12-13"
+		},
+		{
 			"loadout": "cshs",
 			"difficulty": "med",
 			"seed": 13000038,
@@ -7087,7 +7126,7 @@
 			"loadout": "hhsd",
 			"difficulty": "med",
 			"seed": 2000872,
-			"moves": 139,
+			"moves": 138,
 			"goal": "clear",
 			"at": "2026-12-09"
 		},
@@ -9185,7 +9224,7 @@
 			"med": {
 				"clear": {
 					"seed": 2000872,
-					"moves": 139
+					"moves": 138
 				},
 				"boss": {
 					"seed": 2600947,
@@ -9206,6 +9245,14 @@
 				"clear": {
 					"seed": 1139,
 					"moves": 117
+				}
+			}
+		},
+		"cshh": {
+			"med": {
+				"clear": {
+					"seed": 205255,
+					"moves": 145
 				}
 			}
 		},
@@ -9507,13 +9554,6 @@
 				"seed": 150533,
 				"score": null,
 				"at": "2026-11-24"
-			}
-		},
-		"cshh": {
-			"med": {
-				"seed": 205255,
-				"score": null,
-				"at": "2026-11-17T04:48:07.637Z"
 			}
 		},
 		"dsdh": {
@@ -9838,7 +9878,6 @@
 		"cdhh",
 		"cddc",
 		"cdds",
-		"cshh",
 		"cshd",
 		"cssh",
 		"dhcs",
