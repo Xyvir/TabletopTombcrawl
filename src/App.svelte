@@ -4762,7 +4762,6 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					<span><i class="boss"></i>boss killed</span>
 					<span><i class="playable"></i>playable</span>
 					<span><i class="placeholder"></i>seed, no win yet</span>
-					<span><i class="missing"></i>no seed yet</span>
 					</div>
 					</div>
 				</div>

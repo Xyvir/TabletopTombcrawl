@@ -795,12 +795,6 @@ button.titlecard:focus-visible {
 	border-color: rgba(241, 232, 212, 0.34);
 }
 
-.legend i.missing {
-	background: rgba(241, 232, 212, 0.025);
-	border-color: rgba(241, 232, 212, 0.13);
-	border-style: dashed;
-}
-
 
 
 /* The player's own result on a pinned board, kept beside the line's own time. */
