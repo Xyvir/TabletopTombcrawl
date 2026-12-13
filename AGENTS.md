@@ -53,6 +53,11 @@ The live site is served from `docs/` on master, and `vite build` writes there (`
 push request: run `npx vite build`, verify the new bundle mentions the change, and commit `docs/` alongside
 the source in the push. Source without the rebuilt `docs/` leaves the live site on the old bundle.
 
+The print-and-play set is a build artefact too: `playmat/rules.pdf` comes from `playmat/rules.tex` with
+`cd playmat && latexmk -pdf rules.tex`. Copy added to the rules sheet once pushed its three columns onto a
+fifth page, which nobody sees until the sheets are printed, so `src/playmat.test.ts` counts the built PDF and
+fails unless it is four pages: the intro, the rulesheet, and the two mat halves.
+
 ## Sweeps run under three quarters of the machine
 
 `scripts/sweep.sh` puts a memory lid on a batch: `MEM_MB` defaults to **three quarters (75%) of physical RAM**,
