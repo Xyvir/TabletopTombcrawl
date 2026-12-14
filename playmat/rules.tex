@@ -594,7 +594,10 @@
 	
 	\vspace{3pt}
 	{\fontsize{7.0}{8.1}\selectfont
-		\renewcommand{\arraystretch}{1.08}
+		\renewcommand{\arraystretch}{0.9}
+		% m columns centre each rule in its row; the tallest cell still sets the row,
+		% so short text sits mid-height. The first column stays c or the chart grows.
+		\renewcommand{\tabularxcolumn}[1]{m{#1}}
 		\setlength{\aboverulesep}{1.2pt}
 		\setlength{\belowrulesep}{1.4pt}
 		\begin{tabularx}{\linewidth}{@{}c@{\hspace{5pt}}*{5}{!{\color{ink!18}\vrule}@{\hspace{5pt}}>{\raggedright\arraybackslash}X@{\hspace{4pt}}}}

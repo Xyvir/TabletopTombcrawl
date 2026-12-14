@@ -64,6 +64,11 @@ the fixed part is the minimum gap and the fill takes the rest, which leaves no b
 starts every note on its own line below its header. If copy grows past the page the fill shrinks back to its
 minimum and the rules spill to a fifth page, which the page-count test catches.
 
+The suit chart on that page centres each rule in its row: `\tabularxcolumn` is redefined to `m` just before the
+chart, so the tallest cell still sets the row and the short ones sit mid-height. `m` cells carry a strut of their
+own, so `\arraystretch` drops to 0.9 there; 1.0 puts the third column on a fifth page. Keep the chart's first
+column `c` -- as `m` it grows the sheet as well.
+
 ## Sweeps run under three quarters of the machine
 
 `scripts/sweep.sh` puts a memory lid on a batch: `MEM_MB` defaults to **three quarters (75%) of physical RAM**,
