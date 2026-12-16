@@ -11,8 +11,8 @@ release that leaves out the few tiles whose ownership could not be established (
 
 | File here | Crawl source tile | Used for |
 | --- | --- | --- |
-| `skeleton.png` | `mon/undead/skeletal_warrior.png` | **Skeleton** (clubs) |
-| `gorgon.png` | `mon/naga.png` | **Gorgon** (hearts) — Crawl has no gorgon tile; the serpent-bodied naga is the closest match |
+| `skeleton.png` | `mon/undead/skeletal_warrior.png` | **Imp** (clubs) — the tile came over with the skeleton it first drew |
+| `gorgon.png` | `mon/naga.png` | **Golem** (hearts) — Crawl has no golem tile; the serpent-bodied naga is the stand-in |
 | `bandit.png` | `mon/human.png` | **Bandit** (spades) |
 | `wraith.png` | `mon/undead/shadow_wraith.png` | **Mana Wraith** (diamonds) — plain `wraith.png` is on the unknown-licence list, so the shadow wraith stands in |
 | `rat.png` | `mon/undead/zombies/zombie_rat.png` | the plain filler cards — a rat tile is not in the curated release, so the zombie rat is used |

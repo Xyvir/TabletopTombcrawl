@@ -848,7 +848,7 @@ export function isBossMinion(state: TombState, card: Card): boolean {
 
 /**
  * Cards that carry a monster power. The boss suit's court always does, and with `kingPowers` every king
- * does too, whatever suit the run dealt — a spade king in a club tomb is a Skeleton's king, and terrifies too.
+ * does too, whatever suit the run dealt — a spade king in a club tomb is an Imp's king, and ignifies too.
  * The power always comes from the boss suit: one aura per deal, worn by the court and the lesser kings.
  */
 export function carriesPower(state: TombState, card: Card): boolean {
@@ -870,7 +870,7 @@ export function hazardSuit(state: TombState, card: Card): Suit | null {
  * whose face is down. A drafted card wears the party's own art (the kin's species, the class's weapon,
  * the glyph's spell, the flask); a card that carries the tomb's hazard wears its monster; plain filler
  * wears a rat. An off-suit king takes the tomb's monster and not its own suit's: a spade General in a
- * clubs tomb is a Skeleton's General, so it wears the Skeleton.
+ * clubs tomb is an Imp's General, so it wears the Imp.
  *
  * The paths name their folder because the art lives in two: a card's own ability under `party/`, the
  * tomb's creatures under `monsters/`. The note builds `images/<sprite>.png` from this string, so it is
@@ -901,18 +901,18 @@ export const MONSTERS: Record<
 	{ name: string; tile: string; boss: string; blurb: string; power: string; text: string }
 > = {
 	clubs: {
-		name: 'Skeleton',
+		name: 'Imp',
 		tile: 'skeleton',
-		boss: 'Xylo',
-		blurb: 'A corpse-soldier that keeps fighting after death.',
-		power: 'Terrify',
+		boss: 'Aphelion',
+		blurb: 'A small fiend that sets the tomb alight.',
+		power: 'Ignify',
 		text: 'until a General has been slain, slaying or stashing this deals 1 extra wound.',
 	},
 		hearts: {
-		name: 'Gorgon',
+		name: 'Golem',
 		tile: 'gorgon',
-		boss: 'Medusa',
-		blurb: 'A gorgon whose gaze weighs down the living.',
+		boss: 'The Iron Man',
+		blurb: 'A stone golem whose gaze weighs down the living.',
 		power: 'Petrify',
 		text: 'slaying or stashing this wounds your kin and class, one card each from the left, and stops at the class.',
 	},
@@ -940,8 +940,8 @@ export const MONSTERS: Record<
  * moves and gold. The boss keeps its own name in the tooltip on its card.
  */
 export const TOMBS: Record<Suit, string> = {
-	clubs: 'Sepulcher of Skeletons',
-	hearts: 'Grotto of Gorgons',
+	clubs: 'Inferno of Imps',
+	hearts: 'Grotto of Golems',
 	spades: 'Barrow of Bandits',
 	diamonds: 'Warren of Wraiths',
 };
@@ -1558,7 +1558,7 @@ export function attackPreview(state: TombState, from: CardLocation, reachThrough
 	// The power spends the item's card before the kill's own wounds, so that wound is owed on top.
 	const itemCells = auraItemWound(state, card, from);
 	const afterItem = itemCells.reduce((next, cell) => woundCell(next, cell), state);
-	// Terrify: a carrier lands one wound more, and that one lands before the blow's own. It is a heart
+	// Ignify: a carrier lands one wound more, and that one lands before the blow's own. It is a heart
 	// the kill costs, so it belongs on the bill the preview reads out.
 	const afterTerrify = terrifyApplies(state, card)
 		? cloneWith(afterItem, { wounded: wound(afterItem, 1).wounded })
@@ -2103,7 +2103,7 @@ function banditHazard(state: TombState, vacated?: number): TombState {
 }
 
 /**
- * Terrify: the blow a carrier dies to lands one wound more. The fear breaks when the tomb loses its
+ * Ignify: the blow a carrier dies to lands one wound more. The fear breaks when the tomb loses its
  * first General: the blow that takes it pays, and every king after is a plain kill. (The Boss is
  * Invulnerable until a General falls, so in a deal with a boss the first king home is always a
  * General.) That is the window the other three hazards have in their own currencies — a target with
@@ -2139,7 +2139,7 @@ export function woundTarget(state: TombState): Card | null {
 
 /**
  * The one card a single Petrify turns: the leftmost of the party's kin and class that is still face
- * up. An hazard takes one card, so the kin turns first and the class is what the next gorgon finds;
+ * up. An hazard takes one card, so the kin turns first and the class is what the next golem finds;
  * Petrify stops at the class, so the glyph and the item to its right never turn. A cell already face
  * down has nothing left to take, which is the window the party can play around by converting a passive
  * away or leaving one wounded before the next gorgon falls.
@@ -2167,7 +2167,7 @@ function stoneGaze(state: TombState, card: Card): TombState {
 
 /**
  * The cards an hazard is aimed at right now, for the board to warn on while the carrier is under the
- 	 * pointer: the card Terrify would turn down, the kin and class Petrify would wound, the glyphs Nullify
+ 	 * pointer: the card Ignify would turn down, the kin and class Petrify would wound, the glyphs Nullify
  	 * would drain. Muggify marks the card it reaches (`burglarizeTarget`), whether that card is about to be
  * shoved or cut. An armed Remedy turns the whole aura off, so it warns on nothing at all: nothing would happen.
  */
@@ -2178,7 +2178,7 @@ export function afflictionTargets(state: TombState, card: Card): string[] {
 	if (state.draft.some((entry) => entry.id === cardId(card))) return [];
 	switch (hazardSuit(state, card)) {
 		case 'clubs': {
-			// Terrify marks the card it would turn face down, the same one a blow's own damage points at.
+			// Ignify marks the card it would turn face down, the same one a blow's own damage points at.
 			const hit = terrifyApplies(state, card) ? woundTarget(state) : null;
 			return hit ? [cardId(hit)] : [];
 		}
@@ -2224,7 +2224,7 @@ function bossAura(
 	if (!carriesPower(state, card) || !auraActive(state)) return state;
 	switch (hazardSuit(state, card)) {
 		case 'clubs': {
-			// Terrify lands on the party rather than on the carrier: a stash has no blow to price, so the wound
+			// Ignify lands on the party rather than on the carrier: a stash has no blow to price, so the wound
 			// is taken here, and a kill pays its own wounds after it (see `attackWith`). A kill has already sent
 			// the carrier home, so a king must not count as the king that broke its own tomb's fear.
 			const home = kingsHome(state) - (by === 'kill' && card.rank === 'king' && !isBoss(state, card) ? 1 : 0);
@@ -2263,7 +2263,7 @@ function bossAura(
  * Whether a monster power went off on the move from `before` to `after`, for the speaker.
  * The flash cannot answer this: it only fires on kills, and Petrify leaves no card on the
  * foundation to see. Sound wants every slay or stash of a carrier the aura actually priced —
- * including a Gorgon kill, which should double up with the slash.
+ * including a Golem kill, which should double up with the slash.
  */
 /**
  * The hazard a move set off, by the suit that dealt it: the carrier's own in the Darkest Depths,
@@ -2289,7 +2289,7 @@ export function afflictionSuit(before: TombState, after: TombState): Suit | null
 	const suit = prior ? hazardSuit(before, prior) : null;
 	if (!suit) return null;
 	switch (suit) {
-		// Terrify and Muggify leave evidence: a wound on top of the blow's own bill, or a slot turned locked.
+		// Ignify and Muggify leave evidence: a wound on top of the blow's own bill, or a slot turned locked.
 		case 'clubs':
 			return terrifyApplies(before, prior!) && newlyWounded(before, after).length > 0 ? suit : null;
 		case 'spades':

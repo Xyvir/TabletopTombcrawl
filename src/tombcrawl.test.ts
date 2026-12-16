@@ -3053,8 +3053,8 @@ describe('nullify on the slot', () => {
 describe('tombcrawl monsters', () => {
 	test('every boss suit names its monster, its boss and its power', () => {
 		expect(MONSTERS.spades).toMatchObject({ name: 'Bandit', boss: 'Tomithy Longdall', power: 'Muggify' });
-		expect(MONSTERS.hearts).toMatchObject({ name: 'Gorgon', boss: 'Medusa', power: 'Petrify' });
-		expect(MONSTERS.clubs).toMatchObject({ name: 'Skeleton', boss: 'Xylo', power: 'Terrify' });
+		expect(MONSTERS.hearts).toMatchObject({ name: 'Golem', boss: 'The Iron Man', power: 'Petrify' });
+		expect(MONSTERS.clubs).toMatchObject({ name: 'Imp', boss: 'Aphelion', power: 'Ignify' });
 		expect(MONSTERS.diamonds).toMatchObject({ name: 'Mana Wraith', boss: 'Tormented One', power: 'Nullify' });
 	});
 
@@ -3133,8 +3133,8 @@ describe('tombcrawl monsters', () => {
 	test('every tomb is named for its monsters', () => {
 		expect(TOMBS).toEqual({
 			spades: 'Barrow of Bandits',
-			hearts: 'Grotto of Gorgons',
-			clubs: 'Sepulcher of Skeletons',
+			hearts: 'Grotto of Golems',
+			clubs: 'Inferno of Imps',
 			diamonds: 'Warren of Wraiths',
 		});
 	});

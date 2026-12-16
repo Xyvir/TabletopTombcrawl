@@ -704,6 +704,15 @@ but D&D's name rather than DD's), **Gnoll** (D&D coinage), **Troll** (its regene
 hearts is taken by the gorgon), **Moblin** (Zelda's own), and the hazard name **Mob**, which broke the `-ify`
 family the other four keep.
 
+### Imp and Golem replace Skeleton and Gorgon (adopted 2026-12-16)
+
+The clubs monster is an **Imp**, its hazard **Ignify**, its boss **Aphelion**, its tomb the **Inferno of Imps**;
+the hearts monster is a **Golem**, its hazard **Petrify** (unchanged), its boss **The Iron Man**, its tomb the
+**Grotto of Golems**. The names were picked to match the suit themes (Attack/Fire, Defense/Stone). Display copy
+only: `MONSTERS` (name, boss, blurb, power), `TOMBS`, the rules sheet and half mat, `lingo.md`, `synergies.md`,
+the sprite credits and the tests. The code keeps its identifiers (`terrifyApplies`, `terrifyLocks`) and the tile
+file names (`skeleton.png`, `gorgon.png`), so no stored line was re-measured and the corpus is untouched.
+
 ### Speed, not Agility, and ATK/DEF/SPD/MAG (adopted 2026-12-07)
 
 The spades aspect is **Speed** again. Agility and Attack both open on A, so the four aspects

@@ -729,7 +729,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		return board ? displayCodeForLoadout(loadoutOf(board)) : '';
 	}
 
-	/** King-cut puzzles grouped by dungeon, Sepulcher first in pip order, unknown suits last. */
+	/** King-cut puzzles grouped by dungeon, Inferno first in pip order, unknown suits last. */
 	const puzzlesByTomb = $derived.by(() => {
 		const order = ['clubs', 'hearts', 'spades', 'diamonds', 'unknown'];
 		const groups = new Map<string, Puzzle[]>();
@@ -1401,8 +1401,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		])
 	);
 	/**
-	 * The cards the hazard of the hovered monster is aimed at: the card a Skeleton's terrify would turn, the
-	 * card a Bandit would shove, the cards a Gorgon would petrify, the glyphs a Mana Wraith would drain. An
+	 * The cards the hazard of the hovered monster is aimed at: the card an Imp's ignify would turn, the
+	 * card a Bandit would shove, the cards a Golem would petrify, the glyphs a Mana Wraith would drain. An
 	 * armed Remedy turns the whole aura off, and the warning goes with it, since the move it covers would
 	 * not do any of it.
 	 */
@@ -2087,8 +2087,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	/* ---------- tabletop tombcrawl ---------- */
 
 	/**
-	 * The boss reads as its name, its monster and the suit it lives in: "Medusa, Gorgon Boss of Hearts". The word is
-	 * the post, not the card: Medusa is not a king, and the off-suit kings answer to her as Generals of their suits,
+	 * The boss reads as its name, its monster and the suit it lives in: "The Iron Man, Golem Boss of Hearts". The word is
+	 * the post, not the card: a boss is not a king, and the off-suit kings answer to it as Generals of their suits,
 	 * so the tomb's own king is the same rank of title one step up rather than a king among generals.
 	 */
 	function bossTitle(state: TombState): string {
@@ -2099,7 +2099,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		return `${monster.boss}, ${monster.name} Boss of ${suit[0].toUpperCase()}${suit.slice(1)}`;
 	}
 
-	/** The tomb's full name, for a status line with the room for it: "Grotto of Gorgons (♥)". */
+	/** The tomb's full name, for a status line with the room for it: "Grotto of Golems (♥)". */
 	function tombFullTitle(state: TombState): string {
 		if (state.depthsOrder) return 'The Darkest Depths (!)';
 		const suit = state.bossSuit;
@@ -2108,7 +2108,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	}
 
 	/**
-	 * The same name by its monster alone, "Gorgon (♥)": a phone's status line is a third of the width and the
+	 * The same name by its monster alone, "Golem (♥)": a phone's status line is a third of the width and the
 	 * full name is a phrase, so the stylesheet swaps to this one on the narrow screens. Both carry the boss's
 	 * own title in the tooltip.
 	 */
@@ -2139,7 +2139,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	 * only — ace to five is a lesser monster, six to nine carries no prefix, ten to queen a greater one,
 	 * and a king of any other suit is the boss's General. None of it changes a rule.
 	 *
-	 * The level leads the name because the rank *is* the monster's level — it is the number terrify weighs
+	 * The level leads the name because the rank *is* the monster's level — it is the number ignify weighs
 	 * the delver against — and the face already shows it. The boss and its Generals keep their post
 	 * instead: a title is not a stat line.
 	 */
@@ -2205,7 +2205,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		if (!slain) return null;
 		// Muggify shows when the bandit emptied a slot: the aspect moved to a pocket, so the draft shrinks.
 		if (slain.suit === 'spades') return after.draft.length < before.draft.length ? 'burglarize' : null;
-		// Terrify and Petrify are wounds, and the wound flash already answers for them; Nullify needs a glyph
+		// Ignify and Petrify are wounds, and the wound flash already answers for them; Nullify needs a glyph
 		// to drain.
 		if (auraItemOf(after, slain) === null) return null;
 		return 'mana';
@@ -2295,7 +2295,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		const fired = afflictionFired(prev, next);
 		const nullifyDrain = !resolved && afflictionSuit(prev, next) === 'diamonds';
 		// Take_damage counts the kill's clean bill only, read back off the board it was previewed on:
-		// wounds the aura deals — Nullify on the glyph, a stashed Gorgon's gaze on the first passive
+		// wounds the aura deals — Nullify on the glyph, a stashed Golem's gaze on the first passive
 		// class — sound as hazard and nothing else, even when they land mid-slash.
 		const killDamage = homedPrev.reduce((n, card) => {
 			const at = wasLoc.get(shorthandCard(card));
@@ -2338,7 +2338,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			// Any wound mended, from any source: the flash only answers the quiet repairs, the sound answers all.
 			mended: healing.length > 0,
 			// Sound wants every power the aura priced, not just the ones worth a flash:
-			// a Gorgon kill doubles up with the slash, and a stash sets its power off too.
+			// a Golem kill doubles up with the slash, and a stash sets its power off too.
 			afflicted: fired,
 		});
 		void recordRun(next);

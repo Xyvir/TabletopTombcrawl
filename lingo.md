@@ -26,11 +26,11 @@ Two rules for this file:
 | **Crawl** | One whole board: the tomb, the status track and the graveyard. The run, start to finish. "Restart crawl", "Crawl #12345". | the deal / the game |
 | **Graveyard** | The four piles a card goes to when it is slain. Where the dead lie. | foundations |
 | **Grave** | One suit's pile in the graveyard. Four graves, one per suit, filling in rank order. | one foundation |
-| **Boss** | The king that ends the run when slain, titled *<Name>, <Monster> Boss of <Suit>* — "Medusa, Gorgon Boss of Hearts". Boss is the post, not the card: the off-suit kings rank below her as Generals of theirs, and Medusa is never called a king. | the protected king |
+| **Boss** | The king that ends the run when slain, titled *<Name>, <Monster> Boss of <Suit>* — "The Iron Man, Golem Boss of Hearts". Boss is the post, not the card: the off-suit kings rank below it as Generals of theirs, and a boss is never called a king. | the protected king |
 | **Court** | The boss suit's ace through queen. Carries the deal's hazard. | boss-suit minions |
 | **General** | A king of any other suit, named *<Boss>'s General of <Suit>* — "JORMUNGANDR's General of Clubs". Carries the deal's hazard too. | off-suit king |
 | **Rat** | Any card with no power: outside the boss suit and off the king's rank. The suit names its colour: **Grey Rat** (clubs), **Brown Rat** (hearts), **Black Rat** (spades), **Red Rat** (diamonds). Its rank measures it *Small* (ace–5), *Medium* (6–9) or *Large* (10–Q). A tooltip reads *A nondescript tomb rat.* and **No hazard.** | plain card |
-| **Hazard** | The deal's one monster power — muggify, terrify, petrify or nullify — worn by the court and the kings. Copy introduces it as *Hazard: <verb> — …*, with the verb capitalized after the label. `aura` and `affliction` stay the code's words. | monster power |
+| **Hazard** | The deal's one monster power — muggify, ignify, petrify or nullify — worn by the court and the kings. Copy introduces it as *Hazard: <verb> — …*, with the verb capitalized after the label. `aura` and `affliction` stay the code's words. | monster power |
 | **Wound** | The unit of damage: one face-down card on the status track. Copy says wounds, never HP. The board marks it with a band-aid. | lost HP |
 | **Dig** | Turning over a face-down card in the tomb. Mends a wound. | reveal / flip |
 | **Unexplored room** | A face-down card in the tomb, before it is dug. | fogged card |
@@ -76,19 +76,19 @@ whole crawl, and only a glyph does — a run that would carry it is refused the 
 card can move it, and CYDSTEPP alone can set it down in an empty hallway, which spends it.
 
 The word is *the boss*, never *the boss king*: the throne is dealt as a king of the tomb's suit whatever monster sits
-on it, and Medusa is a woman — the rank is the card's, the word is the post. Generals keep their rank: they are kings,
+on it — the rank is the card's, the word is the post. Generals keep their rank: they are kings,
 and they say so.
 
-Monster names are per suit and never per card: Skeleton (clubs, terrify), Gorgon (hearts, petrify),
+Monster names are per suit and never per card: Imp (clubs, ignify), Golem (hearts, petrify),
 Bandit (spades, muggify), Mana Wraith (diamonds, nullify). The four hazards are punchy symmetric verbs, and the ones
-that name a rule are written as the verb it performs: a skeleton terrifies, a gorgon petrifies, a bandit muggifies and a
+that name a rule are written as the verb it performs: an imp ignifies, a golem petrifies, a bandit muggifies and a
 mana wraith nullifies. Where one is named on its own — a status line, a heading — it keeps its capital.
 
-The tooltip leads a card's name with its own level — *Lvl 1 Small Black Rat*, *Lvl 9 Greater Skeleton* — because the
+The tooltip leads a card's name with its own level — *Lvl 1 Small Black Rat*, *Lvl 9 Greater Imp* — because the
 rank is the monster's level, an ace reading 1 and a king 13, and the face already shows it. The boss and its Generals
-keep their titles instead: *Lvl 13 Xylo's General of Spades* reads as a stat line, not a post.
+keep their titles instead: *Lvl 13 Aphelion's General of Spades* reads as a stat line, not a post.
 
-The tomb you are in is named for its type and its monster, never for its boss: Sepulcher of Skeletons (clubs), Grotto of Gorgons (hearts),
+The tomb you are in is named for its type and its monster, never for its boss: Inferno of Imps (clubs), Grotto of Golems (hearts),
 Barrow of Bandits (spades), Warren of Wraiths (diamonds), and Dungeon of Darkness (?) for a
 deal whose suit is not known yet. The status bar carries that name; the boss keeps its own name in the tooltip
 on its card. Each one has a single descriptive line above its
@@ -172,7 +172,7 @@ Copy that still uses the standard name, each a one-line change:
   with King and General.
 - **Minion** for plain cards — already means "carries the hazard" in the code and in the tint's explanation.
 - **One ladder of words for both families** — a court and a rat sharing *Small* / *Medium* / *Large* read as a
-  rule (is a small Gorgon as weak as a small rat?) and left a rat "large" next to a "lesser" Gorgon. Two
+  rule (is a small Golem as weak as a small rat?) and left a rat "large" next to a "lesser" Golem. Two
   ladders over the same three ranges: the court is *Lesser* / bare / *Greater*, the rats are *Small* /
   *Medium* / *Large*.
 - Listing exceptions in per-card copy (Priest's Bloodgift on every fogged card, the Remedy clause on every hazard
@@ -204,7 +204,7 @@ delver's kit.
 | Class skill | a compound of verb and noun, welded into one word: the craft | Powerstrike, Dualcast, Bloodgift, Pickpocket |
 | Glyph spell | Desktop Dungeons' pun-renamed spell, in caps | PISORF, WEYTWUT, CYDSTEPP, BYSSEPS |
 | Flask | a plain item noun, the sort that comes out of a rogue's pack | Potion, Elixir, Remedy, Miasma |
-| Hazard | an `-ify` verb: to make someone into the thing | Terrify, Petrify, Muggify, Nullify |
+| Hazard | an `-ify` verb: to make someone into the thing | Ignify, Petrify, Muggify, Nullify |
 
 - The kin/class split is what keeps the two apart: a trait is what the delver *is*, a skill is what the delver
   *does*. Both halves are nouns since the Fighter/Human swap, but the class side is the one with the verb in it.
@@ -225,7 +225,7 @@ delver's kit.
 - **Exhaust** is the verb, **spent** is the status, **refresh** is what a glyph does when it comes back.
   Three words, three jobs — using a flask exhausts it, the flask then lies there spent for the rest of the
   deal, and a glyph comes back upright on a level up. The one hazard that exhausts is the Wraith's nullify,
-  and it takes glyphs alone: petrify turns Kin, then Class, and stops there, so a Gorgon never reaches a
+  and it takes glyphs alone: petrify turns Kin, then Class, and stops there, so a Golem never reaches a
   glyph or flask slot.
 - **Mend**, never heal: a wound is mended, and the game already says wounds rather than HP. `heal()` and
   `levelUpHeal` stay the code's names.

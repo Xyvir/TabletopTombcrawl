@@ -2136,7 +2136,7 @@ body:has(.card.dragging) .cells.tomb .chip {
 	color: #c79bff;
 }
 
-/* The bar names the tomb in full — "Grotto of Gorgons (♥)" — wherever the line has the room for it. A
+/* The bar names the tomb in full — "Grotto of Golems (♥)" — wherever the line has the room for it. A
    phone's status line is a third of the width and the name is a phrase, so the narrow screens fall back
    to the monster's own name; the tooltip carries the boss's title either way. */
 .tombhud .tomb-short {
