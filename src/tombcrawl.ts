@@ -912,7 +912,7 @@ export const MONSTERS: Record<
 		name: 'Golem',
 		tile: 'golem',
 		boss: 'The Iron Man',
-		blurb: 'A stone golem whose burdens the living.',
+		blurb: 'A stone golem who burdens the living.',
 		power: 'Petrify',
 		text: 'slaying or stashing this wounds your kin and class, one card each from the left, and stops at the class.',
 	},

@@ -713,7 +713,8 @@ only: `MONSTERS` (name, boss, blurb, power), `TOMBS`, the rules sheet and half m
 the sprite credits and the tests. The code keeps its identifiers (`terrifyApplies`, `terrifyLocks`), so no
 stored line was re-measured and the corpus is untouched. The tile art moved with the names: the Imp is drawn
 with Crawl's `crimson_imp.png` and the Golem with `iron_golem.png`, both from the same curated release, and
-the old `skeleton.png` and `gorgon.png` files were removed.
+the old `skeleton.png` and `gorgon.png` files were removed. The Golem blurb reads "A stone golem who burdens
+the living."
 
 ### Speed, not Agility, and ATK/DEF/SPD/MAG (adopted 2026-12-07)
 
