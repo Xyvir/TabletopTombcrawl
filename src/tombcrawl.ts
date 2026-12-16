@@ -902,7 +902,7 @@ export const MONSTERS: Record<
 > = {
 	clubs: {
 		name: 'Imp',
-		tile: 'skeleton',
+		tile: 'imp',
 		boss: 'Aphelion',
 		blurb: 'A small fiend that sets the tomb alight.',
 		power: 'Ignify',
@@ -910,9 +910,9 @@ export const MONSTERS: Record<
 	},
 		hearts: {
 		name: 'Golem',
-		tile: 'gorgon',
+		tile: 'golem',
 		boss: 'The Iron Man',
-		blurb: 'A stone golem whose gaze weighs down the living.',
+		blurb: 'A stone golem whose burdens the living.',
 		power: 'Petrify',
 		text: 'slaying or stashing this wounds your kin and class, one card each from the left, and stops at the class.',
 	},

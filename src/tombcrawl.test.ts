@@ -3060,8 +3060,8 @@ describe('tombcrawl monsters', () => {
 
 	test('every monster ships the tile it is drawn with', () => {
 		expect(MONSTERS.spades.tile).toBe('bandit');
-		expect(MONSTERS.hearts.tile).toBe('gorgon');
-		expect(MONSTERS.clubs.tile).toBe('skeleton');
+		expect(MONSTERS.hearts.tile).toBe('golem');
+		expect(MONSTERS.clubs.tile).toBe('imp');
 		expect(MONSTERS.diamonds.tile).toBe('wraith');
 
 		// The note builds its `src` straight from this string, so a tile name with no file under it is a

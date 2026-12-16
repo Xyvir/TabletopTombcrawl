@@ -710,8 +710,10 @@ The clubs monster is an **Imp**, its hazard **Ignify**, its boss **Aphelion**, i
 the hearts monster is a **Golem**, its hazard **Petrify** (unchanged), its boss **The Iron Man**, its tomb the
 **Grotto of Golems**. The names were picked to match the suit themes (Attack/Fire, Defense/Stone). Display copy
 only: `MONSTERS` (name, boss, blurb, power), `TOMBS`, the rules sheet and half mat, `lingo.md`, `synergies.md`,
-the sprite credits and the tests. The code keeps its identifiers (`terrifyApplies`, `terrifyLocks`) and the tile
-file names (`skeleton.png`, `gorgon.png`), so no stored line was re-measured and the corpus is untouched.
+the sprite credits and the tests. The code keeps its identifiers (`terrifyApplies`, `terrifyLocks`), so no
+stored line was re-measured and the corpus is untouched. The tile art moved with the names: the Imp is drawn
+with Crawl's `crimson_imp.png` and the Golem with `iron_golem.png`, both from the same curated release, and
+the old `skeleton.png` and `gorgon.png` files were removed.
 
 ### Speed, not Agility, and ATK/DEF/SPD/MAG (adopted 2026-12-07)
 
