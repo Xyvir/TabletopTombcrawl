@@ -203,7 +203,7 @@ delver's kit.
 | Kin trait | a `-tion` noun: the delver's nature, stated as a quality | Aggression, Perception, Constitution, Intuition |
 | Class skill | a compound of verb and noun, welded into one word: the craft | Powerstrike, Dualcast, Bloodgift, Pickpocket |
 | Glyph spell | Desktop Dungeons' pun-renamed spell, in caps | PISORF, WEYTWUT, CYDSTEPP, BYSSEPS |
-| Flask | a plain item noun, the sort that comes out of a rogue's pack | Potion, Elixir, Remedy, Miasma |
+| Flask | a plain item noun, the sort that comes out of a rogue's pack | Potion, Elixir, Remedy, Bane |
 | Hazard | an `-ify` verb: to make someone into the thing | Ignify, Petrify, Muggify, Nullify |
 
 - The kin/class split is what keeps the two apart: a trait is what the delver *is*, a skill is what the delver

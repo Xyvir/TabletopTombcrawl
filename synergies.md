@@ -13,7 +13,7 @@ Every unordered pair a party can actually hold — 16 abilities and 4 hazards.
 **Kin traits** — Aggression (Orc, ♣), Constitution (Dwarf, ♥), Intuition (Human, ♠), Perception (Elf, ♦)
 **Class skills** — Powerstrike (Fighter, ♣), Bloodgift (Priest, ♥), Pickpocket (Thief, ♠), Dualcast (Wizard, ♦)
 **Glyphs** — BYSSEPS (♣), PISORF (♥), CYDSTEPP (♠), WEYTWUT (♦)
-**Flasks** — Miasma (♣), Potion (♥), Remedy (♠), Elixir (♦)
+**Flasks** — Bane (♣), Potion (♥), Remedy (♠), Elixir (♦)
 **Hazards** — terrify, petrify, muggify, nullify
 
 ## What is not a pair, and why
@@ -81,19 +81,19 @@ blow the interaction changes, and whether it fires on the slay, the stash, or bo
 
 | Pair | Interaction |
 | --- | --- |
-| Aggression × Miasma | |
+| Aggression × Bane | |
 | Aggression × Potion | |
 | Aggression × Elixir | |
 | Aggression × Remedy | |
-| Perception × Miasma | |
+| Perception × Bane | |
 | Perception × Potion | |
 | Perception × Elixir | |
 | Perception × Remedy | |
-| Constitution × Miasma | |
+| Constitution × Bane | |
 | Constitution × Potion | |
 | Constitution × Elixir | |
 | Constitution × Remedy | |
-| Intuition × Miasma | |
+| Intuition × Bane | |
 | Intuition × Potion | |
 | Intuition × Elixir | |
 | Intuition × Remedy | |
@@ -123,15 +123,15 @@ blow the interaction changes, and whether it fires on the slay, the stash, or bo
 
 | Pair | Interaction |
 | --- | --- |
-| Powerstrike × Miasma | |
+| Powerstrike × Bane | |
 | Powerstrike × Potion | |
 | Powerstrike × Elixir | |
 | Powerstrike × Remedy | |
-| Bloodgift × Miasma | |
+| Bloodgift × Bane | |
 | Bloodgift × Potion | |
 | Bloodgift × Elixir | |
 | Bloodgift × Remedy | |
-| Pickpocket × Miasma | |
+| Pickpocket × Bane | |
 | Pickpocket × Potion | |
 | Pickpocket × Elixir | |
 | Pickpocket × Remedy | |
@@ -140,19 +140,19 @@ blow the interaction changes, and whether it fires on the slay, the stash, or bo
 
 | Pair | Interaction |
 | --- | --- |
-| BYSSEPS × Miasma | |
+| BYSSEPS × Bane | |
 | BYSSEPS × Potion | |
 | BYSSEPS × Elixir | |
 | BYSSEPS × Remedy | |
-| CYDSTEPP × Miasma | |
+| CYDSTEPP × Bane | |
 | CYDSTEPP × Potion | |
 | CYDSTEPP × Elixir | |
 | CYDSTEPP × Remedy | |
-| PISORF × Miasma | |
+| PISORF × Bane | |
 | PISORF × Potion | |
 | PISORF × Elixir | |
 | PISORF × Remedy | |
-| WEYTWUT × Miasma | |
+| WEYTWUT × Bane | |
 | WEYTWUT × Potion | |
 | WEYTWUT × Elixir | |
 | WEYTWUT × Remedy | |
@@ -242,10 +242,10 @@ most one of them an aiming spell, so two arming spells have to be taken one at a
 
 | Pair | Interaction |
 | --- | --- |
-| Miasma × muggify | |
-| Miasma × terrify | |
-| Miasma × petrify | |
-| Miasma × nullify | |
+| Bane × muggify | |
+| Bane × terrify | |
+| Bane × petrify | |
+| Bane × nullify | |
 | Potion × muggify | |
 | Potion × terrify | |
 | Potion × petrify | |

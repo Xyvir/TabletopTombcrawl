@@ -2326,7 +2326,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			disarmed,
 			usedGlyph: usedIsGlyph && !nullifyDrain,
 							usedItem: !!usedEntry && !usedIsGlyph,
-				usedMiasma: (usedEntry?.name === 'Miasma') && !usedIsGlyph,
+				usedMiasma: (usedEntry?.name === 'Bane') && !usedIsGlyph,
 			// A conversion the chip makes is a sound of its own; a bandit forcing the step is the hazard and
 			// nothing else. Muggify empties the slot without mending anything, so convert.ogg must not layer over it.
 			converted: next.draft.length < prev.draft.length && power !== 'burglarize',

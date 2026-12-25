@@ -57,7 +57,7 @@
 		"home 3C -> clubs foundation",
 		"home 2S -> spades foundation",
 		"dig QD col 3 row 1",
-		"use Miasma (cell 4)",
+		"use Bane (cell 4)",
 		"dig KC col 1 row 1",
 		"move 3H col 4 -> col 8",
 		"home 4C -> clubs foundation",

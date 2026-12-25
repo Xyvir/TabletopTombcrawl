@@ -28,7 +28,7 @@
 		"dig 2C col 7 row 5",
 		"home 2C -> clubs foundation",
 		"burn Elixir (cell 5)",
-		"burn Miasma (cell 4)",
+		"burn Bane (cell 4)",
 		"move 7C cell 4 -> col 5",
 		"move 6H col 6 -> col 5",
 		"dig 5S col 6 row 5",

@@ -54,7 +54,7 @@
 		"dig 9H col 7 row 5",
 		"move QH col 8 -> col 6",
 		"dig JH col 8 row 1",
-		"arm Miasma (cell 4) · col 2",
+		"arm Bane (cell 4) · col 2",
 		"dig JD col 2 row 1",
 		"home 2C -> clubs foundation",
 		"home 3H -> hearts foundation",

@@ -24,7 +24,7 @@
 		"dig TD col 7 row 5",
 		"park TD col 7 -> cell 5",
 		"home 3H -> hearts foundation",
-		"use Miasma (cell 4)",
+		"use Bane (cell 4)",
 		"home 4H -> hearts foundation",
 		"dig 6C col 7 row 3",
 		"dig 8D col 2 row 5",

@@ -98,7 +98,7 @@
 		"move 6S col 4 -> col 5",
 		"move 8C col 8 -> col 6",
 		"move 6D col 2 -> col 7",
-		"use Miasma (cell 4)",
+		"use Bane (cell 4)",
 		"dig KD col 3 row 1",
 		"move 6S 7D col 5 -> col 6",
 		"dig KC col 5 row 3",

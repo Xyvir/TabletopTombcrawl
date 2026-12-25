@@ -86,7 +86,7 @@
 		"park KH col 7 -> cell 6",
 		"move 9H col 7 -> col 2",
 		"dig QS col 7 row 1",
-		"use Miasma (cell 4)",
+		"use Bane (cell 4)",
 		"dig 9H col 2 row 1",
 		"move TS cell 7 -> col 8",
 		"move 9H col 2 -> col 8",

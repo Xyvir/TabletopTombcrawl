@@ -81,7 +81,7 @@
 		"dig 9C col 6 row 1",
 		"move 9C col 6 -> col 1",
 		"dig KC col 5 row 5",
-		"use Miasma (cell 4)",
+		"use Bane (cell 4)",
 		"dig QC col 4 row 2",
 		"home 9D -> diamonds foundation",
 		"move 8S col 8 -> col 2",

@@ -59,7 +59,7 @@
 		"move KS col 4 -> col 2",
 		"move QD col 4 -> col 2",
 		"dig QH col 4 row 3",
-		"use Miasma (cell 4)",
+		"use Bane (cell 4)",
 		"dig JC col 8 row 1",
 		"move 6H cell 5 -> col 7",
 		"move TD 9C col 3 -> col 8",

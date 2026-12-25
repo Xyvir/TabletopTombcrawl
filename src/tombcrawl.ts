@@ -301,7 +301,7 @@ const CONSUMABLES: Record<Suit, Ability> = {
 		text: 'Drink to mend every wound on the status track at once.',
 	},
 	clubs: {
-		name: 'Miasma',
+		name: 'Bane',
 		tile: 'miasma',
 		text: 'Arm, then turn the three bottommost unfogged cards of a hallway to fog. Fog already there does not count against the three, and the boss is not a card the spell can touch.',
 	},
@@ -971,6 +971,7 @@ export function kindForAbilityName(name: string): ArmedAbility['kind'] | null {
 		case 'Sack':
 		case 'BYSSEPS':
 			return 'sack';
+		case 'Bane':
 		case 'Miasma':
 		case 'Purity':
 			return 'purity';
@@ -2677,7 +2678,7 @@ export function refuseArmedClick(state: TombState, location: CardLocation): stri
 		case 'cydstepp':
 			return 'CYDSTEPP needs a card in hand before it can lay it on fog.';
 		case 'purity':
-			return 'Miasma names a hallway, not a pocket.';
+			return 'Bane names a hallway, not a pocket.';
 		case 'pickpocket':
 			return 'Pickpocket needs an exposed card to stash in the locked pocket.';
 		default:
@@ -2834,6 +2835,7 @@ export function useAbility(state: TombState, cell: number): TombState | null {
 		case 'BYSSEPS':
 			next = cloneWith(next, { armed: [...next.armed, { kind: 'sack', cell }] });
 			break;
+		case 'Bane':
 		case 'Miasma':
 		case 'Purity':
 			next = cloneWith(next, { armed: [...next.armed, { kind: 'purity', cell }] });

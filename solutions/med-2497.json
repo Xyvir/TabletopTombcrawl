@@ -51,7 +51,7 @@
 		"move 3H col 1 -> col 3",
 		"move JS cell 6 -> col 1",
 		"home 3H -> hearts foundation",
-		"arm Miasma (cell 4) · col 2",
+		"arm Bane (cell 4) · col 2",
 		"dig 5C col 2 row 1",
 		"park 5C col 2 -> cell 6",
 		"move 6H cell 7 -> col 2",

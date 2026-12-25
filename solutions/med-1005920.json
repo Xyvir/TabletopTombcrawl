@@ -25,7 +25,7 @@
 		"dig TC col 4 row 5",
 		"park TC col 4 -> cell 5",
 		"home 2S -> spades foundation",
-		"burn Miasma (cell 4)",
+		"burn Bane (cell 4)",
 		"move 9C cell 4 -> col 1",
 		"dig KH col 4 row 3",
 		"arm CYDSTEPP (cell 3)",

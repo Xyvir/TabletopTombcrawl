@@ -68,7 +68,7 @@
 		"home 4D -> diamonds foundation",
 		"move QD col 8 -> col 4",
 		"dig 4S col 8 row 1",
-		"burn Miasma (cell 4)",
+		"burn Bane (cell 4)",
 		"home AC -> clubs foundation",
 		"move 5S 6D col 7 -> col 1",
 		"park 7S col 7 -> cell 4",

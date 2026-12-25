@@ -81,7 +81,7 @@
 		"dig TH col 2 row 1",
 		"move 8S col 7 -> col 3",
 		"home 9H -> hearts foundation",
-		"use Miasma (cell 4)",
+		"use Bane (cell 4)",
 		"dig KH col 4 row 1",
 		"move JH cell 5 -> col 1",
 		"park TH col 2 -> cell 5",

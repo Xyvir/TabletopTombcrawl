@@ -42,7 +42,7 @@
 		"dig 8C col 4 row 1",
 		"move JD col 1 -> col 5",
 		"dig 7C col 1 row 3",
-		"burn Miasma (cell 4)",
+		"burn Bane (cell 4)",
 		"move 2C cell 4 -> col 2",
 		"move 6D 5S col 7 -> col 3",
 		"park 8C col 4 -> cell 4",

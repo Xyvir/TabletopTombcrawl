@@ -97,7 +97,7 @@
 		"move JS col 5 -> col 1",
 		"dig TH col 5 row 1",
 		"move 9C col 7 -> col 5",
-		"arm Miasma (cell 4) · col 5",
+		"arm Bane (cell 4) · col 5",
 		"dig 9C col 5 row 2",
 		"move 7C cell 6 -> col 7",
 		"move 7D 6S col 6 -> col 2",

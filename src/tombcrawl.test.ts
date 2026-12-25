@@ -230,7 +230,7 @@ describe('synthetic loadouts', () => {
 		Object.assign(CLAUSES, LEGACY_CLAUSES);
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'class', id: '3H', suit: 'hearts', name: 'Priest', text: '' },
-			{ cell: 2, role: 'consumable', id: '2C', suit: 'clubs', name: 'Miasma', text: '' },
+			{ cell: 2, role: 'consumable', id: '2C', suit: 'clubs', name: 'Bane', text: '' },
 		];
 		// a plain diamond waits in the last cell: feeding takes a card off the board, not another item
 		const state = withSyntheticLoadout(
@@ -245,7 +245,7 @@ describe('synthetic loadouts', () => {
 
 		// a diamond fills the pocket, and it becomes the pinned clubs item, not its own suit's
 		const fed = tombMove(played, cascade(0), cell(2))!;
-		expect(fed.draft.find((entry) => entry.cell === 2)).toMatchObject({ suit: 'clubs', name: 'Miasma' });
+		expect(fed.draft.find((entry) => entry.cell === 2)).toMatchObject({ suit: 'clubs', name: 'Bane' });
 	});
 });
 
@@ -899,7 +899,7 @@ describe('nullify and muggify', () => {
 });
 
 describe('miasma', () => {
-	const draft: DraftCard[] = [{ cell: 0, role: 'consumable', id: '9S', suit: 'spades', name: 'Miasma', text: '' }];
+	const draft: DraftCard[] = [{ cell: 0, role: 'consumable', id: '9S', suit: 'spades', name: 'Bane', text: '' }];
 	// Two hallways, and the boss is buried in the second: the spell fogs cards, not the dungeon's king.
 	const board = () =>
 		makeTomb({ columns: [['5C', '4C'], ['9D'], ['KH', '4D']], cells: ['9S', '2D', '3D'], draft, boss: 'KH' });
@@ -2782,7 +2782,7 @@ describe('tombcrawl item refresh', () => {
 	test('a Thief feeds an item pocket a card of any suit, which makes that suit’s item', () => {
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'class', id: '4C', suit: 'clubs', name: 'Thief', text: '' },
-			{ cell: 1, role: 'consumable', id: '2S', suit: 'spades', name: 'Miasma', text: '' },
+			{ cell: 1, role: 'consumable', id: '2S', suit: 'spades', name: 'Bane', text: '' },
 		];
 		// the spades item goes home, then a heart — the other colour entirely — restocks it
 		const played = attackWith(base(draft, ['4C', '2S', '5S', '6S']), cell(1))!;
@@ -2802,7 +2802,7 @@ describe('tombcrawl item refresh', () => {
 	test('a Thief playing an item into the crypt waits for another suit, never the one that left', () => {
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'class', id: '4C', suit: 'clubs', name: 'Thief', text: '' },
-			{ cell: 1, role: 'consumable', id: '5S', suit: 'spades', name: 'Miasma', text: '' },
+			{ cell: 1, role: 'consumable', id: '5S', suit: 'spades', name: 'Bane', text: '' },
 		];
 		// the spades item is played out onto the six of diamonds: spent, and the pocket waits one action
 		const state = makeTomb({ columns: [['6D']], cells: ['4C', '5S', '3H', '9S'], foundations: ['4D'], draft });
@@ -2832,7 +2832,7 @@ describe('tombcrawl item refresh', () => {
 	test('a Thief setting an item down in an empty hallway converts the slot with no window', () => {
 		const draft: DraftCard[] = [
 			{ cell: 0, role: 'class', id: '4C', suit: 'clubs', name: 'Thief', text: '' },
-			{ cell: 1, role: 'consumable', id: '5S', suit: 'spades', name: 'Miasma', text: '' },
+			{ cell: 1, role: 'consumable', id: '5S', suit: 'spades', name: 'Bane', text: '' },
 		];
 		// the second hallway stands empty: the item is set down in the open rather than lost to the crypt
 		const state = makeTomb({ columns: [['6D'], []], cells: ['4C', '5S', '3H', '9D'], foundations: ['4D'], draft });
@@ -3690,7 +3690,7 @@ describe('a stoned wizard’s dualcast turns back into an item', () => {
 		expect(useAbility(standing, 3)!.armed[0]).toMatchObject({ kind: 'sack' });
 
 		const stoned = board({ wounded: [1] });
-		expect(draftAbility(stoned, draft[3]).name).toBe('Miasma');
+		expect(draftAbility(stoned, draft[3]).name).toBe('Bane');
 		expect(hasGlyph(stoned, 'BYSSEPS')).toBe(false);
 		expect(useAbility(stoned, 3)!.armed[0]).toMatchObject({ kind: 'purity' });
 	});
@@ -3707,7 +3707,7 @@ describe('a stoned wizard’s dualcast turns back into an item', () => {
 			draft,
 			wounded: [1],
 		});
-		expect(draftAbility(stoned, draft[3]).name).toBe('Miasma');
+		expect(draftAbility(stoned, draft[3]).name).toBe('Bane');
 
 		const dug = revealFaceDown(stoned, cascade(0))!;
 		expect(dug.wounded[1]).toBe(0);

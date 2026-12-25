@@ -17,7 +17,7 @@ The tabletop rules stay loose where loose is what a player can remember, and the
 the desktop game un-fiddly. That is a deliberate split, not a drift: the two are the same game, and the concession
 is only ever in *who makes a choice the rules leave open*.
 
-- **Miasma** may fog any three cards at a table. The app fogs the bottom three of one hallway, because a scatter
+- **Bane** may fog any three cards at a table. The app fogs the bottom three of one hallway, because a scatter
   across hallways is three aims for a card the player rarely wants.
 - **A wound in a two-card PISORF pocket** may be put on either card at a table. The app always turns the bottom
   card first, which is the choice a player would reach for anyway: the top card is the only one that can be
@@ -1027,3 +1027,13 @@ Code keeps `chip`, `chipAt`, `convertibleCell`, `dealLock`, `chipWarning` and th
 ### A fatal blow is not a kill (adopted 2026-12-06)
 
 A blow the track cannot pay no longer sends its card home. Confirming it (the app's "you will die" question) spends every heart the party has left where the card lies, ends the crawl there, and records the card it fell to — `fellTo`, printed in the transcript as `fall to KC`. Par and score are read off that board, so a fatal blow leaves the par it was taken at instead of crediting a slay that never landed: falling on the last heart of a bare tomb is not an all-clear, it is the boss kill the crawl already had. Seed 155187's line ended on `home KC -> clubs foundation`; it now ends `fall to KC` and replays at par 20, hp 0. Every stored transcript still replays (249/249), and the `csch` square stays a boss row at 136 moves.
+
+### Bane replaces Miasma on the clubs flask (adopted 2026-12-16)
+
+The Attack flask is **Bane** (was Miasma): one word, one syllable, and the sort of name other games give a
+thing monsters hate, like wolfsbane. Only the display name moved — `CONSUMABLES.clubs.name`, the playmat's
+two cue lines and power row, the dig note, `lingo.md`, `synergies.md`, the flask credits and the app's
+suit-voice check (`usedMiasma` is now true for a flask named Bane). The code keeps `MIASMA_REFOG_CARDS`,
+the `miasma` tile, the `miasma` sound key and the `'purity'` ability kind, and the name readers still
+accept `Miasma` and `Purity` beside `Bane`, so stored lines replay unchanged. No rule text changed and the
+corpus is untouched.

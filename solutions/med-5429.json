@@ -72,7 +72,7 @@
 		"dig 3S col 2 row 3",
 		"home 3S -> spades foundation",
 		"home 5S -> spades foundation",
-		"use Miasma (cell 4)",
+		"use Bane (cell 4)",
 		"arm CYDSTEPP (cell 3)",
 		"move JC cell 6 -> col 2 (onto fog)",
 		"move TC 9H col 1 -> col 6",

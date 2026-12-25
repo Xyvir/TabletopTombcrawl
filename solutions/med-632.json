@@ -39,7 +39,7 @@
 		"dig KD col 5 row 5",
 		"move KD col 5 -> col 6",
 		"home 2H -> hearts foundation",
-		"burn Miasma (cell 4)",
+		"burn Bane (cell 4)",
 		"move QC cell 4 -> col 6",
 		"dig JD col 5 row 3",
 		"move JD col 5 -> col 6",

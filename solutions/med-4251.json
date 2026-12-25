@@ -40,7 +40,7 @@
 		"home 6C -> clubs foundation",
 		"move 7D col 4 -> col 5",
 		"dig 4S col 1 row 1",
-		"burn Miasma (cell 4)",
+		"burn Bane (cell 4)",
 		"move 5C cell 4 -> col 7",
 		"move 4D col 4 -> col 7",
 		"move 2H 3S col 2 -> col 7",

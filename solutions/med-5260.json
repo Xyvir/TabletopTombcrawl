@@ -38,7 +38,7 @@
 		"move 5C col 2 -> col 3",
 		"park 2D col 2 -> cell 6",
 		"burn Potion (cell 5)",
-		"burn Miasma (cell 4)",
+		"burn Bane (cell 4)",
 		"burn WEYTWUT (cell 3)",
 		"move 3D cell 3 -> col 1",
 		"dig 9C col 2 row 3",

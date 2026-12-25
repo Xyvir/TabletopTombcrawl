@@ -325,7 +325,7 @@ export function generateMoves(state: TombState): SolverMove[] {
 			}
 			continue;
 		}
-		if (entry.name === 'Miasma' || entry.name === 'Purity') {
+		if (entry.name === 'Bane' || entry.name === 'Miasma' || entry.name === 'Purity') {
 			// Miasma names a hallway, so arming it and aiming it are one action, one per column.
 			for (let col = 0; col < state.game.tableau.length; col++) {
 				const action = { kind: 'purity' as const, cell: slot, column: col };
@@ -601,6 +601,7 @@ function itemWorth(name: string, missing: number): number {
 		case 'Potion':
 			return missing;
 		case 'Remedy':
+		case 'Bane':
 		case 'Miasma':
 		case 'Purity':
 			return 1;

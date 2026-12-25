@@ -32,7 +32,7 @@
 		"park 8D col 6 -> cell 6",
 		"move 6H col 6 -> col 1",
 		"dig QD col 6 row 3",
-		"burn Miasma (cell 5)",
+		"burn Bane (cell 5)",
 		"move JC cell 5 -> col 4",
 		"park QD col 6 -> cell 5",
 		"move 5C col 6 -> col 1",

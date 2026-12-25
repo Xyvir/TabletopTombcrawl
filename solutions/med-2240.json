@@ -34,7 +34,7 @@
 		"move 8S col 6 -> col 7",
 		"move 7D col 6 -> col 7",
 		"dig QD col 6 row 3",
-		"burn Miasma (cell 5)",
+		"burn Bane (cell 5)",
 		"arm BYSSEPS (cell 3)",
 		"move JC cell 5 -> col 6",
 		"park KD col 5 -> cell 5",
