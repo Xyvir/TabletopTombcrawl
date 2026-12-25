@@ -4425,7 +4425,6 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 							</span>
 							<span class="seed-plus">+</span>
 							<span class="seed-place">
-								<span class="seed-label">ones place</span>
 								<span class="seed-value">{formatSeed(seedOnes)}</span>
 							</span>
 							<button type="button" class="btn primary" onclick={startSeedPick}>Descend</button>
