@@ -172,7 +172,7 @@ export interface SeedRecord {
 }
 
 /**
- * How many marks one page reads back. A page holds a million million seeds and a player who fills it would have
+ * How many marks one page reads back. A page holds a million seeds and a player who fills it would have
  * a million rows; the map is drawn from what fits, and the rest is left to the store rather than the tab's memory.
  */
 const SEED_READ_LIMIT = 100_000;

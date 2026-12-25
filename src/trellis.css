@@ -873,9 +873,8 @@ button.titlecard:focus-visible {
 	display: grid;
 	/* Capped rather than stretched: the sheet is as wide as the trellis, and a grid that filled it would
 	   push its own arrows and the Descend button off the card. */
-	grid-template-columns: repeat(2, minmax(0, 20rem));
+	grid-template-columns: minmax(0, 20rem);
 	justify-content: start;
-	gap: 1.2rem;
 }
 
 .seed-grid {
@@ -932,8 +931,7 @@ button.titlecard:focus-visible {
 	outline: none;
 }
 
-/* Inside the grid's own edge, not outside it: two grids stand side by side, and an arrow hung outside
-   would sit on top of its neighbour's. */
+/* Inside the grid's own edge, not outside it. */
 .seed-arrow.up {
 	top: 0.3rem;
 	left: 50%;
@@ -986,12 +984,6 @@ button.titlecard:focus-visible {
 	color: rgba(241, 232, 212, 0.66);
 }
 
-@media (max-width: 620px) {
-	.seed-grids {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
 /* The glass under the pointer: the map at four times the size, so a pick can be made on the whole map. */
 .seed-lens {
 	/* Fixed rather than absolute: half of it hangs outside the grid, and an absolute box there would widen
@@ -1011,18 +1003,17 @@ button.titlecard:focus-visible {
 	opacity: 1;
 }
 
-/* The same seed three ways: grouped, as a power of ten, and as its page plus the seed inside it. */
+/* The readout place, with its label above its value. */
+.seed-place {
+	display: grid;
+	gap: 0.1rem;
+}
+
 .seed-e {
 	font-size: 0.78rem;
 	letter-spacing: 0.04em;
 	font-variant-numeric: tabular-nums;
 	color: rgba(241, 232, 212, 0.82);
-}
-
-/* The three places, each with its own label above its value, and a plus between them. */
-.seed-place {
-	display: grid;
-	gap: 0.1rem;
 }
 
 .seed-plus {

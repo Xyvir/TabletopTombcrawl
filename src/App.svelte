@@ -47,15 +47,12 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
 	import {
 		GRID_SIDE,
 		MAX_PAGE,
-		SEEDS_PER_MILLION,
 		SEEDS_PER_PAGE,
 		clampCell,
 		clampPage,
-		eNotation,
 		formatSeed,
 		pageRange,
 		partsOf,
-		placeValues,
 		seedOf,
 		stepInPage
 	} from './seedmap';
@@ -794,44 +791,37 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	/* ---------- the By Seed map ---------- */
 
 	/**
-	 * A page is a million million seeds, and it is picked on two 1000 x 1000 grids: the first chooses which
-	 * million of the page, the second the seed inside that million. Nothing here is a proved deal — the map is a
-	 * place to name a seed and to keep the marks of the crawls won on it.
+	 * A page is one million seeds, picked on a single 1000 x 1000 grid with one cell per seed; the page
+	 * arrows carry the rest of the range. Nothing here is a proved deal — the map is a place to name a seed
+	 * and to keep the marks of the crawls won on it.
 	 */
 	let seedPage = $state(0);
-	/** The first grid's cell: which million of the page. */
-	let seedMillions = $state(0);
-	/** The second grid's cell: the seed inside that million. */
+	/** The grid's cell: the seed inside the page. */
 	let seedOnes = $state(0);
 	let seedMarks = $state<Map<number, SeedRecord>>(new Map());
-	/** The page whose marks are in hand; a page of a million million leaves the rest in the store. */
+	/** The page whose marks are in hand; a page of a million seeds leaves the rest in the store. */
 	let seedPageLoaded = $state<number | null>(null);
-	let seedDrag = $state<{ side: 'millions' | 'ones'; start: number; moved: boolean } | null>(null);
+	let seedDrag = $state<{ start: number; moved: boolean } | null>(null);
 	/** The seed this crawl was descended to from the map, so a win can mark the cell it came from. */
 	let seedPickSeed: number | null = null;
-	let seedLeftCanvas = $state<HTMLCanvasElement | null>(null);
 	let seedRightCanvas = $state<HTMLCanvasElement | null>(null);
-	let seedLensLeft = $state<HTMLCanvasElement | null>(null);
 	let seedLensRight = $state<HTMLCanvasElement | null>(null);
-	/** The glass follows the pointer over a grid, so a pick can be made without zooming in first. */
-	let seedLensSide = $state<'millions' | 'ones' | null>(null);
+	/** The glass follows the pointer over the grid, so a pick can be made without zooming in first. */
+	let seedLensOn = $state(false);
 	let seedLensPos = $state({ x: 0, y: 0 });
 
-	const seedValue = $derived(seedOf(seedPage, seedMillions, seedOnes));
-	const seedPlaces = $derived(placeValues(seedValue));
+	const seedValue = $derived(seedOf(seedPage, seedOnes));
 
 	/**
-	 * One grid: flat felt, a ten-by-ten guide over it, then a cell per mark. The first grid folds a mark into
-	 * the million it sits in; the second only shows the marks of the million being picked, since that is the
-	 * grid's own square.
+	 * The grid: flat felt, a ten-by-ten guide over it, then a cell per mark on the page being picked.
 	 */
-	function drawSeedGrid(canvas: HTMLCanvasElement | null, side: 'millions' | 'ones') {
+	function drawSeedGrid(canvas: HTMLCanvasElement | null) {
 		if (!canvas) return;
 		const ctx = canvas.getContext('2d');
 		if (!ctx) return;
 		const size = canvas.width;
 		const span = GRID_SIDE;
-		const center = side === 'millions' ? seedMillions : seedOnes;
+		const center = seedOnes;
 		const cell = size / span;
 		// Lighter than the felt the sheet is laid on, so the grid's own edge reads through the glass.
 		ctx.fillStyle = '#1a3f27';
@@ -861,9 +851,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		for (const [seed, mark] of seedMarks) {
 			const inside = seed - base;
 			if (inside < 0 || inside >= SEEDS_PER_PAGE) continue;
-			const million = Math.floor(inside / SEEDS_PER_MILLION);
-			if (side === 'ones' && million !== seedMillions) continue;
-			const index = side === 'millions' ? million : inside % SEEDS_PER_MILLION;
+			const index = inside;
 			const row = Math.floor(index / GRID_SIDE);
 			const col = index % GRID_SIDE;
 			if (row < 0 || col < 0 || row >= span || col >= span) continue;
@@ -883,8 +871,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	}
 
 	$effect(() => {
-		drawSeedGrid(seedLeftCanvas, 'millions');
-		drawSeedGrid(seedRightCanvas, 'ones');
+		drawSeedGrid(seedRightCanvas);
 	});
 
 	$effect(() => {
@@ -903,8 +890,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		})();
 	});
 
-	/** The cell under a pointer on one grid, in that grid's own 0 to 999,999. */
-	function seedCellAt(event: PointerEvent, side: 'millions' | 'ones'): number {
+	/** The cell under a pointer on the grid, in its own 0 to 999,999. */
+	function seedCellAt(event: PointerEvent): number {
 		const canvas = event.currentTarget as HTMLCanvasElement;
 		const box = canvas.getBoundingClientRect();
 		const col = Math.min(GRID_SIDE - 1, Math.max(0, Math.floor(((event.clientX - box.left) / box.width) * GRID_SIDE)));
@@ -912,46 +899,43 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		return clampCell(row * GRID_SIDE + col);
 	}
 
-	function seedPickAt(event: PointerEvent, side: 'millions' | 'ones') {
-		const cell = seedCellAt(event, side);
-		if (side === 'millions') seedMillions = cell;
-		else seedOnes = cell;
+	function seedPickAt(event: PointerEvent) {
+		seedOnes = seedCellAt(event);
 	}
 
-	function seedPointerDown(event: PointerEvent, side: 'millions' | 'ones') {
+	function seedPointerDown(event: PointerEvent) {
 		// A capture the browser refuses (a pointer it no longer has) is not a reason to drop the pick.
 		try {
 			(event.currentTarget as HTMLCanvasElement).setPointerCapture(event.pointerId);
 		} catch {
 			// the drag still tracks through the canvas's own pointermove
 		}
-		seedDrag = { side, start: side === 'millions' ? seedMillions : seedOnes, moved: false };
-		seedPickAt(event, side);
+		seedDrag = { start: seedOnes, moved: false };
+		seedPickAt(event);
 		// The glass is for a drag, not for a hover: it comes up with the press and goes with the release.
-		showSeedLens(event, side);
+		showSeedLens(event);
 	}
 
-	function seedPointerMove(event: PointerEvent, side: 'millions' | 'ones') {
-		if (!seedDrag || seedDrag.side !== side) return;
-		showSeedLens(event, side);
-		seedPickAt(event, side);
-		const now = side === 'millions' ? seedMillions : seedOnes;
-		if (now !== seedDrag.start) seedDrag.moved = true;
+	function seedPointerMove(event: PointerEvent) {
+		if (!seedDrag) return;
+		showSeedLens(event);
+		seedPickAt(event);
+		if (seedOnes !== seedDrag.start) seedDrag.moved = true;
 	}
 
 	/** The release puts the glass away. A click is just a drag of no distance: it picks the cell it lands on. */
 	function seedPointerUp() {
 		seedDrag = null;
-		seedLensSide = null;
+		seedLensOn = false;
 	}
 
 	/**
 	 * The glass: the map at four times the size, cut in a circle under the pointer, with a crosshair on the cell it
 	 * would pick. It is drawn from the grid's own canvas, so a mark and the pick ring show in it too.
 	 */
-	function showSeedLens(event: PointerEvent, side: 'millions' | 'ones') {
+	function showSeedLens(event: PointerEvent) {
 		const canvas = event.currentTarget as HTMLCanvasElement;
-		const lens = side === 'millions' ? seedLensLeft : seedLensRight;
+		const lens = seedLensRight;
 		if (!lens) return;
 		const box = canvas.getBoundingClientRect();
 		const size = canvas.width;
@@ -965,7 +949,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		// sheet's own scroll area.
 		const half = 66;
 		seedLensPos = { x: box.left + px * box.width - half, y: box.top + py * box.height - half };
-		seedLensSide = side;
+		seedLensOn = true;
 		const ctx = lens.getContext('2d');
 		if (!ctx) return;
 		const aperture = Math.max(8, size / 4);
@@ -989,12 +973,11 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		ctx.restore();
 	}
 
-	/** One cell along either grid. A step off the end of the millions grid carries the seed with it. */
-	function seedNudge(side: 'millions' | 'ones', down: number, across: number) {
+	/** One cell along the grid, in single seeds. */
+	function seedNudge(down: number, across: number) {
 		const step = down * GRID_SIDE + across;
-		const parts = partsOf(side === 'millions' ? stepInPage(seedValue, step, 0) : stepInPage(seedValue, 0, step));
+		const parts = partsOf(stepInPage(seedValue, step));
 		seedPage = parts.page;
-		seedMillions = parts.millions;
 		seedOnes = parts.ones;
 	}
 
@@ -1002,7 +985,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		seedPage = clampPage(seedPage + delta);
 	}
 
-	/** Open the crawl the map's two cells name. The party is the deal's own, read off the tomb as always. */
+	/** Open the crawl the map's page and cell name. The party is the deal's own, read off the tomb as always. */
 	function startSeedPick() {
 		const seed = seedValue;
 		layoutOpen = false;
@@ -4355,9 +4338,9 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					the boardstring names. Nothing in the sheet picks a seed here.
 					-->
 					<!--
-						The seed map: two grids over one page. The first picks the million, the second the seed inside
-						it, and a page is a million million seeds because each grid is a thousand by a thousand cells.
-						Nothing on it is a proved deal: the marks are the crawls won on those seeds.
+						The seed map: one grid over a page. Its cells are single seeds, so a page is one million seeds,
+						and the page arrows carry the rest of the range. Nothing on it is a proved deal: the marks are
+						the crawls won on those seeds.
 					-->
 					<div
 						class="sheet-panel seeds-body"
@@ -4386,7 +4369,7 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 										value={seedPage}
 										onchange={(event) => (seedPage = clampPage(Number(event.currentTarget.value)))}
 									/>
-									<span class="seed-page-e">e12</span>
+									<span class="seed-page-e">e6</span>
 								</span>
 							</label>
 							<button
@@ -4401,65 +4384,30 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						</div>
 						<div class="seed-grids">
 							<div class="seed-grid">
-								<span class="seed-side">millions place</span>
-								<div class="seed-wrap">
-									<button type="button" class="seed-arrow up" aria-label="Up one cell on the millions grid" onclick={() => seedNudge('millions', -1, 0)}>▲</button>
-									<button type="button" class="seed-arrow right" aria-label="Right one cell on the millions grid" onclick={() => seedNudge('millions', 0, 1)}>▶</button>
-									<button type="button" class="seed-arrow down" aria-label="Down one cell on the millions grid" onclick={() => seedNudge('millions', 1, 0)}>▼</button>
-									<button type="button" class="seed-arrow left" aria-label="Left one cell on the millions grid" onclick={() => seedNudge('millions', 0, -1)}>◀</button>
-									<canvas
-										class="seed-canvas"
-										class:dragging={seedDrag?.side === 'millions'}
-										width="600"
-										height="600"
-										bind:this={seedLeftCanvas}
-										aria-label="The millions grid: each cell is a million seeds"
-										onpointerdown={(event) => seedPointerDown(event, 'millions')}
-										onpointermove={(event) => seedPointerMove(event, 'millions')}
-										onpointerup={() => seedPointerUp()}
-										onpointerleave={() => {
-											// A drag that leaves the grid keeps its glass: it is held on the edge until the release.
-											if (!seedDrag) seedLensSide = null;
-										}}
-										onpointercancel={() => (seedDrag = null)}
-									></canvas>
-									<canvas
-										class="seed-lens"
-										class:on={seedLensSide === 'millions'}
-										width="132"
-										height="132"
-										bind:this={seedLensLeft}
-										style:left={`${seedLensPos.x}px`}
-										style:top={`${seedLensPos.y}px`}
-										aria-hidden="true"
-									></canvas>
-								</div>
-							</div>
-							<div class="seed-grid">
 								<span class="seed-side">single seeds</span>
 								<div class="seed-wrap">
-									<button type="button" class="seed-arrow up" aria-label="Up one seed" onclick={() => seedNudge('ones', -1, 0)}>▲</button>
-									<button type="button" class="seed-arrow right" aria-label="Right one seed" onclick={() => seedNudge('ones', 0, 1)}>▶</button>
-									<button type="button" class="seed-arrow down" aria-label="Down one seed" onclick={() => seedNudge('ones', 1, 0)}>▼</button>
-									<button type="button" class="seed-arrow left" aria-label="Left one seed" onclick={() => seedNudge('ones', 0, -1)}>◀</button>
+									<button type="button" class="seed-arrow up" aria-label="Up one seed" onclick={() => seedNudge(-1, 0)}>▲</button>
+									<button type="button" class="seed-arrow right" aria-label="Right one seed" onclick={() => seedNudge(0, 1)}>▶</button>
+									<button type="button" class="seed-arrow down" aria-label="Down one seed" onclick={() => seedNudge(1, 0)}>▼</button>
+									<button type="button" class="seed-arrow left" aria-label="Left one seed" onclick={() => seedNudge(0, -1)}>◀</button>
 									<canvas
 										class="seed-canvas"
-										class:dragging={seedDrag?.side === 'ones'}
+										class:dragging={!!seedDrag}
 										width="600"
 										height="600"
 										bind:this={seedRightCanvas}
-										aria-label="The seed grid: each cell is one seed inside the chosen million"
-										onpointerdown={(event) => seedPointerDown(event, 'ones')}
-										onpointermove={(event) => seedPointerMove(event, 'ones')}
+										aria-label="The seed grid: each cell is one seed"
+										onpointerdown={(event) => seedPointerDown(event)}
+										onpointermove={(event) => seedPointerMove(event)}
 										onpointerup={() => seedPointerUp()}
 										onpointerleave={() => {
-											if (!seedDrag) seedLensSide = null;
+											if (!seedDrag) seedLensOn = false;
 										}}
 										onpointercancel={() => (seedDrag = null)}
 									></canvas>
 									<canvas
 										class="seed-lens"
-										class:on={seedLensSide === 'ones'}
+										class:on={seedLensOn}
 										width="132"
 										height="132"
 										bind:this={seedLensRight}
@@ -4472,18 +4420,13 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 						</div>
 						<div class="seed-readout">
 							<span class="seed-place">
-								<span class="seed-label">million million</span>
-								<span class="seed-e">{eNotation(seedPlaces.page)}</span>
+								<span class="seed-label">page</span>
+								<span class="seed-e">{seedPage}e6</span>
 							</span>
 							<span class="seed-plus">+</span>
 							<span class="seed-place">
-								<span class="seed-label">millions</span>
-								<span class="seed-e">{eNotation(seedPlaces.millions)}</span>
-							</span>
-							<span class="seed-plus">+</span>
-							<span class="seed-place">
-								<span class="seed-label">singles</span>
-								<span class="seed-value">{formatSeed(seedPlaces.singles)}</span>
+								<span class="seed-label">ones place</span>
+								<span class="seed-value">{formatSeed(seedOnes)}</span>
 							</span>
 							<button type="button" class="btn primary" onclick={startSeedPick}>Descend</button>
 						</div>
