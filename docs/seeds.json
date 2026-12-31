@@ -1,0 +1,7620 @@
+{
+	"entries": [
+		{
+			"seed": 0,
+			"difficulty": "med",
+			"goal": "clear",
+			"moves": 137,
+			"loadout": "ccsh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "human",
+			"at": "2026-12-29"
+		},
+		{
+			"seed": 2,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 114,
+			"loadout": "hhcs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 9,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 125,
+			"loadout": "cscs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 17,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 84,
+			"loadout": "ccss",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 30,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 97,
+			"loadout": "hcdc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 68,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 135,
+			"loadout": "sssc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 73,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 115,
+			"loadout": "sssh",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 89,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 67,
+			"loadout": "dchd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 100,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 87,
+			"loadout": "cccs",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 126,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 98,
+			"loadout": "scss",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 129,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 102,
+			"loadout": "sssd",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 154,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 80,
+			"loadout": "cchh",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 158,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 124,
+			"loadout": "sshc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 162,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 116,
+			"loadout": "sdcc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 163,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 129,
+			"loadout": "hhss",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 194,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 128,
+			"loadout": "hscc",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 219,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 85,
+			"loadout": "hcsh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 220,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 103,
+			"loadout": "sdcd",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 230,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 95,
+			"loadout": "ccdc",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 242,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 100,
+			"loadout": "csdh",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 247,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 71,
+			"loadout": "cccc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 251,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 110,
+			"loadout": "hccc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 254,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 155,
+			"loadout": "sdds",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 284,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 144,
+			"loadout": "csdd",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 287,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 122,
+			"loadout": "shdh",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 297,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 111,
+			"loadout": "dhhs",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 309,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 122,
+			"loadout": "sdhc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 330,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 104,
+			"loadout": "ccds",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 332,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 135,
+			"loadout": "hssc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 352,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 115,
+			"loadout": "hdcc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 382,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 97,
+			"loadout": "dcdc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 391,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 116,
+			"loadout": "ccdd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 410,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 111,
+			"loadout": "cdcd",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 419,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 90,
+			"loadout": "scdc",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 508,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 128,
+			"loadout": "cdhc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 632,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 112,
+			"loadout": "hhsc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 656,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 119,
+			"loadout": "sdhd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 663,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 89,
+			"loadout": "hchs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 682,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 126,
+			"loadout": "shdc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 688,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 111,
+			"loadout": "sddc",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 702,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 74,
+			"loadout": "dcsc",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 713,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 108,
+			"loadout": "dddh",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "PISORF",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 723,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 117,
+			"loadout": "hhcc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 756,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 63,
+			"loadout": "dcdh",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 767,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 124,
+			"loadout": "sdcs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 818,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 121,
+			"loadout": "csds",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 855,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 107,
+			"loadout": "shcs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 907,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 86,
+			"loadout": "schd",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 912,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 101,
+			"loadout": "sccd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 975,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 80,
+			"loadout": "hchc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 980,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 121,
+			"loadout": "shcd",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1007,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 106,
+			"loadout": "shhs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1023,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 72,
+			"loadout": "scdh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1107,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 107,
+			"loadout": "ssdd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1139,
+			"difficulty": "med",
+			"goal": "clear",
+			"moves": 117,
+			"loadout": "dcsh",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "human",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1178,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 128,
+			"loadout": "shds",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1203,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 134,
+			"loadout": "shsd",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1266,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 94,
+			"loadout": "scds",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1274,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 107,
+			"loadout": "ssch",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1299,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 122,
+			"loadout": "chcs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1446,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 125,
+			"loadout": "sshd",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1466,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 91,
+			"loadout": "dhsh",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1545,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 129,
+			"loadout": "hsdd",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1642,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 142,
+			"loadout": "chhs",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1650,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 81,
+			"loadout": "dccd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1662,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 121,
+			"loadout": "cdcs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1801,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 78,
+			"loadout": "dcdd",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1839,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 74,
+			"loadout": "dchs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 1894,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 142,
+			"loadout": "chsc",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2028,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 85,
+			"loadout": "schs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2047,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 117,
+			"loadout": "scdc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2056,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 111,
+			"loadout": "hhdd",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2120,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 117,
+			"loadout": "chcc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2134,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 87,
+			"loadout": "scsc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2139,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 133,
+			"loadout": "hddc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2170,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 94,
+			"loadout": "cccd",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2172,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 116,
+			"loadout": "hhsh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2174,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 92,
+			"loadout": "dhsc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2202,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 111,
+			"loadout": "cdsc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2207,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 98,
+			"loadout": "cchs",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2225,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 103,
+			"loadout": "dcch",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 2240,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 129,
+			"loadout": "sscd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2243,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 112,
+			"loadout": "scss",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2261,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 61,
+			"loadout": "hchd",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2269,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 118,
+			"loadout": "shdh",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2288,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 115,
+			"loadout": "cdsd",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 2306,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 95,
+			"loadout": "scsh",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2332,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 80,
+			"loadout": "sccc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2340,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 117,
+			"loadout": "chhc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2353,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 74,
+			"loadout": "ccds",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2370,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 106,
+			"loadout": "hscd",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 2372,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 112,
+			"loadout": "hcsc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 2381,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 123,
+			"loadout": "dscc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2384,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 125,
+			"loadout": "chcd",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2392,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 120,
+			"loadout": "sddc",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2404,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 109,
+			"loadout": "sdcs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2462,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 86,
+			"loadout": "hchs",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2497,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 108,
+			"loadout": "hhcc",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2531,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 112,
+			"loadout": "hhcd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2577,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 95,
+			"loadout": "sccs",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2579,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 113,
+			"loadout": "shsc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2607,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 108,
+			"loadout": "hhhs",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2642,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 79,
+			"loadout": "sccd",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2750,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 123,
+			"loadout": "hsdc",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2775,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 104,
+			"loadout": "scds",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2807,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 65,
+			"loadout": "dcdh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2878,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 100,
+			"loadout": "hccs",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2926,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 101,
+			"loadout": "dhsh",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2951,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 96,
+			"loadout": "csds",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2955,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 98,
+			"loadout": "dhdc",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2987,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 115,
+			"loadout": "shsh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2989,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 116,
+			"loadout": "chsc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3026,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 83,
+			"loadout": "hcss",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3151,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 140,
+			"loadout": "cscc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3180,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 117,
+			"loadout": "cssc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3247,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 130,
+			"loadout": "hssh",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 3289,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 138,
+			"loadout": "hdds",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 3316,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 99,
+			"loadout": "dhsd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3460,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 116,
+			"loadout": "shhh",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 3552,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 129,
+			"loadout": "chsd",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3563,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 113,
+			"loadout": "ddch",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "PISORF",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 3570,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 101,
+			"loadout": "shhs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3617,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 122,
+			"loadout": "csss",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3647,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 113,
+			"loadout": "ssdd",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3699,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 125,
+			"loadout": "cdch",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "PISORF",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3730,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 119,
+			"loadout": "cssd",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3738,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 106,
+			"loadout": "sscs",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3752,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 117,
+			"loadout": "shcd",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3765,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 98,
+			"loadout": "dhdd",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3776,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 111,
+			"loadout": "cdcs",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3816,
+			"difficulty": "med",
+			"goal": "clear",
+			"moves": 165,
+			"loadout": "hhhd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "human",
+			"at": "2026-12-09"
+		},
+		{
+			"seed": 3864,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 129,
+			"loadout": "sshs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3892,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 140,
+			"loadout": "ssdc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 3901,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 120,
+			"loadout": "hscs",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 4021,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 115,
+			"loadout": "schh",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4080,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 73,
+			"loadout": "cchd",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4112,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 79,
+			"loadout": "cchc",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4123,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 130,
+			"loadout": "cshc",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4137,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 104,
+			"loadout": "hscc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4140,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 103,
+			"loadout": "hcch",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4147,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 127,
+			"loadout": "cscd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4151,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 83,
+			"loadout": "ccdd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4157,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 103,
+			"loadout": "cccs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4219,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 106,
+			"loadout": "sscc",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4223,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 142,
+			"loadout": "sdsd",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4234,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 95,
+			"loadout": "dchc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4237,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 105,
+			"loadout": "shch",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4251,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 99,
+			"loadout": "schc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4269,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 91,
+			"loadout": "scsd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4270,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 145,
+			"loadout": "sdhs",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4275,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 80,
+			"loadout": "ccdc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4286,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 82,
+			"loadout": "scsh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4289,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 73,
+			"loadout": "dchd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4316,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 127,
+			"loadout": "hhch",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4333,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 120,
+			"loadout": "chhh",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4351,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 131,
+			"loadout": "sdch",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "PISORF",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4362,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 128,
+			"loadout": "hhdc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4373,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 102,
+			"loadout": "scsc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4390,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 109,
+			"loadout": "scds",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4418,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 83,
+			"loadout": "sccs",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4431,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 110,
+			"loadout": "shds",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4457,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 125,
+			"loadout": "sdhd",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4486,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 90,
+			"loadout": "hchh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4538,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 113,
+			"loadout": "cdch",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "PISORF",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4563,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 133,
+			"loadout": "ssds",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4593,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 106,
+			"loadout": "hccs",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4658,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 111,
+			"loadout": "ssdc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4704,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 77,
+			"loadout": "dcdh",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4726,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 128,
+			"loadout": "shcc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4761,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 106,
+			"loadout": "hcdd",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4772,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 85,
+			"loadout": "scch",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4815,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 113,
+			"loadout": "sdcs",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4821,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 129,
+			"loadout": "cdcs",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4917,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 110,
+			"loadout": "chsd",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 4980,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 142,
+			"loadout": "ddcc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5002,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 115,
+			"loadout": "hdch",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "PISORF",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 5174,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 122,
+			"loadout": "hhdh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5206,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 122,
+			"loadout": "hhsc",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5222,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 118,
+			"loadout": "sddh",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "PISORF",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 5260,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 106,
+			"loadout": "csdc",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5290,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 118,
+			"loadout": "shhc",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5340,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 79,
+			"loadout": "hcdh",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5369,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 115,
+			"loadout": "hssd",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5379,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 103,
+			"loadout": "dhsh",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5429,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 121,
+			"loadout": "shsc",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5461,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 89,
+			"loadout": "hcss",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5708,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 105,
+			"loadout": "hhcd",
+			"boss": "hearts",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5711,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 113,
+			"loadout": "shdd",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5774,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 117,
+			"loadout": "hhcc",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5775,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 112,
+			"loadout": "hshd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5791,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 118,
+			"loadout": "cscc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5858,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 131,
+			"loadout": "cdss",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5893,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 104,
+			"loadout": "shcs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 5970,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 117,
+			"loadout": "hdhc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 32086,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 100,
+			"loadout": "cdhd",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-24"
+		},
+		{
+			"seed": 150782,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 102,
+			"loadout": "dccs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-24"
+		},
+		{
+			"seed": 152244,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 89,
+			"loadout": "dhds",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-24"
+		},
+		{
+			"seed": 153314,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 115,
+			"loadout": "dhhc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 153579,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 110,
+			"loadout": "ddds",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 153828,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 117,
+			"loadout": "chds",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-23"
+		},
+		{
+			"seed": 154307,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 81,
+			"loadout": "dhcc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-23"
+		},
+		{
+			"seed": 155187,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 112,
+			"loadout": "csch",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "human",
+			"at": "2026-12-06"
+		},
+		{
+			"seed": 158582,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 85,
+			"loadout": "dcss",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-23"
+		},
+		{
+			"seed": 158865,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 81,
+			"loadout": "dhch",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-23"
+		},
+		{
+			"seed": 205255,
+			"difficulty": "med",
+			"goal": "clear",
+			"moves": 145,
+			"loadout": "cshh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "human",
+			"at": "2026-12-13"
+		},
+		{
+			"seed": 205723,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 161,
+			"loadout": "cdhs",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "human",
+			"at": "2026-12-07"
+		},
+		{
+			"seed": 600906,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 142,
+			"loadout": "ssss",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "human",
+			"at": "2026-12-03"
+		},
+		{
+			"seed": 800079,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 110,
+			"loadout": "chdd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-24"
+		},
+		{
+			"seed": 1000155,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 117,
+			"loadout": "cdsh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "PISORF",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-25"
+		},
+		{
+			"seed": 1000673,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 118,
+			"loadout": "cddh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "PISORF",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-25"
+		},
+		{
+			"seed": 1001323,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 109,
+			"loadout": "chdh",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-25"
+		},
+		{
+			"seed": 1001614,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 93,
+			"loadout": "ccch",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-25"
+		},
+		{
+			"seed": 1001625,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 108,
+			"loadout": "dhhd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-25"
+		},
+		{
+			"seed": 1002929,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 129,
+			"loadout": "chss",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-27"
+		},
+		{
+			"seed": 1005740,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 107,
+			"loadout": "dddc",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-27"
+		},
+		{
+			"seed": 1005920,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 121,
+			"loadout": "ccsc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-25"
+		},
+		{
+			"seed": 1006559,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 127,
+			"loadout": "hddd",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 1006587,
+			"difficulty": "med",
+			"goal": "clear",
+			"moves": 170,
+			"loadout": "hhhc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "human",
+			"at": "2026-12-07"
+		},
+		{
+			"seed": 1007167,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 100,
+			"loadout": "ccdh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-25"
+		},
+		{
+			"seed": 1023617,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 135,
+			"loadout": "dhdh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-26"
+		},
+		{
+			"seed": 1023958,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 119,
+			"loadout": "ccsh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-26"
+		},
+		{
+			"seed": 1024331,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 100,
+			"loadout": "dhhh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-26"
+		},
+		{
+			"seed": 2000147,
+			"difficulty": "med",
+			"goal": "clear",
+			"moves": 143,
+			"loadout": "hcsd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "human",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 2000872,
+			"difficulty": "med",
+			"goal": "clear",
+			"moves": 138,
+			"loadout": "hhsd",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "human",
+			"at": "2026-12-09"
+		},
+		{
+			"seed": 2500460,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 88,
+			"loadout": "ccsd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 2500526,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 105,
+			"loadout": "scdd",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 2500626,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 103,
+			"loadout": "sdss",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 2500630,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 109,
+			"loadout": "dccc",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Fighter",
+					"suit": "clubs"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Bane",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 2500653,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 120,
+			"loadout": "dhcd",
+			"boss": "spades",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 2501176,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 113,
+			"loadout": "sshh",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Potion",
+					"suit": "hearts"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 2600111,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 127,
+			"loadout": "cddd",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 2600947,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 111,
+			"loadout": "hhsd",
+			"boss": "clubs",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 3000180,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 119,
+			"loadout": "chhd",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-11-24"
+		},
+		{
+			"seed": 12000018,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 129,
+			"loadout": "ddcs",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Elf",
+					"suit": "diamonds"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "CYDSTEPP",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-05"
+		},
+		{
+			"seed": 13000038,
+			"difficulty": "med",
+			"goal": "clear",
+			"moves": 130,
+			"loadout": "cshs",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Thief",
+					"suit": "spades"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 13000070,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 110,
+			"loadout": "hhds",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Dwarf",
+					"suit": "hearts"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "WEYTWUT",
+					"suit": "diamonds"
+				},
+				{
+					"role": "consumable",
+					"name": "Remedy",
+					"suit": "spades"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 13000543,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 114,
+			"loadout": "cdcc",
+			"boss": "diamonds",
+			"party": [
+				{
+					"role": "kin",
+					"name": "Orc",
+					"suit": "clubs"
+				},
+				{
+					"role": "class",
+					"name": "Wizard",
+					"suit": "diamonds"
+				},
+				{
+					"role": "glyph",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				},
+				{
+					"role": "consumable",
+					"name": "BYSSEPS",
+					"suit": "clubs"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		},
+		{
+			"seed": 13500066,
+			"difficulty": "med",
+			"goal": "boss",
+			"moves": 120,
+			"loadout": "shhd",
+			"boss": null,
+			"party": [
+				{
+					"role": "kin",
+					"name": "Human",
+					"suit": "spades"
+				},
+				{
+					"role": "class",
+					"name": "Priest",
+					"suit": "hearts"
+				},
+				{
+					"role": "glyph",
+					"name": "PISORF",
+					"suit": "hearts"
+				},
+				{
+					"role": "consumable",
+					"name": "Elixir",
+					"suit": "diamonds"
+				}
+			],
+			"source": "solver",
+			"at": "2026-12-02"
+		}
+	]
+}

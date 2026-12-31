@@ -159,6 +159,17 @@ step. `FILES=solutions/737.json` checks one, `DEBUG=1` prints the board before e
 replays is not a bug in the tool: it records a crawl played under rules that have since changed, which is worth
 knowing before the line is used as a baseline.
 
+### The per-seed corpus (`public/seeds.json`)
+
+Beside the 256 party squares, the merge writes a per-seed corpus: one entry per proved seed and track, with
+the seed, goal, move count, loadout, boss, party, source and date. It is keyed by seed, so a win on any seed
+— a hand-played clear of seed 0 from the By Seed tab, say — has a place to live without owning a party square.
+The entries are read straight from `solutions/`: any line that replays is listed, a clear outranks a boss kill,
+and the shorter line wins a tie. To add one, drop the line in `solutions/<seed>.json` (with `"source": "human"`
+for a hand-played crawl), add its row to `corpus/shard-human.json`, and run the merge; it trims and splices the
+line, rewrites `public/seeds.json` and `public/corpus.json`, and `npx vite build` copies both into `docs/`.
+The By Seed tab draws those seeds in pale blue and names the picked seed's result beside its number.
+
 ## A stored line is trimmed of the moves it does not need (adopted 2026-12-09)
 
 A transcript records what a player did, not a shortest proof: an arm that is never spent, a card parked and taken

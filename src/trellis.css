@@ -984,6 +984,13 @@ button.titlecard:focus-visible {
 	color: rgba(241, 232, 212, 0.66);
 }
 
+/* A proved seed's published result, beside the pick it belongs to. */
+.seed-known {
+	font-size: 0.68rem;
+	letter-spacing: 0.04em;
+	color: #8fc7e8;
+}
+
 /* The glass under the pointer: the map at four times the size, so a pick can be made on the whole map. */
 .seed-lens {
 	/* Fixed rather than absolute: half of it hangs outside the grid, and an absolute box there would widen

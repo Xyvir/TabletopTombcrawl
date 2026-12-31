@@ -221,6 +221,13 @@ import { PREVIOUS_ACTION_TYPE_IS_START_OF_GAME } from './game/move/history';
  * reckoning. The banner holds the screen for FANFARE_MS, so this is that beat plus one more.
  */
 const SOLVE_CARD_MS = FANFARE_MS + 250;
+/**
+ * The tomb clear's finish: the graveyard's cards leave a beat after the last one home, a card at a
+ * time from each pile, and each one bounces along the bottom of the screen before falling through.
+ */
+const TOMB_BOUNCE_DELAY_MS = 320;
+const TOMB_BOUNCE_STAGGER_MS = 95;
+const TOMB_BOUNCE_WAVES = 3;
 
 	/** Tabletop Tombcrawl is the table the app opens on; the toggle falls back to plain FreeCell. */
 	const opening = createTombState();
@@ -454,6 +461,21 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		>;
 		missing: string[];
 	};
+	/**
+	 * One proved seed from the per-seed corpus (`seeds.json`), keyed by seed rather than by loadout: a win
+	 * on any seed, not only the 256 party squares, recorded with the line kept in `solutions/`.
+	 */
+	type SeedCorpusEntry = {
+		seed: number;
+		difficulty: string;
+		goal: string;
+		moves: number;
+		loadout: string;
+		boss: string | null;
+		party: { role: string; name: string; suit: string }[];
+		source?: string;
+		at?: string | null;
+	};
 	/** Draw order: the corpus keys a party the same way, one letter per role. */
 	const SUITS = ['clubs', 'hearts', 'spades', 'diamonds'] as const;
 	const SUIT_GLYPH: Record<string, string> = { hearts: '♥', clubs: '♣', diamonds: '♦', spades: '♠' };
@@ -497,6 +519,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	let sheetEl = $state<HTMLElement>();
 	let sheetCardEl = $state<HTMLElement>();
 	let corpus = $state<CorpusFile | null>(null);
+	/** Proved seeds from the per-seed corpus, so the By Seed map names what is already known on a seed. */
+	let seedWins = $state<Map<number, SeedCorpusEntry>>(new Map());
 	// Opening the sheet moves the focus onto it, so Escape and the arrow-free grid work from the keyboard.
 	$effect(() => {
 		if (!layoutOpen) return;
@@ -811,6 +835,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 	let seedLensPos = $state({ x: 0, y: 0 });
 
 	const seedValue = $derived(seedOf(seedPage, seedOnes));
+	/** The per-seed corpus entry for the picked seed, when one is proved on it. */
+	const seedKnown = $derived(seedWins.get(seedValue));
 
 	/**
 	 * The grid: flat felt, a ten-by-ten guide over it, then a cell per mark on the page being picked.
@@ -848,6 +874,16 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 			ctx.stroke();
 		}
 		const base = seedPage * SEEDS_PER_PAGE;
+		// Proved seeds from the published per-seed corpus: pale blue here, under the player's own marks.
+		ctx.fillStyle = '#8fc7e8';
+		for (const seed of seedWins.keys()) {
+			const inside = seed - base;
+			if (inside < 0 || inside >= SEEDS_PER_PAGE) continue;
+			const row = Math.floor(inside / GRID_SIDE);
+			const col = inside % GRID_SIDE;
+			const dot = Math.max(2, Math.round(cell));
+			ctx.fillRect(Math.round(col * cell), Math.round(row * cell), dot, dot);
+		}
 		for (const [seed, mark] of seedMarks) {
 			const inside = seed - base;
 			if (inside < 0 || inside >= SEEDS_PER_PAGE) continue;
@@ -1294,6 +1330,15 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 				if (response.ok && alive) corpus = (await response.json()) as CorpusFile;
 			} catch {
 				// no corpus file simply leaves every square without a seed to play
+			}
+			try {
+				const response = await fetch(`${BASE}seeds.json`);
+				if (response.ok && alive) {
+					const held = (await response.json()) as { entries?: SeedCorpusEntry[] };
+					seedWins = new Map((held.entries ?? []).map((entry) => [entry.seed, entry]));
+				}
+			} catch {
+				// no per-seed corpus leaves the map with its own marks alone
 			}
 			const saved = await readLayouts();
 			if (alive) progress = saved;
@@ -1828,6 +1873,123 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		setTimeout(done, kind === 'level' ? LESSER_FANFARE_MS : FANFARE_MS);
 	}
 
+	/* ---------- tomb clear: the cards bounce out of the home rows and fall through ---------- */
+
+	/** The fixed layer the clearing cards fly in, while one is running. */
+	let bounceLayer: HTMLElement | null = null;
+
+	/** Drop a bounce still in the air, so a new finish never doubles up on an old one. */
+	function endTombBounce() {
+		bounceLayer?.remove();
+		bounceLayer = null;
+	}
+
+	/**
+	 * The old card-game finish: the graveyard piles let their cards go a card at a time, and each one
+	 * drops out of its pile, bounces along the floor of the screen a few times and falls through the
+	 * bottom edge. The cards are copies in a fixed layer over the board (the board clips its own
+	 * overflow), so the real cards stay home. Reduced motion skips the show.
+	 */
+	function startTombBounce(state: TombState) {
+		if (reducedMotion() || !board) return;
+		endTombBounce();
+		const slots = [...board.querySelectorAll<HTMLElement>('.foundations .slot')];
+		if (!slots.length) return;
+		const pad = 8;
+		const viewW = window.innerWidth;
+		const viewH = window.innerHeight;
+		// Each pile's cards, top of the pile first: the top card leaves first, the ones under it follow.
+		const piles = slots.map((slot, index) => {
+			const rect = visualRect(slot);
+			const cards = state.game.cards
+				.filter((card) => card.location.fixture === 'foundation' && card.location.data[0] === index)
+				.sort((a, b) => getRankForCompare(a.rank) - getRankForCompare(b.rank));
+			return cards
+				.reverse()
+				.slice(0, TOMB_BOUNCE_WAVES)
+				.map((card) => ({ src: img(card), rect }));
+		});
+		const flights: { src: string; rect: DOMRect }[] = [];
+		for (let wave = 0; wave < TOMB_BOUNCE_WAVES; wave++) {
+			for (const pile of piles) if (pile[wave]) flights.push(pile[wave]);
+		}
+		if (!flights.length) return;
+		const layer = document.createElement('div');
+		layer.className = 'bounce-layer';
+		layer.setAttribute('aria-hidden', 'true');
+		document.body.appendChild(layer);
+		bounceLayer = layer;
+		let air = 0;
+		const launch = (src: string, rect: DOMRect, order: number) => {
+			const w = rect.width;
+			const h = rect.height;
+			const floor = viewH - pad - h - rect.top;
+			if (floor <= 0) return;
+			const card = new Image();
+			card.className = 'bounce-card';
+			card.src = src;
+			card.alt = '';
+			card.draggable = false;
+			card.style.left = `${rect.left}px`;
+			card.style.top = `${rect.top}px`;
+			card.style.width = `${w}px`;
+			card.style.height = `${h}px`;
+			card.style.opacity = '0';
+			layer.appendChild(card);
+			// Fall, bounce with a fixed loss of height, then drop through the bottom edge.
+			const fallMs = 300;
+			const gravity = (2 * floor) / (fallMs * fallMs);
+			const impact = gravity * fallMs;
+			const bounce = 0.56;
+			const up = [bounce, bounce ** 3, bounce ** 5].map((speed) => 2 * speed * fallMs);
+			const peaks = [bounce ** 2, bounce ** 4, bounce ** 6].map((share) => floor * share);
+			const bounced = up.reduce((sum, time) => sum + time, 0);
+			// Horizontal travel: the card moves away from the nearer edge of the screen.
+			const roomRight = Math.max(0, viewW - pad - w - rect.left);
+			const roomLeft = Math.max(0, rect.left - pad);
+			const dir = roomRight >= roomLeft ? 1 : -1;
+			const travel = (dir > 0 ? roomRight : roomLeft) * 0.9;
+			const vx = (dir * travel) / (fallMs + bounced);
+			const dx = (t: number) => Math.max(-roomLeft, Math.min(roomRight, vx * t));
+			// The drop through the bottom edge: from the floor until the card is fully off screen.
+			const out = h + pad + 24;
+			const speed = bounce ** 6 * impact;
+			const dropMs = (-speed + Math.sqrt(speed * speed + 2 * gravity * out)) / gravity;
+			const total = fallMs + bounced + dropMs;
+			const frames: Keyframe[] = [];
+			const push = (t: number, y: number, easing: string) => {
+				const d = dx(t);
+				const tilt = Math.max(-12, Math.min(12, d * 0.03));
+				frames.push({
+					offset: Math.min(1, t / total),
+					opacity: 1,
+					transform: `translate(${d}px, ${y}px) rotate(${tilt}deg)`,
+					easing,
+				});
+			};
+			push(0, 0, 'cubic-bezier(0.5, 0, 0.85, 0.4)');
+			let at = fallMs;
+			push(at, floor, 'cubic-bezier(0.2, 0.55, 0.5, 1)');
+			for (let i = 0; i < up.length; i++) {
+				at += up[i] / 2;
+				push(at, floor - peaks[i], 'cubic-bezier(0.5, 0, 0.85, 0.4)');
+				at += up[i] / 2;
+				push(at, floor, i === up.length - 1 ? 'cubic-bezier(0.45, 0, 0.8, 0.45)' : 'cubic-bezier(0.2, 0.55, 0.5, 1)');
+			}
+			push(total, floor + out, 'linear');
+			air++;
+			const flight = card.animate(frames, { duration: total, delay: order * TOMB_BOUNCE_STAGGER_MS, fill: 'forwards' });
+			flight.finished
+				.catch(() => undefined)
+				.then(() => {
+					card.remove();
+					air--;
+					if (!air && bounceLayer === layer) endTombBounce();
+				});
+		};
+		flights.forEach(({ src, rect }, order) => launch(src, rect, order));
+	}
+
 	function shake(el?: HTMLElement | null) {
 		if (!el || typeof el.animate !== 'function') return;
 		el.getAnimations().forEach((animation) => animation.cancel());
@@ -2329,6 +2491,10 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 		tombHistory = [...tombHistory, tomb];
 		tomb = next;
 		game = next.game;
+		if (emptiedTomb)
+			setTimeout(() => {
+				if (tomb === next) startTombBounce(next);
+			}, TOMB_BOUNCE_DELAY_MS);
 		queueSave();
 		tombSelected = null;
 		tombHover = null;
@@ -4339,8 +4505,8 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 					-->
 					<!--
 						The seed map: one grid over a page. Its cells are single seeds, so a page is one million seeds,
-						and the page arrows carry the rest of the range. Nothing on it is a proved deal: the marks are
-						the crawls won on those seeds.
+						and the page arrows carry the rest of the range. Pale blue dots are the proved seeds from the
+						per-seed corpus (`seeds.json`); gold and mint dots are the crawls won in this browser.
 					-->
 					<div
 						class="sheet-panel seeds-body"
@@ -4427,6 +4593,11 @@ const SOLVE_CARD_MS = FANFARE_MS + 250;
 							<span class="seed-place">
 								<span class="seed-value">{formatSeed(seedOnes)}</span>
 							</span>
+							{#if seedKnown}
+								<span class="seed-known" title={seedKnown.party.map((member) => member.name).join(' · ')}>
+									{seedKnown.goal === 'clear' ? 'clear' : 'boss'} · {seedKnown.moves} moves{seedKnown.source === 'human' ? ' · by hand' : ''}
+								</span>
+							{/if}
 							<button type="button" class="btn primary" onclick={startSeedPick}>Descend</button>
 						</div>
 					</div>

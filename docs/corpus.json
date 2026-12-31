@@ -29,7 +29,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -153,7 +153,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -277,7 +277,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -401,7 +401,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -441,10 +441,10 @@
 		{
 			"loadout": "ccsh",
 			"boss": "diamonds",
-			"seed": 1023958,
-			"moves": 119,
+			"seed": 0,
+			"moves": 137,
 			"difficulty": "med",
-			"goal": "boss",
+			"goal": "clear",
 			"party": [
 				{
 					"role": "kin",
@@ -467,7 +467,8 @@
 					"suit": "hearts"
 				}
 			],
-			"at": "2026-11-26T14:35:56.510Z"
+			"at": "2026-12-29",
+			"source": "human"
 		},
 		{
 			"loadout": "ccss",
@@ -928,7 +929,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -1114,7 +1115,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -1238,7 +1239,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -1331,7 +1332,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -1455,7 +1456,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -1579,7 +1580,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -1672,7 +1673,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -1765,7 +1766,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -1889,7 +1890,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -1982,7 +1983,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -2075,7 +2076,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -2354,7 +2355,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -2447,7 +2448,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -2571,7 +2572,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -2695,7 +2696,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -2788,7 +2789,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -2819,7 +2820,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -2912,7 +2913,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -3005,7 +3006,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -3129,7 +3130,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -3439,7 +3440,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -3563,7 +3564,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -3687,7 +3688,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -3782,7 +3783,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -3906,7 +3907,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -3999,7 +4000,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -4092,7 +4093,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -4185,7 +4186,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -4309,7 +4310,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -4433,7 +4434,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -4557,7 +4558,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -5053,7 +5054,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -5177,7 +5178,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -5301,7 +5302,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -5425,7 +5426,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -5518,7 +5519,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -5642,7 +5643,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -5735,7 +5736,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -5859,7 +5860,7 @@
 				},
 				{
 					"role": "consumable",
-					"name": "Miasma",
+					"name": "Bane",
 					"suit": "clubs"
 				}
 			],
@@ -6105,6 +6106,14 @@
 			"moves": 88,
 			"goal": "boss",
 			"at": "2026-12-05"
+		},
+		{
+			"loadout": "ccsh",
+			"difficulty": "med",
+			"seed": 0,
+			"moves": 137,
+			"goal": "clear",
+			"at": "2026-12-29"
 		},
 		{
 			"loadout": "ccsh",
@@ -7961,6 +7970,10 @@
 				"boss": {
 					"seed": 1023958,
 					"moves": 119
+				},
+				"clear": {
+					"seed": 0,
+					"moves": 137
 				}
 			}
 		},

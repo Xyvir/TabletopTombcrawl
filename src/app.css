@@ -2488,6 +2488,35 @@ body:has(.card.dragging) .cells.tomb .chip {
 }
 
 
+/* ---------- tomb clear: the cards bounce out of the home rows and fall through ---------- */
+
+/*
+ * The finish plays in its own layer over the board (the board clips its own overflow): the graveyard's
+ * cards bounce along the bottom of the screen and drop through the bottom edge, so the layer clips them
+ * at the viewport and takes no clicks.
+ */
+.bounce-layer {
+	position: fixed;
+	inset: 0;
+	z-index: 62;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.bounce-card {
+	position: fixed;
+	display: block;
+	border-radius: var(--radius);
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+	will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bounce-layer {
+		display: none;
+	}
+}
+
 /* ---------- wisps: the mend and the gold, wandering from where they came from ---------- */
 
 /*

@@ -37,7 +37,7 @@ interface Entry {
 	 * Where the line came from, when that is worth knowing: `human` marks a crawl a player beat by hand,
 	 * kept as a baseline the solver can be measured against rather than a result it produced.
 	 */
-	source?: 'human';
+	source?: 'human' | 'solver';
 }
 
 const mode = process.env.MODE ?? 'plan';
@@ -141,6 +141,12 @@ const staleLines: { name: string; problem: string }[] = [];
  * record of those deals: dropping them would put a solvable seed back in the "no seed found yet" pile.
  */
 const solutionRows: Entry[] = [];
+/**
+ * Every proved line, one row per seed and track, for the per-seed corpus (`public/seeds.json`). It is keyed
+ * by seed rather than by loadout, so a win on any seed — a hand-played clear of seed 0, say — has a place
+ * to live beside the 256 party squares.
+ */
+const seedRows: Entry[] = [];
 {
 	const solutionsDir = process.env.SOLUTIONS ?? 'solutions';
 	if (existsSync(solutionsDir)) {
@@ -196,16 +202,20 @@ const solutionRows: Entry[] = [];
 				}
 				provedSeeds.add(`${level}|${line.seed}`);
 				if (typeof line.loadout !== 'string' || typeof line.moves !== 'number') continue;
-				solutionRows.push({
+				const dealt = createTombState(line.seed, FREE_CELL_COUNT[level] ?? FREE_CELL_COUNT.med);
+				const seedRow: Entry = {
 					loadout: line.loadout,
-					boss: line.boss ?? null,
+					boss: dealt.bossSuit ?? line.boss ?? null,
 					seed: line.seed,
 					moves: line.moves,
 					difficulty: level,
 					goal: line.goal ?? 'boss',
-					party: [],
+					party: partyOf(dealt),
 					at: line.at ?? line.found ?? null,
-				} as Entry);
+					source: line.source === 'human' ? 'human' : 'solver',
+				};
+				seedRows.push(seedRow);
+				solutionRows.push({ ...seedRow, party: [] });
 			} catch {
 				// an unreadable line proves nothing
 			}
@@ -608,6 +618,36 @@ if (mode === 'merge') {
 						: 1
 			);
 	})();
+	/**
+	 * The per-seed corpus: one entry per proved seed on its track, clear outranking a boss kill and the
+	 * shorter line winning a tie. The party and boss come from the deal as it reads today, the same
+	 * reading the party squares get, and the line behind each entry sits in `solutions/`.
+	 */
+	const seedEntries = (() => {
+		const best = new Map<string, Entry>();
+		for (const row of seedRows) {
+			const key = `${row.difficulty ?? 'med'}|${row.seed}`;
+			const held = best.get(key);
+			if (!held || rank(row) < rank(held) || (rank(row) === rank(held) && row.moves < held.moves)) best.set(key, row);
+		}
+		return [...best.values()]
+			.map((entry) => ({
+				seed: entry.seed,
+				difficulty: entry.difficulty ?? 'med',
+				goal: entry.goal,
+				moves: entry.moves,
+				loadout: entry.loadout,
+				boss: entry.boss ?? null,
+				party: entry.party,
+				source: entry.source ?? 'solver',
+				at: entry.at ?? null,
+			}))
+			.sort((a, b) =>
+				a.difficulty === b.difficulty ? a.seed - b.seed : a.difficulty < b.difficulty ? -1 : 1
+			);
+	})();
+	const seedsTarget = existsSync('public') ? 'public/seeds.json' : `${shardDir}/seeds.json`;
+	writeFileSync(seedsTarget, JSON.stringify({ entries: seedEntries }, null, '\t'));
 	// Placeholders: a square whose crawl matches the loadout but has no win, held by the best score
 	// reached on it. Same rule as a proof — the best result holds the square — and a win on that track
 	// deletes the placeholder outright, since a square with a win is not waiting for one.
@@ -687,6 +727,6 @@ if (mode === 'merge') {
 	console.log(
 		`${staleLines.length ? `  ${staleLines.length} lines no longer replay, so their rows stay placeholders:\n` : ''}` +
 			staleLines.map(({ name, problem }) => `    ${name} · ${problem}`).join('\n') +
-			`${staleLines.length ? '\n' : ''}${entries.length}/${ALL_KEYS.length} keys covered at ${difficulty} · ${Object.keys(placeholders).length} placeholders · ${missing.length} still to find → ${target}`
+			`${staleLines.length ? '\n' : ''}${entries.length}/${ALL_KEYS.length} keys covered at ${difficulty} · ${Object.keys(placeholders).length} placeholders · ${missing.length} still to find · ${seedEntries.length} proved seeds → ${target}`
 	);
 }
